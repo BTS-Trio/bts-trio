@@ -82,6 +82,11 @@ def search(payload: SearchRequest) -> SearchResult:
     return SearchResult(answer="\n".join(lines), evidence=found)
 
 
+@app.get("/api/evidence", response_model=list[Evidence])
+def list_evidence() -> list[Evidence]:
+    return load_evidence()
+
+
 @app.get("/api/evidence/{evidence_id}", response_model=Evidence)
 def get_evidence(evidence_id: str) -> Evidence:
     if not evidence_id.isascii() or not evidence_id.replace("-", "").isalnum() or len(evidence_id) > 36:

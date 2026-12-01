@@ -1,7 +1,5 @@
 import React from 'react';
 
-export const radarIntro = '순위 변화와 관련 근거를 확인하세요.';
-
 const sample = {
   id: 'butter-us',
   title: 'Butter · 미국 · 차트 순위 상승',

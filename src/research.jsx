@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 
-function useApi(path, question) {
+export function useApi(path, question) {
   const [state, setState] = useState({ status: 'loading' });
 
   useEffect(() => {
+    if (!path) return;
     const controller = new AbortController();
     const request = question === undefined ? {} : {
       method: 'POST',
@@ -37,7 +38,7 @@ function useApi(path, question) {
   return state;
 }
 
-function Status({ status }) {
+export function Status({ status }) {
   const labels = {
     loading: '자료를 확인하고 있습니다.',
     missing: '등록된 근거를 찾을 수 없습니다.',
@@ -45,6 +46,10 @@ function Status({ status }) {
     error: '서버에 연결할 수 없습니다. 잠시 후 페이지를 새로고침해 주세요.',
   };
   return <p className="muted" role="status">{labels[status]}</p>;
+}
+
+export function evidenceLink(id) {
+  return '#proof?' + new URLSearchParams({ q: id });
 }
 
 export function SearchResult({ question }) {
@@ -56,7 +61,7 @@ export function SearchResult({ question }) {
         : '연결된 자료에서 답변 근거를 찾지 못했습니다. 곡명, 행사명, 도시명을 넣어 다시 검색해 보세요.'}</p>
       {result.data.evidence.length > 0 && <ul className="topic-list evidence-list" aria-label="검색 근거">
         {result.data.evidence.map(item => <li key={item.id}>
-          <a href={'#proof?' + new URLSearchParams({ q: item.id })}>
+          <a href={evidenceLink(item.id)}>
             <strong>{item.id} · {item.title}</strong>
             <span>{item.source} · Proof Lab에서 검증 기록 보기 →</span>
           </a>

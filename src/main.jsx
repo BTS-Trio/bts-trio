@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { metrics, pages, suggestions, topics } from './content.js';
-import { ProofRecord, SearchResult } from './research.jsx';
+import { ProofRecord, SearchResult, useApi } from './research.jsx';
+import { ActivityRecords, hasTopicEvidence, latestVerification, topicEvidence } from './activities.jsx';
 import { GalaxyParticles } from './galaxy-motion.jsx';
-import { RadarCandidates, radarIntro } from './radar.jsx';
+import { RadarCandidates } from './radar.jsx';
 import './styles.css';
 
 const historyKey = 'bts-trio:search-history';
@@ -28,23 +29,49 @@ function Mark() {
   return <span className="mark" aria-hidden="true"><i /><i /></span>;
 }
 
-function Sidebar({ page }) {
-  const groups = [['home', 'search', 'galaxy', 'radar', 'timeline', 'archive', 'reports'], ['about', 'sources', 'settings']];
-  return <aside className="sidebar">
-    <a className="brand" href="#home"><Mark /><span><b>BTS TRIO</b><small>BTS RAG Data Galaxy</small></span></a>
+function TopicIcon({ id }) {
+  if (id === 'timeline') return <span className="calendar-icon" aria-hidden="true" />;
+  if (id === 'impact') return <span className="globe-icon" aria-hidden="true" />;
+  return <span aria-hidden="true">{pages[id].icon}</span>;
+}
+
+function NavigationMenu({ label, children, className = '', accessibleLabel }) {
+  return <details className={`project-menu ${className}`} name="header-navigation" onKeyDown={event => {
+    if (event.key === 'Escape' && event.currentTarget.open) {
+      event.currentTarget.open = false;
+      event.currentTarget.querySelector('summary').focus();
+    }
+  }}>
+    <summary aria-label={accessibleLabel}>{label}</summary>
+    <div className="nav-group project-links" onClick={event => {
+      if (event.target.closest('a')) event.currentTarget.parentElement.open = false;
+    }}>{children}</div>
+  </details>;
+}
+
+function TopNavigation({ page }) {
+  const navigationLink = (id, label = pages[id].label) => <a key={id} href={route(id)} aria-current={page === id ? 'page' : undefined}>
+    <TopicIcon id={id} />{label}
+  </a>;
+
+  return <header className="top-bar">
+    <a className="brand" href="#home" aria-label="BTS RAG Data Galaxy 홈" aria-current={page === 'home' ? 'page' : undefined}>
+      <Mark /><b>BTS RAG Data Galaxy</b>
+    </a>
     <nav aria-label="주 메뉴">
-      {groups.map((group, index) => <div className="nav-group" key={group[0]}>
-        {index === 1 && <h2>프로젝트</h2>}
-        {group.map(id => <a key={id} href={route(id)} aria-current={page === id ? 'page' : undefined}>
-          <span aria-hidden="true">{pages[id]?.icon ?? '⌂'}</span>{pages[id]?.label ?? '홈'}
-        </a>)}
-      </div>)}
+      <div className="nav-group">
+        {navigationLink('search')}
+        <NavigationMenu className="galaxy-menu" label={<>데이터 갤럭시 <span aria-hidden="true">▾</span></>}>
+          {topics.map(topic => navigationLink(topic.id))}
+          {navigationLink('galaxy', '전체 주제 보기')}
+        </NavigationMenu>
+        {['radar', 'archive', 'reports'].map(id => navigationLink(id))}
+      </div>
+      <NavigationMenu label={<span aria-hidden="true">☰</span>} accessibleLabel="프로젝트 메뉴">
+        {['about', 'sources', 'settings'].map(id => navigationLink(id))}
+      </NavigationMenu>
     </nav>
-    <footer className="sidebar-footer">
-      <div className="art side-art" aria-hidden="true" />
-      <div><strong>Beyond The Data</strong><p>BTS의 기록을 데이터로 탐색하고,<br />근거로 검증하는<br />AI 지식 플랫폼</p></div>
-    </footer>
-  </aside>;
+  </header>;
 }
 
 function SearchForm({ question = '', onSearch }) {
@@ -61,52 +88,28 @@ function SearchForm({ question = '', onSearch }) {
 }
 
 function Galaxy({ motionPaused, toggleMotion }) {
-  const [selected, setSelected] = useState(null);
-  const dialog = useRef(null);
-  const trigger = useRef(null);
-
-  useEffect(() => {
-    if (selected && !dialog.current.open) dialog.current.showModal();
-  }, [selected]);
-
   return <section className="galaxy" aria-label="BTS 행성과 일곱 데이터 노드">
     <div className="art galaxy-art" aria-hidden="true" />
     <div className="galaxy-motion" aria-hidden="true">
       <div className="nebula"><i /><i /></div>
-      <GalaxyParticles paused={motionPaused || selected !== null} />
+      <GalaxyParticles paused={motionPaused} />
       <i className="planet-halo" />
       <div className="stars nearby-stars"><i /><i /><i /><i /><i /><i /><i /></div>
     </div>
-    <button className="planet" type="button" aria-label="BTS 행성 · 데이터 갤럭시 미리보기"
-      aria-haspopup="dialog" onClick={event => { trigger.current = event.currentTarget; setSelected('galaxy'); }} />
+    <a className="planet" href={route('galaxy')} aria-label="BTS 행성 · 데이터 갤럭시" />
     {topics.map((topic, index) => <div className="planet-float" key={topic.id} style={{
       '--x': topic.x + '%', '--y': topic.y + '%', '--size': topic.w + '%',
       '--delay': -(index + 1.2) + 's', '--period': (7 + index * .55) + 's',
     }}>
 
-      <button type="button" className={'planet' + (selected === topic.id ? ' selected' : '')}
-        aria-label={topic.label + ' 미리보기'} aria-haspopup="dialog"
-        onClick={event => { trigger.current = event.currentTarget; setSelected(topic.id); }}><span className="planet-surface" aria-hidden="true" /></button>
+      <a className="planet" href={route(topic.id)} aria-label={topic.label}>
+        <span className="planet-surface" aria-hidden="true" />
+      </a>
     </div>)}
     <button type="button" className="motion-toggle" aria-label="갤럭시 움직임 일시정지"
       aria-pressed={motionPaused} onClick={toggleMotion}>
       <span aria-hidden="true">{motionPaused ? "▷" : "Ⅱ"}</span> 움직임 {motionPaused ? "재생" : "멈춤"}
     </button>
-    <dialog className="node-preview" ref={dialog} aria-labelledby="preview-title" onClose={() => {
-      setSelected(null);
-      trigger.current?.focus();
-    }} onClick={event => {
-      if (event.target === event.currentTarget) dialog.current.close();
-    }}>
-      {selected && <div className="preview-body">
-        <button className="close" type="button" aria-label="미리보기 닫기" onClick={() => dialog.current.close()}>×</button>
-        <span className="preview-icon" aria-hidden="true">{pages[selected].icon}</span>
-        <h2 id="preview-title">{pages[selected].label}</h2>
-        <p>{pages[selected].description}</p>
-        <p className="muted">연결 자료 수 · 데이터 연동 대기</p>
-        <a className="action" href={route(selected)} onClick={() => dialog.current.close()}>상세 페이지로 이동 <span aria-hidden="true">→</span></a>
-      </div>}
-    </dialog>
   </section>;
 }
 
@@ -121,22 +124,12 @@ function Arrow() {
   return <span className="arrow" aria-hidden="true">→</span>;
 }
 
-function RightRail({ history, onSearch }) {
+function RightRail() {
   const [issueTab, setIssueTab] = useState('issues');
-  return <aside className="rail" aria-label="탐사, 검색과 근거 바로가기">
-    <a className="panel feature" href="#search">
-      <span className="feature-art stacked" aria-hidden="true"><i /><i /><i><Mark /></i></span>
-      <span><strong>AI 검색 (RAG)</strong><small>수집한 자료로 질문하고 답변의 근거를 확인하세요.</small></span>
-      <Arrow />
-    </a>
-    <a className="panel feature" href="#radar">
-      <span className="feature-art radar-art" aria-hidden="true">◎</span>
-      <span><strong>{pages.radar.label}</strong><small>{radarIntro}</small></span>
-      <Arrow />
-    </a>
+  return <aside className="rail" aria-label="근거 검증과 소식">
     <a className="panel feature" href="#proof">
       <span className="feature-art shield" aria-hidden="true">✓</span>
-      <span><strong>근거 검증 (Proof Lab)</strong><small>AI 답변의 출처, 근거 ID, 원문을 확인하세요.</small></span>
+      <span><strong>근거 검증 (Proof Lab)</strong><small>답변의 출처와 원문을 확인하세요.</small></span>
       <Arrow />
     </a>
     <section className="panel issue">
@@ -151,47 +144,57 @@ function RightRail({ history, onSearch }) {
         <Arrow />
       </a>
     </section>
-    <section className="panel history">
-      <header><h2><span aria-hidden="true">◷　</span>최근 검색 기록</h2><a href="#history">전체보기 ›</a></header>
-      <HistoryList history={history.slice(0, 3)} onSearch={onSearch} />
-    </section>
   </aside>;
 }
 
 function Home({ history, onSearch }) {
   const [motionPaused, setMotionPaused] = useState(false);
+  const evidence = useApi('/api/evidence');
   return <main className="home" id="main" data-motion-paused={motionPaused}>
     <div className="center">
       <header className="hero">
         <div className="art hero-art" aria-hidden="true" />
         <div className="nebula hero-nebula" aria-hidden="true"><i /><i /></div>
         <div className="stars hero-stars" aria-hidden="true"><i /><i /><i /><i /><i /><i /><b className="meteor" /></div>
-        <h1 className="sr-only">BTS Data Galaxy</h1>
-        <p className="sr-only">RAG 기반 BTS 지식 탐색 플랫폼</p>
+        <div className="hero-heading">
+          <h1>BTS Data Galaxy</h1>
+          <p>RAG 기반 BTS 지식 탐색 플랫폼</p>
+        </div>
       </header>
       <div className="home-search">
-        <div className="art search-edge search-edge-left" aria-hidden="true" />
-        <div className="art search-edge search-edge-right" aria-hidden="true" />
         <SearchForm onSearch={onSearch} />
         <div className="suggestions">
           <strong><span className="spark" aria-hidden="true">✦</span> 추천 질문</strong>
           {suggestions.map(question => <button type="button" key={question} onClick={() => onSearch(question)}>{question}</button>)}
         </div>
+        {history.length > 0 && <a className="home-history" href="#history">최근 검색 기록 →</a>}
       </div>
       <Galaxy motionPaused={motionPaused} toggleMotion={() => setMotionPaused(paused => !paused)} />
       <section className="metrics" aria-label="주요 통계">
-        {metrics.map(metric => <a className="panel metric" key={metric.label} href={route(metric.page)}>
-          <span className="metric-icon" aria-hidden="true">{metric.icon}</span>
-          <span><small>{metric.label}</small><strong>—</strong><small className="muted">검증 자료 대기</small></span>
-        </a>)}
+        {metrics.map(metric => {
+          const connected = hasTopicEvidence(metric.page);
+          const records = connected && evidence.status === 'ready' ? topicEvidence(evidence.data, metric.page) : null;
+          const latest = records ? latestVerification(records) : '';
+          let note = '데이터 연동 대기';
+          if (connected) {
+            if (records) note = latest ? `원문 확인일 ${latest}` : '등록 자료 없음';
+            else note = evidence.status === 'loading' ? '자료 확인 중' : '자료 연결 오류';
+          }
+          return <a className="panel metric" key={metric.label} href={route(metric.page)}>
+            <span className="metric-icon" aria-hidden="true">{metric.icon}</span>
+            <span><small>{metric.label}</small><strong>{records ? `${records.length}건` : '—'}</strong><small className="muted">{note}</small></span>
+          </a>;
+        })}
       </section>
     </div>
-    <RightRail history={history} onSearch={onSearch} />
+    <RightRail />
   </main>;
 }
 
 function Research({ page, question, history, onSearch, clearHistory }) {
   const info = pages[page];
+  const hasRecords = hasTopicEvidence(page);
+  const evidence = useApi(hasRecords ? '/api/evidence' : null);
   const isUpdates = page === 'issues' && question === 'updates';
   const title = isUpdates ? '최근 업데이트' : info.label;
   const empty = {
@@ -204,7 +207,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
   return <main id="main" className="research">
     <header className="research-hero">
       <nav aria-label="현재 위치"><a href="#home">홈</a><span aria-hidden="true"> / </span>{title}</nav>
-      <span className="preview-icon" aria-hidden="true">{info.icon}</span>
+      <span className="preview-icon" aria-hidden="true"><TopicIcon id={page} /></span>
       <h1>{title}</h1><p>{info.description}</p>
     </header>
     {page === 'search' && <>
@@ -216,9 +219,10 @@ function Research({ page, question, history, onSearch, clearHistory }) {
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'search' && question ? <SearchResult key={question} question={question} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />
+          : hasRecords ? <ActivityRecords key={page} page={page} result={evidence} />
           : page === 'proof' && question ? <ProofRecord key={question} id={question} />
           : page === 'galaxy' ? <ul className="topic-list">{topics.map(topic => <li key={topic.id}>
-          <a href={route(topic.id)}><strong>{topic.icon}　{topic.label}</strong><span>{topic.description}</span></a>
+          <a href={route(topic.id)}><strong><TopicIcon id={topic.id} />　{topic.label}</strong><span>{topic.description}</span></a>
         </li>)}</ul>
           : page === 'history' ? <HistoryList history={history} onSearch={onSearch} />
           : page === 'settings' ? <div className="empty"><p>{history.length ? '저장된 질문 ' + history.length + '개' : '저장된 질문이 없습니다.'}</p>
@@ -277,7 +281,7 @@ function App() {
       main.tabIndex = -1;
       main.focus();
     }}>본문 바로가기</a>
-    <Sidebar page={page} />
+    <TopNavigation page={page} />
     {page === 'home' ? <Home history={history} onSearch={search} />
       : <Research page={page} question={question} history={history} onSearch={search} clearHistory={() => setHistory([])} />}
   </div>;
