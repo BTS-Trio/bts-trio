@@ -3,9 +3,11 @@ import { createRoot } from 'react-dom/client';
 import { metrics, pages, suggestions, topics } from './content.js';
 import { ProofRecord, SearchResult } from './research.jsx';
 import { GalaxyParticles } from './galaxy-motion.jsx';
+import { RadarCandidates, radarIntro } from './radar.jsx';
 import './styles.css';
 
 const historyKey = 'bts-trio:search-history';
+const searchScope = '현재 연결된 자료에서 그래미 기록, 팝업 공지, 투어 일정을 검색할 수 있습니다.';
 const route = (page, question = '') => '#' + page + (question ? '?' + new URLSearchParams({ q: question }) : '');
 
 function readRoute() {
@@ -27,7 +29,7 @@ function Mark() {
 }
 
 function Sidebar({ page }) {
-  const groups = [['home', 'search', 'galaxy', 'timeline', 'archive', 'reports'], ['about', 'sources', 'settings']];
+  const groups = [['home', 'search', 'galaxy', 'radar', 'timeline', 'archive', 'reports'], ['about', 'sources', 'settings']];
   return <aside className="sidebar">
     <a className="brand" href="#home"><Mark /><span><b>BTS TRIO</b><small>BTS RAG Data Galaxy</small></span></a>
     <nav aria-label="주 메뉴">
@@ -121,10 +123,15 @@ function Arrow() {
 
 function RightRail({ history, onSearch }) {
   const [issueTab, setIssueTab] = useState('issues');
-  return <aside className="rail" aria-label="검색과 근거 바로가기">
+  return <aside className="rail" aria-label="탐사, 검색과 근거 바로가기">
     <a className="panel feature" href="#search">
       <span className="feature-art stacked" aria-hidden="true"><i /><i /><i><Mark /></i></span>
       <span><strong>AI 검색 (RAG)</strong><small>수집한 자료로 질문하고 답변의 근거를 확인하세요.</small></span>
+      <Arrow />
+    </a>
+    <a className="panel feature" href="#radar">
+      <span className="feature-art radar-art" aria-hidden="true">◎</span>
+      <span><strong>{pages.radar.label}</strong><small>{radarIntro}</small></span>
       <Arrow />
     </a>
     <a className="panel feature" href="#proof">
@@ -190,7 +197,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
   const empty = {
     proof: '검색 결과에서 근거 ID를 선택하면 검증 기록을 확인할 수 있습니다.',
     issues: isUpdates ? '등록된 업데이트가 없습니다.' : '등록된 이슈가 없습니다.',
-    search: '연결된 그래미 기록, 팝업 공지와 투어 일정에서 근거를 찾습니다.',
+    search: '질문을 입력하면 답변과 연결된 근거가 여기에 표시됩니다.',
     about: '현재는 홈 화면, 주제별 탐색과 검색 기록을 이용할 수 있습니다.',
   };
 
@@ -200,11 +207,15 @@ function Research({ page, question, history, onSearch, clearHistory }) {
       <span className="preview-icon" aria-hidden="true">{info.icon}</span>
       <h1>{title}</h1><p>{info.description}</p>
     </header>
-    {page === 'search' && <SearchForm key={question} question={question} onSearch={onSearch} />}
+    {page === 'search' && <>
+      <p className="muted search-scope">{searchScope}</p>
+      <SearchForm key={question} question={question} onSearch={onSearch} />
+    </>}
     <div className="research-grid">
       <section className="panel research-content">
-        <h2>{page === 'search' ? '검색 결과' : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
+        <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'search' && question ? <SearchResult key={question} question={question} />
+          : page === 'radar' ? <RadarCandidates candidateId={question} />
           : page === 'proof' && question ? <ProofRecord key={question} id={question} />
           : page === 'galaxy' ? <ul className="topic-list">{topics.map(topic => <li key={topic.id}>
           <a href={route(topic.id)}><strong>{topic.icon}　{topic.label}</strong><span>{topic.description}</span></a>
@@ -215,10 +226,10 @@ function Research({ page, question, history, onSearch, clearHistory }) {
           : <div className="empty">
             <p className="muted">{empty[page] ?? '데이터 연동 후 확인된 자료를 표시합니다.'}</p></div>}
       </section>
-      <aside className="panel research-content">
+      {page !== 'radar' && <aside className="panel research-content">
         <h2>출처와 근거</h2><p className="muted">검색 결과에서 근거 ID를 선택하면 Proof Lab에서 출처와 원문 링크를 확인할 수 있습니다.</p>
         {page === 'proof' ? <a className="action" href="#sources">데이터 &amp; 출처 →</a> : <a className="action" href="#proof">Proof Lab 열기 →</a>}
-      </aside>
+      </aside>}
     </div>
   </main>;
 }

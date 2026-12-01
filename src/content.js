@@ -9,6 +9,7 @@ export const topics = [
 ];
 
 export const pages = {
+  radar: { label: 'AI 탐사 레이더', icon: '◎', description: '탐사 후보를 선택해 지표 변화와 관련 근거를 확인합니다.' },
   search: { label: 'AI 검색 (RAG)', icon: '✧', description: '질문을 입력하고 관련 자료와 답변의 근거를 함께 확인하는 공간입니다.' },
   galaxy: { label: '데이터 갤럭시', icon: '✣', description: '일곱 가지 주제별로 BTS 관련 자료를 탐색하는 공간입니다.' },
   archive: { label: '아카이브', icon: '▱', description: '기사, 음악, 영상 등 출처가 확인된 자료를 모아 보는 공간입니다.' },
