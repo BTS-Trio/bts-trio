@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><title>BTS TRIO Development History</title><style>body{max-width:1000px;margin:40px auto;font-family:system-ui;line-height:1.7}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media print{body{margin:0}}</style><pre># 프로젝트2 · Agent 및 LLM 서비스 개발 기록
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>BTS TRIO Development History</title><style>body{max-width:1000px;margin:40px auto;font-family:system-ui;line-height:1.7}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><pre># 프로젝트2 · Agent 및 LLM 서비스 개발 기록
 
 - 수업일 — 2026-12-02, 한국 시간
 - 담당 — 박찬흠(흠), AI 엔진 및 시스템 자동화
@@ -182,4 +182,24 @@ BTS 질문을 입력하면 AI가 근거 검색 도구를 선택하고, 프로그
 - 실행 안내 — docs/heum-ai-workbench.md. 검사 로그 — docs/evidence/heum-ai-workbench-checks.txt.
 - 기록 화면 — docs/heum-ai-results.html은 이전 실제 실행 기록을 전환해서 보여주며, 새 질문 실행 화면과 구분한다.
 - GitHub — 사용자 요청에 따라 이번 변경은 로컬에 준비하고 반영 전 확인을 받는다.
+
+## 14. 웹 화면에서 실제 실행 확인
+
+2026-12-02 KST, 기존에 열린 로컬 질문 화면의 결과와 저장 파일을 함께 확인했다.
+
+| 확인 항목 | 관찰 결과 | 실행 기록 |
+| --- | --- | --- |
+| 실제 Agent 결과 | 화면에 답변·G-02 근거·검색 도구 1회·AI 응답 2회 표시. 이번 확인 전에 사용자가 실행한 결과를 관찰함 | 20261202_171528_cc736bd5 |
+| 실제 LLM 버튼 실행 | 프로그램 검색 후 AI 답변·G-02 근거·AI 응답 1회 표시 | 20261202_172433_90ac8b4d |
+| 자료 없는 질문, demo | zzzz-not-in-data 질문에 확인 불가·근거 없음 표시. 유료 AI 호출 없음 | 20261202_172445_8276fbbc |
+| 저장 자료 정상 질문, demo | 자료에 저장된 기록과 근거 링크 표시 | 20261202_172452_efac3af0 |
+
+- 원본 4종 실행 파일은 docs/evidence/heum-agent-20261202/web-* 폴더에 보관한다.
+- 실제 LLM 버튼 요청은 연결된 로컬 서버에서 수행했으며 키 값을 읽거나 복사하지 않았다.
+- 웹 Agent 버튼을 이번 확인 중 다시 누른 것은 아니다. 이전에 생성된 Agent 결과와 로그를 확인했다.
+- 소스 원문 최신성이나 문장 사실성을 검증한 것은 아니다. 사람 검토는 대기다.
+- 발견한 개선 사항: Butter 질문에도 공통 검색어 때문에 Dynamite 등 관련 없는 자료가 검색될 수 있다. 검색 정밀도 개선이 필요하다.
+- 브라우저 조작 확인을 완료했다. 앞선 절의 웹 UI 미확인은 해당 시점의 기록이며 이번 추가 확인으로 갱신한다.
+- 다음 연결 작업: 태의 수집 데이터 전달 형식과 윤에게 돌려줄 답변·근거·검토 상태를 합의하고, 그 형식으로 실제 수집 자료를 연동한다.
+- 이번 추가 기록의 GitHub 업로드는 사용자 확인 후 진행한다.
 </pre></html>
