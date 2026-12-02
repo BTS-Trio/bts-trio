@@ -11,6 +11,7 @@ from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from .evidence import Evidence, load_evidence, project_url, retrieve
+from .ai_workbench import router as ai_router
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -101,6 +102,8 @@ def get_evidence(evidence_id: str) -> Evidence:
 def health() -> dict[str, str]:
     return {"status": "ok", "evidence_source": "supabase" if project_url else "local"}
 
+
+app.include_router(ai_router)
 
 if (ROOT / "dist").is_dir():
     app.mount("/", StaticFiles(directory=ROOT / "dist", html=True), name="frontend")

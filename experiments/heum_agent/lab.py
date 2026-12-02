@@ -273,23 +273,21 @@ button{padding:10px 18px;font:inherit;cursor:pointer}@media print{button{display
     (folder / "submission.html").write_text(page, encoding="utf-8")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=["demo", "agent", "llm"], default="demo")
-    parser.add_argument("--question", default="Butter 그래미 수상 기록은?")
-    parser.add_argument("--model", default=os.environ.get("OPENAI_MODEL", ""))
-    parser.add_argument("--output", type=Path, default=Path(__file__).parent / "runs")
-    args = parser.parse_args()
-    if not 1 <= len(args.question.strip()) <= 1000:
-        parser.error("Question must contain 1 to 1000 characters")
+def run_question(question, mode="demo", model=None, output=None):
+    """Shared CLI/API entry point; returns saved result and observable events."""
+    question = question.strip()
+    if mode not in {"demo", "agent", "llm"} or not 1 <= len(question) <= 1000:
+        raise ValueError("Invalid question or mode")
+    model = model if model is not None else os.environ.get("OPENAI_MODEL", "")
+    output = Path(output) if output is not None else Path(__file__).parent / "runs"
     run_id = datetime.now(KST).strftime("%Y%m%d_%H%M%S") + "_" + uuid.uuid4().hex[:8]
-    directory = args.output.resolve() / run_id
+    directory = output.resolve() / run_id
     directory.mkdir(parents=True)
     trace = Trace(directory)
     result = {
-        "run_id": run_id, "started_at": now(), "mode": args.mode,
-        "status": "started", "model": args.model if args.mode != "demo" else "none",
-        "question": redact(args.question), "answer": "", "evidence": [],
+        "run_id": run_id, "started_at": now(), "mode": mode,
+        "status": "started", "model": model if mode != "demo" else "none",
+        "question": redact(question), "answer": "", "evidence": [],
         "data_sha256": "", "human_review": "pending",
     }
     trace.add("started", **result)
@@ -300,15 +298,15 @@ def main():
         result["data_sha256"] = hashlib.sha256(EVIDENCE_FILE.read_bytes()).hexdigest()
         trace.add("data_loaded", path="server/evidence.json", count=len(rows),
                   sha256=result["data_sha256"])
-        if args.mode != "demo":
-            if not os.environ.get("OPENAI_API_KEY") or not args.model:
+        if mode != "demo":
+            if not os.environ.get("OPENAI_API_KEY") or not model:
                 raise RuntimeError("Set OPENAI_API_KEY and OPENAI_MODEL for live execution")
-        if args.mode == "agent":
-            answer, found = run_agent(args.question, rows, args.model, trace)
-        elif args.mode == "llm":
-            answer, found = run_llm(args.question, rows, args.model, trace)
+        if mode == "agent":
+            answer, found = run_agent(question, rows, model, trace)
+        elif mode == "llm":
+            answer, found = run_llm(question, rows, model, trace)
         else:
-            answer, found = run_demo(args.question, rows, trace)
+            answer, found = run_demo(question, rows, trace)
         result.update(answer=redact(answer), evidence=found, status="completed")
         check = citation_check(answer, found)
         result["citation_check"] = check
@@ -320,6 +318,20 @@ def main():
         trace.add("error", message=result["answer"])
     trace.add("finished", status=result["status"], human_review="pending")
     write_report(trace, result)
+    return result, trace.events
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=["demo", "agent", "llm"], default="demo")
+    parser.add_argument("--question", default="Butter 그래미 수상 기록은?")
+    parser.add_argument("--model", default=os.environ.get("OPENAI_MODEL", ""))
+    parser.add_argument("--output", type=Path, default=Path(__file__).parent / "runs")
+    args = parser.parse_args()
+    if not 1 <= len(args.question.strip()) <= 1000:
+        parser.error("Question must contain 1 to 1000 characters")
+    result, _ = run_question(args.question, args.mode, args.model, args.output)
+    directory = args.output.resolve() / result["run_id"]
     print("Mode:", args.mode)
     print("Status:", result["status"])
     print("History:", directory)
