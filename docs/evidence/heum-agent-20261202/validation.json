@@ -5,10 +5,20 @@
     "experiments\\heum_agent\\test_lab.py"
   ],
   "regression_return_code": 0,
-  "live_llm_verified": false,
+  "live_llm_verified": true,
   "captured_runs": [
     "agent-config-missing",
     "demo",
     "missing"
-  ]
+  ],
+  "live_agent_verified": {
+    "run_id": "20261202_150132_9ef0df8e",
+    "model": "gpt-6-luna",
+    "tool_calls": 1,
+    "api_responses": 2,
+    "scope": "one saved-evidence query"
+  },
+  "live_llm_only_verified": true,
+  "live_llm_run_id": "20261202_151157_c4d23351",
+  "live_validation_scope": "one identical question per mode; saved evidence; human review pending"
 }

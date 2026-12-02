@@ -1,11 +1,11 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>박찬흠 Agent 개발 기록 2026-12-02</title><style>body{max-width:1000px;margin:32px auto;padding:0 24px;font:17px/1.75 Malgun Gothic,sans-serif;color:#222}pre{white-space:pre-wrap;overflow-wrap:anywhere}button{font:inherit;padding:10px 16px}@media print{button{display:none}}</style><button onclick="window.print()">인쇄 또는 PDF 저장</button><pre># 프로젝트2 · Agent 및 LLM 서비스 개발 기록
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>BTS TRIO Development History</title><style>body{max-width:1000px;margin:40px auto;font-family:system-ui;line-height:1.7}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media print{body{margin:0}}</style><pre># 프로젝트2 · Agent 및 LLM 서비스 개발 기록
 
 - 수업일 — 2026-12-02, 한국 시간
 - 담당 — 박찬흠(흠), AI 엔진 및 시스템 자동화
 - 작업 — BTS 근거 조사 에이전트와 근거 기반 LLM 응답 실습
 - 시작 코드 — BTS-Trio/bts-trio, f6739f2b8786b675b0a8b65a476ff34165e06f03
 - 작성 방식 — ChatGPT/Codex와 대화하며 코드 구현·실행·검사를 수행하고 관찰 결과를 기록
-- 상태 — 오프라인 기능·기록 검증 완료. 실제 LLM 호출과 모델 품질 평가는 미완료
+- 상태 — 오프라인 검사 9건 통과. 실제 Agent·LLM 모드 각 1건 완료 및 비교 기록. 모델 품질 평가는 후속
 
 ## 1. 오늘 과제의 해석
 
@@ -82,18 +82,19 @@ demo 모드는 고정된 절차로 자료를 조회하고 저장 기록을 그�
 - 검사 대상 — 자료 조회·미등록 자료·허용 도구·잘못된 인수·함수 호출 왕복·5회 제한·불완전 응답·출처 ID·키 가림·HTML 이스케이프
 - 자동 출처 검사는 ID 존재를 확인하며, 문장 사실성 검증이나 인용 적절성을 보증하지 않음
 - 저장 자료의 사실·최신성은 이번에 공식 웹 원문으로 재검증하지 않음
-- 라이브 agent·llm 호출, 실제 모델의 도구 선택 정확도, BERT와 웹 API 연결은 미검증
+- 초기 구현 시 라이브 agent·llm 호출은 미검증. 후속 실제 Agent 1건은 아래 추가 기록 참조. 전체 도구 선택 정확도, BERT와 웹 API 연결은 미검증
 
-## 8. 다음에 사용자가 수행할 한 단계
+## 8. 다음 개발 순서
 
-VS Code에서 bts-trio-agent-work 폴더를 열고 다음 명령을 실행한다.
+1. 현재 코드·실제 실행 기록을 작업 브랜치에 공유한다.
+2. 터미널용 AI 기능을 재사용 가능한 함수로 정리하고 기존 FastAPI 서버의 새 요청 경로에 연결한다. 기존 검색 기능과 구분해 도입한다.
+3. 정상 질문·근거 부족·API 오류 응답을 확인하고 질문·답변·근거·실행 ID·검토 상태의 전달 형식을 문서화한다.
+4. 윤과 화면 연결, 태와 실제 수집 데이터 형식을 협의한다.
+5. 변화 탐지 결과를 받아 관련 근거를 연결하는 탐사 레이더로 확장한다.
+6. 주장과 자료의 일치·불일치·근거 부족을 구분하는 검증과 사람 검토를 연결한다.
+7. 근거가 붙은 기사 초안과 검토 이력, 통합 검사를 완성한다. BERT·팩트체크 평가 등 과제 요구사항도 별도로 충족해야 한다.
 
-```powershell
-python experiments/heum_agent/lab.py --mode demo --question &quot;Butter 그래미 수상 기록은?&quot;
-```
-
-출력의 History 폴더에서 submission.html을 열어 질문·모드·근거 ID·실행 기록을 확인한다.
-다음 단계는 본인 PC 환경 변수에 키와 사용 가능한 모델을 설정한 뒤 같은 질문을 agent·llm 모드에서 실행해 비교하는 것이다. 키를 채팅으로 전달하지 않는다.
+현재 2번 이후는 계획이며 완료한 기능으로 표현하지 않는다. 각 단계의 개발·검사 결과를 같은 작업 기록에 이어서 남긴다.
 
 ## 9. 제출할 자료
 
@@ -116,4 +117,56 @@ python experiments/heum_agent/lab.py --mode demo --question &quot;Butter 그래�
 - OpenAI 함수 호출 공식 문서 https://developers.openai.com/api/docs/guides/function-calling
 - 시작 저장소 https://github.com/BTS-Trio/bts-trio
 - 오프라인 테스트 결과를 실제 AI 품질 점수로 환산하지 않는다.
+
+
+## 11. 실제 Agent 실행 추가 기록
+
+- 실행 시각 — 2026-12-02 15:01:32~15:01:43 KST
+- 실행 ID — 20261202_150132_9ef0df8e
+- 실행 주체 — 사용자가 본인 VS Code 터미널에서 실행, 이후 저장 로그를 확인
+- 모드·모델 — agent / gpt-6-luna
+- 질문 — Butter 그래미 수상 기록은?
+- 결과 — completed. 근거 ID G-02를 붙인 답변 생성. 사람 검토는 pending
+- 확인한 실제 도구 호출 — search_evidence 1회. get_evidence는 이번 실행에서 호출하지 않음
+- 동작 순서 — 모델 응답 → 모델이 요청한 검색 함수 실행 → 결과 전달 → 모델의 최종 답변
+- API 응답 — completed 응답 2회 확인. LLM 모드 후속 비교는 12절 참조
+- 근거 — docs/evidence/heum-agent-20261202/agent-live의 result.json·trace.jsonl·submission.md·submission.html
+- 한계 — 저장 자료를 검색했으며 최신 웹 자료를 수집한 실행은 아님. 근거 ID 존재 검사는 통과했으나 문장 사실성·원문 최신성은 별도 검토 필요
+- 검색 개선 후보 — 모델의 넓은 검색어로 자료 7건이 반환됨. 관련 없는 자료를 줄이는 검색 정확도 평가는 후속
+
+### 입력 문제와 해결
+
+사용자 화면에서 비밀 입력 후 형식 검사 실패를 확인했다. 복사한 내용을 터미널이 직접 읽는 방식으로 바꾸어 키 입력 형식 확인 메시지를 확인했고, 위 실제 Agent 실행으로 연결 성공을 확인했다. 실제 키는 제출 기록에 저장하지 않았다. 전체 대화는 이 기록과 별도로 복사할 수 있다.
+
+### 강사님께 설명할 문장
+
+BTS 질문을 입력하면 AI가 근거 검색 도구를 선택하고, 프로그램이 조회 결과를 돌려준 뒤 AI가 근거 번호를 붙여 답하는 과정을 실행했습니다. 도구 호출과 응답 기록을 확인했으며, 실제 Agent 호출 1건이 완료됐습니다. 이후 같은 질문으로 LLM 모드도 실행했으며 비교 결과는 12절에 기록했습니다.
+
+## 12. 실제 LLM 모드 실행과 비교
+
+- 실행 시각 — 2026-12-02 15:11:57~15:12:00 KST
+- 실행 ID — 20261202_151157_c4d23351
+- 모드·모델 — llm / gpt-6-luna
+- 질문 — Butter 그래미 수상 기록은?
+- 결과 — completed. 답변에 G-02 표시. 사람 검토는 pending
+- 동작 — 프로그램이 자료 2건을 먼저 검색하여 전달한 뒤 모델이 답변. 모델의 도구 호출은 없음
+- 근거 — docs/evidence/heum-agent-20261202/llm-live의 실행 기록 4개
+
+| 비교 항목 | Agent 실행 | LLM 모드 실행 |
+| --- | --- | --- |
+| 검색을 결정한 주체 | AI가 검색 도구와 검색어 선택 | 프로그램이 질문으로 검색 |
+| 모델이 요청한 도구 호출 | search_evidence 1회 | 없음 |
+| API 응답 횟수 | 2회 | 1회 |
+| 최종 답변의 근거 번호 | G-02 | G-02 |
+| 사람 검토 | 대기 | 대기 |
+
+두 실행은 같은 모델·같은 질문·같은 저장 자료 파일을 사용했다. 답변은 표현이 다르지만 후보에 올랐고 수상하지 않았다는 내용과 근거 ID가 같았다. 한 질문의 성공 사례이며 전체 정확도나 속도·비용 우열을 증명하는 평가는 아니다. LLM 모드에도 프로그램의 자료 검색이 포함되어 있으므로 자료 없이 모델 기억으로만 답한 실험으로 표현하지 않는다.
+
+### 강사님께 설명할 문장
+
+저는 BTS 프로젝트에서 근거를 찾아 답하는 두 방식을 개발하고 실행했습니다. Agent 방식은 AI가 검색 도구를 선택하고, LLM 방식은 프로그램이 먼저 자료를 찾아 AI에게 전달합니다. 같은 질문으로 두 방식의 정상 실행을 확인했고, 질문·검색 과정·답변을 자동으로 기록했습니다. 이 기능은 향후 탐사 주제의 근거 조사와 기사 초안 작성에 연결할 예정입니다. 현재는 저장된 자료를 사용하며, 원문 사실 확인과 사람의 최종 검토가 필요합니다.
+
+### 다음 확인
+
+실행 결과 HTML을 열어 질문·답변·근거·기록을 확인하고 PDF로 보관한다. 제출 전 원문 URL과 문장 내용을 대조한다. 최신 웹 검색·자동 기사 게시·사람 승인 기능은 이번 실행에 포함되지 않는다.
 </pre></html>
