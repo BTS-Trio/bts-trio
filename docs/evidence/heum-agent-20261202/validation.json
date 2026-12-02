@@ -1,0 +1,14 @@
+{
+  "python_runtime": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "python_310_syntax": [
+    "experiments\\heum_agent\\lab.py",
+    "experiments\\heum_agent\\test_lab.py"
+  ],
+  "regression_return_code": 0,
+  "live_llm_verified": false,
+  "captured_runs": [
+    "agent-config-missing",
+    "demo",
+    "missing"
+  ]
+}

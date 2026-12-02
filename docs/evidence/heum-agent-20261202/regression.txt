@@ -1,0 +1,14 @@
+test_history_redacts_credentials (test_lab.AgentLabTests.test_history_redacts_credentials) ... ok
+test_html_history_escapes_question (test_lab.AgentLabTests.test_html_history_escapes_question) ... ok
+test_incomplete_model_response_is_not_success (test_lab.AgentLabTests.test_incomplete_model_response_is_not_success) ... ok
+test_missing_evidence_does_not_invent_answer (test_lab.AgentLabTests.test_missing_evidence_does_not_invent_answer) ... ok
+test_model_loop_has_hard_stop (test_lab.AgentLabTests.test_model_loop_has_hard_stop) ... ok
+test_real_loop_contract_with_synthetic_model_responses (test_lab.AgentLabTests.test_real_loop_contract_with_synthetic_model_responses) ... ok
+test_search_and_detail_use_existing_record (test_lab.AgentLabTests.test_search_and_detail_use_existing_record) ... ok
+test_tool_boundary_rejects_bad_calls (test_lab.AgentLabTests.test_tool_boundary_rejects_bad_calls) ... ok
+test_unknown_citation_and_missing_citation_need_review (test_lab.AgentLabTests.test_unknown_citation_and_missing_citation_need_review) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.077s
+
+OK
