@@ -154,8 +154,20 @@ def fetch_google_rss(query="BTS (Bangtan OR music OR K-pop)", limit=20, requeste
             title, publisher = title.rsplit(" - ", 1)
         elif publisher and title.endswith(" - "+publisher):
             title = title[:-(len(publisher)+3)]
-        row = article("GLOBAL_RSS", title, "", item.findtext("link"), item.findtext("pubDate"), publisher)
+        description = clean_text(item.findtext("description", ""), 280)
+        if description.casefold() in {(clean_text(title)+" "+clean_text(publisher)).casefold(), clean_text(title).casefold()}:
+            description = ""
+        row = article("GLOBAL_RSS", title, description, item.findtext("link"), item.findtext("pubDate"), publisher)
         if row:
+            media = item.find("{http://search.yahoo.com/mrss/}thumbnail")
+            if media is None:
+                media = item.find("{http://search.yahoo.com/mrss/}content")
+            enclosure = item.find("enclosure")
+            image_url = public_url(media.get("url")) if media is not None else None
+            if not image_url and enclosure is not None and enclosure.get("type", "").startswith("image/"):
+                image_url = public_url(enclosure.get("url"))
+            if image_url:
+                row["image_url"] = image_url
             # Google RSS is a discovery link, not a verified original publisher URL.
             row["url_kind"] = "google_news_link"
             rows.append(row)

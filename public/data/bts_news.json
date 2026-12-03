@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "status": "partial",
-  "last_attempt_at": "2026-12-03T05:35:07+00:00",
-  "last_successful_fetch_at": "2026-12-03T05:35:07+00:00",
-  "last_updated": "2026-12-03T05:35:07+00:00",
+  "last_attempt_at": "2026-12-03T05:51:04+00:00",
+  "last_successful_fetch_at": "2026-12-03T05:51:04+00:00",
+  "last_updated": "2026-12-03T05:51:04+00:00",
   "total_count": 20,
   "fetched_count": 20,
   "retention_limit": 250,
@@ -26,7 +26,7 @@
       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNVzhpeXIyRzN5UjNhUnlhcnp2RGkzLWk4anI0VGhMeTVVT1A0RDlTMmxCT1Z4NXg0V1Zybk45ZXhfbktjdnZFLWhwekt4cUExdlpWTEIwNmJCVXpVUGtreDhxOE1IVmpndGJZUWQxMVc0M080cVV2NXpaZVlqNXlFWElIa29NWmVfWVc2RmgzR2NRWVdlaGxOSWg1XzF6d3FqbFlEM2xXQTZQYTJRUzJaaERnWHUyYk9hTDk4Tnd0MVZGV1ZZS3JZYUNEYTVBWnktek9hWXB3?oc=5",
       "publisher": "Bandwagon",
       "published_at": "2026-12-03T04:58:00+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -44,7 +44,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1KaG8wN0NmV1ZrM3V5UkUtTFJPRGMtOVlVVDF2ZDJHNXB2UExtN2tUV3JRdEs4Ym5oSWxqSXVjTlN2WGZZVHRxRTRzWWFmNVFYclhkdkhsbw?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-12-03T02:51:23+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -62,7 +62,7 @@
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUk9Za09OM3RkOHV1T1lkUGZ0b2JjaldCTjE5VWlmN1pZTXhidjc0NVoxTUF1d2VweG5xSThXYVR1YzVPSzhUR3IzYUpDSHE3M1FBS3ZaR1JGYUhBQmNkdnVncDZTd2RTeDFPcllEZTZoTG5vT25KdkFDQmlzcWNWZk5zdEdIWlMt0gGcAUFVX3lxTE5QSUhKbTJvQl82UnJyZzNka0FRbHUwLU9rLUs4QUlwSnpYWmdVazlqNnBrczlNWmltZmotemhjeDlWLUJpZ2lPSWNITktCZHVENGlzRzNabV9TQ3d3WDdkTEVEMzVyVTdLNDJSd3JQbzNkTkJ3X2Zkek5WYjR0YVR3YUdQWjI2dy1hb09aaC1JWm92ZXd1VGQ5bXVobg?oc=5",
       "publisher": "Chosunbiz",
       "published_at": "2026-12-03T02:07:00+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -80,7 +80,7 @@
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQjNOZmVlLWt2MWpjTTZMQkJnTTI1b3VURVdhMXY1RHpyQmMzRDNDdERpem43dGZrX1diNnN5YUNabVFYUkViTUh6ZFhhNHd5TlFJaTF5cm5HcTJaellFWm1wcmYtT1RwV19zWXVRSDVhd3pINzAyZVJTWVlBOHFLZ285Q3RrRFV0cVU2SjlZbE10YU5NYklPU091NkFnZTBHWnNPZVdfWXNOTnBubUVJdjhHcTJHRS1CWEHSAb8BQVVfeXFMTl9HSGpzUGRnR3JJWF9hTVRlOHJ3a3BKZVl5RzhEUTlhbFJtNXo2M0FqWTFYTEwta2syRllrUTZSUWtFb3NNdzFTZ2FkNFJPbWpqRXhqRVNOWVJuMkdMOWpsMHlreElEWjB6R0JreVppd0hlSUx4bFlkVEEzYTVDTVBaaEQ3MDhfRVZKSzIyeDBtaHZLYmtQaTRESENPdGp6RjU0ZGVUeE9SbExsSFRsaW0tMW1fMjJmYjJlMVZhNUk?oc=5",
       "publisher": "The Korea Times",
       "published_at": "2026-12-03T00:02:03+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -98,7 +98,7 @@
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQQXhhNWQ3djlSdTN1WUc0UVkydk1uVWpjd2Q0VTE2MllDYjNWc2NuOU81RjdFeExiYXhwMlI1Q283c0sxa0FxY0NZYVU0RHByNUtmT3BNa0l0b2ZTWEhXaEpoN1c0c2tXQ0F4YlBoNVVPbXpLc2tOQ2lKYURobmxEZTY1MTRMRkFYZ0NtSUhVTmxPbVE?oc=5",
       "publisher": "hellokpop",
       "published_at": "2026-12-03T00:00:20+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -116,7 +116,7 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5VSFo0WlplbVJ3czRXNzNrR0dyUGNhNjcyWEVnSUZNRHlqOHdTSzN5RUpoTGR3Nk91aEIxVzc0blIwdVdPV2wybzBCSXNNX3Q1dDZxYnB3?oc=5",
       "publisher": "매일경제",
       "published_at": "2026-12-02T23:28:58+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -134,7 +134,7 @@
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8zOVcySjQ5di1vM3lnV2VZNU9Pa254OG5jSkxaVFdYejc3TzNMX1gyZ0RLeW00d2FWSHN6SktEMTVKZlZUbnl6cFpad1ZKQWxXMnpsTw?oc=5",
       "publisher": "Rolling Stone",
       "published_at": "2026-12-02T17:18:31+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -152,7 +152,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE80R2p6N3hvVEZQZjFZQmhGY0UyU3I0YzlVamU1aGJMNG9vYkpTOVdwdjBrbzFuOTQ4cUZhZ01HbTZyM3N3UktobEVlLUZlMFNKRngwdkFJWQ?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-12-02T05:40:22+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -170,7 +170,7 @@
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaE51SnJWNWFlOHV5UHFQVHJRMmFEVXA5SVpMbHRWcFJqdXpFLU5TTFhDaldHR3VJY05oclB1R0lyVUxoVXhoTGJWY19UVEE2NVVjcVlqVFJ1a1JsaU1yRUtWczk5emZaRFZsOFB3dGxxeU1GWmRFRzVMOGxKTUk1ZF9WUkRxMzNiZndqQVpDbkRpSnVOeUwxdlk2VXhqSGJRaEViTWw1c3FqQlIyOWNfYkI3alRmSi0wcFVyZEJvOVlEY21CaDlr?oc=5",
       "publisher": "Korea JoongAng Daily",
       "published_at": "2026-12-02T04:12:32+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -188,7 +188,7 @@
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMl82X2IzOXowTFpEZVFyb1p4ZDc4RVViM0pNclhHX1VJX0Z5OXAxVS1XZVdEVWExNEx2dHdVTW9Ma09UQ2FWUjNNalc5U2htNDRHcWw1UmZmcDctRmlRdk1oLVB3M3EwRWFmRnF1Y2NtT3o4VzRRWFBVLVJXYXZIeGZfNlZzaWpOQV9R0gGLAUFVX3lxTE0wc00yem42czZzb2t4TlZBLXpLSzhvRFBFbkxfbS1jbC13U3A0S0NrN1ludFBfenlBblBGYmVLc1ZNMVNfWFRBa1IyT0JoaVl3T29OTC1KbU85U2VQbEk4VmR1djY2ZWMyUk9xaDM4eEU3TkphcE1KXzFqT1J2QVRXR1dFOWlhYTJHZ2c?oc=5",
       "publisher": "Qazinform",
       "published_at": "2026-12-01T20:31:18+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -206,7 +206,7 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPS1RiUW5nbUZ3dGdVV21nc0UwWks1SXBld2pCWG1zNkpHTHYxb3JMWXZpeG85UmFULVJVdzZlNEMxeFhmZ3FHN1RJYl9LamFrZGZJT19JVHlBNXoyLU1kMGV2a2JNaldKNUpjTTZKY21ia0tnR0I0UGQtMzZtU1IyVWRFZkpvUUVUYk54WnBGTjVkNXQ2UUE?oc=5",
       "publisher": "Billboard",
       "published_at": "2026-12-01T18:56:14+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -224,7 +224,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1XQ2VDa3cwdV93eUcyOWRKdzVLQ1FPRDkyQmdRM1p5NEkzRHp2NllJWWNyb0VtRzJWZnJCdW9mVExucElRWUFUMjYwekh4Q1pwOXlxQW1rWQ?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-12-01T05:52:39+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -242,7 +242,7 @@
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTFU3VWlfTHR0SjIxVlF3LXFLUGUyN19PWmNCckhJY0tCUnI4VDFRZWlrYU5qSUNHdmRHbVZwd3BLbnZ6TW1jcmd1cE45V08zOVNKWEo5R1VOS21pcVJ1UEg2bHdXVGhJc0l3dW92RWFzNlQxMk1IVEd5REhCTmhYVmZ4eWdxaEl6T0l0aG1xUG5ubmNMWXVEdWo0azEtczdPUk92OVloVTF2a0d3U0VrOEstQ09ZdjBzSWl5TGN3?oc=5",
       "publisher": "Korea JoongAng Daily",
       "published_at": "2026-12-01T03:50:03+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -260,7 +260,7 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5SVM5VGRlaWNWV2dPZE95aDFiSEhvRlByYjV4ODVTRnRvejQ5V0VGTmJ4QUQzbDk0bEpCckJ1WnZudjBPQ3QwYmd3T3R5YWotMHlqZnRUdjJEQQ?oc=5",
       "publisher": "Yonhap News Agency",
       "published_at": "2026-11-30T23:32:41+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -278,7 +278,7 @@
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQaXQ5dkNua1A1clVDR2dmb2ZQek1nbkVyaURqWFREZXgxY1ZJcDd1TV8zdXJINmxkNkZJSjdHX2MwSlgyZ0RVanBrYTZxd3UtTDUyMmd4UVFMVUl4UDYwaEs4bThtR2FSNGZhLWhHZUlta0hlYUowdW1sN3NJbWxWTEJfWkFnalhP?oc=5",
       "publisher": "Billboard",
       "published_at": "2026-11-30T16:00:01+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -296,7 +296,7 @@
       "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNcFhOSkpCMVhQMkV4LXM0aTNJeUFnOU9CSUotdXRhbjlrYnM1NXp2MHc2cDVuU2pJNHVTSzRFcHBKODZNby1FbUdkQnhSRGFIOVRpY3RQTG9pZy1Za1NSSUZ3b05PZWlMU2ctQ3g5a2M5VUtkX3V0VEpydHJjcUo4eWtKSDE4TG1sRUMwZGQyOGdXdTNiQjU4QkVZNW5vd1FtbVNWMGJCcUVxLUVUTlRzcW16T2xseWRGZ2V3QjNPTmJLclBtZDlsdU9uYkF3eUEwdGVqUlZhMS1KUWFQQVpFYnVwdXhtRW5HM3FweWEtQmpmc1g4ODFPbGxHd3NidktSS29jNjhxNEt1U2YtdERMRQ?oc=5",
       "publisher": "Bozeman Daily Chronicle",
       "published_at": "2026-11-30T11:00:38+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -314,7 +314,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBuaHBOZXBHOERQeFNTcDI0LU1yUDNwSUhVejkwLXdIT0U0M3lnZkJMMm5FYjdOcFpoNEthS2NzSFM1aVFTd2VCcWdoazJlQUpJS3g4RlpxUQ?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-11-30T02:52:30+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -332,7 +332,7 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTjRDb3BkSHNQR2h5TDdOYXM1eXJSV1kzeXI5U0xoSkxsUF94RjZLZVVhZEROMEV3cTd5RVBlNVRPaDMyYUI4cmlSQnJLU3d3azh4OHRaUGYyZmkxZ1hzRHlqRHB6NVZCeWJ0TUozV2VCVW1DTTN3NlJZQzZ1aloxNmhZZ2RBTjYzUGJyTWhpeFk1Wjh5Z0g0REZoOUdPSDN2OWcwRjE1U2hodw?oc=5",
       "publisher": "Forbes",
       "published_at": "2026-11-18T08:00:00+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -350,7 +350,7 @@
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWEpCTERuS2NHQ2dLX01Wb2llRVdNcF9GUGlLZ1JMTUtNb09qVUdna2l3UGprNVpsZTdjY3l2ZUZKSlNfeDJidmVNQ1h5ZWtkeVBmTy0zWkc1NmtxWC1mZnNLMTl1OWJHd0hLQVE1dkU0UTF4TFdjRmRfSUdQM0FZRWE2Y0hLdw?oc=5",
       "publisher": "Deadline",
       "published_at": "2026-11-15T08:00:00+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -368,7 +368,7 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRHByckpGZTlIZkZXSHhFTUE0M2NkelhReGIwYWhMUmZiQ3dOTGNzUDVXMno5aENya2xwTHFxT1ZoWm5YNnR4dkZvMF9rU09kZmhZOU5VbVM5bW5icURiaUM3dzdTTmVLM2hoMndEaWtqTUd1OGxlZ0pUWUlLRFlSMHNUbDBzal9xYjFqaXpob2d2Nm5weWxVOU93?oc=5",
       "publisher": "NPR",
       "published_at": "2026-11-12T08:00:00+00:00",
-      "collected_at": "2026-12-03T05:35:07+00:00",
+      "collected_at": "2026-12-03T05:51:04+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
