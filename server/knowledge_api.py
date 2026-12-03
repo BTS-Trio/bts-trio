@@ -20,6 +20,19 @@ class CollectedQuestion(BaseModel):
     mode: Literal['extract', 'llm'] = 'extract'
 
 
+@router.get('/api/collected-search/config')
+def configuration(request: Request):
+    try:
+        local_request(request)
+        local = True
+    except HTTPException:
+        local = False
+    enabled = os.environ.get('BTS_TRIO_ENABLE_AI') == '1'
+    credentials = bool(os.environ.get('OPENAI_API_KEY')) and bool(os.environ.get('OPENAI_MODEL'))
+    reason = 'local_only' if not local else 'live_disabled' if not enabled else 'configuration_required' if not credentials else 'ready'
+    return {'available':reason == 'ready', 'reason':reason, 'backend_version':'collected-search-v1'}
+
+
 @router.post('/api/collected-search')
 def search(payload: CollectedQuestion, request: Request):
     if not payload.question.strip():

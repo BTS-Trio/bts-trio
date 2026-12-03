@@ -132,3 +132,10 @@ docs/supabase_research_draft.sql: 온라인 자료 보관함의 설계안입니�
 재현: 프로젝트 폴더에서 python build_bts_knowledge.py, node scripts/test_knowledge_search.mjs를 실행한다. 기본 자료 찾기는 LLM 호출이 없다. 실제 LLM 요약 실행 증거는 이번 기록에 포함되지 않는다.
 근거 번호는 시스템의 자료 구분 이름이다. MUSIC 번호는 음악 자료, VIDEO 번호는 영상 자료, NEWS 번호는 기사 제목 자료이며 공식 기관이 부여한 인증 번호가 아니다.
 
+타임캡슐과 LLM 준비 상태 증빙 추가
+변경 코드: src/collected-calendar.js, src/collected-calendar.css, src/today-archive.jsx, src/collected-search.jsx, server/knowledge_api.py, server/test_knowledge.py.
+달력 검사: scripts/test_collected_calendar.mjs. 실제 저장 자료와 새 준비 상태 응답 기록: docs/daily/2026-12-03/capsule_check.json.
+설명: docs/heum-capsule-20261203.md. 사용자 직접 키 입력용 준비 파일: start-preview-ai.ps1. 키 파일은 만들지 않으며 이 실행 파일을 통한 실제 키 입력과 LLM 호출은 미실행이다.
+확인: 기존 서버 요약 요청 HTTP 405, 준비 상태 404와 빈 설정을 확인한 후 새 서버로 재시작했다. 새 준비 상태는 HTTP 200과 live_disabled, 무료 검색은 HTTP 200이다. Python 65개, 달력 10개, 검색 비교 8개, 빌드가 통과했다. GOLDEN과 Standing Next to You의 11월 3일 기록 및 12월 3일 기록 3개를 실제 저장 자료에서 확인했다.
+사용자 제공 화면: GOLDEN 설명과 MusicBrainz GOLDEN 발매판 수록곡 페이지, LLM 연결 실패 화면. 새 UI 직접 조작 결과와 실제 모델 응답 증거는 아직 포함되지 않는다.
+
