@@ -12,6 +12,24 @@ export function CollectedSearch({ question }) {
   const [result,setResult] = useState(null);
   const [message,setMessage] = useState('검색 자료함을 불러오는 중입니다.');
   const [busy,setBusy] = useState(false);
+  const [readiness,setReadiness] = useState({ available:false, reason:'checking' });
+  const [configRevision,setConfigRevision] = useState(0);
+  useEffect(() => {
+    let disposed = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(),5000);
+    fetch('/api/collected-search/config',{signal:controller.signal,cache:'no-store'})
+      .then(async response => {
+        if ([404,405].includes(response.status)) return {available:false,reason:'backend_update_required'};
+        if (!response.ok) throw Error();
+        const data=await response.json();
+        if (typeof data.available !== 'boolean') throw Error();
+        return data;
+      }).then(data => { if (!disposed) setReadiness(data); })
+      .catch(() => { if (!disposed) setReadiness({available:false,reason:'connection_failed'}); })
+      .finally(() => clearTimeout(timer));
+    return () => { disposed=true;controller.abort();clearTimeout(timer); };
+  },[configRevision]);
   useEffect(() => {
     let disposed = false;
     const controller = new AbortController();
@@ -38,7 +56,7 @@ export function CollectedSearch({ question }) {
         body:JSON.stringify({question,mode:'llm'}),signal:controller.signal});
       const data = await response.json();
       if (!response.ok) {
-        if (response.status === 404) throw Error('LLM 기능은 서버를 새 버전으로 다시 실행한 뒤 사용할 수 있습니다.');
+        if ([404,405].includes(response.status)) throw Error('LLM 기능은 서버를 새 버전으로 다시 실행한 뒤 사용할 수 있습니다.');
         if (response.status === 403) throw Error('LLM 요약은 현재 내 컴퓨터에서만 사용할 수 있습니다. 무료 자료 찾기는 계속 이용할 수 있습니다.');
         if (data.detail === 'live_disabled' || data.detail === 'configuration_required') throw Error('서버에 AI 사용 설정·API 키·모델을 준비해야 LLM 요약을 실행할 수 있습니다.');
         throw Error('LLM 요약에 실패했습니다. 저장 자료 검색 결과는 유지합니다.');
@@ -61,7 +79,9 @@ export function CollectedSearch({ question }) {
     {result?.question === question && <>
       <p className="collected-answer">{result.answer}</p>
       <p className="muted">{result.generated_by_llm ? 'LLM이 작성한 요약' : '저장 자료를 정리한 결과'} / 사람 검토 대기. 근거 번호가 있다는 것만으로 사실 검증이 끝난 것은 아닙니다.</p>
-      <div className="collected-actions"><button className="action" type="button" onClick={summarize} disabled={busy || !result.evidence.length}>LLM으로 요약하기</button><button className="action" type="button" onClick={download}>검색 기록 내려받기</button></div>
+      <div className="collected-actions"><button className="action" type="button" onClick={summarize} disabled={busy || !result.evidence.length || !readiness.available}>LLM으로 요약하기</button><button className="action" type="button" onClick={download}>검색 기록 내려받기</button></div>
+      <p className="muted" role="status">{({checking:'AI 요약 준비 상태를 확인하고 있습니다.',backend_update_required:'AI 요약 대기: 실행 중인 서버를 새 버전으로 다시 실행해야 합니다.',local_only:'AI 요약은 현재 내 컴퓨터에서만 사용할 수 있습니다.',live_disabled:'AI 요약 대기: 서버의 AI 활성화·키·모델 설정이 필요합니다.',configuration_required:'AI 요약 대기: 서버에 API 키와 사용할 모델을 설정해야 합니다.',connection_failed:'AI 요약 준비 상태에 연결하지 못했습니다. 무료 자료 검색은 계속 사용할 수 있습니다.',ready:'AI 요약 사용 준비가 됐습니다. 실제 호출에는 API 이용료가 발생할 수 있습니다.'})[readiness.reason] || 'AI 요약 준비 상태를 확인해야 합니다.'}</p>
+      {!readiness.available && <button className="action" type="button" onClick={() => setConfigRevision(n=>n+1)}>AI 설정 다시 확인</button>}
       <p className="muted">LLM 요약은 서버에 설정된 API를 사용하며 이용료가 발생할 수 있습니다. 기본 자료 찾기에는 LLM 호출이 없습니다.</p>
       <ul className="collected-evidence">{result.evidence.map(r => <li key={r.id}><details>
         <summary>{kindLabel[r.kind]} / {r.title}</summary><p>{r.record}</p><p>{r.source} / 출처 기록 날짜: {r.date || '미등록'}</p><p className="collected-id">근거 번호: {r.id}</p>

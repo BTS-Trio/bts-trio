@@ -67,6 +67,17 @@ class KnowledgeTests(unittest.TestCase):
         remote=TestClient(app,client=('203.0.113.8',12345))
         self.assertEqual(remote.post('/api/collected-search',json={'question':'GOLDEN','mode':'llm'}).status_code,403)
 
+    def test_readiness_explains_disabled_and_ready_without_secrets(self):
+        with patch.dict(os.environ,{'BTS_TRIO_ENABLE_AI':'','OPENAI_API_KEY':'','OPENAI_MODEL':''}):
+            data=TestClient(app).get('/api/collected-search/config').json()
+            self.assertFalse(data['available'])
+            self.assertEqual(data['reason'],'live_disabled')
+        with patch.dict(os.environ,{'BTS_TRIO_ENABLE_AI':'1','OPENAI_API_KEY':'synthetic-private-key','OPENAI_MODEL':'synthetic'}):
+            response=TestClient(app).get('/api/collected-search/config')
+            self.assertTrue(response.json()['available'])
+            self.assertNotIn('synthetic-private-key',response.text)
+            self.assertEqual(TestClient(app,client=('203.0.113.8',12345)).get('/api/collected-search/config').json()['reason'],'local_only')
+
     def test_unknown_generated_citations_are_withheld(self):
         with patch.dict(os.environ,{'BTS_TRIO_ENABLE_AI':'1','OPENAI_API_KEY':'synthetic-key','OPENAI_MODEL':'synthetic'}),patch('server.knowledge_api.load_index',return_value=self.index),patch.object(lab,'call_openai',return_value={'status':'completed','output':[{'type':'message','content':[{'type':'output_text','text':'Unsupported result [FAKE-1]'}]}]}) as model:
             result=TestClient(app).post('/api/collected-search',json={'question':'GOLDEN','mode':'llm'}).json()
