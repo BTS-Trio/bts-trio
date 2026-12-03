@@ -39,6 +39,7 @@ export function HomeLeftRail({ result, scope, onScopeChange }) {
           })}
         </div>
         <p className="home-index-note">범주는 중복될 수 있습니다.</p>
+        <a className="home-source-link" href="#sources">출처별 현황 보기 →</a>
         <div className="home-scope-chips" role="group" aria-label="홈 검색 범위">
           {filters.map(([id, label]) => <button type="button" key={id} aria-pressed={scope === id}
             onClick={() => onScopeChange(id)}>{label}</button>)}

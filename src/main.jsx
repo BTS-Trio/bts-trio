@@ -10,7 +10,7 @@ import { RadarCandidates } from './radar.jsx';
 import { RightRail } from './right-rail.jsx';
 import { HomeLeftRail, filterHomeEvidence } from './home-left-rail.jsx';
 import { TodayArchive } from './today-archive.jsx';
-import { HomeLower } from './home-lower.jsx';
+import { HomeConstellation, SourceDirectory } from './home-lower.jsx';
 import { NewsProvider, LatestNews, NewsCollectionStatus } from './news.jsx';
 import './styles.css';
 import './right-rail.css';
@@ -214,14 +214,14 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
     <RightRail question={question ? question + (selectedLabel ? ` · ${selectedLabel}` : '') : selectedLabel ?? '전체 자료'}
       result={proofResult} sourceLabel="탐색 자료의 출처" />
     <TodayArchive result={evidence} />
-    <HomeLower result={evidence} />
+    <HomeConstellation result={evidence} />
   </main>;
 }
 
 function Research({ page, question, history, onSearch, clearHistory }) {
   const info = pages[page];
   const hasRecords = hasTopicEvidence(page);
-  const evidence = useApi(hasRecords ? '/api/evidence' : null);
+  const evidence = useApi(hasRecords || page === 'sources' ? '/api/evidence' : null);
   const searchResult = useApi(page === 'search' && question ? '/api/search' : null, question);
   const isUpdates = page === 'issues' && question === 'updates';
   const title = isUpdates ? '최근 업데이트' : info.label;
@@ -248,7 +248,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
       <p className="muted search-scope">{searchScope}</p>
       <SearchForm key={question} question={question} onSearch={onSearch} />
     </>}
-    <div className={page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
+    {page === 'sources' ? <SourceDirectory result={evidence} /> : <div className={page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
       <section className="panel research-content">
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'content' && <OfficialVideos />}
@@ -271,7 +271,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
         <h2>출처와 근거</h2><p className="muted">검색 결과에서 근거 ID를 선택하면 Proof Lab에서 출처와 원문 링크를 확인할 수 있습니다.</p>
         {page === 'proof' ? <a className="action" href="#sources">데이터 &amp; 출처 →</a> : <a className="action" href="#proof">Proof Lab 열기 →</a>}
       </aside>}
-    </div>
+    </div>}
   </main>;
 }
 

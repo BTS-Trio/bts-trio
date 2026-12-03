@@ -80,7 +80,9 @@ function sourceChannel(item) {
   return '기타 출처';
 }
 
-function SourceDirectory({ result, documents }) {
+export function SourceDirectory({ result }) {
+  const documents = linkedDocuments(Array.isArray(result.data) ? result.data : []);
+  const status = evidenceStatus(result);
   const news = useNewsArchive();
   const counts = new Map();
   for (const item of documents) {
@@ -88,8 +90,8 @@ function SourceDirectory({ result, documents }) {
     counts.set(channel, (counts.get(channel) ?? 0) + 1);
   }
   const ragRows = channelLabels.filter(label => label !== '기타 출처' || counts.has(label)).map(label => {
-    const count = result.status === 'ready' ? counts.get(label) : undefined;
-    const state = result.status === 'loading' ? '확인 중' : result.status !== 'ready' ? '조회 실패'
+    const count = status === 'ready' ? counts.get(label) : undefined;
+    const state = status === 'loading' ? '확인 중' : status !== 'ready' ? '조회 실패'
       : count ? '자료 연결' : '연결 자료 없음';
     return { label, count, state };
   });
@@ -135,11 +137,11 @@ function SourceDirectory({ result, documents }) {
   </section>;
 }
 
-export function HomeLower({ result }) {
+function evidenceStatus(result) {
+  return result.status === 'ready' && !Array.isArray(result.data) ? 'error' : result.status;
+}
+
+export function HomeConstellation({ result }) {
   const documents = linkedDocuments(Array.isArray(result.data) ? result.data : []);
-  const status = result.status === 'ready' && !Array.isArray(result.data) ? 'error' : result.status;
-  return <>
-    <EraConstellation result={{ status }} documents={documents} />
-    <SourceDirectory result={{ status }} documents={documents} />
-  </>;
+  return <EraConstellation result={{ status: evidenceStatus(result) }} documents={documents} />;
 }
