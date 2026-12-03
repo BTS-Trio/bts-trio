@@ -1,0 +1,65 @@
+{
+  "documents": 269,
+  "source_counts": {
+    "music": 211,
+    "news": 43,
+    "video": 15
+  },
+  "query_results": {
+    "GOLDEN 수록곡은?": [
+      "MUSIC-e51c54ea-71d2-413a-9fbe-1be9389b0fa6"
+    ],
+    "골든 수록곡은?": [
+      "MUSIC-e51c54ea-71d2-413a-9fbe-1be9389b0fa6"
+    ],
+    "BTS 최근 영상": [
+      "VIDEO-_-ezOAQghvw",
+      "VIDEO-PkBCdnKqWaE",
+      "VIDEO-8DYe7IqHK2E",
+      "VIDEO-X7551QK9NJk",
+      "VIDEO-8CrIYk8Bw5M"
+    ],
+    "BTS 최근 기사": [
+      "NEWS-d3e84e79c3be0c17194c",
+      "NEWS-af0e3b8755f249229128",
+      "NEWS-70cdaedee6fcd224612c",
+      "NEWS-afcd8529ee749d1f8ffb",
+      "NEWS-c246e609374532f7c96c"
+    ],
+    "Butter": [
+      "MUSIC-fe9200d2-6a79-4b3f-8f64-e54865342823",
+      "MUSIC-35754383-7f59-4ca2-95a6-62377a5b57c1",
+      "MUSIC-37319c7b-9514-4de8-913b-49398fe3cda2",
+      "MUSIC-0a2eb4c9-2bf1-496f-b74d-ff5684373978",
+      "MUSIC-235faf4c-5520-4e0b-80e3-39aeddb50a32"
+    ],
+    "Butterfly": [],
+    "zzzzmissing 수록곡": [],
+    "D-DAY 수록곡": [
+      "MUSIC-4c87e1ec-5d76-4f74-a683-2177e5f0ddf1"
+    ]
+  },
+  "http": [
+    {
+      "port": 8004,
+      "path": "/data/bts_knowledge.json",
+      "status": 200
+    },
+    {
+      "port": 8004,
+      "path": "/#search?q=GOLDEN",
+      "status": 200
+    },
+    {
+      "port": 8006,
+      "path": "/api/collected-search",
+      "status": 200
+    }
+  ],
+  "database_documents": 269,
+  "golden_answer": "저장한 수집 자료를 그대로 정리한 결과입니다. 원문 확인이 필요합니다.\n\nJung Kook / GOLDEN / 자료실 최초 발매일: 2023-11-03. 선택 발매판 수록곡: 3D, Closer to You, Seven (explicit ver.), Standing Next to You, Yes or No, Please Don’t Change, Hate You, Somebody, Too Sad to Dance, Shot Glass of Tears, Seven (clean ver.). 공동 편집 자료이므로 공식 확인이 필요합니다. [MUSIC-e51c54ea-71d2-413a-9fbe-1be9389b0fa6]",
+  "python_3_10_syntax": "passed",
+  "runtime": "3.13.17",
+  "real_llm_execution": "not performed; key and model not configured in work environment",
+  "browser_ui": "not directly inspected"
+}

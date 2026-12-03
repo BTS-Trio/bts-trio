@@ -109,7 +109,7 @@ export function GalaxyResults({ records, result, question, selectedTopic, onSele
   return <section className="panel galaxy-results" id="galaxy-results" aria-label="갤럭시 자료 탐색">
     <header className="galaxy-results-heading"><div><span className="panel-eyebrow">GALAXY EXPLORER</span>
       <h2 tabIndex={-1} id="galaxy-results-title">{question ? `‘${question}’ 검색 결과` : selectedTopic === 'all' ? '전체 등록 자료' : '주제별 자료 탐색'}</h2></div>
-      <span className="results-origin">등록 자료 기준</span></header>
+      <span className="results-origin">기존 등록 자료 기준 / 자동 수집 자료는 별도 검색 결과 참고</span></header>
     <div className="galaxy-tabs" role="tablist" aria-label="검색 항목">
       {[{ id: 'all', label: '전체' }, ...topics].map((topic, index) => <button key={topic.id} type="button"
         role="tab" id={`galaxy-tab-${topic.id}`} aria-selected={selectedTopic === topic.id}

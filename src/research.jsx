@@ -59,10 +59,10 @@ export function evidenceLink(id) {
 
 export function SearchResult({ question, result }) {
   return <div className="empty">
-    <p className="submitted">{question}</p>
+    <p className="submitted">기존 그래미·투어·팝업 자료 검색: {question}</p>
     {result.status === 'ready' ? <>
       <p className="answer">{result.data.evidence.length ? result.data.answer
-        : '연결된 자료에서 답변 근거를 찾지 못했습니다. 곡명, 행사명, 도시명을 넣어 다시 검색해 보세요.'}</p>
+        : '기존 그래미·투어·팝업 자료에서는 일치하는 근거를 찾지 못했습니다. 위의 자동 수집 자료 검색 결과도 확인해 주세요.'}</p>
       {result.data.evidence.length > 0 && <ul className="topic-list evidence-list" aria-label="검색 근거">
         {result.data.evidence.map(item => <li key={item.id}>
           <a href={evidenceLink(item.id)}>

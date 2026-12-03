@@ -90,7 +90,7 @@ function ProofPanel({ question, result, sourceLabel = '답변에 사용된 출�
           </li>)}
         </ul>
       </details> : <p className="proof-empty">{sourceLabel === '답변에 사용된 출처'
-        ? '연결된 자료에서 답변 근거를 찾지 못했습니다.' : '선택한 조건에 연결된 자료가 없습니다.'}</p>
+        ? '기존 등록 자료에서 답변 근거를 찾지 못했습니다.' : '선택한 조건에 연결된 기존 자료가 없습니다. 자동 수집 자료의 출처는 해당 검색 결과에서 확인하세요.'}</p>
         : <Status status={status} />}
     </div>}
     <footer className="proof-footnote">출처와 원문을 함께 확인하세요.</footer>
