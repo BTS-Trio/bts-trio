@@ -1,0 +1,25 @@
+const discography = 'https://ibighit.com/ko/bts/discography/';
+
+export const eras = [
+  { id: 'school', name: '학교 3부작', albums: '2 COOL 4 SKOOL · O!RUL8,2? · SKOOL LUV AFFAIR',
+    keywords: '꿈 · 학교 · 힙합', albumUrl: 'https://bts.ibighit.com/kor/discography/detail/2_cool_4_school.html',
+    achievement: '2 COOL 4 SKOOL로 데뷔' },
+  { id: 'youth', name: '화양연화', albums: '화양연화 pt.1 · 화양연화 pt.2 · 화양연화 YOUNG FOREVER',
+    keywords: '청춘 · 불안 · 성장', albumUrl: discography },
+  { id: 'love', name: 'LOVE YOURSELF', albums: 'HER · TEAR · ANSWER',
+    keywords: '사랑 · 이별 · 자기 수용', albumUrl: discography,
+    achievement: 'ANSWER, Billboard 캐나다 앨범 차트 1위',
+    achievementUrl: 'https://ca.billboard.com/fyi/bts-achieves-its-first-no-1-new-album-release-2665872666' },
+  { id: 'soul', name: 'MAP OF THE SOUL', albums: 'MAP OF THE SOUL : PERSONA · MAP OF THE SOUL : 7',
+    keywords: '페르소나 · 그림자 · 자아', albumUrl: discography,
+    achievement: 'MAP OF THE SOUL : 7, Billboard 캐나다 앨범 차트 1위',
+    achievementUrl: 'https://ca.billboard.com/fyi/bts-tops-justin-biebers-changes-in-week-two' },
+  { id: 'proof', name: 'BE/Proof', albums: 'BE · Proof', keywords: '팬데믹 · 연결 · 앤솔러지',
+    albumUrl: discography, achievement: 'BE, Billboard 200 1위',
+    achievementUrl: 'https://ca.billboard.com/music/music-news/bts-new-album-arirang-first-lp-6-years-listen-1236203070/',
+    evidenceIds: ['G-01', 'G-02'] },
+  { id: 'chapter-two', name: '챕터 2', albums: 'GOLDEN (Jung Kook, 솔로 활동 예시)',
+    keywords: '솔로 활동 · 개인 음악', achievement: 'Jung Kook ‘3D’, Billboard Global 200 1위',
+    achievementUrl: 'https://ca.billboard.com/music/chart-beat/jung-kook-jack-harlow-3d-number-one-debut-global-charts-1235437392/',
+    albumUrl: 'https://bts.ibighit.com/eng/discography/jung-kook/detail/golden/' },
+];

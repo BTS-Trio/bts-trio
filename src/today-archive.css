@@ -37,11 +37,20 @@
 .capsule-empty button { border: 0; background: transparent; color: #d4aff0; margin-top: 16px; padding: 5px; font-size: 11px; }
 .archive-panel-note { margin: 15px 0 0; padding-top: 13px; border-top: 1px solid #9876ae38; font-size: 10px; line-height: 1.8; color: #b9a4ca; }
 .archive-side { display: grid; gap: 18px; }
-.discovery-description { margin: 16px 0 10px; color: #cbb6dc; font-size: 12px; line-height: 1.8; }
-.discovery-tags { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 13px 10px; padding: 23px 4px; background: radial-gradient(ellipse, #ab65d624, transparent 70%); }
-.discovery-tags button { position: relative; min-height: 36px; padding: 7px 12px; border: 1px solid #c392eb87; border-radius: 999px; color: #efdcff; background: linear-gradient(130deg, #6b408878, #302144a1); box-shadow: 0 0 12px #ab67eb25, inset 0 0 9px #b984ed19; font-size: 13px; transition: background .2s, border-color .2s, box-shadow .2s; }
-.discovery-tags button:nth-child(3n + 1) { font-size: 15px; }
-.discovery-tags button:hover { border-color: #edcaff; background: #8752ac7d; box-shadow: 0 0 17px #c680ef63; }
+.discovery-panel { display: flex; flex-direction: column; min-height: 302px; }
+.recommendation-body { display: flex; align-items: center; gap: 16px; flex: 1; padding-block: 18px; }
+.recommendation-thumbnail { display: grid; place-items: center; flex: 0 0 40%; max-width: 156px; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #a57dc04a; border-radius: 10px; background: radial-gradient(ellipse, #8056b266, #211932); color: #e9c7ff; }
+.recommendation-thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+.recommendation-thumbnail > span { font-size: 24px; }
+.recommendation-details { min-width: 0; }
+.recommendation-details > span { color: #d4b3ef; font-size: 10px; }
+.recommendation-details h4 { margin: 7px 0; font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
+.recommendation-details p { color: #bfa7d2; font-size: 10px; }
+.recommendation-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.recommendation-actions a { color: #e5caff; font-size: 12px; }
+.recommendation-actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.recommendation-actions button { min-height: 36px; padding: 7px 12px; border: 1px solid #c392eb87; border-radius: 999px; color: #efdcff; background: linear-gradient(130deg, #6b408878, #302144a1); font-size: 11px; }
+.recommendation-actions button:hover { border-color: #edcaff; background: #8752ac7d; }
 .anniversary-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
 .anniversary-panel h3 { margin: 8px 0; font-size: 17px; letter-spacing: -.03em; }
 .anniversary-panel time { color: #bea6d4; font-size: 12px; }
@@ -60,5 +69,5 @@
   .archive-grid { grid-template-columns: minmax(0, 1fr); }
   .today-archive { padding: 28px 12px; }
   .archive-grid .panel { padding: 17px; }
-  .discovery-tags button { min-height: 40px; }
+  .recommendation-actions button { min-height: 40px; }
 }

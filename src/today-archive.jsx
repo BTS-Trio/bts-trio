@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { evidenceLink, Status } from './research.jsx';
-import { anniversaries, demoDayRecords, discoveryTags, koreanDate, nextAnniversary, nextMidnightDelay, pastOnThisDay } from './archive-calendar.js';
+import { anniversaries, dayIndex, demoDayRecords, koreanDate, nextAnniversary, nextMidnightDelay, pastOnThisDay } from './archive-calendar.js';
+import { recommendedContent } from './recommended-content.js';
 
 function useKoreanToday() {
   const [today, setToday] = useState(() => koreanDate());
@@ -25,11 +26,41 @@ function useKoreanToday() {
   return today;
 }
 
-export function TodayArchive({ result, onTagSearch }) {
+function ContentThumbnail({ item }) {
+  const [failed, setFailed] = useState(false);
+  return <div className="recommendation-thumbnail" aria-hidden="true">
+    {failed ? <span>▶</span> : <img src={item.thumbnail} alt="" loading="lazy"
+      referrerPolicy="no-referrer" onError={() => setFailed(true)} />}
+  </div>;
+}
+
+function RecommendedContent({ today }) {
+  const dailyIndex = dayIndex(today) % recommendedContent.length;
+  const [selection, setSelection] = useState({ day: today, index: dailyIndex });
+  const index = selection.day === today ? selection.index : dailyIndex;
+  const item = recommendedContent[index];
+  return <section className="panel discovery-panel" aria-label="오늘의 추천 콘텐츠">
+    <header className="archive-card-heading"><div><span className="archive-symbol" aria-hidden="true">✦</span><h3>오늘의 추천 콘텐츠</h3></div>
+      <span className="archive-data-badge">공식 영상</span></header>
+    <div className="recommendation-body" aria-live="polite" aria-atomic="true">
+      <ContentThumbnail key={item.id} item={item} />
+      <div className="recommendation-details"><span>{item.type}</span><h4>BTS ‘{item.title}’</h4><p>{item.channel}</p></div>
+    </div>
+    <div className="recommendation-actions">
+      <a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} 공식 영상 보기 (새 창)`}>영상 보기 ↗</a>
+      <button type="button" onClick={() => setSelection({ day: today, index: (index + 1) % recommendedContent.length })}>다른 콘텐츠 추천 ↻</button>
+    </div>
+    <p className="archive-panel-note">등록된 공식 영상 중 한 편을 추천합니다.</p>
+  </section>;
+}
+
+export function TodayArchive({ result }) {
   const today = useKoreanToday();
   const [demo, setDemo] = useState(false);
   const [year, setYear] = useState('all');
-  const records = demo ? demoDayRecords(today) : pastOnThisDay(result.data ?? [], today);
+  const actualRecords = pastOnThisDay(result.data ?? [], today);
+  const showingDemo = result.status === 'ready' && actualRecords.length === 0 && demo;
+  const records = showingDemo ? demoDayRecords(today) : actualRecords;
   const years = [...new Set(records.map(item => item.event_date.slice(0, 4)))].sort();
   const activeYear = years.includes(year) ? year : 'all';
   const filtered = activeYear === 'all' ? records : records.filter(item => item.event_date.startsWith(activeYear));
@@ -49,14 +80,14 @@ export function TodayArchive({ result, onTagSearch }) {
     <div className="archive-grid">
       <section className="panel time-capsule" aria-label="과거의 오늘">
         <header className="archive-card-heading"><div><span className="archive-symbol" aria-hidden="true">◷</span><h3>과거의 오늘</h3></div>
-          <span className={`archive-data-badge ${demo ? 'is-demo' : ''}`}>{demo ? '예시 모드' : '등록 자료 기준'}</span></header>
+          <span className={`archive-data-badge ${showingDemo ? 'is-demo' : ''}`}>{showingDemo ? '예시 모드' : '등록 자료 기준'}</span></header>
         <div className="archive-controls"><div className="archive-years" role="group" aria-label="타임캡슐 연도 필터">
           {['all', ...years].map(value => <button type="button" key={value} aria-pressed={activeYear === value}
             onClick={() => setYear(value)}>{value === 'all' ? '전체' : value}</button>)}
-        </div><button type="button" className="archive-demo-toggle" aria-pressed={demo}
-          onClick={() => setDemo(value => !value)}>{demo ? '예시 끄기' : '예시 보기'}</button></div>
-        {demo || result.status === 'ready' ? <>
-          <p className="archive-count" role="status">{activeYear === 'all' ? '과거 같은 날' : activeYear + '년'} · {filtered.length}건</p>
+        </div>{result.status === 'ready' && actualRecords.length === 0 && <button type="button" className="archive-demo-toggle" aria-pressed={showingDemo}
+          onClick={() => setDemo(value => !value)}>{showingDemo ? '예시 숨기기' : '예시 보기'}</button>}</div>
+        {result.status === 'ready' ? <>
+          <p className="archive-count" role="status">{showingDemo ? '실제 기록 0건 · 예시 1건' : `${activeYear === 'all' ? '과거 같은 날' : activeYear + '년'} · 실제 기록 ${filtered.length}건`}</p>
           {filtered.length > 0 ? <div className="capsule-scroll" role="region" aria-label="타임캡슐 카드 목록" tabIndex={0}>
             <ol className="capsule-list">{filtered.map(item => <li key={item.id}>
               <span className="capsule-dot" aria-hidden="true" />
@@ -68,21 +99,13 @@ export function TodayArchive({ result, onTagSearch }) {
               </article>
             </li>)}</ol>
           </div> : <div className="capsule-empty"><span aria-hidden="true">✧</span>
-            <h4>오늘의 기록을 기다리고 있어요.</h4><p>오늘과 월·일이 같은 과거 활동이 아직 등록되지 않았습니다.</p>
-            <button type="button" onClick={() => setDemo(true)}>예시로 화면 확인 →</button></div>}
+            <h4>오늘의 기록을 기다리고 있어요.</h4><p>오늘과 월·일이 같은 과거 활동이 아직 등록되지 않았습니다.</p></div>}
         </> : <div className="capsule-empty"><Status status={result.status} /></div>}
-        <footer className="archive-panel-note">{demo ? '날짜·내용은 동작 확인용 예시이며, 실제 활동 기록이 아닙니다.'
+        <footer className="archive-panel-note">{showingDemo ? '날짜·내용은 동작 확인용 예시이며, 실제 활동 기록이 아닙니다.'
           : '활동 날짜가 있는 등록 자료에서 과거 같은 월·일을 찾습니다.'}</footer>
       </section>
       <div className="archive-side">
-        <section className="panel discovery-panel" aria-label="추천 탐색 태그">
-          <header className="archive-card-heading"><div><span className="archive-symbol" aria-hidden="true">✦</span><h3>은하수 탐색</h3></div>
-            <span className="archive-data-badge">추천 태그</span></header>
-          <p className="discovery-description">궁금한 키워드를 골라 갤럭시에서 찾아보세요.</p>
-          <div className="discovery-tags">{discoveryTags.map(tag => <button key={tag} type="button"
-            aria-label={`${tag} 갤럭시 검색`} onClick={() => onTagSearch(tag)}>#{tag}</button>)}</div>
-          <p className="archive-panel-note">추천 키워드입니다. 등록 자료가 없는 주제는 검색 결과가 없을 수 있어요.</p>
-        </section>
+        <RecommendedContent today={today} />
         {next && <section className="panel anniversary-panel" aria-label="다음 주요 기념일">
           <div><span className="panel-eyebrow">NEXT MOMENT</span><h3>{next.title}</h3>
             <time dateTime={next.date}>{next.date.replaceAll('-', '.')}</time></div>
