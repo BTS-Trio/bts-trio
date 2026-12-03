@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 from .evidence import Evidence, load_evidence, project_url, retrieve
 from .ai_workbench import router as ai_router
 from .research_api import router as research_router
+from .news import served_archive
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -106,6 +107,14 @@ def health() -> dict[str, str]:
 
 app.include_router(ai_router)
 app.include_router(research_router)
+
+
+@app.get("/api/news")
+def news_archive():
+    try:
+        return served_archive()
+    except (ValueError, OSError):
+        raise HTTPException(status_code=503, detail="news_archive_unavailable") from None
 
 if (ROOT / "dist").is_dir():
     app.mount("/", StaticFiles(directory=ROOT / "dist", html=True), name="frontend")

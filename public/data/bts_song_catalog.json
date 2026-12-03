@@ -1,0 +1,1720 @@
+{
+  "songs": [
+    {
+      "id": "BTS-REL-001",
+      "song_id": "BTS-001",
+      "title": "Intro: 2 Cool 4 Skool",
+      "release_date": "2013-06-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-002",
+      "song_id": "BTS-002",
+      "title": "We Are Bulletproof Pt.2",
+      "release_date": "2013-06-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-003",
+      "song_id": "BTS-003",
+      "title": "No More Dream",
+      "release_date": "2013-06-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-004",
+      "song_id": "BTS-004",
+      "title": "Interlude",
+      "release_date": "2013-06-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-005",
+      "song_id": "BTS-005",
+      "title": "Like",
+      "release_date": "2013-06-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-006",
+      "song_id": "BTS-006",
+      "title": "Outro: Circle Room Cypher",
+      "release_date": "2013-06-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-007",
+      "song_id": "BTS-007",
+      "title": "Path",
+      "release_date": "2013-06-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-008",
+      "song_id": "BTS-008",
+      "title": "Intro: O!RUL8,2?",
+      "release_date": "2013-09-11",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-009",
+      "song_id": "BTS-009",
+      "title": "N.O",
+      "release_date": "2013-09-11",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-010",
+      "song_id": "BTS-010",
+      "title": "We On",
+      "release_date": "2013-09-11",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-011",
+      "song_id": "BTS-011",
+      "title": "If I Ruled the World",
+      "release_date": "2013-09-11",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-012",
+      "song_id": "BTS-012",
+      "title": "Coffee",
+      "release_date": "2013-09-11",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-013",
+      "song_id": "BTS-013",
+      "title": "BTS Cypher Pt.1",
+      "release_date": "2013-09-11",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-014",
+      "song_id": "BTS-014",
+      "title": "Attack on Bangtan",
+      "release_date": "2013-09-11",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-015",
+      "song_id": "BTS-015",
+      "title": "Paldogangsan (Satoori Rap)",
+      "release_date": "2013-09-11",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-016",
+      "song_id": "BTS-016",
+      "title": "Outro: Luv in Skool",
+      "release_date": "2013-09-11",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-017",
+      "song_id": "BTS-017",
+      "title": "Intro: Skool Luv Affair",
+      "release_date": "2014-02-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-018",
+      "song_id": "BTS-018",
+      "title": "Boy In Luv",
+      "release_date": "2014-02-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-019",
+      "song_id": "BTS-019",
+      "title": "Where Did You Come From?",
+      "release_date": "2014-02-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-020",
+      "song_id": "BTS-020",
+      "title": "Just One Day",
+      "release_date": "2014-02-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-021",
+      "song_id": "BTS-021",
+      "title": "Tomorrow",
+      "release_date": "2014-02-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-022",
+      "song_id": "BTS-022",
+      "title": "BTS Cypher Pt.2: Triptych",
+      "release_date": "2014-02-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-023",
+      "song_id": "BTS-023",
+      "title": "Spine Breaker",
+      "release_date": "2014-02-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-024",
+      "song_id": "BTS-024",
+      "title": "Jump",
+      "release_date": "2014-02-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-025",
+      "song_id": "BTS-025",
+      "title": "Outro: Propose",
+      "release_date": "2014-02-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-026",
+      "song_id": "BTS-026",
+      "title": "Miss Right",
+      "release_date": "2014-05-14",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-027",
+      "song_id": "BTS-027",
+      "title": "Intro: What Am I to You",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-028",
+      "song_id": "BTS-028",
+      "title": "Danger",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-029",
+      "song_id": "BTS-029",
+      "title": "War of Hormone",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-030",
+      "song_id": "BTS-030",
+      "title": "Hip Hop Lover",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-031",
+      "song_id": "BTS-031",
+      "title": "Let Me Know",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-032",
+      "song_id": "BTS-032",
+      "title": "Rain",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-033",
+      "song_id": "BTS-033",
+      "title": "BTS Cypher Pt.3: Killer",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-034",
+      "song_id": "BTS-034",
+      "title": "Interlude: What Are You Doing",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-035",
+      "song_id": "BTS-035",
+      "title": "Can You Turn Off Your Phone",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-036",
+      "song_id": "BTS-036",
+      "title": "Blanket Kick",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-037",
+      "song_id": "BTS-037",
+      "title": "24/7=Heaven",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-038",
+      "song_id": "BTS-038",
+      "title": "Look Here",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-039",
+      "song_id": "BTS-039",
+      "title": "2nd Grade",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-040",
+      "song_id": "BTS-040",
+      "title": "Outro: Does That Make Sense?",
+      "release_date": "2014-08-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-041",
+      "song_id": "BTS-041",
+      "title": "Intro",
+      "release_date": "2014-12-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-042",
+      "song_id": "BTS-042",
+      "title": "The Stars",
+      "release_date": "2014-12-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-043",
+      "song_id": "BTS-043",
+      "title": "I Like It Pt.2 ~In That Place~ (いいね! Pt.2 ~あの場所で~)",
+      "release_date": "2014-12-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-044",
+      "song_id": "BTS-044",
+      "title": "Wake Up",
+      "release_date": "2014-12-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-045",
+      "song_id": "BTS-045",
+      "title": "Outro",
+      "release_date": "2014-12-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-046",
+      "song_id": "BTS-046",
+      "title": "Intro: The Most Beautiful Moment in Life",
+      "release_date": "2015-04-29",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-047",
+      "song_id": "BTS-047",
+      "title": "I Need U",
+      "release_date": "2015-04-29",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-048",
+      "song_id": "BTS-048",
+      "title": "Hold Me Tight",
+      "release_date": "2015-04-29",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-049",
+      "song_id": "BTS-049",
+      "title": "Dope",
+      "release_date": "2015-04-29",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-050",
+      "song_id": "BTS-050",
+      "title": "Boyz with Fun",
+      "release_date": "2015-04-29",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-051",
+      "song_id": "BTS-051",
+      "title": "Converse High",
+      "release_date": "2015-04-29",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-052",
+      "song_id": "BTS-052",
+      "title": "Moving On",
+      "release_date": "2015-04-29",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-053",
+      "song_id": "BTS-053",
+      "title": "Outro: Love Is Not Over",
+      "release_date": "2015-04-29",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-054",
+      "song_id": "BTS-054",
+      "title": "For You",
+      "release_date": "2015-06-17",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-055",
+      "song_id": "BTS-055",
+      "title": "Intro: Never Mind",
+      "release_date": "2015-11-30",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-056",
+      "song_id": "BTS-056",
+      "title": "Run",
+      "release_date": "2015-11-30",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-057",
+      "song_id": "BTS-057",
+      "title": "Butterfly",
+      "release_date": "2015-11-30",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-058",
+      "song_id": "BTS-058",
+      "title": "Whalien 52",
+      "release_date": "2015-11-30",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-059",
+      "song_id": "BTS-059",
+      "title": "Ma City",
+      "release_date": "2015-11-30",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-060",
+      "song_id": "BTS-060",
+      "title": "Silver Spoon (Baepsae)",
+      "release_date": "2015-11-30",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-061",
+      "song_id": "BTS-061",
+      "title": "Autumn Leaves",
+      "release_date": "2015-11-30",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-062",
+      "song_id": "BTS-062",
+      "title": "Outro: House of Cards",
+      "release_date": "2015-11-30",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-063",
+      "song_id": "BTS-063",
+      "title": "Fire",
+      "release_date": "2016-05-02",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-064",
+      "song_id": "BTS-064",
+      "title": "Save Me",
+      "release_date": "2016-05-02",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-065",
+      "song_id": "BTS-065",
+      "title": "Epilogue: Young Forever",
+      "release_date": "2016-05-02",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-066",
+      "song_id": "BTS-066",
+      "title": "Introduction: Youth",
+      "release_date": "2016-09-07",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-067",
+      "song_id": "BTS-067",
+      "title": "Good Day",
+      "release_date": "2016-09-07",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-068",
+      "song_id": "BTS-068",
+      "title": "Wishing on a Star",
+      "release_date": "2016-09-07",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-069",
+      "song_id": "BTS-069",
+      "title": "Intro: Boy Meets Evil",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-070",
+      "song_id": "BTS-070",
+      "title": "Blood Sweat & Tears",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-071",
+      "song_id": "BTS-071",
+      "title": "Begin",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-072",
+      "song_id": "BTS-072",
+      "title": "Lie",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-073",
+      "song_id": "BTS-073",
+      "title": "Stigma",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-074",
+      "song_id": "BTS-074",
+      "title": "First Love",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-075",
+      "song_id": "BTS-075",
+      "title": "Reflection",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-076",
+      "song_id": "BTS-076",
+      "title": "MAMA",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-077",
+      "song_id": "BTS-077",
+      "title": "Awake",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-078",
+      "song_id": "BTS-078",
+      "title": "Lost",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-079",
+      "song_id": "BTS-079",
+      "title": "BTS Cypher 4",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-080",
+      "song_id": "BTS-080",
+      "title": "Am I Wrong",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-081",
+      "song_id": "BTS-081",
+      "title": "21st Century Girl",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-082",
+      "song_id": "BTS-082",
+      "title": "2! 3! (Still Wishing There Were More Good Days)",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-083",
+      "song_id": "BTS-083",
+      "title": "Interlude: Wings",
+      "release_date": "2016-10-10",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-084",
+      "song_id": "BTS-084",
+      "title": "Spring Day",
+      "release_date": "2017-02-13",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-085",
+      "song_id": "BTS-085",
+      "title": "Not Today",
+      "release_date": "2017-02-13",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-086",
+      "song_id": "BTS-086",
+      "title": "A Supplementary Story: You Never Walk Alone",
+      "release_date": "2017-02-13",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-087",
+      "song_id": "BTS-087",
+      "title": "Intro: Serendipity",
+      "release_date": "2017-09-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-088",
+      "song_id": "BTS-088",
+      "title": "DNA",
+      "release_date": "2017-09-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-089",
+      "song_id": "BTS-089",
+      "title": "Best of Me",
+      "release_date": "2017-09-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-090",
+      "song_id": "BTS-090",
+      "title": "Dimple",
+      "release_date": "2017-09-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-091",
+      "song_id": "BTS-091",
+      "title": "Pied Piper",
+      "release_date": "2017-09-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-092",
+      "song_id": "BTS-092",
+      "title": "MIC Drop",
+      "release_date": "2017-09-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-093",
+      "song_id": "BTS-093",
+      "title": "Go Go",
+      "release_date": "2017-09-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-094",
+      "song_id": "BTS-094",
+      "title": "Outro: Her",
+      "release_date": "2017-09-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-095",
+      "song_id": "BTS-095",
+      "title": "Sea",
+      "release_date": "2017-09-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-096",
+      "song_id": "BTS-096",
+      "title": "With Seoul",
+      "release_date": "2017-12-06",
+      "date_precision": "일자",
+      "source_url": "https://english.seoul.go.kr/bts-sing-song-talk-seouls-charms/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-097",
+      "song_id": "BTS-097",
+      "title": "Crystal Snow",
+      "release_date": "2017-12-06",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-098",
+      "song_id": "BTS-098",
+      "title": "Intro: Ringwanderung",
+      "release_date": "2018-04-04",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-099",
+      "song_id": "BTS-099",
+      "title": "Don’t Leave Me",
+      "release_date": "2018-04-04",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-100",
+      "song_id": "BTS-100",
+      "title": "Let Go",
+      "release_date": "2018-04-04",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-101",
+      "song_id": "BTS-101",
+      "title": "Outro: Crack",
+      "release_date": "2018-04-04",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-102",
+      "song_id": "BTS-102",
+      "title": "Intro: Singularity",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-103",
+      "song_id": "BTS-103",
+      "title": "FAKE LOVE",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-104",
+      "song_id": "BTS-104",
+      "title": "The Truth Untold",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-105",
+      "song_id": "BTS-105",
+      "title": "134340",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-106",
+      "song_id": "BTS-106",
+      "title": "Paradise",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-107",
+      "song_id": "BTS-107",
+      "title": "Love Maze",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-108",
+      "song_id": "BTS-108",
+      "title": "Magic Shop",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-109",
+      "song_id": "BTS-109",
+      "title": "Airplane pt.2",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-110",
+      "song_id": "BTS-110",
+      "title": "Anpanman",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-111",
+      "song_id": "BTS-111",
+      "title": "So What",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-112",
+      "song_id": "BTS-112",
+      "title": "Outro: Tear",
+      "release_date": "2018-05-18",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-113",
+      "song_id": "BTS-113",
+      "title": "땡 (DDaeng)",
+      "release_date": "2018-06-11",
+      "date_precision": "일자",
+      "source_url": "https://bts.fandom.com/wiki/DDaeng",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-114",
+      "song_id": "BTS-114",
+      "title": "Euphoria",
+      "release_date": "2018-08-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-115",
+      "song_id": "BTS-115",
+      "title": "Trivia 起: Just Dance",
+      "release_date": "2018-08-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-116",
+      "song_id": "BTS-116",
+      "title": "Trivia 承: Love",
+      "release_date": "2018-08-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-117",
+      "song_id": "BTS-117",
+      "title": "Trivia 轉: Seesaw",
+      "release_date": "2018-08-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-118",
+      "song_id": "BTS-118",
+      "title": "Epiphany",
+      "release_date": "2018-08-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-119",
+      "song_id": "BTS-119",
+      "title": "I’m Fine",
+      "release_date": "2018-08-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-120",
+      "song_id": "BTS-120",
+      "title": "IDOL",
+      "release_date": "2018-08-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-121",
+      "song_id": "BTS-121",
+      "title": "Answer: Love Myself",
+      "release_date": "2018-08-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-122",
+      "song_id": "BTS-122",
+      "title": "Waste It On Me",
+      "release_date": "2018-10-25",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-123",
+      "song_id": "BTS-123",
+      "title": "Intro: Persona",
+      "release_date": "2019-04-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-124",
+      "song_id": "BTS-124",
+      "title": "Boy With Luv (feat. Halsey)",
+      "release_date": "2019-04-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-125",
+      "song_id": "BTS-125",
+      "title": "Mikrokosmos",
+      "release_date": "2019-04-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-126",
+      "song_id": "BTS-126",
+      "title": "Make It Right",
+      "release_date": "2019-04-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-127",
+      "song_id": "BTS-127",
+      "title": "HOME",
+      "release_date": "2019-04-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-128",
+      "song_id": "BTS-128",
+      "title": "Jamais Vu",
+      "release_date": "2019-04-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-129",
+      "song_id": "BTS-129",
+      "title": "Dionysus",
+      "release_date": "2019-04-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-130",
+      "song_id": "BTS-130",
+      "title": "Heartbeat",
+      "release_date": "2019-06-28",
+      "date_precision": "일자",
+      "source_url": "https://music.apple.com/us/album/bts-world-original-soundtrack/1694730681",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-131",
+      "song_id": "BTS-131",
+      "title": "Dream Glow",
+      "release_date": "2019-06-28",
+      "date_precision": "일자",
+      "source_url": "https://music.apple.com/us/album/bts-world-original-soundtrack/1694730681",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-132",
+      "song_id": "BTS-132",
+      "title": "A Brand New Day",
+      "release_date": "2019-06-28",
+      "date_precision": "일자",
+      "source_url": "https://music.apple.com/us/album/bts-world-original-soundtrack/1694730681",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-133",
+      "song_id": "BTS-133",
+      "title": "All Night",
+      "release_date": "2019-06-28",
+      "date_precision": "일자",
+      "source_url": "https://music.apple.com/us/album/bts-world-original-soundtrack/1694730681",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-134",
+      "song_id": "BTS-134",
+      "title": "Lights",
+      "release_date": "2019-07-03",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-135",
+      "song_id": "BTS-135",
+      "title": "Black Swan",
+      "release_date": "2020-01-17",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-136",
+      "song_id": "BTS-136",
+      "title": "Interlude: Shadow",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-137",
+      "song_id": "BTS-137",
+      "title": "Filter",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-138",
+      "song_id": "BTS-138",
+      "title": "My Time",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-139",
+      "song_id": "BTS-139",
+      "title": "Louder than bombs",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-140",
+      "song_id": "BTS-140",
+      "title": "ON",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-141",
+      "song_id": "BTS-141",
+      "title": "UGH!",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-142",
+      "song_id": "BTS-142",
+      "title": "00:00 (Zero O’Clock)",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-143",
+      "song_id": "BTS-143",
+      "title": "Inner Child",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-144",
+      "song_id": "BTS-144",
+      "title": "Friends",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-145",
+      "song_id": "BTS-145",
+      "title": "Moon",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-146",
+      "song_id": "BTS-146",
+      "title": "Respect",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-147",
+      "song_id": "BTS-147",
+      "title": "We are Bulletproof : the Eternal",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-148",
+      "song_id": "BTS-148",
+      "title": "Outro: Ego",
+      "release_date": "2020-02-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-149",
+      "song_id": "BTS-149",
+      "title": "Who",
+      "release_date": "2020-03-06",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-150",
+      "song_id": "BTS-150",
+      "title": "Stay Gold",
+      "release_date": "2020-06-19",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-151",
+      "song_id": "BTS-151",
+      "title": "Intro: Calling",
+      "release_date": "2020-07-15",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-152",
+      "song_id": "BTS-152",
+      "title": "Your eyes tell",
+      "release_date": "2020-07-15",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-153",
+      "song_id": "BTS-153",
+      "title": "Outro: The Journey",
+      "release_date": "2020-07-15",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-154",
+      "song_id": "BTS-154",
+      "title": "Dynamite",
+      "release_date": "2020-08-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-155",
+      "song_id": "BTS-155",
+      "title": "IONIQ: I’m On It",
+      "release_date": "2020-08-31",
+      "date_precision": "일자",
+      "source_url": "https://www.hyundai.com/content/hyundai/worldwide/en/newsroom/detail/0000000646.html",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-156",
+      "song_id": "BTS-156",
+      "title": "Savage Love (Laxed – Siren Beat) [BTS Remix]",
+      "release_date": "2020-10-02",
+      "date_precision": "일자",
+      "source_url": "https://music.apple.com/us/album/savage-love-laxed-siren-beat-bts-remix-single/1532812680",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-157",
+      "song_id": "BTS-157",
+      "title": "Life Goes On",
+      "release_date": "2020-11-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-158",
+      "song_id": "BTS-158",
+      "title": "Fly To My Room",
+      "release_date": "2020-11-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-159",
+      "song_id": "BTS-159",
+      "title": "Blue & Grey",
+      "release_date": "2020-11-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-160",
+      "song_id": "BTS-160",
+      "title": "Telepathy",
+      "release_date": "2020-11-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-161",
+      "song_id": "BTS-161",
+      "title": "Dis-ease",
+      "release_date": "2020-11-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-162",
+      "song_id": "BTS-162",
+      "title": "Stay",
+      "release_date": "2020-11-20",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-163",
+      "song_id": "BTS-163",
+      "title": "Film out",
+      "release_date": "2021-04-02",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-164",
+      "song_id": "BTS-164",
+      "title": "Butter",
+      "release_date": "2021-05-21",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-165",
+      "song_id": "BTS-165",
+      "title": "Permission to Dance",
+      "release_date": "2021-07-09",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-166",
+      "song_id": "BTS-166",
+      "title": "My Universe",
+      "release_date": "2021-09-24",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-167",
+      "song_id": "BTS-167",
+      "title": "Born Singer",
+      "release_date": "2022-06-10",
+      "date_precision": "일자",
+      "source_url": "https://bts.ibighit.com/eng/discography/detail/proof/index.html",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-168",
+      "song_id": "BTS-168",
+      "title": "Yet To Come (The Most Beautiful Moment)",
+      "release_date": "2022-06-10",
+      "date_precision": "일자",
+      "source_url": "https://bts.ibighit.com/eng/discography/detail/proof/index.html",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-169",
+      "song_id": "BTS-169",
+      "title": "Run BTS",
+      "release_date": "2022-06-10",
+      "date_precision": "일자",
+      "source_url": "https://bts.ibighit.com/eng/discography/detail/proof/index.html",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-170",
+      "song_id": "BTS-170",
+      "title": "Young Love",
+      "release_date": "2022-06-10",
+      "date_precision": "일자",
+      "source_url": "https://bts.ibighit.com/eng/discography/detail/proof/index.html",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-171",
+      "song_id": "BTS-171",
+      "title": "Quotation Mark",
+      "release_date": "2022-06-10",
+      "date_precision": "일자",
+      "source_url": "https://bts.ibighit.com/eng/discography/detail/proof/index.html",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-172",
+      "song_id": "BTS-172",
+      "title": "For Youth",
+      "release_date": "2022-06-10",
+      "date_precision": "일자",
+      "source_url": "https://bts.ibighit.com/eng/discography/detail/proof/index.html",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-173",
+      "song_id": "BTS-173",
+      "title": "Bad Decisions",
+      "release_date": "2022-08-05",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-174",
+      "song_id": "BTS-174",
+      "title": "The Planet",
+      "release_date": "2023-05-12",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-175",
+      "song_id": "BTS-175",
+      "title": "Take Two",
+      "release_date": "2023-06-09",
+      "date_precision": "일자",
+      "source_url": "https://bangtannow.com/en/all-bts-songs/",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-176",
+      "song_id": "BTS-176",
+      "title": "Body to Body",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-177",
+      "song_id": "BTS-177",
+      "title": "Hooligan",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-178",
+      "song_id": "BTS-178",
+      "title": "Aliens",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-179",
+      "song_id": "BTS-179",
+      "title": "FYA",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-180",
+      "song_id": "BTS-180",
+      "title": "2.0",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-181",
+      "song_id": "BTS-181",
+      "title": "SWIM",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-182",
+      "song_id": "BTS-182",
+      "title": "Merry Go Round",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-183",
+      "song_id": "BTS-183",
+      "title": "NORMAL",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-184",
+      "song_id": "BTS-184",
+      "title": "Like Animals",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-185",
+      "song_id": "BTS-185",
+      "title": "they don’t know ’bout us",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-186",
+      "song_id": "BTS-186",
+      "title": "One More Night",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-187",
+      "song_id": "BTS-187",
+      "title": "Please",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-188",
+      "song_id": "BTS-188",
+      "title": "Into the Sun",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-189",
+      "song_id": "BTS-189",
+      "title": "No. 29",
+      "release_date": "2026-03-20",
+      "date_precision": "일자",
+      "source_url": "https://ibighit.com/ko/bts/discography/detail/arirang",
+      "human_review": "pending"
+    },
+    {
+      "id": "BTS-REL-190",
+      "song_id": "BTS-190",
+      "title": "Come Over",
+      "release_date": "2026-06-12",
+      "date_precision": "일자",
+      "source_url": "https://weverse.io/bts/notice/36545?hl=en",
+      "human_review": "pending"
+    }
+  ],
+  "count": 190,
+  "distinct_titles": 190,
+  "source_snapshot": "tae_standard_20261203.json",
+  "source_sha256": "a84a125117c4bb6fc39f66d10edc2e8fd0dda5e78fa68695aafd3d678e4f73ac",
+  "source_scope": "team_discography_list_not_independently_verified",
+  "complete_discography_verified": false
+}
