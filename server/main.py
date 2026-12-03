@@ -14,6 +14,7 @@ from .evidence import Evidence, load_evidence, project_url, retrieve
 from .ai_workbench import router as ai_router
 from .research_api import router as research_router
 from .news import served_archive
+from .videos import served_videos
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -115,6 +116,14 @@ def news_archive():
         return served_archive()
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="news_archive_unavailable") from None
+
+@app.get("/api/videos")
+def video_archive():
+    try:
+        return served_videos()
+    except (ValueError, OSError):
+        raise HTTPException(status_code=503, detail="video_archive_unavailable") from None
+
 
 if (ROOT / "dist").is_dir():
     app.mount("/", StaticFiles(directory=ROOT / "dist", html=True), name="frontend")

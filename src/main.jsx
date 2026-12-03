@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { pages, suggestions, topics } from './content.js';
 import { ProofRecord, SearchResult, useApi } from './research.jsx';
 import { ActivityRecords, hasTopicEvidence } from './activities.jsx';
+import { OfficialVideos } from './videos.jsx';
 import { Galaxy, GalaxyResults } from './galaxy-explorer.jsx';
 import { searchEvidence, topicEvidence } from './topic-data.js';
 import { RadarCandidates } from './radar.jsx';
@@ -250,6 +251,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
     <div className={page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
       <section className="panel research-content">
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
+        {page === 'content' && <OfficialVideos />}
         {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
           : page === 'search' && question ? <SearchResult question={question} result={searchResult} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />
