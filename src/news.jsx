@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import './news.css';
 import NewsCard from './NewsCard';
 const NewsContext = createContext({ status: 'loading', data: null });
+export function useNewsArchive() { return useContext(NewsContext); }
 function safeLink(value) {
   try { const u = new URL(value); return ['https:', 'http:'].includes(u.protocol) && !u.username && !u.password ? u.href : null; }
   catch { return null; }
