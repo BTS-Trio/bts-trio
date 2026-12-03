@@ -56,6 +56,20 @@ class NewsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             news.fetch_google_rss(requester=lambda *args: b'<html/>')
 
+    def test_feed_preview_preserves_supplied_description_and_safe_image(self):
+        raw = RSS.replace(b'<rss>', b'<rss xmlns:media="http://search.yahoo.com/mrss/">').replace(
+            b'</item>', b'<description>&lt;b&gt;Supplied description&lt;/b&gt;&lt;script&gt;bad()&lt;/script&gt;</description><media:thumbnail url="https://example.org/photo.jpg?utm_source=test"/></item>')
+        rows, _ = news.fetch_google_rss(requester=lambda *args: raw)
+        self.assertEqual(rows[0]['summary'], 'Supplied description')
+        self.assertEqual(rows[0]['image_url'], 'https://example.org/photo.jpg')
+        self.assertFalse(rows[0]['source_verified'])
+
+    def test_feed_preview_rejects_unsafe_image_without_losing_article(self):
+        raw = RSS.replace(b'</item>', b'<enclosure type="image/jpeg" url="javascript:alert(1)"/></item>')
+        rows, _ = news.fetch_google_rss(requester=lambda *args: raw)
+        self.assertEqual(len(rows), 1)
+        self.assertNotIn('image_url', rows[0])
+
     def test_cross_provider_deduplication_and_latest_first(self):
         a = news.article("KR_NEWS", "BTS music news", "", "https://example.org/a?utm_campaign=x", DATE)
         b = news.article("GLOBAL_RSS", "BTS music news", "", "https://news.google.com/rss/articles/a", DATE)

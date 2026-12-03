@@ -86,3 +86,12 @@ docs/supabase_research_draft.sql: 온라인 자료 보관함의 설계안입니�
 검사 코드: server/test_news.py. 총 36개 검사 통과, 웹사이트 빌드 성공.
 직접 확인: http://127.0.0.1:8004/#press (이 컴퓨터 전용 주소).
 쉬운 사용 안내와 남은 일: docs/heum-news-20261203.md
+
+
+추가 증빙: 기사 미리보기
+화면 구현: src/NewsCard.jsx, src/news.jsx, src/news.css
+제공된 설명·사진 읽기: server/news.py
+사진 주소 안전성·설명 정리 검사: server/test_news.py — 뉴스 관련 11개 통과.
+브라우저 확인: 20개 기사에 버튼 표시, 버튼으로 열기, Esc로 닫기, Tab으로 다음 기사 확인.
+실제 자료 제한: 20건 모두 사진·별도 설명 없음. 누락 안내와 제목·출처·날짜·원문 링크를 확인했습니다.
+팀 공유: https://bts-trio-preview.onrender.com/#press — 외부 인증 필요(401 확인), 새 버전 배포 완료는 미확인.

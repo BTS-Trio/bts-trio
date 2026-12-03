@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import './news.css';
+import NewsCard from './NewsCard';
 const NewsContext = createContext({ status: 'loading', data: null });
 export function useNewsArchive() { return useContext(NewsContext); }
 function safeLink(value) {
@@ -45,15 +46,8 @@ export function LatestNews({ compact = false, updates = false }) {
         {data.catalog_song_count ? ` 팀 자료의 등록 곡 ${data.catalog_song_count}개를 별도 관리하며, 전곡 누락 여부는 확인 중입니다.` : ''}</p>
       <p className="news-note">Google 뉴스: {data.sources?.GLOBAL_RSS?.status === 'ok' ? '수집 확인' : '연결 확인 필요'} / 네이버: {data.sources?.KR_NEWS?.status === 'ok' ? '수집 확인' : data.sources?.KR_NEWS?.status === 'not_configured' ? '연결 준비 중' : '연결 확인 필요'}</p>
     </>}
-    {shown.length ? <ul aria-label={updates ? '최근 수집한 기사' : 'BTS 관련 기사 목록'}>{shown.map(a => <li key={a.id}>
-      <a className="news-item" href={safeLink(a.url)} target="_blank" rel="noopener noreferrer">
-        <span className="news-badge">{a.source_type === 'KR_NEWS' ? '국내 보도' : '해외 보도'} · {a.publisher}</span>
-        <strong>{a.title}</strong>
-        {!compact && a.summary && <span className="news-summary">{a.summary}</span>}
-        <time dateTime={a.published_at}>발행: {dateText(a.published_at)}</time>
-        {!compact && <span className="news-note">사람 검토 전 · {a.url_kind === 'google_news_link' ? 'Google 뉴스에서 보도 열기' : '등록된 보도 열기'} ↗</span>}
-      </a>
-    </li>)}</ul> : <p className="news-message">{items.length ? '입력한 말과 일치하는 기사가 없습니다.' : '아직 저장한 기사가 없습니다. 수집이 완료되면 표시됩니다.'}</p>}
+    <p className="news-note">기사에 마우스를 올리거나 ‘미리보기’를 누르세요. 키보드는 Tab으로 확인하고 Esc로 닫을 수 있습니다.</p>
+    {shown.length ? <ul aria-label={updates ? '최근 수집한 기사' : 'BTS 관련 기사 목록'}>{shown.map(a => <NewsCard key={a.id} article={a} compact={compact} />)}</ul> : <p className="news-message">{items.length ? '입력한 말과 일치하는 기사가 없습니다.' : '아직 저장한 기사가 없습니다. 수집이 완료되면 표시됩니다.'}</p>}
     {compact && <a className="news-more" href="#press">보도·기사 전체 보기 →</a>}
   </div>;
 }
