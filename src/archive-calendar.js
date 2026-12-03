@@ -43,7 +43,7 @@ export function demoDayRecords(today) {
     id: `DEMO-${year}`, event_date: `${year}-${today.slice(5)}`, title: titles[index], is_demo: true,
     record: '날짜·내용은 타임캡슐 카드와 연도 필터의 동작을 확인하기 위한 예시입니다.',
   })).filter(item => dayIndex(item.event_date) !== null && item.event_date < today)
-    .sort((left, right) => right.event_date.localeCompare(left.event_date));
+    .sort((left, right) => right.event_date.localeCompare(left.event_date)).slice(0, 1);
 }
 
 export const anniversaries = [{

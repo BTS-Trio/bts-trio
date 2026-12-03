@@ -7,12 +7,15 @@ import { Galaxy, GalaxyResults } from './galaxy-explorer.jsx';
 import { searchEvidence, topicEvidence } from './topic-data.js';
 import { RadarCandidates } from './radar.jsx';
 import { RightRail } from './right-rail.jsx';
+import { HomeLeftRail, filterHomeEvidence } from './home-left-rail.jsx';
 import { TodayArchive } from './today-archive.jsx';
+import { HomeLower } from './home-lower.jsx';
 import { NewsProvider, LatestNews, NewsCollectionStatus } from './news.jsx';
 import './styles.css';
 import './right-rail.css';
 import './galaxy-explorer.css';
 import './today-archive.css';
+import './home-left-rail.css';
 
 const historyKey = 'bts-trio:search-history';
 const searchScope = '현재 연결된 자료에서 그래미 기록, 팝업 공지, 투어 일정을 검색할 수 있습니다.';
@@ -132,16 +135,17 @@ function HistoryList({ history, onSearch }) {
 
 function Home({ question = '', history, onSearch, onRemoveHistory }) {
   const [motionPaused, setMotionPaused] = useState(false);
+  const [scope, setScope] = useState('all');
   const [selectedTopic, setSelectedTopic] = useState('all');
   const [browseOpen, setBrowseOpen] = useState(false);
   const [searchResetVersion, setSearchResetVersion] = useState(0);
   const keepLayoutOnReset = useRef(false);
-  const pendingTagScroll = useRef(null);
   const evidence = useApi('/api/evidence');
-  const records = useMemo(() => searchEvidence(evidence.data ?? [], question), [evidence.data, question]);
+  const records = useMemo(() => searchEvidence(filterHomeEvidence(evidence.data ?? [], scope), question),
+    [evidence.data, question, scope]);
   const selectedRecords = selectedTopic === 'all' ? records : topicEvidence(records, selectedTopic);
   const relatedCount = topics.filter(topic => topicEvidence(records, topic.id).length > 0).length;
-  const exploring = Boolean(question) || browseOpen;
+  const exploring = Boolean(question) || browseOpen || scope !== 'all';
   const selectedLabel = topics.find(topic => topic.id === selectedTopic)?.label;
   const proofResult = !exploring ? undefined : evidence.status === 'ready'
     ? { status: 'ready', data: { evidence: selectedRecords } } : evidence;
@@ -152,24 +156,10 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
     setBrowseOpen(false);
   }, [question]);
 
-  useEffect(() => {
-    if (pendingTagScroll.current !== question || !pendingTagScroll.current) return;
-    pendingTagScroll.current = null;
-    const input = document.querySelector('.home-search input');
-    input?.focus({ preventScroll: true });
-    input?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }, [question, searchResetVersion]);
-
   function selectTopic(id) { setSelectedTopic(id); setBrowseOpen(true); }
   function searchHome(value) { setSelectedTopic('all'); setBrowseOpen(false); onSearch(value); }
-  function searchTag(value) {
-    pendingTagScroll.current = value;
-    setSelectedTopic('all');
-    setBrowseOpen(false);
-    setSearchResetVersion(version => version + 1);
-    onSearch(value, { preserveView: true });
-  }
   function resetSearch() {
+    setScope('all');
     keepLayoutOnReset.current = Boolean(question);
     setSelectedTopic('all');
     setBrowseOpen(exploring);
@@ -219,9 +209,11 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
       {exploring && <GalaxyResults records={records} result={evidence} question={question}
         selectedTopic={selectedTopic} onSelect={selectTopic} />}
     </div>
+    <HomeLeftRail result={evidence} scope={scope} onScopeChange={setScope} />
     <RightRail question={question ? question + (selectedLabel ? ` · ${selectedLabel}` : '') : selectedLabel ?? '전체 자료'}
       result={proofResult} sourceLabel="탐색 자료의 출처" />
-    <TodayArchive result={evidence} onTagSearch={searchTag} />
+    <TodayArchive result={evidence} />
+    <HomeLower result={evidence} />
   </main>;
 }
 
