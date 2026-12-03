@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { metrics, pages, suggestions, topics } from './content.js';
+import { pages, suggestions, topics } from './content.js';
 import { ProofRecord, SearchResult, useApi } from './research.jsx';
-import { ActivityRecords, hasTopicEvidence, latestVerification, topicEvidence } from './activities.jsx';
+import { ActivityRecords, hasTopicEvidence } from './activities.jsx';
 import { GalaxyParticles } from './galaxy-motion.jsx';
 import { RadarCandidates } from './radar.jsx';
 import './styles.css';
@@ -74,17 +74,44 @@ function TopNavigation({ page }) {
   </header>;
 }
 
-function SearchForm({ question = '', onSearch }) {
+function SearchForm({ question = '', onSearch, history = [], onRemoveHistory }) {
   const [value, setValue] = useState(question);
-  return <form className="search-form" role="search" onSubmit={event => {
+  const [showHistory, setShowHistory] = useState(false);
+  const input = useRef(null);
+  const historyOpen = showHistory && !value.trim() && history.length > 0;
+
+  return <div className="search-entry" onBlur={event => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setShowHistory(false);
+  }} onKeyDown={event => {
+    if (event.key === 'Escape' && historyOpen) {
+      input.current.focus();
+      setShowHistory(false);
+    }
+  }}>
+  <form className="search-form" role="search" onSubmit={event => {
     event.preventDefault();
     if (value.trim()) onSearch(value.trim());
   }}>
     <span className="spark" aria-hidden="true">✦</span>
-    <input aria-label="BTS에 대해 질문하기" value={value} onChange={event => setValue(event.target.value)}
+    <input ref={input} aria-label="BTS에 대해 질문하기" value={value} onChange={event => setValue(event.target.value)}
+      onFocus={() => setShowHistory(true)} onClick={() => setShowHistory(true)}
       placeholder="BTS에 대해 궁금한 내용을 질문하세요." required maxLength={300} />
     <button type="submit" aria-label="검색"><span className="magnifier" aria-hidden="true" /></button>
-  </form>;
+  </form>
+  {historyOpen && <section className="panel search-history" aria-label="최근 검색어">
+    <h2>최근 검색어</h2>
+    <ul>
+      {history.slice(0, 3).map(item => <li key={item}>
+        <button type="button" className="history-query" onClick={() => onSearch(item)}>{item}</button>
+        <button type="button" className="history-remove" aria-label={`${item} 검색 기록 삭제`} onClick={() => {
+          input.current.focus();
+          onRemoveHistory(item);
+        }}>×</button>
+      </li>)}
+    </ul>
+    <a href="#history">전체 기록 보기 →</a>
+  </section>}
+  </div>;
 }
 
 function Galaxy({ motionPaused, toggleMotion }) {
@@ -147,9 +174,8 @@ function RightRail() {
   </aside>;
 }
 
-function Home({ history, onSearch }) {
+function Home({ history, onSearch, onRemoveHistory }) {
   const [motionPaused, setMotionPaused] = useState(false);
-  const evidence = useApi('/api/evidence');
   return <main className="home" id="main" data-motion-paused={motionPaused}>
     <div className="center">
       <header className="hero">
@@ -162,30 +188,13 @@ function Home({ history, onSearch }) {
         </div>
       </header>
       <div className="home-search">
-        <SearchForm onSearch={onSearch} />
+        <SearchForm onSearch={onSearch} history={history} onRemoveHistory={onRemoveHistory} />
         <div className="suggestions">
           <strong><span className="spark" aria-hidden="true">✦</span> 추천 질문</strong>
           {suggestions.map(question => <button type="button" key={question} onClick={() => onSearch(question)}>{question}</button>)}
         </div>
-        {history.length > 0 && <a className="home-history" href="#history">최근 검색 기록 →</a>}
       </div>
       <Galaxy motionPaused={motionPaused} toggleMotion={() => setMotionPaused(paused => !paused)} />
-      <section className="metrics" aria-label="주요 통계">
-        {metrics.map(metric => {
-          const connected = hasTopicEvidence(metric.page);
-          const records = connected && evidence.status === 'ready' ? topicEvidence(evidence.data, metric.page) : null;
-          const latest = records ? latestVerification(records) : '';
-          let note = '데이터 연동 대기';
-          if (connected) {
-            if (records) note = latest ? `원문 확인일 ${latest}` : '등록 자료 없음';
-            else note = evidence.status === 'loading' ? '자료 확인 중' : '자료 연결 오류';
-          }
-          return <a className="panel metric" key={metric.label} href={route(metric.page)}>
-            <span className="metric-icon" aria-hidden="true">{metric.icon}</span>
-            <span><small>{metric.label}</small><strong>{records ? `${records.length}건` : '—'}</strong><small className="muted">{note}</small></span>
-          </a>;
-        })}
-      </section>
     </div>
     <RightRail />
   </main>;
@@ -207,14 +216,20 @@ function Research({ page, question, history, onSearch, clearHistory }) {
   return <main id="main" className="research">
     <header className="research-hero">
       <nav aria-label="현재 위치"><a href="#home">홈</a><span aria-hidden="true"> / </span>{title}</nav>
-      <span className="preview-icon" aria-hidden="true"><TopicIcon id={page} /></span>
-      <h1>{title}</h1><p>{info.description}</p>
+      {page === 'timeline' ? <div className="timeline-heading">
+        <span className="preview-icon" aria-hidden="true"><TopicIcon id={page} /></span>
+        <h1>{title}</h1>
+      </div> : <>
+        <span className="preview-icon" aria-hidden="true"><TopicIcon id={page} /></span>
+        <h1>{title}</h1>
+      </>}
+      <p>{info.description}</p>
     </header>
     {page === 'search' && <>
       <p className="muted search-scope">{searchScope}</p>
       <SearchForm key={question} question={question} onSearch={onSearch} />
     </>}
-    <div className="research-grid">
+    <div className={page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
       <section className="panel research-content">
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'search' && question ? <SearchResult key={question} question={question} />
@@ -230,7 +245,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
           : <div className="empty">
             <p className="muted">{empty[page] ?? '데이터 연동 후 확인된 자료를 표시합니다.'}</p></div>}
       </section>
-      {page !== 'radar' && <aside className="panel research-content">
+      {page !== 'radar' && page !== 'timeline' && <aside className="panel research-content">
         <h2>출처와 근거</h2><p className="muted">검색 결과에서 근거 ID를 선택하면 Proof Lab에서 출처와 원문 링크를 확인할 수 있습니다.</p>
         {page === 'proof' ? <a className="action" href="#sources">데이터 &amp; 출처 →</a> : <a className="action" href="#proof">Proof Lab 열기 →</a>}
       </aside>}
@@ -282,7 +297,7 @@ function App() {
       main.focus();
     }}>본문 바로가기</a>
     <TopNavigation page={page} />
-    {page === 'home' ? <Home history={history} onSearch={search} />
+    {page === 'home' ? <Home history={history} onSearch={search} onRemoveHistory={item => setHistory(previous => previous.filter(value => value !== item))} />
       : <Research page={page} question={question} history={history} onSearch={search} clearHistory={() => setHistory([])} />}
   </div>;
 }

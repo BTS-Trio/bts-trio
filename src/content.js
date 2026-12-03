@@ -24,9 +24,3 @@ export const pages = {
 };
 
 export const suggestions = ['BTS의 주요 성과는?', 'Butter 그래미 수상 기록은?', '베를린 팝업 일정', '가오슝 투어 일정'];
-export const metrics = [
-  { label: '등록 일정', icon: '♙', page: 'timeline' },
-  { label: '글로벌 차트', icon: '◎', page: 'impact' },
-  { label: '그래미 후보 기록', icon: '♜', page: 'achievements' },
-  { label: '활동 공지', icon: '▷', page: 'content' },
-];
