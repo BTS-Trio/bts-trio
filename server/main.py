@@ -15,6 +15,7 @@ from .ai_workbench import router as ai_router
 from .research_api import router as research_router
 from .news import served_archive
 from .videos import served_videos
+from .music import served_music
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -123,6 +124,14 @@ def video_archive():
         return served_videos()
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="video_archive_unavailable") from None
+
+
+@app.get("/api/music")
+def music_archive():
+    try:
+        return served_music()
+    except (ValueError, OSError):
+        raise HTTPException(status_code=503, detail="music_archive_unavailable") from None
 
 
 if (ROOT / "dist").is_dir():

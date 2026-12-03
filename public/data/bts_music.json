@@ -1,0 +1,4940 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "source": "MusicBrainz",
+  "source_kind": "community_metadata_not_official_approval",
+  "last_attempt_at": "2026-12-03T07:58:18+00:00",
+  "last_successful_fetch_at": "2026-12-03T07:58:18+00:00",
+  "sources": {
+    "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
+      "name": "BTS",
+      "member": "BTS",
+      "status": "ok",
+      "listed": 94,
+      "details_failed": 0
+    },
+    "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
+      "name": "RM",
+      "member": "RM",
+      "status": "ok",
+      "listed": 19,
+      "details_failed": 0
+    },
+    "09720eec-3871-49d5-932d-eb7542768cd3": {
+      "name": "Jin",
+      "member": "진",
+      "status": "ok",
+      "listed": 15,
+      "details_failed": 0
+    },
+    "b629da42-c668-49d2-be67-498605ee2a13": {
+      "name": "SUGA",
+      "member": "슈가",
+      "status": "ok",
+      "listed": 7,
+      "details_failed": 0
+    },
+    "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
+      "name": "Agust D",
+      "member": "슈가",
+      "status": "ok",
+      "listed": 5,
+      "details_failed": 0
+    },
+    "b3977da4-f899-4328-921b-ecc599a5618a": {
+      "name": "j-hope",
+      "member": "제이홉",
+      "status": "ok",
+      "listed": 18,
+      "details_failed": 0
+    },
+    "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec": {
+      "name": "Jimin",
+      "member": "지민",
+      "status": "ok",
+      "listed": 17,
+      "details_failed": 0
+    },
+    "83096042-3785-481e-8843-dee69f1aad12": {
+      "name": "V",
+      "member": "뷔",
+      "status": "ok",
+      "listed": 17,
+      "details_failed": 0
+    },
+    "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
+      "name": "Jung Kook",
+      "member": "정국",
+      "status": "ok",
+      "listed": 25,
+      "details_failed": 0
+    }
+  },
+  "total_count": 211,
+  "track_count": 75,
+  "detailed_album_count": 9,
+  "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
+  "albums": [
+    {
+      "id": "9d599c66-4789-445c-872f-6fed114ab053",
+      "title": "NORMAL",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-07-17",
+      "url": "https://musicbrainz.org/release-group/9d599c66-4789-445c-872f-6fed114ab053",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/9d599c66-4789-445c-872f-6fed114ab053/front-250"
+    },
+    {
+      "id": "d33493a1-9ac1-4887-bdd2-cf8517be032e",
+      "title": "NORMAL (Korean ver.)",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-07-17",
+      "url": "https://musicbrainz.org/release-group/d33493a1-9ac1-4887-bdd2-cf8517be032e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/d33493a1-9ac1-4887-bdd2-cf8517be032e/front-250"
+    },
+    {
+      "id": "faa3b577-949b-4338-8a8b-11ffcbca32c2",
+      "title": "Come Over",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-06-12",
+      "url": "https://musicbrainz.org/release-group/faa3b577-949b-4338-8a8b-11ffcbca32c2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/faa3b577-949b-4338-8a8b-11ffcbca32c2/front-250"
+    },
+    {
+      "id": "e1c076a9-4bda-4dac-9c09-7342af0be7ab",
+      "title": "SWIM (Spring Waves remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-04-17",
+      "url": "https://musicbrainz.org/release-group/e1c076a9-4bda-4dac-9c09-7342af0be7ab",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e1c076a9-4bda-4dac-9c09-7342af0be7ab/front-250"
+    },
+    {
+      "id": "5e0d1921-8361-4b7b-8d91-2a6a37e56129",
+      "title": "SWIM (Underwater remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-04-10",
+      "url": "https://musicbrainz.org/release-group/5e0d1921-8361-4b7b-8d91-2a6a37e56129",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/5e0d1921-8361-4b7b-8d91-2a6a37e56129/front-250"
+    },
+    {
+      "id": "4dab9c72-0c49-4dfa-b213-d6d12c7bb1a0",
+      "title": "SWIM with Jimin (slow jam R&B remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-28",
+      "url": "https://musicbrainz.org/release-group/4dab9c72-0c49-4dfa-b213-d6d12c7bb1a0",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/4dab9c72-0c49-4dfa-b213-d6d12c7bb1a0/front-250"
+    },
+    {
+      "id": "57b1ce33-4153-46da-bcdb-c07ed6d79496",
+      "title": "SWIM with RM (chill hip hop remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-28",
+      "url": "https://musicbrainz.org/release-group/57b1ce33-4153-46da-bcdb-c07ed6d79496",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/57b1ce33-4153-46da-bcdb-c07ed6d79496/front-250"
+    },
+    {
+      "id": "6839c5b4-e6ee-45e9-a8c4-3d266aeb40e2",
+      "title": "SWIM with V (electronic remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-28",
+      "url": "https://musicbrainz.org/release-group/6839c5b4-e6ee-45e9-a8c4-3d266aeb40e2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/6839c5b4-e6ee-45e9-a8c4-3d266aeb40e2/front-250"
+    },
+    {
+      "id": "7bb5c478-7155-45f3-b17f-d9adb5b86a0f",
+      "title": "SWIM with Jung Kook (acoustic lofi remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-28",
+      "url": "https://musicbrainz.org/release-group/7bb5c478-7155-45f3-b17f-d9adb5b86a0f",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/7bb5c478-7155-45f3-b17f-d9adb5b86a0f/front-250"
+    },
+    {
+      "id": "d19b69a0-d302-4d87-9c2e-cbabec611031",
+      "title": "SWIM with j‐hope (afrobeat remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-28",
+      "url": "https://musicbrainz.org/release-group/d19b69a0-d302-4d87-9c2e-cbabec611031",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/d19b69a0-d302-4d87-9c2e-cbabec611031/front-250"
+    },
+    {
+      "id": "e9505082-d61a-42ae-9781-0ed1708ee333",
+      "title": "SWIM with SUGA (melodic techno remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-28",
+      "url": "https://musicbrainz.org/release-group/e9505082-d61a-42ae-9781-0ed1708ee333",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e9505082-d61a-42ae-9781-0ed1708ee333/front-250"
+    },
+    {
+      "id": "5c80e093-b77a-4579-8ce1-abfd5eb4beea",
+      "title": "KEEP SWIMMING",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-27",
+      "url": "https://musicbrainz.org/release-group/5c80e093-b77a-4579-8ce1-abfd5eb4beea",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/5c80e093-b77a-4579-8ce1-abfd5eb4beea/front-250"
+    },
+    {
+      "id": "7fb10e85-1809-480c-8c81-4357bf4554f2",
+      "title": "SWIMSIDE: A Message from BTS",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Spokenword"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-27",
+      "url": "https://musicbrainz.org/release-group/7fb10e85-1809-480c-8c81-4357bf4554f2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/7fb10e85-1809-480c-8c81-4357bf4554f2/front-250"
+    },
+    {
+      "id": "c88d5be6-ee41-4303-9c35-cebf107ab24a",
+      "title": "SWIM with Jin (alternative rock remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-27",
+      "url": "https://musicbrainz.org/release-group/c88d5be6-ee41-4303-9c35-cebf107ab24a",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/c88d5be6-ee41-4303-9c35-cebf107ab24a/front-250"
+    },
+    {
+      "id": "21159e3f-172e-43f6-aa7d-8e06a81fea49",
+      "title": "ARIRANG",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-20",
+      "url": "https://musicbrainz.org/release-group/21159e3f-172e-43f6-aa7d-8e06a81fea49",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "e4892a60-e587-4924-b8b4-6680f04bc804",
+          "recording_id": "6dfdfc61-89ff-451a-a5e9-5319065beae7",
+          "disc": 1,
+          "number": "A1",
+          "title": "Body to Body",
+          "length_ms": 189725
+        },
+        {
+          "id": "ffb91aa7-9f60-42b3-aeb0-76efdc7b3eeb",
+          "recording_id": "a045f252-ea1a-42c3-b7a5-f69979e39394",
+          "disc": 1,
+          "number": "A2",
+          "title": "Hooligan",
+          "length_ms": 182046
+        },
+        {
+          "id": "0ca174bb-a08c-4e6e-ad1d-c50e77eb52dd",
+          "recording_id": "370cb956-910e-4fde-87b4-fdce053168e9",
+          "disc": 1,
+          "number": "A3",
+          "title": "Aliens",
+          "length_ms": 167751
+        },
+        {
+          "id": "8102f9a0-27c6-4df8-b664-4667276b957d",
+          "recording_id": "802e86e2-5da4-40c5-a265-933eb64d864b",
+          "disc": 1,
+          "number": "A4",
+          "title": "FYA",
+          "length_ms": 180543
+        },
+        {
+          "id": "b613de93-8da8-4923-b30d-7d969a0973e3",
+          "recording_id": "1d6222e0-77eb-4047-b4fb-045a0c5636d3",
+          "disc": 1,
+          "number": "A5",
+          "title": "2.0",
+          "length_ms": 169929
+        },
+        {
+          "id": "ba239bd7-761f-4dfb-93d4-0f9c060f027b",
+          "recording_id": "7cac948e-4228-4799-9c8b-e9df276639f1",
+          "disc": 1,
+          "number": "A6",
+          "title": "No. 29",
+          "length_ms": 98453
+        },
+        {
+          "id": "472732b2-7687-4ed6-89ea-205e6c902e43",
+          "recording_id": "6f33dc05-cdc0-4a2f-8039-e8fed082eec6",
+          "disc": 1,
+          "number": "A7",
+          "title": "SWIM",
+          "length_ms": 159007
+        },
+        {
+          "id": "3a53dd3d-d28e-4330-a861-bc22892909a2",
+          "recording_id": "b9462ebb-1d6d-4477-a12b-402c0b65b206",
+          "disc": 1,
+          "number": "B1",
+          "title": "Merry Go Round",
+          "length_ms": 229855
+        },
+        {
+          "id": "36c53543-af49-4a2c-bf90-05cb3509e37c",
+          "recording_id": "98faaa53-eb11-4a49-9b69-33262055efb7",
+          "disc": 1,
+          "number": "B2",
+          "title": "NORMAL",
+          "length_ms": 181649
+        },
+        {
+          "id": "57444cc5-f763-41a9-bb64-5c9b81bd1d15",
+          "recording_id": "da0221e5-7c96-4c23-8295-4855d91d4085",
+          "disc": 1,
+          "number": "B3",
+          "title": "Like Animals",
+          "length_ms": 189746
+        },
+        {
+          "id": "eb1ea229-87cc-4baf-ad84-38418daec0b3",
+          "recording_id": "7bdd2fd6-e7ea-4926-8af9-6ebfcca06adc",
+          "disc": 1,
+          "number": "B4",
+          "title": "they don’t know ’bout us",
+          "length_ms": 164241
+        },
+        {
+          "id": "7024160a-af69-43a9-ad2c-b494ce03e730",
+          "recording_id": "b4ae8f7c-14ea-4882-81e2-6e35fd6de44f",
+          "disc": 1,
+          "number": "B5",
+          "title": "One More Night",
+          "length_ms": 167589
+        },
+        {
+          "id": "10d63576-eafb-4dac-bde3-88ba81f20563",
+          "recording_id": "2ce03059-d0a9-4b10-bec6-de779d6f5fe9",
+          "disc": 1,
+          "number": "B6",
+          "title": "Please",
+          "length_ms": 172796
+        },
+        {
+          "id": "baa3bf4c-71ba-4ce0-bb55-cb9123c9ab08",
+          "recording_id": "24909119-fb10-416b-b8d4-fd9016f75033",
+          "disc": 1,
+          "number": "B7",
+          "title": "Into the Sun",
+          "length_ms": 227660
+        }
+      ],
+      "selected_release": {
+        "id": "0389de8a-6088-49f5-9054-653505a44a52",
+        "title": "ARIRANG",
+        "date": "2026-03-20",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/0389de8a-6088-49f5-9054-653505a44a52"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/21159e3f-172e-43f6-aa7d-8e06a81fea49/front-250",
+      "tracks_collected_at": "2026-12-03T07:56:27+00:00"
+    },
+    {
+      "id": "9034c5d7-5fd8-4b64-b734-0dbd8f293e94",
+      "title": "SWIM",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2026-03-20",
+      "url": "https://musicbrainz.org/release-group/9034c5d7-5fd8-4b64-b734-0dbd8f293e94",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/9034c5d7-5fd8-4b64-b734-0dbd8f293e94/front-250"
+    },
+    {
+      "id": "42b094bb-3fd7-46b7-988d-49279dde2702",
+      "title": "SPAGHETTI (Creamy Cheese ver.)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "LE SSERAFIM & j‐hope",
+      "member": "제이홉",
+      "first_release_date": "2025-10-31",
+      "url": "https://musicbrainz.org/release-group/42b094bb-3fd7-46b7-988d-49279dde2702",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/42b094bb-3fd7-46b7-988d-49279dde2702/front-250"
+    },
+    {
+      "id": "baa974f9-2fcf-41bf-8755-62b9c618e8a1",
+      "title": "SPAGHETTI (Hot Chili ver.)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "LE SSERAFIM & j‐hope",
+      "member": "제이홉",
+      "first_release_date": "2025-10-31",
+      "url": "https://musicbrainz.org/release-group/baa974f9-2fcf-41bf-8755-62b9c618e8a1",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/baa974f9-2fcf-41bf-8755-62b9c618e8a1/front-250"
+    },
+    {
+      "id": "e509746d-6104-4612-8a07-9ab6f7b91459",
+      "title": "SPAGHETTI (Bon appétit remixes)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "LE SSERAFIM & j‐hope",
+      "member": "제이홉",
+      "first_release_date": "2025-10-31",
+      "url": "https://musicbrainz.org/release-group/e509746d-6104-4612-8a07-9ab6f7b91459",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e509746d-6104-4612-8a07-9ab6f7b91459/front-250"
+    },
+    {
+      "id": "f97eb0ce-1a82-4aca-ad3c-5bfc7bdc5aae",
+      "title": "SPAGHETTI (Spicy Jalapeno ver.)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "LE SSERAFIM & j‐hope",
+      "member": "제이홉",
+      "first_release_date": "2025-10-31",
+      "url": "https://musicbrainz.org/release-group/f97eb0ce-1a82-4aca-ad3c-5bfc7bdc5aae",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/f97eb0ce-1a82-4aca-ad3c-5bfc7bdc5aae/front-250"
+    },
+    {
+      "id": "360e819d-1e5a-4c2d-b010-e71b04180134",
+      "title": "SPAGHETTI (English ver.)",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "LE SSERAFIM & j‐hope",
+      "member": "제이홉",
+      "first_release_date": "2025-10-24",
+      "url": "https://musicbrainz.org/release-group/360e819d-1e5a-4c2d-b010-e71b04180134",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/360e819d-1e5a-4c2d-b010-e71b04180134/front-250"
+    },
+    {
+      "id": "026c4502-ae2b-4bec-9399-5218ec3c6936",
+      "title": "PERMISSION TO DANCE ON STAGE - LIVE",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Live"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2025-07-18",
+      "url": "https://musicbrainz.org/release-group/026c4502-ae2b-4bec-9399-5218ec3c6936",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/026c4502-ae2b-4bec-9399-5218ec3c6936/front-250"
+    },
+    {
+      "id": "19d04731-313c-4193-be07-2bba7729d769",
+      "title": "Killin’ It Girl",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "j-hope",
+      "member": "제이홉",
+      "first_release_date": "2025-06-13",
+      "url": "https://musicbrainz.org/release-group/19d04731-313c-4193-be07-2bba7729d769",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/19d04731-313c-4193-be07-2bba7729d769/front-250"
+    },
+    {
+      "id": "9a47f00f-726a-4526-b8ab-9e6803236dac",
+      "title": "Echo (+1db)",
+      "primary_type": "EP",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2025-05-20",
+      "url": "https://musicbrainz.org/release-group/9a47f00f-726a-4526-b8ab-9e6803236dac",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "f799bff3-ad9b-4517-bd16-d1f5b34bd439",
+          "recording_id": "b9475022-5631-4574-a5bb-24e271a922e0",
+          "disc": 1,
+          "number": "1",
+          "title": "Don’t Say You Love Me",
+          "length_ms": 180716
+        },
+        {
+          "id": "3a492e69-1dc8-4a77-8286-9b0038cbb2bf",
+          "recording_id": "1802011b-09c6-4d49-88c0-124ff56f75d5",
+          "disc": 1,
+          "number": "2",
+          "title": "Nothing Without Your Love",
+          "length_ms": 176126
+        },
+        {
+          "id": "13bca1db-7b23-4941-8dae-744b49d5cc4d",
+          "recording_id": "83c03d89-85f8-420c-9886-b29c38fe3813",
+          "disc": 1,
+          "number": "3",
+          "title": "Loser",
+          "length_ms": 155638
+        },
+        {
+          "id": "0f01b131-bfb9-40a3-b17e-3f1c4a27a83b",
+          "recording_id": "7864e012-c55e-433e-87c2-92f0fb45084b",
+          "disc": 1,
+          "number": "4",
+          "title": "Rope It",
+          "length_ms": 165809
+        },
+        {
+          "id": "63548ec6-4648-4a8f-8d8d-489a431eeef5",
+          "recording_id": "56b828c7-c46d-44db-9200-17323930235e",
+          "disc": 1,
+          "number": "5",
+          "title": "With the Clouds",
+          "length_ms": 188897
+        },
+        {
+          "id": "f8dbceb3-77c6-4e00-9af9-6ee58f5717f6",
+          "recording_id": "c801a4be-4dc1-453f-bed8-4059133897ac",
+          "disc": 1,
+          "number": "6",
+          "title": "Background",
+          "length_ms": 175665
+        },
+        {
+          "id": "efee22ac-0243-45c8-a985-206daf09f745",
+          "recording_id": "563ec73c-a72a-42ec-8a66-2fea7dc4c8e0",
+          "disc": 1,
+          "number": "7",
+          "title": "To Me, Today",
+          "length_ms": 181575
+        },
+        {
+          "id": "69903073-ccee-4969-8036-0463dce8576e",
+          "recording_id": "4468656d-2f0f-4a27-8fc0-c01403ad0820",
+          "disc": 1,
+          "number": "8",
+          "title": "Don't Say You Love Me (Band Ver.)",
+          "length_ms": 183000
+        },
+        {
+          "id": "9519ebd1-88d0-41c6-8f15-761a7b692ff3",
+          "recording_id": "fa7d4560-b2ad-41c7-906b-8d89e939dc7e",
+          "disc": 1,
+          "number": "9",
+          "title": "Don't Say You Love Me (Lofi Remix)",
+          "length_ms": 145000
+        }
+      ],
+      "selected_release": {
+        "id": "f186712e-1a65-474b-b575-e136a583fe34",
+        "title": "Echo (+1db)",
+        "date": "2025-05-20",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/f186712e-1a65-474b-b575-e136a583fe34"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/9a47f00f-726a-4526-b8ab-9e6803236dac/front-250",
+      "tracks_collected_at": "2026-12-03T07:56:54+00:00"
+    },
+    {
+      "id": "62f46692-ce41-4474-b34e-946516fa55dd",
+      "title": "Echo",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "Jin",
+      "member": "진",
+      "first_release_date": "2025-05-16",
+      "url": "https://musicbrainz.org/release-group/62f46692-ce41-4474-b34e-946516fa55dd",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/62f46692-ce41-4474-b34e-946516fa55dd/front-250"
+    },
+    {
+      "id": "c8477efe-01b4-49e8-a10e-01955f468e12",
+      "title": "Stop the Rain",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "Tablo X RM",
+      "member": "RM",
+      "first_release_date": "2025-05-02",
+      "url": "https://musicbrainz.org/release-group/c8477efe-01b4-49e8-a10e-01955f468e12",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/c8477efe-01b4-49e8-a10e-01955f468e12/front-250"
+    },
+    {
+      "id": "a6a9ccf7-7ac3-4086-bdf0-269cad1930d7",
+      "title": "MONA LISA",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "j-hope",
+      "member": "제이홉",
+      "first_release_date": "2025-03-21",
+      "url": "https://musicbrainz.org/release-group/a6a9ccf7-7ac3-4086-bdf0-269cad1930d7",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/a6a9ccf7-7ac3-4086-bdf0-269cad1930d7/front-250"
+    },
+    {
+      "id": "e1c201da-caa7-49df-82a9-bad7056b4041",
+      "title": "Sweet Dreams",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "j‐hope feat. Miguel",
+      "member": "제이홉",
+      "first_release_date": "2025-03-07",
+      "url": "https://musicbrainz.org/release-group/e1c201da-caa7-49df-82a9-bad7056b4041",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e1c201da-caa7-49df-82a9-bad7056b4041/front-250"
+    },
+    {
+      "id": "e686d3cf-395c-4469-8a0a-ac2db1dcae5e",
+      "title": "LV Bag",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "Don Toliver & Speedy feat. j‐hope of BTS & Pharrell Williams",
+      "member": "제이홉",
+      "first_release_date": "2025-02-20",
+      "url": "https://musicbrainz.org/release-group/e686d3cf-395c-4469-8a0a-ac2db1dcae5e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e686d3cf-395c-4469-8a0a-ac2db1dcae5e/front-250"
+    },
+    {
+      "id": "8699d6fb-be13-40d0-ad4e-f1057f408533",
+      "title": "Winter Ahead (instrumental)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V with Park Hyo Shin",
+      "member": "뷔",
+      "first_release_date": "2025-01-31",
+      "url": "https://musicbrainz.org/release-group/8699d6fb-be13-40d0-ad4e-f1057f408533",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/8699d6fb-be13-40d0-ad4e-f1057f408533/front-250"
+    },
+    {
+      "id": "733b5cd7-5fd2-461d-8c0f-6903539634ad",
+      "title": "When the Stars Gossip Original Soundtrack Pt. 3",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2025-01-26",
+      "url": "https://musicbrainz.org/release-group/733b5cd7-5fd2-461d-8c0f-6903539634ad",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/733b5cd7-5fd2-461d-8c0f-6903539634ad/front-250"
+    },
+    {
+      "id": "7671a770-8180-4d8a-8278-0573f0ef83a6",
+      "title": "White Christmas",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V & Bing Crosby",
+      "member": "뷔",
+      "first_release_date": "2024-12-06",
+      "url": "https://musicbrainz.org/release-group/7671a770-8180-4d8a-8278-0573f0ef83a6",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/7671a770-8180-4d8a-8278-0573f0ef83a6/front-250"
+    },
+    {
+      "id": "13ecafd6-b1ac-4dd6-b85b-d7572bf0d11d",
+      "title": "Winter Ahead (silent carol ver.)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V with Park Hyo Shin",
+      "member": "뷔",
+      "first_release_date": "2024-12-03",
+      "url": "https://musicbrainz.org/release-group/13ecafd6-b1ac-4dd6-b85b-d7572bf0d11d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/13ecafd6-b1ac-4dd6-b85b-d7572bf0d11d/front-250"
+    },
+    {
+      "id": "b2cc7301-4ab6-4327-b566-f57faecc241d",
+      "title": "Winter Ahead (YUNSEOKCHEOL TRIO ver.)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V with Park Hyo Shin",
+      "member": "뷔",
+      "first_release_date": "2024-11-29",
+      "url": "https://musicbrainz.org/release-group/b2cc7301-4ab6-4327-b566-f57faecc241d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b2cc7301-4ab6-4327-b566-f57faecc241d/front-250"
+    },
+    {
+      "id": "f886d9d1-985f-4508-ae74-9ab2fa76f45b",
+      "title": "Winter Ahead",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V with Park Hyo Shin",
+      "member": "뷔",
+      "first_release_date": "2024-11-29",
+      "url": "https://musicbrainz.org/release-group/f886d9d1-985f-4508-ae74-9ab2fa76f45b",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/f886d9d1-985f-4508-ae74-9ab2fa76f45b/front-250"
+    },
+    {
+      "id": "29833209-f79b-43f8-97b3-012b4bdfeb73",
+      "title": "Track by Track Commentary: Jin on Happy",
+      "primary_type": "EP",
+      "secondary_types": [
+        "Spokenword"
+      ],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2024-11-28",
+      "url": "https://musicbrainz.org/release-group/29833209-f79b-43f8-97b3-012b4bdfeb73",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/29833209-f79b-43f8-97b3-012b4bdfeb73/front-250"
+    },
+    {
+      "id": "6492e3fe-a972-466b-98fe-1fbb3be20a50",
+      "title": "Falling",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2024-11-25",
+      "url": "https://musicbrainz.org/release-group/6492e3fe-a972-466b-98fe-1fbb3be20a50",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/6492e3fe-a972-466b-98fe-1fbb3be20a50/front-250"
+    },
+    {
+      "id": "58ef731e-bca6-4ce9-a0c5-442a97c1daa2",
+      "title": "Happy -:D (Remixes)",
+      "primary_type": "EP",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2024-11-19",
+      "url": "https://musicbrainz.org/release-group/58ef731e-bca6-4ce9-a0c5-442a97c1daa2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/58ef731e-bca6-4ce9-a0c5-442a97c1daa2/front-250"
+    },
+    {
+      "id": "3e8c1942-eed9-48b9-a076-f109ff591aab",
+      "title": "Happy",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2024-11-15",
+      "url": "https://musicbrainz.org/release-group/3e8c1942-eed9-48b9-a076-f109ff591aab",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/3e8c1942-eed9-48b9-a076-f109ff591aab/front-250"
+    },
+    {
+      "id": "d1474351-eeb0-4a97-ac52-f9cf987cc172",
+      "title": "I’ll Be There",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2024-10-25",
+      "url": "https://musicbrainz.org/release-group/d1474351-eeb0-4a97-ac52-f9cf987cc172",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/d1474351-eeb0-4a97-ac52-f9cf987cc172/front-250"
+    },
+    {
+      "id": "8bf79314-71fc-4d8a-9d96-e936515c840c",
+      "title": "Neva Play",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "Megan Thee Stallion feat. RM of BTS",
+      "member": "RM",
+      "first_release_date": "2024-09-05",
+      "url": "https://musicbrainz.org/release-group/8bf79314-71fc-4d8a-9d96-e936515c840c",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/8bf79314-71fc-4d8a-9d96-e936515c840c/front-250"
+    },
+    {
+      "id": "fbc93dcb-af05-46ca-b42b-2e58a679fad3",
+      "title": "Be Mine (English Version)",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin",
+      "member": "지민",
+      "first_release_date": "2024-08-02",
+      "url": "https://musicbrainz.org/release-group/fbc93dcb-af05-46ca-b42b-2e58a679fad3",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/fbc93dcb-af05-46ca-b42b-2e58a679fad3/front-250"
+    },
+    {
+      "id": "86270739-cd12-4b94-9e2e-2e339f7b6e3b",
+      "title": "Who (Remixes)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin",
+      "member": "지민",
+      "first_release_date": "2024-07-23",
+      "url": "https://musicbrainz.org/release-group/86270739-cd12-4b94-9e2e-2e339f7b6e3b",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/86270739-cd12-4b94-9e2e-2e339f7b6e3b/front-250"
+    },
+    {
+      "id": "066ee758-118c-47f9-b2bd-13b07e005ade",
+      "title": "MUSE",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin",
+      "member": "지민",
+      "first_release_date": "2024-07-19",
+      "url": "https://musicbrainz.org/release-group/066ee758-118c-47f9-b2bd-13b07e005ade",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "38cace52-3127-4c00-8242-1cece9861d73",
+          "recording_id": "44147ea1-e4fb-46c9-a470-3839bdc248d0",
+          "disc": 1,
+          "number": "1",
+          "title": "Rebirth (intro)",
+          "length_ms": 147000
+        },
+        {
+          "id": "6b9073b8-6fb0-4fb6-937d-995d4fc0327c",
+          "recording_id": "c3723a68-7a28-4e38-8f13-cc528b9cff42",
+          "disc": 1,
+          "number": "2",
+          "title": "Interlude : Showtime",
+          "length_ms": 77000
+        },
+        {
+          "id": "09c09a6a-015f-49c8-9152-56baf1035295",
+          "recording_id": "0ef32238-2c79-4214-b3c2-02c001d6f51b",
+          "disc": 1,
+          "number": "3",
+          "title": "Smeraldo Garden Marching Band",
+          "length_ms": 183000
+        },
+        {
+          "id": "fc7a9f46-6f44-4cb5-9d0f-23a56b8d248b",
+          "recording_id": "1047dc27-f3d4-4ccd-969b-419e0a68b9d2",
+          "disc": 1,
+          "number": "4",
+          "title": "Slow Dance",
+          "length_ms": 190000
+        },
+        {
+          "id": "43f657b9-20b3-4628-a015-05d6ed9b7046",
+          "recording_id": "9a45b19d-4978-4692-b286-5d9b1f4e20a2",
+          "disc": 1,
+          "number": "5",
+          "title": "Be Mine",
+          "length_ms": 208000
+        },
+        {
+          "id": "e8bf4384-8c64-4b3e-8086-05dbd19d3d92",
+          "recording_id": "ef795484-964c-48db-adff-25295fd3330d",
+          "disc": 1,
+          "number": "6",
+          "title": "Who",
+          "length_ms": 172000
+        },
+        {
+          "id": "d1364ccd-19a9-4729-9433-dee264a79b5b",
+          "recording_id": "13945859-0df5-46fa-9bab-215b0a2df443",
+          "disc": 1,
+          "number": "7",
+          "title": "Closer Than This",
+          "length_ms": 224000
+        }
+      ],
+      "selected_release": {
+        "id": "486402d0-274f-474c-a33e-b08c2902bfd5",
+        "title": "Muse",
+        "date": "2024-07-19",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/486402d0-274f-474c-a33e-b08c2902bfd5"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/066ee758-118c-47f9-b2bd-13b07e005ade/front-250",
+      "tracks_collected_at": "2026-12-03T07:57:50+00:00"
+    },
+    {
+      "id": "d9863a02-f9c8-47af-afd4-d0c850fd657b",
+      "title": "Smeraldo Garden Marching Band",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin feat. Loco",
+      "member": "지민",
+      "first_release_date": "2024-06-28",
+      "url": "https://musicbrainz.org/release-group/d9863a02-f9c8-47af-afd4-d0c850fd657b",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/d9863a02-f9c8-47af-afd4-d0c850fd657b/front-250"
+    },
+    {
+      "id": "bd08805c-674d-4f9f-b100-74ed085e2a4d",
+      "title": "Never Let Go",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook",
+      "member": "정국",
+      "first_release_date": "2024-06-07",
+      "url": "https://musicbrainz.org/release-group/bd08805c-674d-4f9f-b100-74ed085e2a4d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/bd08805c-674d-4f9f-b100-74ed085e2a4d/front-250"
+    },
+    {
+      "id": "41ab9590-7399-4397-883d-3f9ed2d8df60",
+      "title": "Right Place, Wrong Person",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "RM",
+      "member": "RM",
+      "first_release_date": "2024-05-24",
+      "url": "https://musicbrainz.org/release-group/41ab9590-7399-4397-883d-3f9ed2d8df60",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "a42a5d2c-8d3c-4809-ab6a-797b8761df78",
+          "recording_id": "cf657d3b-3706-4d03-b3b2-62286c7a3898",
+          "disc": 1,
+          "number": "1",
+          "title": "Right People, Wrong Place",
+          "length_ms": 117000
+        },
+        {
+          "id": "0ec158a9-c709-450d-87a0-408ac8ea84ef",
+          "recording_id": "602c5a16-5ede-439e-85e9-c22fa4c4e512",
+          "disc": 1,
+          "number": "2",
+          "title": "Nuts",
+          "length_ms": 195000
+        },
+        {
+          "id": "565ed874-9f59-49d5-a90f-742688540f45",
+          "recording_id": "f430913a-9f6d-4ea0-b124-2b3be3fafe91",
+          "disc": 1,
+          "number": "3",
+          "title": "out of Love",
+          "length_ms": 127000
+        },
+        {
+          "id": "20418597-10f3-4bc9-96de-13a25452305e",
+          "recording_id": "1083d654-7d7d-4865-a2af-2d43ecc1d290",
+          "disc": 1,
+          "number": "4",
+          "title": "Domodachi",
+          "length_ms": 185000
+        },
+        {
+          "id": "17b6c02d-b029-46e0-adb6-4178beb5d285",
+          "recording_id": "581bed52-fc75-4d96-ac31-6bbd8131ac17",
+          "disc": 1,
+          "number": "5",
+          "title": "? (interlude)",
+          "length_ms": 113000
+        },
+        {
+          "id": "6d20a57b-786d-4bdb-8e16-0b7b4a6291a2",
+          "recording_id": "bb5fc7c3-f05f-4608-bb20-947e7e69ac59",
+          "disc": 1,
+          "number": "6",
+          "title": "Groin",
+          "length_ms": 191000
+        },
+        {
+          "id": "fb08b9f8-8d57-4dad-9195-155a071db861",
+          "recording_id": "b01a5c19-9117-4247-b046-434b8abab445",
+          "disc": 1,
+          "number": "7",
+          "title": "Heaven",
+          "length_ms": 195000
+        },
+        {
+          "id": "ade4ac7f-a7ae-45b3-9a91-dc80979a26c4",
+          "recording_id": "c73941d9-7ac1-486d-bd88-3d3f8e944a7d",
+          "disc": 1,
+          "number": "8",
+          "title": "LOST!",
+          "length_ms": 233000
+        },
+        {
+          "id": "9517c8ce-2662-4e40-95c9-4165a1d12cd5",
+          "recording_id": "9681ac10-98d2-4868-83bb-30caf7ae5797",
+          "disc": 1,
+          "number": "9",
+          "title": "Around the world in a day",
+          "length_ms": 257000
+        },
+        {
+          "id": "d524c233-0e6a-4296-9514-dc1e11614e63",
+          "recording_id": "19da6aed-b596-4216-b7e6-2b0d3c84ab04",
+          "disc": 1,
+          "number": "10",
+          "title": "ㅠㅠ (Credit Roll)",
+          "length_ms": 74000
+        },
+        {
+          "id": "84b2c47e-55e1-49b2-8eee-f411905fc7cc",
+          "recording_id": "e989ad03-585a-4ad8-aeb3-0a0d8c4620a9",
+          "disc": 1,
+          "number": "11",
+          "title": "Come back to me",
+          "length_ms": 389000
+        }
+      ],
+      "selected_release": {
+        "id": "7d440284-3622-4d45-ab49-2243de95dd3e",
+        "title": "Right Place, Wrong Person",
+        "date": "2024-05-24",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/7d440284-3622-4d45-ab49-2243de95dd3e"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/41ab9590-7399-4397-883d-3f9ed2d8df60/front-250",
+      "tracks_collected_at": "2026-12-03T07:56:41+00:00"
+    },
+    {
+      "id": "e7206c3c-080e-40a3-98a2-b856cd2911cb",
+      "title": "Angel (anniversary edition)",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "JVKE, NLE Choppa, Muni Long & Jimin of BTS",
+      "member": "지민",
+      "first_release_date": "2024-05-13",
+      "url": "https://musicbrainz.org/release-group/e7206c3c-080e-40a3-98a2-b856cd2911cb",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e7206c3c-080e-40a3-98a2-b856cd2911cb/front-250"
+    },
+    {
+      "id": "0c46fd3e-92bb-4b81-aed1-afa74d813945",
+      "title": "Come back to me",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "RM",
+      "member": "RM",
+      "first_release_date": "2024-05-10",
+      "url": "https://musicbrainz.org/release-group/0c46fd3e-92bb-4b81-aed1-afa74d813945",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/0c46fd3e-92bb-4b81-aed1-afa74d813945/front-250"
+    },
+    {
+      "id": "998c8031-d30a-4816-bd12-a944ba24b138",
+      "title": "HOPE ON THE STREET, VOL.1",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "j‐hope",
+      "member": "제이홉",
+      "first_release_date": "2024-03-29",
+      "url": "https://musicbrainz.org/release-group/998c8031-d30a-4816-bd12-a944ba24b138",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "07871bbc-ae01-4aff-8ba4-1fba823d1e36",
+          "recording_id": "28f7980c-38ab-443b-abe3-a3299a4590f2",
+          "disc": 1,
+          "number": "1",
+          "title": "on the street (solo version)",
+          "length_ms": 191602
+        },
+        {
+          "id": "20edf497-a763-4d06-a61b-d7d9682d1c7f",
+          "recording_id": "a711e57e-032d-4c79-82b8-06045835d8a6",
+          "disc": 1,
+          "number": "2",
+          "title": "i wonder…",
+          "length_ms": 163598
+        },
+        {
+          "id": "29ac1413-307f-47ac-9d3e-fd196b8e672f",
+          "recording_id": "7b17fd72-9ec9-4343-9715-1764afe04739",
+          "disc": 1,
+          "number": "3",
+          "title": "lock / unlock",
+          "length_ms": 181970
+        },
+        {
+          "id": "0008976a-5642-404d-9791-5e586ee46ee7",
+          "recording_id": "4bf97bff-852f-42c7-9447-610a94ba8bb2",
+          "disc": 1,
+          "number": "4",
+          "title": "i don’t know",
+          "length_ms": 183149
+        },
+        {
+          "id": "9907ac23-c18d-4872-8ed0-d7a2efd5ce8d",
+          "recording_id": "5048c551-1426-486b-b3be-0ad88b050a9e",
+          "disc": 1,
+          "number": "5",
+          "title": "what if… (dance mix)",
+          "length_ms": 196485
+        },
+        {
+          "id": "739748a3-8045-46f6-903c-92098356ad7f",
+          "recording_id": "7db03833-f358-4a1a-909b-42291b55da83",
+          "disc": 1,
+          "number": "6",
+          "title": "NEURON",
+          "length_ms": 273290
+        }
+      ],
+      "selected_release": {
+        "id": "d7a1aa5b-3ced-412d-900e-43e9c690e41d",
+        "title": "HOPE ON THE STREET, VOL.1",
+        "date": "2024-03-29",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/d7a1aa5b-3ced-412d-900e-43e9c690e41d"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/998c8031-d30a-4816-bd12-a944ba24b138/front-250",
+      "tracks_collected_at": "2026-12-03T07:57:38+00:00"
+    },
+    {
+      "id": "47a1da5a-515c-436d-a4e5-bb1be7b8fd2c",
+      "title": "FRI(END)S",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V",
+      "member": "뷔",
+      "first_release_date": "2024-03-15",
+      "url": "https://musicbrainz.org/release-group/47a1da5a-515c-436d-a4e5-bb1be7b8fd2c",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/47a1da5a-515c-436d-a4e5-bb1be7b8fd2c/front-250"
+    },
+    {
+      "id": "2e7d0229-f285-4643-967f-90c570de45ab",
+      "title": "Lost!",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "RM",
+      "member": "RM",
+      "first_release_date": "2024",
+      "url": "https://musicbrainz.org/release-group/2e7d0229-f285-4643-967f-90c570de45ab",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/2e7d0229-f285-4643-967f-90c570de45ab/front-250"
+    },
+    {
+      "id": "95c1384d-73c2-451e-8dc8-ad45842ac31e",
+      "title": "wherever u r",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "UMI ft. V of BTS",
+      "member": "뷔",
+      "first_release_date": "2023-12-30",
+      "url": "https://musicbrainz.org/release-group/95c1384d-73c2-451e-8dc8-ad45842ac31e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/95c1384d-73c2-451e-8dc8-ad45842ac31e/front-250"
+    },
+    {
+      "id": "13cfc19f-f6c1-423b-9d45-abfc8be64e1c",
+      "title": "Closer Than This",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin",
+      "member": "지민",
+      "first_release_date": "2023-12-22",
+      "url": "https://musicbrainz.org/release-group/13cfc19f-f6c1-423b-9d45-abfc8be64e1c",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/13cfc19f-f6c1-423b-9d45-abfc8be64e1c/front-250"
+    },
+    {
+      "id": "3c429e11-e023-4511-b74b-5b8a6573d58c",
+      "title": "Standing Next to You (Usher remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook & USHER",
+      "member": "정국",
+      "first_release_date": "2023-12-01",
+      "url": "https://musicbrainz.org/release-group/3c429e11-e023-4511-b74b-5b8a6573d58c",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/3c429e11-e023-4511-b74b-5b8a6573d58c/front-250"
+    },
+    {
+      "id": "301235b5-8dcf-4fdc-bdba-ba49fc9c0c4d",
+      "title": "3D (Justin Timberlake remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook & Justin Timberlake",
+      "member": "정국",
+      "first_release_date": "2023-11-24",
+      "url": "https://musicbrainz.org/release-group/301235b5-8dcf-4fdc-bdba-ba49fc9c0c4d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/301235b5-8dcf-4fdc-bdba-ba49fc9c0c4d/front-250"
+    },
+    {
+      "id": "74cdadbb-18ba-4bac-96d7-071245a76040",
+      "title": "Standing Next to You : The Remixes",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook",
+      "member": "정국",
+      "first_release_date": "2023-11-06",
+      "url": "https://musicbrainz.org/release-group/74cdadbb-18ba-4bac-96d7-071245a76040",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/74cdadbb-18ba-4bac-96d7-071245a76040/front-250"
+    },
+    {
+      "id": "c11cc8c8-a2dc-4e89-8c14-334921c34164",
+      "title": "Standing Next to You",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook",
+      "member": "정국",
+      "first_release_date": "2023-11-03",
+      "url": "https://musicbrainz.org/release-group/c11cc8c8-a2dc-4e89-8c14-334921c34164",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/c11cc8c8-a2dc-4e89-8c14-334921c34164/front-250"
+    },
+    {
+      "id": "e51c54ea-71d2-413a-9fbe-1be9389b0fa6",
+      "title": "GOLDEN",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook",
+      "member": "정국",
+      "first_release_date": "2023-11-03",
+      "url": "https://musicbrainz.org/release-group/e51c54ea-71d2-413a-9fbe-1be9389b0fa6",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "6c33ec34-a355-412c-b60a-853b7de8c612",
+          "recording_id": "92a2bfc3-a633-4d7f-b496-f81b0fe0071d",
+          "disc": 1,
+          "number": "1",
+          "title": "3D",
+          "length_ms": 201812
+        },
+        {
+          "id": "f1696894-9978-47a6-a5e1-c108fb0c0b7a",
+          "recording_id": "f97358cd-b82a-461b-a599-32e6ae3320a5",
+          "disc": 1,
+          "number": "2",
+          "title": "Closer to You",
+          "length_ms": 170995
+        },
+        {
+          "id": "aac1883a-e6c0-4899-8663-4884f69b8fce",
+          "recording_id": "fa417fc3-3a37-4fad-b61e-cf76f8b23954",
+          "disc": 1,
+          "number": "3",
+          "title": "Seven (explicit ver.)",
+          "length_ms": 183550
+        },
+        {
+          "id": "e8556fb3-9e94-4d36-a4d7-8448c7fe340b",
+          "recording_id": "4a89a693-a5a7-4348-9cf6-718aad1667fb",
+          "disc": 1,
+          "number": "4",
+          "title": "Standing Next to You",
+          "length_ms": 206019
+        },
+        {
+          "id": "28c865b9-b7a5-4f23-aff6-791ebdef4c24",
+          "recording_id": "3d651fa9-dbd2-447d-aef6-37c8cecc8ab8",
+          "disc": 1,
+          "number": "5",
+          "title": "Yes or No",
+          "length_ms": 147557
+        },
+        {
+          "id": "abce9ba5-95c8-46be-9dc8-1c7319ff3b6c",
+          "recording_id": "c12096fc-d846-45ac-8713-632104e0f0c0",
+          "disc": 1,
+          "number": "6",
+          "title": "Please Don’t Change",
+          "length_ms": 146684
+        },
+        {
+          "id": "335784d3-19c0-495c-9733-3e73bfe5cd48",
+          "recording_id": "24ba3311-e337-46de-a778-13c490cf2f3d",
+          "disc": 1,
+          "number": "7",
+          "title": "Hate You",
+          "length_ms": 154236
+        },
+        {
+          "id": "8e7a6243-1f7d-44ea-970f-b0a417233e52",
+          "recording_id": "51d70ab9-bf1b-4872-be50-5956655b6145",
+          "disc": 1,
+          "number": "8",
+          "title": "Somebody",
+          "length_ms": 168599
+        },
+        {
+          "id": "f5b0ac8d-2961-42f0-ac4d-0adc40badd3e",
+          "recording_id": "368c2a37-5bb2-42ee-bd34-a5761ca552fc",
+          "disc": 1,
+          "number": "9",
+          "title": "Too Sad to Dance",
+          "length_ms": 175911
+        },
+        {
+          "id": "f2f4bff7-818d-4247-a703-4327ec357aca",
+          "recording_id": "6f6f19d4-64c0-4450-b487-3e0bacddf054",
+          "disc": 1,
+          "number": "10",
+          "title": "Shot Glass of Tears",
+          "length_ms": 167246
+        },
+        {
+          "id": "db23f9df-6c73-4e2f-baf1-ad7e94109130",
+          "recording_id": "4f89960a-1fc9-48d5-aafb-e164fff0348d",
+          "disc": 1,
+          "number": "11",
+          "title": "Seven (clean ver.)",
+          "length_ms": 183550
+        }
+      ],
+      "selected_release": {
+        "id": "0b926b4b-e10c-4dd3-aefd-ae351d77c804",
+        "title": "GOLDEN",
+        "date": "2023-11-03",
+        "country": "US",
+        "url": "https://musicbrainz.org/release/0b926b4b-e10c-4dd3-aefd-ae351d77c804"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/e51c54ea-71d2-413a-9fbe-1be9389b0fa6/front-250",
+      "tracks_collected_at": "2026-12-03T07:58:18+00:00"
+    },
+    {
+      "id": "5d72691d-4233-4ef2-a031-27f4c2b33fb2",
+      "title": "TOO MUCH",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "The Kid Laroi, Jung Kook & Central Cee",
+      "member": "정국",
+      "first_release_date": "2023-10-19",
+      "url": "https://musicbrainz.org/release-group/5d72691d-4233-4ef2-a031-27f4c2b33fb2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/5d72691d-4233-4ef2-a031-27f4c2b33fb2/front-250"
+    },
+    {
+      "id": "dbf6ba2f-b35b-4e77-9fbf-3d2f572a1aba",
+      "title": "3D : The Remixes",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook feat. Jack Harlow",
+      "member": "정국",
+      "first_release_date": "2023-10-02",
+      "url": "https://musicbrainz.org/release-group/dbf6ba2f-b35b-4e77-9fbf-3d2f572a1aba",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/dbf6ba2f-b35b-4e77-9fbf-3d2f572a1aba/front-250"
+    },
+    {
+      "id": "3c3b4aa0-2ce7-44ed-b73e-46b7f888aa02",
+      "title": "3D",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook feat. Jack Harlow",
+      "member": "정국",
+      "first_release_date": "2023-09-29",
+      "url": "https://musicbrainz.org/release-group/3c3b4aa0-2ce7-44ed-b73e-46b7f888aa02",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/3c3b4aa0-2ce7-44ed-b73e-46b7f888aa02/front-250"
+    },
+    {
+      "id": "4e1b75f1-abad-4fd3-b312-df1f05c83f9e",
+      "title": "Slow Dancing",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V",
+      "member": "뷔",
+      "first_release_date": "2023-09-08",
+      "url": "https://musicbrainz.org/release-group/4e1b75f1-abad-4fd3-b312-df1f05c83f9e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/4e1b75f1-abad-4fd3-b312-df1f05c83f9e/front-250"
+    },
+    {
+      "id": "b253db7a-8c39-4533-ac32-bdc4657f1254",
+      "title": "Layover",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V",
+      "member": "뷔",
+      "first_release_date": "2023-09-08",
+      "url": "https://musicbrainz.org/release-group/b253db7a-8c39-4533-ac32-bdc4657f1254",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "0eccbea6-6c87-4be9-8682-ce6c7187a3c4",
+          "recording_id": "650f3319-7331-48f3-b50f-828a354cfcc2",
+          "disc": 1,
+          "number": "1",
+          "title": "Rainy Days",
+          "length_ms": 179560
+        },
+        {
+          "id": "7a5f3e80-0fe3-4247-b141-59838dedc362",
+          "recording_id": "decf0b9e-ca18-456b-aff7-6bdf10a4594a",
+          "disc": 1,
+          "number": "2",
+          "title": "Blue",
+          "length_ms": 149853
+        },
+        {
+          "id": "846d990e-7122-46fb-a840-0d24711dc47c",
+          "recording_id": "5d546ff3-79b4-4694-ba60-bb2da19997f3",
+          "disc": 1,
+          "number": "3",
+          "title": "Love Me Again",
+          "length_ms": 182293
+        },
+        {
+          "id": "0e5e0725-e4a5-4d60-b313-95c08e35bbd7",
+          "recording_id": "67f1e3f1-9770-45cd-a17f-45b06c575940",
+          "disc": 1,
+          "number": "4",
+          "title": "Slow Dancing",
+          "length_ms": 187027
+        },
+        {
+          "id": "4c7de1fc-1bb5-439b-a12e-b95b0f8057bf",
+          "recording_id": "2d0aa3e9-87c5-42b1-b305-7c7bcd27f103",
+          "disc": 1,
+          "number": "5",
+          "title": "For Us",
+          "length_ms": 171160
+        },
+        {
+          "id": "e1fa6992-6944-4ffe-b154-ca3fcebfb377",
+          "recording_id": "b319acb3-55d5-4067-ba90-2da49e8102e9",
+          "disc": 1,
+          "number": "6",
+          "title": "Slow Dancing (piano ver.)",
+          "length_ms": 188093
+        }
+      ],
+      "selected_release": {
+        "id": "1233f058-2cbd-44d2-9e30-fd18d76a7cb7",
+        "title": "Layover",
+        "date": "2023-09-08",
+        "country": "US",
+        "url": "https://musicbrainz.org/release/1233f058-2cbd-44d2-9e30-fd18d76a7cb7"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/b253db7a-8c39-4533-ac32-bdc4657f1254/front-250",
+      "tracks_collected_at": "2026-12-03T07:58:04+00:00"
+    },
+    {
+      "id": "b3ca7b04-1dbf-4bb2-a576-d701150f37bd",
+      "title": "Seven (Alesso remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook feat. Latto",
+      "member": "정국",
+      "first_release_date": "2023-08-25",
+      "url": "https://musicbrainz.org/release-group/b3ca7b04-1dbf-4bb2-a576-d701150f37bd",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b3ca7b04-1dbf-4bb2-a576-d701150f37bd/front-250"
+    },
+    {
+      "id": "5533d926-0aa1-49ee-963a-f54c472c8d8c",
+      "title": "Layover",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V",
+      "member": "뷔",
+      "first_release_date": "2023-08-11",
+      "url": "https://musicbrainz.org/release-group/5533d926-0aa1-49ee-963a-f54c472c8d8c",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/5533d926-0aa1-49ee-963a-f54c472c8d8c/front-250"
+    },
+    {
+      "id": "76c2868d-9dc2-473f-9d8d-3fba0ddfd394",
+      "title": "Seven (weekend ver.)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook feat. Latto",
+      "member": "정국",
+      "first_release_date": "2023-07-21",
+      "url": "https://musicbrainz.org/release-group/76c2868d-9dc2-473f-9d8d-3fba0ddfd394",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/76c2868d-9dc2-473f-9d8d-3fba0ddfd394/front-250"
+    },
+    {
+      "id": "357d55b1-de81-429f-96fd-4b7b5e54b4f2",
+      "title": "Seven (weekday ver.)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook feat. Latto",
+      "member": "정국",
+      "first_release_date": "2023-07-17",
+      "url": "https://musicbrainz.org/release-group/357d55b1-de81-429f-96fd-4b7b5e54b4f2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/357d55b1-de81-429f-96fd-4b7b5e54b4f2/front-250"
+    },
+    {
+      "id": "0fcf2223-0d9c-45cc-8eb2-f91293f282ea",
+      "title": "Seven",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook feat. Latto",
+      "member": "정국",
+      "first_release_date": "2023-07-14",
+      "url": "https://musicbrainz.org/release-group/0fcf2223-0d9c-45cc-8eb2-f91293f282ea",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/0fcf2223-0d9c-45cc-8eb2-f91293f282ea/front-250"
+    },
+    {
+      "id": "76a941fc-10f4-4005-90bf-a7d4edb9e86d",
+      "title": "Seven (feat. Latto) (David Guetta Remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook & Latto",
+      "member": "정국",
+      "first_release_date": "2023-07-14",
+      "url": "https://musicbrainz.org/release-group/76a941fc-10f4-4005-90bf-a7d4edb9e86d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/76a941fc-10f4-4005-90bf-a7d4edb9e86d/front-250"
+    },
+    {
+      "id": "2d3f0681-e3f1-477b-933d-5f4016b8c675",
+      "title": "Still With You",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook",
+      "member": "정국",
+      "first_release_date": "2023-07-03",
+      "url": "https://musicbrainz.org/release-group/2d3f0681-e3f1-477b-933d-5f4016b8c675",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/2d3f0681-e3f1-477b-933d-5f4016b8c675/front-250"
+    },
+    {
+      "id": "3ec9300c-dd5f-4bab-a228-4aca2487fbb5",
+      "title": "Angel Pt. 2",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "JVKE feat. Jimin of BTS, Charlie Puth and Muni Long",
+      "member": "지민",
+      "first_release_date": "2023-06-15",
+      "url": "https://musicbrainz.org/release-group/3ec9300c-dd5f-4bab-a228-4aca2487fbb5",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/3ec9300c-dd5f-4bab-a228-4aca2487fbb5/front-250"
+    },
+    {
+      "id": "0150fd41-0851-4f95-9430-97cfe8d2e6c5",
+      "title": "Take Two",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2023-06-09",
+      "url": "https://musicbrainz.org/release-group/0150fd41-0851-4f95-9430-97cfe8d2e6c5",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/0150fd41-0851-4f95-9430-97cfe8d2e6c5/front-250"
+    },
+    {
+      "id": "705c2fdf-ed1d-4b5f-992f-323bdf2ff025",
+      "title": "Lilith (Diablo IV anthem)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "b629da42-c668-49d2-be67-498605ee2a13"
+      ],
+      "artist_name": "Halsey feat. SUGA of BTS",
+      "member": "슈가",
+      "first_release_date": "2023-06-05",
+      "url": "https://musicbrainz.org/release-group/705c2fdf-ed1d-4b5f-992f-323bdf2ff025",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "53289fba-d24a-4f51-975e-6ee57f3e5edc",
+          "recording_id": "8311a25a-fad6-4cdc-aa0d-8bfbdaa59815",
+          "disc": 1,
+          "number": "1",
+          "title": "Lilith (Diablo IV anthem)",
+          "length_ms": 180925
+        }
+      ],
+      "selected_release": {
+        "id": "0465fb14-a559-4401-a7e0-a1f0c3a6a88a",
+        "title": "Lilith (Diablo IV anthem)",
+        "date": "2023-06-05",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/0465fb14-a559-4401-a7e0-a1f0c3a6a88a"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/705c2fdf-ed1d-4b5f-992f-323bdf2ff025/front-250",
+      "tracks_collected_at": "2026-12-03T07:57:08+00:00"
+    },
+    {
+      "id": "c421b1c2-47cc-4b9e-8e69-09a6e434e01b",
+      "title": "Angel Pt. 1",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Kodak Black and NLE Choppa feat. Jimin of BTS, JVKE & Muni Long",
+      "member": "지민",
+      "first_release_date": "2023-05-18",
+      "url": "https://musicbrainz.org/release-group/c421b1c2-47cc-4b9e-8e69-09a6e434e01b",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/c421b1c2-47cc-4b9e-8e69-09a6e434e01b/front-250"
+    },
+    {
+      "id": "4b423cb1-6da1-476c-a335-6d5f0777af8a",
+      "title": "The Planet",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2023-05-12",
+      "url": "https://musicbrainz.org/release-group/4b423cb1-6da1-476c-a335-6d5f0777af8a",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/4b423cb1-6da1-476c-a335-6d5f0777af8a/front-250"
+    },
+    {
+      "id": "4c87e1ec-5d76-4f74-a683-2177e5f0ddf1",
+      "title": "D‐DAY",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "f09d2950-e3c6-47b2-b21c-2bad2cd3f616"
+      ],
+      "artist_name": "Agust D",
+      "member": "슈가",
+      "first_release_date": "2023-04-21",
+      "url": "https://musicbrainz.org/release-group/4c87e1ec-5d76-4f74-a683-2177e5f0ddf1",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "80602d98-d4c4-46e6-be5e-d6b163577e4f",
+          "recording_id": "c0d703f3-746a-4d37-846e-a55309e2aed5",
+          "disc": 1,
+          "number": "1",
+          "title": "D‐Day",
+          "length_ms": 211373
+        },
+        {
+          "id": "cf2eda09-cc66-469e-a9fb-010397b76dd9",
+          "recording_id": "079a54bb-1a59-4e40-8456-7695b644d059",
+          "disc": 1,
+          "number": "2",
+          "title": "해금",
+          "length_ms": 170053
+        },
+        {
+          "id": "6175997c-7572-409e-b46e-5e71abd91767",
+          "recording_id": "d3def02b-d8c8-46d8-be4b-8175dc9e14a2",
+          "disc": 1,
+          "number": "3",
+          "title": "HUH?!",
+          "length_ms": 184200
+        },
+        {
+          "id": "9a15127e-8292-4fe8-8ee7-e4e1652b0eb2",
+          "recording_id": "be9fbbb8-fe97-4f13-b095-99fb19ef2ced",
+          "disc": 1,
+          "number": "4",
+          "title": "AMYGDALA",
+          "length_ms": 252320
+        },
+        {
+          "id": "55494c9a-c254-459b-a9c4-e9319d23b9af",
+          "recording_id": "5b73cc04-a339-4730-8b58-3362b5bc066f",
+          "disc": 1,
+          "number": "5",
+          "title": "SDL",
+          "length_ms": 172786
+        },
+        {
+          "id": "24cd5e78-2dfe-4dcb-b1ba-fb56c7160f72",
+          "recording_id": "cbca03b2-cf55-4cd5-ab5d-d5b426978ee6",
+          "disc": 1,
+          "number": "6",
+          "title": "사람 Pt.2",
+          "length_ms": 214000
+        },
+        {
+          "id": "2d04e3e5-5f59-412a-bdc8-2f84addb0f7d",
+          "recording_id": "800bf081-96d6-4397-b924-7738a8e3f102",
+          "disc": 1,
+          "number": "7",
+          "title": "극야",
+          "length_ms": 166493
+        },
+        {
+          "id": "1fb0ddd8-c923-4845-8040-e30977016b08",
+          "recording_id": "1c8ffcac-09ab-4c9a-9b36-4d0fac5bb3fb",
+          "disc": 1,
+          "number": "8",
+          "title": "Interlude : Dawn",
+          "length_ms": 105146
+        },
+        {
+          "id": "62976e08-ddf5-425e-98d9-8d5ff8c437ea",
+          "recording_id": "5c3ba151-633d-48bb-875a-599b3fcf5645",
+          "disc": 1,
+          "number": "9",
+          "title": "Snooze",
+          "length_ms": 266360
+        },
+        {
+          "id": "65fe53a1-c4a3-4d0b-aa5f-cd2119ba2abe",
+          "recording_id": "87bcf9aa-bd7d-4e37-b355-be3d9587bd11",
+          "disc": 1,
+          "number": "10",
+          "title": "Life Goes On",
+          "length_ms": 197666
+        }
+      ],
+      "selected_release": {
+        "id": "52416a33-9629-40a3-b271-a133224768bc",
+        "title": "D‐DAY",
+        "date": "2023-04-21",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/52416a33-9629-40a3-b271-a133224768bc"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/4c87e1ec-5d76-4f74-a683-2177e5f0ddf1/front-250",
+      "tracks_collected_at": "2026-12-03T07:57:21+00:00"
+    },
+    {
+      "id": "b1483a55-b0e0-489d-a134-d0e564762fbc",
+      "title": "사람 Pt.2",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "f09d2950-e3c6-47b2-b21c-2bad2cd3f616"
+      ],
+      "artist_name": "Agust D feat. 아이유",
+      "member": "슈가",
+      "first_release_date": "2023-04-07",
+      "url": "https://musicbrainz.org/release-group/b1483a55-b0e0-489d-a134-d0e564762fbc",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b1483a55-b0e0-489d-a134-d0e564762fbc/front-250"
+    },
+    {
+      "id": "c1ff60a9-ecf3-4e50-8921-00cabc9df8d7",
+      "title": "Like Crazy (remixes)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin",
+      "member": "지민",
+      "first_release_date": "2023-03-26",
+      "url": "https://musicbrainz.org/release-group/c1ff60a9-ecf3-4e50-8921-00cabc9df8d7",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/c1ff60a9-ecf3-4e50-8921-00cabc9df8d7/front-250"
+    },
+    {
+      "id": "3d7d10d9-5caf-4376-af9f-369b8a69d917",
+      "title": "FACE",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin",
+      "member": "지민",
+      "first_release_date": "2023-03-24",
+      "url": "https://musicbrainz.org/release-group/3d7d10d9-5caf-4376-af9f-369b8a69d917",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/3d7d10d9-5caf-4376-af9f-369b8a69d917/front-250"
+    },
+    {
+      "id": "45448d56-1387-44f0-8ffa-3dc13c3179d7",
+      "title": "Like Crazy",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin",
+      "member": "지민",
+      "first_release_date": "2023-03-23",
+      "url": "https://musicbrainz.org/release-group/45448d56-1387-44f0-8ffa-3dc13c3179d7",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/45448d56-1387-44f0-8ffa-3dc13c3179d7/front-250"
+    },
+    {
+      "id": "e8a5490b-7b22-41f4-99d2-5d03270e0dd5",
+      "title": "Set Me Free Pt.2",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin",
+      "member": "지민",
+      "first_release_date": "2023-03-17",
+      "url": "https://musicbrainz.org/release-group/e8a5490b-7b22-41f4-99d2-5d03270e0dd5",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e8a5490b-7b22-41f4-99d2-5d03270e0dd5/front-250"
+    },
+    {
+      "id": "e306d9e9-3fe9-4631-a6fb-6e3b716e7b05",
+      "title": "Promise",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin",
+      "member": "지민",
+      "first_release_date": "2023-03-06",
+      "url": "https://musicbrainz.org/release-group/e306d9e9-3fe9-4631-a6fb-6e3b716e7b05",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e306d9e9-3fe9-4631-a6fb-6e3b716e7b05/front-250"
+    },
+    {
+      "id": "f5f62004-9e92-48b3-a463-7bdb3dd156a2",
+      "title": "Christmas Love",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "Jimin",
+      "member": "지민",
+      "first_release_date": "2023-03-06",
+      "url": "https://musicbrainz.org/release-group/f5f62004-9e92-48b3-a463-7bdb3dd156a2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/f5f62004-9e92-48b3-a463-7bdb3dd156a2/front-250"
+    },
+    {
+      "id": "6497cc8d-9274-4bbd-8e71-9684716daa3b",
+      "title": "on the street",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "j‐hope with J. Cole",
+      "member": "제이홉",
+      "first_release_date": "2023-03-03",
+      "url": "https://musicbrainz.org/release-group/6497cc8d-9274-4bbd-8e71-9684716daa3b",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/6497cc8d-9274-4bbd-8e71-9684716daa3b/front-250"
+    },
+    {
+      "id": "8aac85a6-c8dc-4293-80dd-6f60e55ab17c",
+      "title": "VIBE",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "TAEYANG feat. Jimin of BTS",
+      "member": "지민",
+      "first_release_date": "2023-01-13",
+      "url": "https://musicbrainz.org/release-group/8aac85a6-c8dc-4293-80dd-6f60e55ab17c",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/8aac85a6-c8dc-4293-80dd-6f60e55ab17c/front-250"
+    },
+    {
+      "id": "e2c8844c-9efb-409b-838f-38c371639100",
+      "title": "Indigo",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "RM",
+      "member": "RM",
+      "first_release_date": "2022-12-02",
+      "url": "https://musicbrainz.org/release-group/e2c8844c-9efb-409b-838f-38c371639100",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e2c8844c-9efb-409b-838f-38c371639100/front-250"
+    },
+    {
+      "id": "d610b1f3-c693-4258-a7bc-fddd05ef828e",
+      "title": "Dreamers",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook of BTS",
+      "member": "정국",
+      "first_release_date": "2022-11-20",
+      "url": "https://musicbrainz.org/release-group/d610b1f3-c693-4258-a7bc-fddd05ef828e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/d610b1f3-c693-4258-a7bc-fddd05ef828e/front-250"
+    },
+    {
+      "id": "de5bf719-f7f7-40e0-af8e-a236288bf092",
+      "title": "The Astronaut",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "Jin",
+      "member": "진",
+      "first_release_date": "2022-10-28",
+      "url": "https://musicbrainz.org/release-group/de5bf719-f7f7-40e0-af8e-a236288bf092",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/de5bf719-f7f7-40e0-af8e-a236288bf092/front-250"
+    },
+    {
+      "id": "79c1a4d5-d24f-429d-8d89-2d1005f4fa1c",
+      "title": "Super Tuna",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2022-10-21",
+      "url": "https://musicbrainz.org/release-group/79c1a4d5-d24f-429d-8d89-2d1005f4fa1c",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/79c1a4d5-d24f-429d-8d89-2d1005f4fa1c/front-250"
+    },
+    {
+      "id": "a91ac39a-0d6c-4255-9833-3ca16229361d",
+      "title": "이 밤",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "진",
+      "member": "진",
+      "first_release_date": "2022-10-21",
+      "url": "https://musicbrainz.org/release-group/a91ac39a-0d6c-4255-9833-3ca16229361d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/a91ac39a-0d6c-4255-9833-3ca16229361d/front-250"
+    },
+    {
+      "id": "f573c165-a615-41d6-a843-6ac34dcc4260",
+      "title": "Yet to Come (Hyundai ver.)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2022-09-23",
+      "url": "https://musicbrainz.org/release-group/f573c165-a615-41d6-a843-6ac34dcc4260",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/f573c165-a615-41d6-a843-6ac34dcc4260/front-250"
+    },
+    {
+      "id": "a3695cc1-b3af-4d8c-89c4-693f7f6ea3ce",
+      "title": "Rush Hour",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "Crush feat. j‐hope of BTS",
+      "member": "제이홉",
+      "first_release_date": "2022-09-22",
+      "url": "https://musicbrainz.org/release-group/a3695cc1-b3af-4d8c-89c4-693f7f6ea3ce",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/a3695cc1-b3af-4d8c-89c4-693f7f6ea3ce/front-250"
+    },
+    {
+      "id": "72b087b3-d519-41e8-a4b8-a22db79eb8ea",
+      "title": "Left and Right (Galantis remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Charlie Puth feat. Jung Kook of BTS",
+      "member": "정국",
+      "first_release_date": "2022-09-09",
+      "url": "https://musicbrainz.org/release-group/72b087b3-d519-41e8-a4b8-a22db79eb8ea",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/72b087b3-d519-41e8-a4b8-a22db79eb8ea/front-250"
+    },
+    {
+      "id": "d385e40a-3332-47c5-9513-0945fd20e222",
+      "title": "SEXY NUKIM",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "Balming Tiger & RM",
+      "member": "RM",
+      "first_release_date": "2022-09-01",
+      "url": "https://musicbrainz.org/release-group/d385e40a-3332-47c5-9513-0945fd20e222",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/d385e40a-3332-47c5-9513-0945fd20e222/front-250"
+    },
+    {
+      "id": "554d06c8-821c-4b4a-a482-3b855343f53a",
+      "title": "Left and Right (Sam Feldt remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Charlie Puth feat. Jung Kook of BTS",
+      "member": "정국",
+      "first_release_date": "2022-08-12",
+      "url": "https://musicbrainz.org/release-group/554d06c8-821c-4b4a-a482-3b855343f53a",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/554d06c8-821c-4b4a-a482-3b855343f53a/front-250"
+    },
+    {
+      "id": "c5e9cce0-1dfe-47e7-b1ba-abef321a3283",
+      "title": "Over The Horizon",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b629da42-c668-49d2-be67-498605ee2a13"
+      ],
+      "artist_name": "SUGA",
+      "member": "슈가",
+      "first_release_date": "2022-08-08",
+      "url": "https://musicbrainz.org/release-group/c5e9cce0-1dfe-47e7-b1ba-abef321a3283",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/c5e9cce0-1dfe-47e7-b1ba-abef321a3283/front-250"
+    },
+    {
+      "id": "d5712b5a-dd5f-4283-99b1-620d3ac25f55",
+      "title": "bad decisions",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "benny blanco, BTS & Snoop Dogg",
+      "member": "BTS",
+      "first_release_date": "2022-08-04",
+      "url": "https://musicbrainz.org/release-group/d5712b5a-dd5f-4283-99b1-620d3ac25f55",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/d5712b5a-dd5f-4283-99b1-620d3ac25f55/front-250"
+    },
+    {
+      "id": "e52f3084-b512-411a-9371-1601219a4747",
+      "title": "Bad Decisions (acoustic)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "benny blanco, BTS & Snoop Dogg",
+      "member": "BTS",
+      "first_release_date": "2022-08-04",
+      "url": "https://musicbrainz.org/release-group/e52f3084-b512-411a-9371-1601219a4747",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e52f3084-b512-411a-9371-1601219a4747/front-250"
+    },
+    {
+      "id": "afd3cd23-cdfe-439b-af84-092dbb74341a",
+      "title": "Left and Right (sped up nightcore)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Charlie Puth feat. Jung Kook of BTS",
+      "member": "정국",
+      "first_release_date": "2022-07-18",
+      "url": "https://musicbrainz.org/release-group/afd3cd23-cdfe-439b-af84-092dbb74341a",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/afd3cd23-cdfe-439b-af84-092dbb74341a/front-250"
+    },
+    {
+      "id": "07e21f91-e1aa-4a3a-a9f7-d3ac774ea2ec",
+      "title": "Jack in the Box",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "j‐hope",
+      "member": "제이홉",
+      "first_release_date": "2022-07-15",
+      "url": "https://musicbrainz.org/release-group/07e21f91-e1aa-4a3a-a9f7-d3ac774ea2ec",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/07e21f91-e1aa-4a3a-a9f7-d3ac774ea2ec/front-250"
+    },
+    {
+      "id": "3e0bf97c-d8a7-4318-ac3b-2e90c4209b3e",
+      "title": "MORE",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "j‐hope",
+      "member": "제이홉",
+      "first_release_date": "2022-07-01",
+      "url": "https://musicbrainz.org/release-group/3e0bf97c-d8a7-4318-ac3b-2e90c4209b3e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/3e0bf97c-d8a7-4318-ac3b-2e90c4209b3e/front-250"
+    },
+    {
+      "id": "ca24e3fd-c5f8-4c92-9f87-9c45645f0e39",
+      "title": "Left and Right",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Charlie Puth feat. Jung Kook of BTS",
+      "member": "정국",
+      "first_release_date": "2022-06-24",
+      "url": "https://musicbrainz.org/release-group/ca24e3fd-c5f8-4c92-9f87-9c45645f0e39",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/ca24e3fd-c5f8-4c92-9f87-9c45645f0e39/front-250"
+    },
+    {
+      "id": "b5d3e2bf-927e-4d14-bad2-b0e363dbf9ce",
+      "title": "My You",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "Jung Kook",
+      "member": "정국",
+      "first_release_date": "2022-06-13",
+      "url": "https://musicbrainz.org/release-group/b5d3e2bf-927e-4d14-bad2-b0e363dbf9ce",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b5d3e2bf-927e-4d14-bad2-b0e363dbf9ce/front-250"
+    },
+    {
+      "id": "42fa0b58-afe2-48b9-91f8-2b22c0561d69",
+      "title": "Yet to Come (The Most Beautiful Moment)",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2022-06-10",
+      "url": "https://musicbrainz.org/release-group/42fa0b58-afe2-48b9-91f8-2b22c0561d69",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/42fa0b58-afe2-48b9-91f8-2b22c0561d69/front-250"
+    },
+    {
+      "id": "b07a485f-cde7-4160-8b69-72ff3bf277ce",
+      "title": "Proof",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Compilation"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2022-06-10",
+      "url": "https://musicbrainz.org/release-group/b07a485f-cde7-4160-8b69-72ff3bf277ce",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b07a485f-cde7-4160-8b69-72ff3bf277ce/front-250"
+    },
+    {
+      "id": "ef610ed8-1867-4b23-8789-53245ecfcca4",
+      "title": "Our Blues, Pt. 4 (Original Television Soundtrack)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "박지민 & HA WUNG WOON",
+      "member": "지민",
+      "first_release_date": "2022-04-24",
+      "url": "https://musicbrainz.org/release-group/ef610ed8-1867-4b23-8789-53245ecfcca4",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/ef610ed8-1867-4b23-8789-53245ecfcca4/front-250"
+    },
+    {
+      "id": "f23f3146-f896-4714-a2b4-12ff30936c97",
+      "title": "Stay Alive",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "전정국",
+      "member": "정국",
+      "first_release_date": "2022-02-11",
+      "url": "https://musicbrainz.org/release-group/f23f3146-f896-4714-a2b4-12ff30936c97",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/f23f3146-f896-4714-a2b4-12ff30936c97/front-250"
+    },
+    {
+      "id": "172edfc4-d7cb-4dd2-b106-56082b34d82d",
+      "title": "Our Beloved Summer (Original Television Soundtrack), Pt. 5",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V",
+      "member": "뷔",
+      "first_release_date": "2021-12-24",
+      "url": "https://musicbrainz.org/release-group/172edfc4-d7cb-4dd2-b106-56082b34d82d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/172edfc4-d7cb-4dd2-b106-56082b34d82d/front-250"
+    },
+    {
+      "id": "35754383-7f59-4ca2-95a6-62377a5b57c1",
+      "title": "Butter (Holiday remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2021-12-03",
+      "url": "https://musicbrainz.org/release-group/35754383-7f59-4ca2-95a6-62377a5b57c1",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/35754383-7f59-4ca2-95a6-62377a5b57c1/front-250"
+    },
+    {
+      "id": "98c6ce89-cdf0-473c-898b-d1d7597df85b",
+      "title": "My Universe (David Guetta remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Coldplay & BTS",
+      "member": "BTS",
+      "first_release_date": "2021-11-19",
+      "url": "https://musicbrainz.org/release-group/98c6ce89-cdf0-473c-898b-d1d7597df85b",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/98c6ce89-cdf0-473c-898b-d1d7597df85b/front-250"
+    },
+    {
+      "id": "48559e45-0665-4363-89db-2711a7da0a0d",
+      "title": "Jirisan (Original Television Soundtrack) Pt. 4",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2021-11-07",
+      "url": "https://musicbrainz.org/release-group/48559e45-0665-4363-89db-2711a7da0a0d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/48559e45-0665-4363-89db-2711a7da0a0d/front-250"
+    },
+    {
+      "id": "c01ec77f-25b3-4213-a02b-a1ee93f0b79c",
+      "title": "My Universe (Galantis remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Coldplay & BTS",
+      "member": "BTS",
+      "first_release_date": "2021-11-05",
+      "url": "https://musicbrainz.org/release-group/c01ec77f-25b3-4213-a02b-a1ee93f0b79c",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/c01ec77f-25b3-4213-a02b-a1ee93f0b79c/front-250"
+    },
+    {
+      "id": "3c6d6ab2-8178-4460-94e0-668cfdaef29d",
+      "title": "My Universe (SUGA’s remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Coldplay x BTS",
+      "member": "BTS",
+      "first_release_date": "2021-10-18",
+      "url": "https://musicbrainz.org/release-group/3c6d6ab2-8178-4460-94e0-668cfdaef29d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/3c6d6ab2-8178-4460-94e0-668cfdaef29d/front-250"
+    },
+    {
+      "id": "a9c5b3a0-485a-41ed-bc53-93088550005f",
+      "title": "My Universe (acoustic version)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Coldplay & BTS",
+      "member": "BTS",
+      "first_release_date": "2021-09-26",
+      "url": "https://musicbrainz.org/release-group/a9c5b3a0-485a-41ed-bc53-93088550005f",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/a9c5b3a0-485a-41ed-bc53-93088550005f/front-250"
+    },
+    {
+      "id": "6270c4e1-62c7-4502-bbf3-5842f1329d86",
+      "title": "My Universe",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Coldplay x BTS",
+      "member": "BTS",
+      "first_release_date": "2021-09-24",
+      "url": "https://musicbrainz.org/release-group/6270c4e1-62c7-4502-bbf3-5842f1329d86",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/6270c4e1-62c7-4502-bbf3-5842f1329d86/front-250"
+    },
+    {
+      "id": "b14b27e7-4312-4aa7-bdf3-ab92fa75ec2c",
+      "title": "My Universe (instrumental)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Coldplay & BTS",
+      "member": "BTS",
+      "first_release_date": "2021-09-24",
+      "url": "https://musicbrainz.org/release-group/b14b27e7-4312-4aa7-bdf3-ab92fa75ec2c",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b14b27e7-4312-4aa7-bdf3-ab92fa75ec2c/front-250"
+    },
+    {
+      "id": "0a2eb4c9-2bf1-496f-b74d-ff5684373978",
+      "title": "Butter",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS feat. Megan Thee Stallion",
+      "member": "BTS",
+      "first_release_date": "2021-08-27",
+      "url": "https://musicbrainz.org/release-group/0a2eb4c9-2bf1-496f-b74d-ff5684373978",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/0a2eb4c9-2bf1-496f-b74d-ff5684373978/front-250"
+    },
+    {
+      "id": "609147d2-e3d8-4434-863f-ccf7ed0c506e",
+      "title": "Permission to Dance",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2021-07-09",
+      "url": "https://musicbrainz.org/release-group/609147d2-e3d8-4434-863f-ccf7ed0c506e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/609147d2-e3d8-4434-863f-ccf7ed0c506e/front-250"
+    },
+    {
+      "id": "b60d3e59-647c-493f-a4fb-3530cee04a16",
+      "title": "BTS, THE BEST",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Compilation"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2021-06-16",
+      "url": "https://musicbrainz.org/release-group/b60d3e59-647c-493f-a4fb-3530cee04a16",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b60d3e59-647c-493f-a4fb-3530cee04a16/front-250"
+    },
+    {
+      "id": "05e0e35a-27d3-40c7-8e95-27325dab9ed2",
+      "title": "Bicycle",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "RM",
+      "member": "RM",
+      "first_release_date": "2021-06-07",
+      "url": "https://musicbrainz.org/release-group/05e0e35a-27d3-40c7-8e95-27325dab9ed2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/05e0e35a-27d3-40c7-8e95-27325dab9ed2/front-250"
+    },
+    {
+      "id": "235faf4c-5520-4e0b-80e3-39aeddb50a32",
+      "title": "Butter (Hotter, Sweeter, Cooler)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2021-06-04",
+      "url": "https://musicbrainz.org/release-group/235faf4c-5520-4e0b-80e3-39aeddb50a32",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/235faf4c-5520-4e0b-80e3-39aeddb50a32/front-250"
+    },
+    {
+      "id": "37319c7b-9514-4de8-913b-49398fe3cda2",
+      "title": "Butter (Hotter remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2021-05-28",
+      "url": "https://musicbrainz.org/release-group/37319c7b-9514-4de8-913b-49398fe3cda2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/37319c7b-9514-4de8-913b-49398fe3cda2/front-250"
+    },
+    {
+      "id": "fe9200d2-6a79-4b3f-8f64-e54865342823",
+      "title": "Butter",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2021-05-21",
+      "url": "https://musicbrainz.org/release-group/fe9200d2-6a79-4b3f-8f64-e54865342823",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/fe9200d2-6a79-4b3f-8f64-e54865342823/front-250"
+    },
+    {
+      "id": "453545fb-0430-4c03-b76b-a42fc3521a29",
+      "title": "Film out",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2021-04-01",
+      "url": "https://musicbrainz.org/release-group/453545fb-0430-4c03-b76b-a42fc3521a29",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/453545fb-0430-4c03-b76b-a42fc3521a29/front-250"
+    },
+    {
+      "id": "14adfe5c-481b-4afa-ad5b-fbb979a8ef69",
+      "title": "Blue Side",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "j-hope",
+      "member": "제이홉",
+      "first_release_date": "2021-03-02",
+      "url": "https://musicbrainz.org/release-group/14adfe5c-481b-4afa-ad5b-fbb979a8ef69",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/14adfe5c-481b-4afa-ad5b-fbb979a8ef69/front-250"
+    },
+    {
+      "id": "52308a3b-c6b5-4884-a84c-e3aaddf5f630",
+      "title": "Snow Flower",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V & Peakboy",
+      "member": "뷔",
+      "first_release_date": "2020-12-25",
+      "url": "https://musicbrainz.org/release-group/52308a3b-c6b5-4884-a84c-e3aaddf5f630",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/52308a3b-c6b5-4884-a84c-e3aaddf5f630/front-250"
+    },
+    {
+      "id": "38690d62-7147-46fb-b5fe-8b429c081167",
+      "title": "Dynamite (Holiday remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2020-12-11",
+      "url": "https://musicbrainz.org/release-group/38690d62-7147-46fb-b5fe-8b429c081167",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/38690d62-7147-46fb-b5fe-8b429c081167/front-250"
+    },
+    {
+      "id": "a91487bb-c520-44d5-9276-6f4d351e2ace",
+      "title": "Abyss",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2020-12-03",
+      "url": "https://musicbrainz.org/release-group/a91487bb-c520-44d5-9276-6f4d351e2ace",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/a91487bb-c520-44d5-9276-6f4d351e2ace/front-250"
+    },
+    {
+      "id": "7917fe48-906d-464f-9909-0e4d18d59192",
+      "title": "BE",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2020-11-20",
+      "url": "https://musicbrainz.org/release-group/7917fe48-906d-464f-9909-0e4d18d59192",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/7917fe48-906d-464f-9909-0e4d18d59192/front-250"
+    },
+    {
+      "id": "5b55e460-5bf4-4d51-be36-87aa6445a55d",
+      "title": "Savage Love (Laxed - Siren Beat)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Jawsh 685 x Jason Derulo x BTS",
+      "member": "BTS",
+      "first_release_date": "2020-10-02",
+      "url": "https://musicbrainz.org/release-group/5b55e460-5bf4-4d51-be36-87aa6445a55d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/5b55e460-5bf4-4d51-be36-87aa6445a55d/front-250"
+    },
+    {
+      "id": "658b70c7-60fe-463f-8573-3b7807dbf849",
+      "title": "Blueberry Eyes",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b629da42-c668-49d2-be67-498605ee2a13"
+      ],
+      "artist_name": "MAX feat. SUGA of BTS",
+      "member": "슈가",
+      "first_release_date": "2020-09-15",
+      "url": "https://musicbrainz.org/release-group/658b70c7-60fe-463f-8573-3b7807dbf849",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/658b70c7-60fe-463f-8573-3b7807dbf849/front-250"
+    },
+    {
+      "id": "ae06c359-8a2f-44fe-9614-a2b97153a668",
+      "title": "IONIQ: I'm on It",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2020-08-31",
+      "url": "https://musicbrainz.org/release-group/ae06c359-8a2f-44fe-9614-a2b97153a668",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/ae06c359-8a2f-44fe-9614-a2b97153a668/front-250"
+    },
+    {
+      "id": "d0d03eaa-d880-4c12-b3ae-3013e327ed90",
+      "title": "Dynamite",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2020-08-21",
+      "url": "https://musicbrainz.org/release-group/d0d03eaa-d880-4c12-b3ae-3013e327ed90",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/d0d03eaa-d880-4c12-b3ae-3013e327ed90/front-250"
+    },
+    {
+      "id": "3a91498a-4e50-4a77-93e2-a7b599b9739e",
+      "title": "MAP OF THE SOUL : 7 〜 THE JOURNEY 〜",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2020-07-14",
+      "url": "https://musicbrainz.org/release-group/3a91498a-4e50-4a77-93e2-a7b599b9739e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/3a91498a-4e50-4a77-93e2-a7b599b9739e/front-250"
+    },
+    {
+      "id": "44a43233-3a08-4620-998b-b987434e3874",
+      "title": "Stay Gold",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2020-06-19",
+      "url": "https://musicbrainz.org/release-group/44a43233-3a08-4620-998b-b987434e3874",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/44a43233-3a08-4620-998b-b987434e3874/front-250"
+    },
+    {
+      "id": "917b99b5-1c2c-409c-8b3d-4c97b7abaede",
+      "title": "D-2",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Mixtape/Street"
+      ],
+      "artist_ids": [
+        "f09d2950-e3c6-47b2-b21c-2bad2cd3f616"
+      ],
+      "artist_name": "Agust D",
+      "member": "슈가",
+      "first_release_date": "2020-05-22",
+      "url": "https://musicbrainz.org/release-group/917b99b5-1c2c-409c-8b3d-4c97b7abaede",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/917b99b5-1c2c-409c-8b3d-4c97b7abaede/front-250"
+    },
+    {
+      "id": "73bae5e1-a93b-4840-8a8c-9b903e964e09",
+      "title": "eight",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b629da42-c668-49d2-be67-498605ee2a13"
+      ],
+      "artist_name": "IU feat. SUGA",
+      "member": "슈가",
+      "first_release_date": "2020-05-06",
+      "url": "https://musicbrainz.org/release-group/73bae5e1-a93b-4840-8a8c-9b903e964e09",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/73bae5e1-a93b-4840-8a8c-9b903e964e09/front-250"
+    },
+    {
+      "id": "17103d15-23fc-4425-8ca2-6d11f8ea09c2",
+      "title": "It's Definitely You",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V",
+      "member": "뷔",
+      "first_release_date": "2020-04-10",
+      "url": "https://musicbrainz.org/release-group/17103d15-23fc-4425-8ca2-6d11f8ea09c2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/17103d15-23fc-4425-8ca2-6d11f8ea09c2/front-250"
+    },
+    {
+      "id": "b15a7536-8a5b-4ad3-98f8-9a70bcda374e",
+      "title": "ITAEWON CLASS (Original Television Soundtrack) Pt. 12",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V",
+      "member": "뷔",
+      "first_release_date": "2020-03-13",
+      "url": "https://musicbrainz.org/release-group/b15a7536-8a5b-4ad3-98f8-9a70bcda374e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b15a7536-8a5b-4ad3-98f8-9a70bcda374e/front-250"
+    },
+    {
+      "id": "728f288b-eb1c-4ce1-98a1-d4124c897aaf",
+      "title": "MAP OF THE SOUL : 7",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2020-02-21",
+      "url": "https://musicbrainz.org/release-group/728f288b-eb1c-4ce1-98a1-d4124c897aaf",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/728f288b-eb1c-4ce1-98a1-d4124c897aaf/front-250"
+    },
+    {
+      "id": "09dbd42c-f614-410c-a204-e5d422ddd456",
+      "title": "Black Swan",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2020-01-17",
+      "url": "https://musicbrainz.org/release-group/09dbd42c-f614-410c-a204-e5d422ddd456",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/09dbd42c-f614-410c-a204-e5d422ddd456/front-250"
+    },
+    {
+      "id": "ed5937d5-b3d3-4bf7-8b6e-66a014379fc1",
+      "title": "SUGA’s Interlude",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853",
+        "b629da42-c668-49d2-be67-498605ee2a13"
+      ],
+      "artist_name": "Halsey, SUGA & BTS",
+      "member": "슈가",
+      "first_release_date": "2019-12-06",
+      "url": "https://musicbrainz.org/release-group/ed5937d5-b3d3-4bf7-8b6e-66a014379fc1",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/ed5937d5-b3d3-4bf7-8b6e-66a014379fc1/front-250"
+    },
+    {
+      "id": "545acc5f-6824-4416-aa52-01ab1863ea8f",
+      "title": "Make It Right (acoustic remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS feat. Lauv",
+      "member": "BTS",
+      "first_release_date": "2019-11-08",
+      "url": "https://musicbrainz.org/release-group/545acc5f-6824-4416-aa52-01ab1863ea8f",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/545acc5f-6824-4416-aa52-01ab1863ea8f/front-250"
+    },
+    {
+      "id": "ddbed458-6a3e-4d2d-8628-b2f0c851f4ab",
+      "title": "Make It Right (EDM remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS feat. Lauv",
+      "member": "BTS",
+      "first_release_date": "2019-11-01",
+      "url": "https://musicbrainz.org/release-group/ddbed458-6a3e-4d2d-8628-b2f0c851f4ab",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/ddbed458-6a3e-4d2d-8628-b2f0c851f4ab/front-250"
+    },
+    {
+      "id": "f01f5615-a28c-4957-a642-3f5e87601d2b",
+      "title": "Make It Right",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS feat. Lauv",
+      "member": "BTS",
+      "first_release_date": "2019-10-18",
+      "url": "https://musicbrainz.org/release-group/f01f5615-a28c-4957-a642-3f5e87601d2b",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/f01f5615-a28c-4957-a642-3f5e87601d2b/front-250"
+    },
+    {
+      "id": "f9b61cfd-aa04-4042-ae25-02834726aa07",
+      "title": "Chicken Noodle Soup",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "j‐hope feat. Becky G",
+      "member": "제이홉",
+      "first_release_date": "2019-09-27",
+      "url": "https://musicbrainz.org/release-group/f9b61cfd-aa04-4042-ae25-02834726aa07",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/f9b61cfd-aa04-4042-ae25-02834726aa07/front-250"
+    },
+    {
+      "id": "b44dc3b3-ede8-4a4a-8e88-6aec02de8e02",
+      "title": "Winter Bear",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V",
+      "member": "뷔",
+      "first_release_date": "2019-08-09",
+      "url": "https://musicbrainz.org/release-group/b44dc3b3-ede8-4a4a-8e88-6aec02de8e02",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b44dc3b3-ede8-4a4a-8e88-6aec02de8e02/front-250"
+    },
+    {
+      "id": "86820f57-0e34-454f-a73e-84e52dcc6ea6",
+      "title": "Euphoria (JUSEVA! Remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2019-08-01",
+      "url": "https://musicbrainz.org/release-group/86820f57-0e34-454f-a73e-84e52dcc6ea6",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/86820f57-0e34-454f-a73e-84e52dcc6ea6/front-250"
+    },
+    {
+      "id": "f224bfc0-98ec-4fca-9b72-0cf2c7a53e0d",
+      "title": "Old Town Road (Seoul Town Road remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "Lil Nas X feat. RM of BTS",
+      "member": "RM",
+      "first_release_date": "2019-07-24",
+      "url": "https://musicbrainz.org/release-group/f224bfc0-98ec-4fca-9b72-0cf2c7a53e0d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/f224bfc0-98ec-4fca-9b72-0cf2c7a53e0d/front-250"
+    },
+    {
+      "id": "01f75e25-5401-4001-a90a-685d6e5a1516",
+      "title": "Lights / Boy With Luv",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2019-07-03",
+      "url": "https://musicbrainz.org/release-group/01f75e25-5401-4001-a90a-685d6e5a1516",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/01f75e25-5401-4001-a90a-685d6e5a1516/front-250"
+    },
+    {
+      "id": "f26a2441-41a4-401f-940b-50de9261f8b3",
+      "title": "BTS WORLD: Original Soundtrack",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2019-06-28",
+      "url": "https://musicbrainz.org/release-group/f26a2441-41a4-401f-940b-50de9261f8b3",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/f26a2441-41a4-401f-940b-50de9261f8b3/front-250"
+    },
+    {
+      "id": "aae1d5f3-11c3-4598-b60b-9d6894e7c21e",
+      "title": "All Night (BTS World Original Soundtrack) (Pt. 3)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS & Juice WRLD",
+      "member": "BTS",
+      "first_release_date": "2019-06-21",
+      "url": "https://musicbrainz.org/release-group/aae1d5f3-11c3-4598-b60b-9d6894e7c21e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/aae1d5f3-11c3-4598-b60b-9d6894e7c21e/front-250"
+    },
+    {
+      "id": "09abc223-634c-41aa-b26f-b5d0860e4a40",
+      "title": "A Brand New Day",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS & Zara Larsson",
+      "member": "BTS",
+      "first_release_date": "2019-06-14",
+      "url": "https://musicbrainz.org/release-group/09abc223-634c-41aa-b26f-b5d0860e4a40",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/09abc223-634c-41aa-b26f-b5d0860e4a40/front-250"
+    },
+    {
+      "id": "fe026c0f-d7a8-4c21-8af8-b842072a5dd2",
+      "title": "Euphoria (DJ Swivel Forever mix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2019-06-10",
+      "url": "https://musicbrainz.org/release-group/fe026c0f-d7a8-4c21-8af8-b842072a5dd2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/fe026c0f-d7a8-4c21-8af8-b842072a5dd2/front-250"
+    },
+    {
+      "id": "53ef1ca6-361d-405e-9d6c-ced92c81eefa",
+      "title": "Dream Glow (BTS WORLD OST Part.1)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS & Charli XCX",
+      "member": "BTS",
+      "first_release_date": "2019-06-07",
+      "url": "https://musicbrainz.org/release-group/53ef1ca6-361d-405e-9d6c-ced92c81eefa",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/53ef1ca6-361d-405e-9d6c-ced92c81eefa/front-250"
+    },
+    {
+      "id": "1bd22a9f-54d2-46bf-9d3a-3c7056299a90",
+      "title": "MAP OF THE SOUL : PERSONA",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2019-04-12",
+      "url": "https://musicbrainz.org/release-group/1bd22a9f-54d2-46bf-9d3a-3c7056299a90",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/1bd22a9f-54d2-46bf-9d3a-3c7056299a90/front-250"
+    },
+    {
+      "id": "fe1be4f8-b821-4826-ab0d-3672aaaf8d95",
+      "title": "Crying Over You ◐",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "HONNE, RM & BEKA",
+      "member": "RM",
+      "first_release_date": "2019-03-27",
+      "url": "https://musicbrainz.org/release-group/fe1be4f8-b821-4826-ab0d-3672aaaf8d95",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/fe1be4f8-b821-4826-ab0d-3672aaaf8d95/front-250"
+    },
+    {
+      "id": "90de6a7f-51db-4174-b2cf-873929e08743",
+      "title": "Scenery",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V",
+      "member": "뷔",
+      "first_release_date": "2019-01-30",
+      "url": "https://musicbrainz.org/release-group/90de6a7f-51db-4174-b2cf-873929e08743",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/90de6a7f-51db-4174-b2cf-873929e08743/front-250"
+    },
+    {
+      "id": "ed89eb78-51b0-4b0d-b6e7-ecca61058468",
+      "title": "신청곡",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "b629da42-c668-49d2-be67-498605ee2a13"
+      ],
+      "artist_name": "이소라 feat. SUGA of BTS",
+      "member": "슈가",
+      "first_release_date": "2019-01-22",
+      "url": "https://musicbrainz.org/release-group/ed89eb78-51b0-4b0d-b6e7-ecca61058468",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/ed89eb78-51b0-4b0d-b6e7-ecca61058468/front-250"
+    },
+    {
+      "id": "d5f0fbd4-f78d-4b0b-892c-a2b37b8b85fd",
+      "title": "Waste It on Me (Steve Aoki the Bold Tender Sneeze remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Steve Aoki feat. BTS",
+      "member": "BTS",
+      "first_release_date": "2018-12-25",
+      "url": "https://musicbrainz.org/release-group/d5f0fbd4-f78d-4b0b-892c-a2b37b8b85fd",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/d5f0fbd4-f78d-4b0b-892c-a2b37b8b85fd/front-250"
+    },
+    {
+      "id": "b328f050-ad66-47d2-849e-396ae75de1f3",
+      "title": "Waste It on Me (Cheat Codes remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Steve Aoki feat. BTS",
+      "member": "BTS",
+      "first_release_date": "2018-12-14",
+      "url": "https://musicbrainz.org/release-group/b328f050-ad66-47d2-849e-396ae75de1f3",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b328f050-ad66-47d2-849e-396ae75de1f3/front-250"
+    },
+    {
+      "id": "28b34e4f-0273-44f7-9d3e-fa8b7ea21dd0",
+      "title": "Waste It on Me (W+W remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Steve Aoki feat. BTS",
+      "member": "BTS",
+      "first_release_date": "2018-12-07",
+      "url": "https://musicbrainz.org/release-group/28b34e4f-0273-44f7-9d3e-fa8b7ea21dd0",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/28b34e4f-0273-44f7-9d3e-fa8b7ea21dd0/front-250"
+    },
+    {
+      "id": "e0d36da0-dea7-40c1-9b5e-73f760784761",
+      "title": "Waste It on Me (Slushii remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Steve Aoki feat. BTS",
+      "member": "BTS",
+      "first_release_date": "2018-12-07",
+      "url": "https://musicbrainz.org/release-group/e0d36da0-dea7-40c1-9b5e-73f760784761",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e0d36da0-dea7-40c1-9b5e-73f760784761/front-250"
+    },
+    {
+      "id": "d0b665ef-1e8f-439b-bc5d-adb359558618",
+      "title": "FAKE LOVE / Airplane pt.2",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2018-11-07",
+      "url": "https://musicbrainz.org/release-group/d0b665ef-1e8f-439b-bc5d-adb359558618",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/d0b665ef-1e8f-439b-bc5d-adb359558618/front-250"
+    },
+    {
+      "id": "8b28b3b5-3df4-451e-a900-87f9054a6e8a",
+      "title": "Waste It on Me",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "Steve Aoki feat. BTS",
+      "member": "BTS",
+      "first_release_date": "2018-10-25",
+      "url": "https://musicbrainz.org/release-group/8b28b3b5-3df4-451e-a900-87f9054a6e8a",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/8b28b3b5-3df4-451e-a900-87f9054a6e8a/front-250"
+    },
+    {
+      "id": "68d9efc2-d094-44b8-b4d9-7fb3accaba86",
+      "title": "mono.",
+      "primary_type": "EP",
+      "secondary_types": [
+        "Mixtape/Street"
+      ],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "RM",
+      "member": "RM",
+      "first_release_date": "2018-10-23",
+      "url": "https://musicbrainz.org/release-group/68d9efc2-d094-44b8-b4d9-7fb3accaba86",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/68d9efc2-d094-44b8-b4d9-7fb3accaba86/front-250"
+    },
+    {
+      "id": "205347cd-aae4-4121-b6ba-b57474b3c580",
+      "title": "LOVE YOURSELF 結 ‘Answer’",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Compilation"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2018-08-24",
+      "url": "https://musicbrainz.org/release-group/205347cd-aae4-4121-b6ba-b57474b3c580",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/205347cd-aae4-4121-b6ba-b57474b3c580/front-250"
+    },
+    {
+      "id": "e3c7c8c9-a406-49b9-a9e4-eb4a61a76381",
+      "title": "땡",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2018-06-10",
+      "url": "https://musicbrainz.org/release-group/e3c7c8c9-a406-49b9-a9e4-eb4a61a76381",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e3c7c8c9-a406-49b9-a9e4-eb4a61a76381/front-250"
+    },
+    {
+      "id": "0d71d99e-3921-4f57-9f66-fc5f172f5a2e",
+      "title": "땡",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9",
+        "b3977da4-f899-4328-921b-ecc599a5618a",
+        "b629da42-c668-49d2-be67-498605ee2a13"
+      ],
+      "artist_name": "RM, SUGA, j‐hope",
+      "member": "제이홉",
+      "first_release_date": "2018-06-10",
+      "url": "https://musicbrainz.org/release-group/0d71d99e-3921-4f57-9f66-fc5f172f5a2e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/0d71d99e-3921-4f57-9f66-fc5f172f5a2e/front-250"
+    },
+    {
+      "id": "2bc48f2a-6563-4668-aafe-95cfa539244e",
+      "title": "가을 우체국 앞에서",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3"
+      ],
+      "artist_name": "JIN",
+      "member": "진",
+      "first_release_date": "2018-06-07",
+      "url": "https://musicbrainz.org/release-group/2bc48f2a-6563-4668-aafe-95cfa539244e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/2bc48f2a-6563-4668-aafe-95cfa539244e/front-250"
+    },
+    {
+      "id": "442f7de1-e47a-491e-a6a5-75e76c59e50d",
+      "title": "FAKE LOVE (Rocking Vibe mix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2018-06-04",
+      "url": "https://musicbrainz.org/release-group/442f7de1-e47a-491e-a6a5-75e76c59e50d",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/442f7de1-e47a-491e-a6a5-75e76c59e50d/front-250"
+    },
+    {
+      "id": "bdc4aa4d-bfba-4ef1-b3b6-ffc68055877e",
+      "title": "LOVE YOURSELF 轉 ‘Tear’",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2018-05-18",
+      "url": "https://musicbrainz.org/release-group/bdc4aa4d-bfba-4ef1-b3b6-ffc68055877e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/bdc4aa4d-bfba-4ef1-b3b6-ffc68055877e/front-250"
+    },
+    {
+      "id": "a3ed68fc-eb06-4c18-a61f-beb9f955337e",
+      "title": "FACE YOURSELF",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2018-04-04",
+      "url": "https://musicbrainz.org/release-group/a3ed68fc-eb06-4c18-a61f-beb9f955337e",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/a3ed68fc-eb06-4c18-a61f-beb9f955337e/front-250"
+    },
+    {
+      "id": "31a51e52-76d5-4f5e-baf1-a515fb7a73e7",
+      "title": "Hope World",
+      "primary_type": "EP",
+      "secondary_types": [
+        "Mixtape/Street"
+      ],
+      "artist_ids": [
+        "b3977da4-f899-4328-921b-ecc599a5618a"
+      ],
+      "artist_name": "j‐hope",
+      "member": "제이홉",
+      "first_release_date": "2018-03-02",
+      "url": "https://musicbrainz.org/release-group/31a51e52-76d5-4f5e-baf1-a515fb7a73e7",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/31a51e52-76d5-4f5e-baf1-a515fb7a73e7/front-250"
+    },
+    {
+      "id": "171130bb-f9be-41a8-9882-67551275e53f",
+      "title": "Champion (remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "Fall Out Boy feat. RM of BTS",
+      "member": "RM",
+      "first_release_date": "2017-12-15",
+      "url": "https://musicbrainz.org/release-group/171130bb-f9be-41a8-9882-67551275e53f",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/171130bb-f9be-41a8-9882-67551275e53f/front-250"
+    },
+    {
+      "id": "a4491a9f-8371-4dcb-832a-77b3be408788",
+      "title": "With Seoul",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2017-12-13",
+      "url": "https://musicbrainz.org/release-group/a4491a9f-8371-4dcb-832a-77b3be408788",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/a4491a9f-8371-4dcb-832a-77b3be408788/front-250"
+    },
+    {
+      "id": "628c6541-3c8a-4317-becb-a9b0ed1fc3e2",
+      "title": "MIC Drop / DNA / Crystal Snow",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2017-12-06",
+      "url": "https://musicbrainz.org/release-group/628c6541-3c8a-4317-becb-a9b0ed1fc3e2",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/628c6541-3c8a-4317-becb-a9b0ed1fc3e2/front-250"
+    },
+    {
+      "id": "6966c3eb-20e7-4f3f-8a81-abcdc40e31b9",
+      "title": "MIC Drop (Steve Aoki remix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS feat. Desiigner",
+      "member": "BTS",
+      "first_release_date": "2017-11-24",
+      "url": "https://musicbrainz.org/release-group/6966c3eb-20e7-4f3f-8a81-abcdc40e31b9",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/6966c3eb-20e7-4f3f-8a81-abcdc40e31b9/front-250"
+    },
+    {
+      "id": "44a8e974-971e-4fd3-8515-9e12cef6ea5a",
+      "title": "Come Back Home",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2017-07-04",
+      "url": "https://musicbrainz.org/release-group/44a8e974-971e-4fd3-8515-9e12cef6ea5a",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/44a8e974-971e-4fd3-8515-9e12cef6ea5a/front-250"
+    },
+    {
+      "id": "27610cd4-ce3b-4a6b-8053-2084ac4ea57b",
+      "title": "so far away",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "f09d2950-e3c6-47b2-b21c-2bad2cd3f616"
+      ],
+      "artist_name": "Agust D",
+      "member": "슈가",
+      "first_release_date": "2017-06-14",
+      "url": "https://musicbrainz.org/release-group/27610cd4-ce3b-4a6b-8053-2084ac4ea57b",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/27610cd4-ce3b-4a6b-8053-2084ac4ea57b/front-250"
+    },
+    {
+      "id": "6a67eeb5-f786-4cc8-a8e4-29ef6605d164",
+      "title": "We Don’t Talk Anymore, Part 2",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5",
+        "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
+      ],
+      "artist_name": "정국 feat. 박지민",
+      "member": "정국",
+      "first_release_date": "2017-06-02",
+      "url": "https://musicbrainz.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164/front-250"
+    },
+    {
+      "id": "187fb531-6ba3-43ef-95d3-9307f2da2e9b",
+      "title": "血、汗、涙",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "防弾少年団",
+      "member": "BTS",
+      "first_release_date": "2017-05-10",
+      "url": "https://musicbrainz.org/release-group/187fb531-6ba3-43ef-95d3-9307f2da2e9b",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/187fb531-6ba3-43ef-95d3-9307f2da2e9b/front-250"
+    },
+    {
+      "id": "ee28c781-09a9-419b-9db5-f3ddf8fe8adb",
+      "title": "LOVE YOURSELF 承 ‘Her’",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2017-04-10",
+      "url": "https://musicbrainz.org/release-group/ee28c781-09a9-419b-9db5-f3ddf8fe8adb",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/ee28c781-09a9-419b-9db5-f3ddf8fe8adb/front-250"
+    },
+    {
+      "id": "b2505f1d-8843-4dca-8fc2-0445887c7361",
+      "title": "complex feelings about my own existence",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5"
+      ],
+      "artist_name": "in love with a ghost feat. jungkook",
+      "member": "정국",
+      "first_release_date": "2017-04-07",
+      "url": "https://musicbrainz.org/release-group/b2505f1d-8843-4dca-8fc2-0445887c7361",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b2505f1d-8843-4dca-8fc2-0445887c7361/front-250"
+    },
+    {
+      "id": "239ed4eb-125d-43bc-9424-97c218a111b7",
+      "title": "Change",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "RM & Wale",
+      "member": "RM",
+      "first_release_date": "2017-03-20",
+      "url": "https://musicbrainz.org/release-group/239ed4eb-125d-43bc-9424-97c218a111b7",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/239ed4eb-125d-43bc-9424-97c218a111b7/front-250"
+    },
+    {
+      "id": "b5218775-bed4-4675-961b-4fdf54735489",
+      "title": "THE BEST OF 防彈少年團",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Compilation"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2017-01-06",
+      "url": "https://musicbrainz.org/release-group/b5218775-bed4-4675-961b-4fdf54735489",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/b5218775-bed4-4675-961b-4fdf54735489/front-250"
+    },
+    {
+      "id": "44b2217d-fe1a-4462-808f-eb31d6b7f85c",
+      "title": "Always",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "RM",
+      "member": "RM",
+      "first_release_date": "2017-01-01",
+      "url": "https://musicbrainz.org/release-group/44b2217d-fe1a-4462-808f-eb31d6b7f85c",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/44b2217d-fe1a-4462-808f-eb31d6b7f85c/front-250"
+    },
+    {
+      "id": "9f4f27b0-74be-4054-a473-098d7141153f",
+      "title": "HWARANG, Pt. 2 (Music from the Original TV Series)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "09720eec-3871-49d5-932d-eb7542768cd3",
+        "83096042-3785-481e-8843-dee69f1aad12"
+      ],
+      "artist_name": "V & JIN",
+      "member": "뷔",
+      "first_release_date": "2016-12-20",
+      "url": "https://musicbrainz.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f/front-250"
+    },
+    {
+      "id": "ddbf733c-1182-42a2-9bae-059afcbc3b93",
+      "title": "WINGS",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2016-10-10",
+      "url": "https://musicbrainz.org/release-group/ddbf733c-1182-42a2-9bae-059afcbc3b93",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/ddbf733c-1182-42a2-9bae-059afcbc3b93/front-250"
+    },
+    {
+      "id": "7b70f452-a540-4fc8-933e-3b1d6800e290",
+      "title": "YOUTH",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2016-09-07",
+      "url": "https://musicbrainz.org/release-group/7b70f452-a540-4fc8-933e-3b1d6800e290",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/7b70f452-a540-4fc8-933e-3b1d6800e290/front-250"
+    },
+    {
+      "id": "8532ff83-e89e-4e24-993c-cccec9a447b1",
+      "title": "알아요",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Soundtrack"
+      ],
+      "artist_ids": [
+        "23c8056b-ee13-4cfc-a772-2f5292e35bb5",
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "RM & JK",
+      "member": "정국",
+      "first_release_date": "2016-05-31",
+      "url": "https://musicbrainz.org/release-group/8532ff83-e89e-4e24-993c-cccec9a447b1",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/8532ff83-e89e-4e24-993c-cccec9a447b1/front-250"
+    },
+    {
+      "id": "8c72972f-e54e-47b0-bcb0-275dbe3ec43a",
+      "title": "화양연화 Young Forever",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Compilation"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2016-05-02",
+      "url": "https://musicbrainz.org/release-group/8c72972f-e54e-47b0-bcb0-275dbe3ec43a",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/8c72972f-e54e-47b0-bcb0-275dbe3ec43a/front-250"
+    },
+    {
+      "id": "4fea59d3-678c-492a-84fe-518821c51f91",
+      "title": "RUN",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2016-03-15",
+      "url": "https://musicbrainz.org/release-group/4fea59d3-678c-492a-84fe-518821c51f91",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/4fea59d3-678c-492a-84fe-518821c51f91/front-250"
+    },
+    {
+      "id": "114ae7ec-eaad-416a-9ea1-9da4e2e497ca",
+      "title": "I NEED U",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2015-12-08",
+      "url": "https://musicbrainz.org/release-group/114ae7ec-eaad-416a-9ea1-9da4e2e497ca",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/114ae7ec-eaad-416a-9ea1-9da4e2e497ca/front-250"
+    },
+    {
+      "id": "c1df4acf-cd59-4b44-be2c-0b2df5de7c96",
+      "title": "화양연화 pt.2",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "방탄소년단",
+      "member": "BTS",
+      "first_release_date": "2015-11-30",
+      "url": "https://musicbrainz.org/release-group/c1df4acf-cd59-4b44-be2c-0b2df5de7c96",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/c1df4acf-cd59-4b44-be2c-0b2df5de7c96/front-250"
+    },
+    {
+      "id": "5e23f1d2-6055-4b29-9aa5-9578debf5960",
+      "title": "Agust D",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Mixtape/Street"
+      ],
+      "artist_ids": [
+        "f09d2950-e3c6-47b2-b21c-2bad2cd3f616"
+      ],
+      "artist_name": "Agust D",
+      "member": "슈가",
+      "first_release_date": "2015-08-15",
+      "url": "https://musicbrainz.org/release-group/5e23f1d2-6055-4b29-9aa5-9578debf5960",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/5e23f1d2-6055-4b29-9aa5-9578debf5960/front-250"
+    },
+    {
+      "id": "5a395842-5652-4bfd-adad-6a00a1063f07",
+      "title": "Fantastic",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "Rap Monster",
+      "member": "RM",
+      "first_release_date": "2015-08-04",
+      "url": "https://musicbrainz.org/release-group/5a395842-5652-4bfd-adad-6a00a1063f07",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/5a395842-5652-4bfd-adad-6a00a1063f07/front-250"
+    },
+    {
+      "id": "84418d5d-dccd-4d48-9352-7e3375ee4411",
+      "title": "FOR YOU",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2015-06-17",
+      "url": "https://musicbrainz.org/release-group/84418d5d-dccd-4d48-9352-7e3375ee4411",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/84418d5d-dccd-4d48-9352-7e3375ee4411/front-250"
+    },
+    {
+      "id": "9da1f278-4c74-49df-bc1a-f0f68747cfaa",
+      "title": "화양연화 pt.1",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "방탄소년단",
+      "member": "BTS",
+      "first_release_date": "2015-04-29",
+      "url": "https://musicbrainz.org/release-group/9da1f278-4c74-49df-bc1a-f0f68747cfaa",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/9da1f278-4c74-49df-bc1a-f0f68747cfaa/front-250"
+    },
+    {
+      "id": "c3674b69-54d6-4a76-ac70-205748ec894a",
+      "title": "RM",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Mixtape/Street"
+      ],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "RM",
+      "member": "RM",
+      "first_release_date": "2015-03-20",
+      "url": "https://musicbrainz.org/release-group/c3674b69-54d6-4a76-ac70-205748ec894a",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/c3674b69-54d6-4a76-ac70-205748ec894a/front-250"
+    },
+    {
+      "id": "779dd58d-00f4-44e6-bad8-d7f83d350874",
+      "title": "P.D.D",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
+      ],
+      "artist_name": "Rap Monster X Warren G",
+      "member": "RM",
+      "first_release_date": "2015-03-05",
+      "url": "https://musicbrainz.org/release-group/779dd58d-00f4-44e6-bad8-d7f83d350874",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/779dd58d-00f4-44e6-bad8-d7f83d350874/front-250"
+    },
+    {
+      "id": "75ec671d-bd15-4bfa-baeb-f6054d2202db",
+      "title": "WAKE UP",
+      "primary_type": "Album",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2014-12-24",
+      "url": "https://musicbrainz.org/release-group/75ec671d-bd15-4bfa-baeb-f6054d2202db",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/75ec671d-bd15-4bfa-baeb-f6054d2202db/front-250"
+    },
+    {
+      "id": "e4af63d1-12a9-4e81-b23d-5c8ac30bb8c4",
+      "title": "Danger (Mo-Blue-Mix)",
+      "primary_type": "Single",
+      "secondary_types": [
+        "Remix"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "防弾少年団 x THANH BUI",
+      "member": "BTS",
+      "first_release_date": "2014-11-21",
+      "url": "https://musicbrainz.org/release-group/e4af63d1-12a9-4e81-b23d-5c8ac30bb8c4",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/e4af63d1-12a9-4e81-b23d-5c8ac30bb8c4/front-250"
+    },
+    {
+      "id": "1b1ef55e-7ee7-49dc-9ad2-f7bc516455e6",
+      "title": "Danger",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2014-11-19",
+      "url": "https://musicbrainz.org/release-group/1b1ef55e-7ee7-49dc-9ad2-f7bc516455e6",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/1b1ef55e-7ee7-49dc-9ad2-f7bc516455e6/front-250"
+    },
+    {
+      "id": "10619527-41a4-4a80-9fb1-db226a592896",
+      "title": "BOY IN LUV",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2014-07-16",
+      "url": "https://musicbrainz.org/release-group/10619527-41a4-4a80-9fb1-db226a592896",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/10619527-41a4-4a80-9fb1-db226a592896/front-250"
+    },
+    {
+      "id": "edd197b8-4c40-4c82-bd86-602730ba7fce",
+      "title": "NO MORE DREAM",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2014-06-04",
+      "url": "https://musicbrainz.org/release-group/edd197b8-4c40-4c82-bd86-602730ba7fce",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/edd197b8-4c40-4c82-bd86-602730ba7fce/front-250"
+    },
+    {
+      "id": "ca01d0c3-440f-4784-85b9-5de9d2e2199b",
+      "title": "2 COOL 4 SKOOL / O!RUL8,2?",
+      "primary_type": "Album",
+      "secondary_types": [
+        "Compilation"
+      ],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2014-04-23",
+      "url": "https://musicbrainz.org/release-group/ca01d0c3-440f-4784-85b9-5de9d2e2199b",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/ca01d0c3-440f-4784-85b9-5de9d2e2199b/front-250"
+    },
+    {
+      "id": "28a34ea0-4198-4f0e-be85-34a130814db6",
+      "title": "Skool Luv Affair",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2014-02-12",
+      "url": "https://musicbrainz.org/release-group/28a34ea0-4198-4f0e-be85-34a130814db6",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/28a34ea0-4198-4f0e-be85-34a130814db6/front-250"
+    },
+    {
+      "id": "7a3f8a64-30f8-4914-b6eb-11f760c5cc17",
+      "title": "O!RUL8,2?",
+      "primary_type": "EP",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2013-09-11",
+      "url": "https://musicbrainz.org/release-group/7a3f8a64-30f8-4914-b6eb-11f760c5cc17",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/7a3f8a64-30f8-4914-b6eb-11f760c5cc17/front-250"
+    },
+    {
+      "id": "c7800324-d78e-445b-a042-0556b6f008da",
+      "title": "2 Cool 4 Skool",
+      "primary_type": "Single",
+      "secondary_types": [],
+      "artist_ids": [
+        "0d79fe8e-ba27-4859-bb8c-2f255f346853"
+      ],
+      "artist_name": "BTS",
+      "member": "BTS",
+      "first_release_date": "2013-06-12",
+      "url": "https://musicbrainz.org/release-group/c7800324-d78e-445b-a042-0556b6f008da",
+      "source": "MusicBrainz",
+      "review_status": "pending",
+      "track_status": "pending",
+      "tracks": [],
+      "selected_release": null,
+      "cover_url": "https://coverartarchive.org/release-group/c7800324-d78e-445b-a042-0556b6f008da/front-250"
+    }
+  ]
+}

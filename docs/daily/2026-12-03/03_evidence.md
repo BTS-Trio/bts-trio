@@ -116,3 +116,12 @@ docs/supabase_research_draft.sql: 온라인 자료 보관함의 설계안입니�
 원본 피드: https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ 와 https://www.youtube.com/feeds/videos.xml?channel_id=UC3IZKseVpdzPSBaWxBxundA
 영상 파일은 내려받지 않았다. 제목과 공식 영상 주소 등 메타정보만 저장했다. 영상 내용, 원문과 게시일의 독립 검증은 별도다.
 
+앨범·음악 작업 증빙 추가
+구현 코드: server/music.py, server/test_music.py, fetch_bts_music.py, src/music.jsx, src/music.css, server/main.py, src/main.jsx.
+자료 파일: public/data/bts_music.json. 로컬 자료함: var/music.sqlite3이며 GitHub에는 올리지 않는다.
+검사 기록: docs/daily/2026-12-03/music_check.txt. 사용 설명: docs/heum-music-20261203.md.
+확인 결과: 발매 묶음 211개, 수록곡을 받은 묶음 9개, 수록곡 75항목. SQLite와 JSON의 개수가 일치한다. 화면용 파일과 API의 HTTP 200 응답을 확인했다. 이전 기사·영상 기능은 사용자가 VS Code 종료 후에도 정상 작동한다고 보고하고 화면 캡처를 제공했다.
+자료 출처: https://musicbrainz.org/doc/MusicBrainz_API 와 https://musicbrainz.org/artist/0d79fe8e-ba27-4859-bb8c-2f255f346853
+표지 출처: https://musicbrainz.org/doc/Cover_Art_Archive/API
+음원과 가사는 수집하지 않는다. 앨범 표지 연결은 실패 시 기호로 대체한다. 발매일과 곡 구성은 공식 원문 확인이 필요하다.
+
