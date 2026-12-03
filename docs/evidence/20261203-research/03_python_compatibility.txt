@@ -1,0 +1,14 @@
+Python 3.10 grammar parsing: PASS
+Runtime: 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+Actual Python 3.10.10 runtime has not been tested.
+server\ai_workbench.py
+server\bert_adapter.py
+server\evidence.py
+server\evidence_search.py
+server\main.py
+server\pipeline.py
+server\research_api.py
+server\research_core.py
+server\test_ai_workbench.py
+server\test_research.py
+experiments\heum_agent\lab.py

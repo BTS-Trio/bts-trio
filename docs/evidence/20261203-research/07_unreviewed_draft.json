@@ -1,0 +1,14 @@
+{
+  "id": "DRAFT-971961301e12",
+  "title": "BTS 자료 조사 기사 초안",
+  "text": "팀 조사표에는 Butter의 Billboard Hot 100 최고 순위가 1위, 누적 진입 기간이 20주로 기록돼 있다. [BTS-CHT-038]\n\n이 초안은 미검증 저장 자료를 요약한 것으로 원문 대조와 편집자 검토가 필요하다.",
+  "evidence_ids": [
+    "BTS-CHT-038"
+  ],
+  "evidence_hashes": {
+    "BTS-CHT-038": "c37206c7b6ce45472f7fc1d4c04de0bfc33fe9490a0fe7a850768ad82b0691a8"
+  },
+  "status": "pending",
+  "generator": "rule_template_not_llm",
+  "created_at": "2026-12-03T10:51:48+09:00"
+}

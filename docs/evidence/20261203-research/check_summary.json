@@ -1,0 +1,28 @@
+[
+  {
+    "command": [
+      "-m",
+      "unittest",
+      "server.test_research",
+      "server.test_ai_workbench",
+      "-v"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "experiments/heum_agent",
+      "-p",
+      "test_lab.py",
+      "-v"
+    ],
+    "exit_code": 0
+  },
+  {
+    "javascript_exit_code": 0
+  }
+]

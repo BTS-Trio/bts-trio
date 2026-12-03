@@ -17,6 +17,9 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from server.evidence_search import search_records
 EVIDENCE_FILE = ROOT / "server" / "evidence.json"
 KST = timezone(timedelta(hours=9))
 PROMPT = """너는 BTS 프로젝트의 근거 조사 보조원이다.
@@ -75,18 +78,7 @@ def load_records(path=EVIDENCE_FILE):
 
 
 def search_evidence(rows, query):
-    query = normalize(query)
-    terms = set(re.findall(r"[\w-]+", query))
-    scored = []
-    for row in rows:
-        searchable = normalize(json.dumps(row, ensure_ascii=False))
-        aliases = row.get("aliases", []) + [row["title"], row["id"]]
-        score = sum(1 for term in terms if term in searchable)
-        score += sum(3 for alias in aliases if normalize(alias) in query)
-        if score:
-            scored.append((score, row))
-    scored.sort(key=lambda entry: (-entry[0], entry[1]["id"]))
-    return [dict(row) for _, row in scored[:8]]
+    return search_records(rows, query)
 
 
 def execute_tool(rows, name, arguments):
