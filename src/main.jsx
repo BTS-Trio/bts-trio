@@ -1,12 +1,18 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { pages, suggestions, topics } from './content.js';
 import { ProofRecord, SearchResult, useApi } from './research.jsx';
 import { ActivityRecords, hasTopicEvidence } from './activities.jsx';
-import { GalaxyParticles } from './galaxy-motion.jsx';
+import { Galaxy, GalaxyResults } from './galaxy-explorer.jsx';
+import { searchEvidence, topicEvidence } from './topic-data.js';
 import { RadarCandidates } from './radar.jsx';
+import { RightRail } from './right-rail.jsx';
+import { TodayArchive } from './today-archive.jsx';
 import { NewsProvider, LatestNews, NewsCollectionStatus } from './news.jsx';
 import './styles.css';
+import './right-rail.css';
+import './galaxy-explorer.css';
+import './today-archive.css';
 
 const historyKey = 'bts-trio:search-history';
 const searchScope = '현재 연결된 자료에서 그래미 기록, 팝업 공지, 투어 일정을 검색할 수 있습니다.';
@@ -50,13 +56,13 @@ function NavigationMenu({ label, children, className = '', accessibleLabel }) {
   </details>;
 }
 
-function TopNavigation({ page }) {
+function TopNavigation({ page, onHome }) {
   const navigationLink = (id, label = pages[id].label) => <a key={id} href={route(id)} aria-current={page === id ? 'page' : undefined}>
     <TopicIcon id={id} />{label}
   </a>;
 
   return <header className="top-bar">
-    <a className="brand" href="#home" aria-label="BTS RAG Data Galaxy 홈" aria-current={page === 'home' ? 'page' : undefined}>
+    <a className="brand" href="#home" onClick={onHome} aria-label="BTS RAG Data Galaxy 홈" aria-current={page === 'home' ? 'page' : undefined}>
       <Mark /><b>BTS RAG Data Galaxy</b>
     </a>
     <nav aria-label="주 메뉴">
@@ -80,6 +86,7 @@ function SearchForm({ question = '', onSearch, history = [], onRemoveHistory }) 
   const [showHistory, setShowHistory] = useState(false);
   const input = useRef(null);
   const historyOpen = showHistory && !value.trim() && history.length > 0;
+  useEffect(() => setValue(question), [question]);
 
   return <div className="search-entry" onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget)) setShowHistory(false);
@@ -91,10 +98,11 @@ function SearchForm({ question = '', onSearch, history = [], onRemoveHistory }) 
   }}>
   <form className="search-form" role="search" onSubmit={event => {
     event.preventDefault();
-    if (value.trim()) onSearch(value.trim());
+    if (value.trim()) { setShowHistory(false); onSearch(value.trim()); }
   }}>
     <span className="spark" aria-hidden="true">✦</span>
     <input ref={input} aria-label="BTS에 대해 질문하기" value={value} onChange={event => setValue(event.target.value)}
+      onKeyDown={event => { if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault(); }}
       onFocus={() => setShowHistory(true)} onClick={() => setShowHistory(true)}
       placeholder="BTS에 대해 궁금한 내용을 질문하세요." required maxLength={300} />
     <button type="submit" aria-label="검색"><span className="magnifier" aria-hidden="true" /></button>
@@ -115,32 +123,6 @@ function SearchForm({ question = '', onSearch, history = [], onRemoveHistory }) 
   </div>;
 }
 
-function Galaxy({ motionPaused, toggleMotion }) {
-  return <section className="galaxy" aria-label="BTS 행성과 일곱 데이터 노드">
-    <div className="art galaxy-art" aria-hidden="true" />
-    <div className="galaxy-motion" aria-hidden="true">
-      <div className="nebula"><i /><i /></div>
-      <GalaxyParticles paused={motionPaused} />
-      <i className="planet-halo" />
-      <div className="stars nearby-stars"><i /><i /><i /><i /><i /><i /><i /></div>
-    </div>
-    <a className="planet" href={route('galaxy')} aria-label="BTS 행성 · 데이터 갤럭시" />
-    {topics.map((topic, index) => <div className="planet-float" key={topic.id} style={{
-      '--x': topic.x + '%', '--y': topic.y + '%', '--size': topic.w + '%',
-      '--delay': -(index + 1.2) + 's', '--period': (7 + index * .55) + 's',
-    }}>
-
-      <a className="planet" href={route(topic.id)} aria-label={topic.label}>
-        <span className="planet-surface" aria-hidden="true" />
-      </a>
-    </div>)}
-    <button type="button" className="motion-toggle" aria-label="갤럭시 움직임 일시정지"
-      aria-pressed={motionPaused} onClick={toggleMotion}>
-      <span aria-hidden="true">{motionPaused ? "▷" : "Ⅱ"}</span> 움직임 {motionPaused ? "재생" : "멈춤"}
-    </button>
-  </section>;
-}
-
 function HistoryList({ history, onSearch }) {
   if (!history.length) return <p className="muted empty">아직 검색 기록이 없습니다.</p>;
   return <ul className="history-list">{history.map(question => <li key={question}>
@@ -148,31 +130,59 @@ function HistoryList({ history, onSearch }) {
   </li>)}</ul>;
 }
 
-function Arrow() {
-  return <span className="arrow" aria-hidden="true">→</span>;
-}
-
-function RightRail() {
-  const [issueTab, setIssueTab] = useState('issues');
-  return <aside className="rail" aria-label="근거 검증과 소식">
-    <a className="panel feature" href="#proof">
-      <span className="feature-art shield" aria-hidden="true">✓</span>
-      <span><strong>근거 검증 (Proof Lab)</strong><small>답변의 출처와 원문을 확인하세요.</small></span>
-      <Arrow />
-    </a>
-    <section className="panel issue">
-      <header aria-label="이슈 보기">
-        <button type="button" aria-pressed={issueTab === 'issues'} onClick={() => setIssueTab('issues')}>주요 이슈</button>
-        <button type="button" aria-pressed={issueTab === 'updates'} onClick={() => setIssueTab('updates')}>최근 업데이트</button>
-      </header>
-      <LatestNews compact updates={issueTab === 'updates'} />
-    </section>
-  </aside>;
-}
-
-function Home({ history, onSearch, onRemoveHistory }) {
+function Home({ question = '', history, onSearch, onRemoveHistory }) {
   const [motionPaused, setMotionPaused] = useState(false);
-  return <main className="home" id="main" data-motion-paused={motionPaused}>
+  const [selectedTopic, setSelectedTopic] = useState('all');
+  const [browseOpen, setBrowseOpen] = useState(false);
+  const [searchResetVersion, setSearchResetVersion] = useState(0);
+  const keepLayoutOnReset = useRef(false);
+  const pendingTagScroll = useRef(null);
+  const evidence = useApi('/api/evidence');
+  const records = useMemo(() => searchEvidence(evidence.data ?? [], question), [evidence.data, question]);
+  const selectedRecords = selectedTopic === 'all' ? records : topicEvidence(records, selectedTopic);
+  const relatedCount = topics.filter(topic => topicEvidence(records, topic.id).length > 0).length;
+  const exploring = Boolean(question) || browseOpen;
+  const selectedLabel = topics.find(topic => topic.id === selectedTopic)?.label;
+  const proofResult = !exploring ? undefined : evidence.status === 'ready'
+    ? { status: 'ready', data: { evidence: selectedRecords } } : evidence;
+
+  useEffect(() => {
+    setSelectedTopic('all');
+    if (keepLayoutOnReset.current) { keepLayoutOnReset.current = false; return; }
+    setBrowseOpen(false);
+  }, [question]);
+
+  useEffect(() => {
+    if (pendingTagScroll.current !== question || !pendingTagScroll.current) return;
+    pendingTagScroll.current = null;
+    const input = document.querySelector('.home-search input');
+    input?.focus({ preventScroll: true });
+    input?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [question, searchResetVersion]);
+
+  function selectTopic(id) { setSelectedTopic(id); setBrowseOpen(true); }
+  function searchHome(value) { setSelectedTopic('all'); setBrowseOpen(false); onSearch(value); }
+  function searchTag(value) {
+    pendingTagScroll.current = value;
+    setSelectedTopic('all');
+    setBrowseOpen(false);
+    setSearchResetVersion(version => version + 1);
+    onSearch(value, { preserveView: true });
+  }
+  function resetSearch() {
+    keepLayoutOnReset.current = Boolean(question);
+    setSelectedTopic('all');
+    setBrowseOpen(exploring);
+    setSearchResetVersion(version => version + 1);
+    onSearch('', { preserveView: true });
+  }
+  function showResults() {
+    const title = document.getElementById('galaxy-results-title');
+    title?.focus({ preventScroll: true });
+    title?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  return <main className="home" id="main" data-motion-paused={motionPaused} data-exploring={exploring}>
     <div className="center">
       <header className="hero">
         <div className="art hero-art" aria-hidden="true" />
@@ -184,15 +194,34 @@ function Home({ history, onSearch, onRemoveHistory }) {
         </div>
       </header>
       <div className="home-search">
-        <SearchForm onSearch={onSearch} history={history} onRemoveHistory={onRemoveHistory} />
+        <SearchForm key={searchResetVersion} question={question} onSearch={searchHome} history={history} onRemoveHistory={onRemoveHistory} />
         <div className="suggestions">
           <strong><span className="spark" aria-hidden="true">✦</span> 추천 질문</strong>
-          {suggestions.map(question => <button type="button" key={question} onClick={() => onSearch(question)}>{question}</button>)}
+          {suggestions.map(suggestion => <button type="button" key={suggestion} onClick={() => searchHome(suggestion)}>{suggestion}</button>)}
         </div>
+        {exploring && <div className="galaxy-search-status">
+          <p role="status">{evidence.status === 'ready' ? <>{question ? '관련' : '등록'} 자료 <b>{records.length}건</b> · {question ? '관련' : '연결'} 주제 <b>{relatedCount}개</b></>
+            : evidence.status === 'loading' ? '등록 자료를 확인하고 있습니다.' : '자료를 불러오지 못했습니다.'}</p>
+          <div><button type="button" onClick={showResults}>결과 보기 ↓</button>
+            <button type="button" onClick={resetSearch}>초기화</button></div>
+        </div>}
       </div>
-      <Galaxy motionPaused={motionPaused} toggleMotion={() => setMotionPaused(paused => !paused)} />
+      <Galaxy motionPaused={motionPaused} toggleMotion={() => setMotionPaused(paused => !paused)} records={records}
+        result={evidence} question={question} selectedTopic={selectedTopic} onSelect={selectTopic} onReset={resetSearch} exploring={exploring} />
+      <p className="galaxy-guide">{exploring ? (question ? '빛나는 행성을 선택하면 아래에서 해당 항목의 결과를 볼 수 있어요.'
+        : '행성을 선택하면 아래에서 해당 항목의 전체 자료를 볼 수 있어요.')
+        : '행성 위에 마우스를 올려 미리 보고, 선택해서 자료를 탐색하세요.'}</p>
+      {!exploring && <button className="archive-jump" type="button" onClick={() => {
+        const heading = document.getElementById('today-archive-heading');
+        heading?.focus({ preventScroll: true });
+        heading?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }}>오늘의 아카이브 ↓</button>}
+      {exploring && <GalaxyResults records={records} result={evidence} question={question}
+        selectedTopic={selectedTopic} onSelect={selectTopic} />}
     </div>
-    <RightRail />
+    <RightRail question={question ? question + (selectedLabel ? ` · ${selectedLabel}` : '') : selectedLabel ?? '전체 자료'}
+      result={proofResult} sourceLabel="탐색 자료의 출처" />
+    <TodayArchive result={evidence} onTagSearch={searchTag} />
   </main>;
 }
 
@@ -200,6 +229,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
   const info = pages[page];
   const hasRecords = hasTopicEvidence(page);
   const evidence = useApi(hasRecords ? '/api/evidence' : null);
+  const searchResult = useApi(page === 'search' && question ? '/api/search' : null, question);
   const isUpdates = page === 'issues' && question === 'updates';
   const title = isUpdates ? '최근 업데이트' : info.label;
   const empty = {
@@ -229,7 +259,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
       <section className="panel research-content">
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
-          : page === 'search' && question ? <SearchResult key={question} question={question} />
+          : page === 'search' && question ? <SearchResult question={question} result={searchResult} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />
           : hasRecords ? <ActivityRecords key={page} page={page} result={evidence} />
           : page === 'proof' && question ? <ProofRecord key={question} id={question} />
@@ -242,7 +272,8 @@ function Research({ page, question, history, onSearch, clearHistory }) {
           : <div className="empty">
             <p className="muted">{empty[page] ?? '데이터 연동 후 확인된 자료를 표시합니다.'}</p></div>}
       </section>
-      {page !== 'radar' && page !== 'timeline' && <aside className="panel research-content">
+      {page === 'search' ? <RightRail question={question} result={question ? searchResult : undefined} />
+      : page !== 'radar' && page !== 'timeline' && <aside className="panel research-content">
         <h2>출처와 근거</h2><p className="muted">검색 결과에서 근거 ID를 선택하면 Proof Lab에서 출처와 원문 링크를 확인할 수 있습니다.</p>
         {page === 'proof' ? <a className="action" href="#sources">데이터 &amp; 출처 →</a> : <a className="action" href="#proof">Proof Lab 열기 →</a>}
       </aside>}
@@ -253,7 +284,9 @@ function Research({ page, question, history, onSearch, clearHistory }) {
 function App() {
   const [{ page, question }, setRoute] = useState(readRoute);
   const [history, setHistory] = useState(readHistory);
+  const [homeVersion, setHomeVersion] = useState(0);
   const firstRender = useRef(true);
+  const preserveViewOnNavigate = useRef(false);
 
   useEffect(() => {
     const navigate = () => setRoute(readRoute());
@@ -275,15 +308,31 @@ function App() {
       firstRender.current = false;
       return;
     }
+    if (preserveViewOnNavigate.current) {
+      preserveViewOnNavigate.current = false;
+      return;
+    }
     const main = document.getElementById('main');
     main.tabIndex = -1;
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [page, question]);
+  }, [page, question, homeVersion]);
 
-  function search(value) {
-    setHistory(previous => [value, ...previous.filter(item => item !== value)].slice(0, 20));
-    location.hash = route('search', value);
+  function search(value, { preserveView = false } = {}) {
+    if (value.trim()) setHistory(previous => [value, ...previous.filter(item => item !== value)].slice(0, 20));
+    const next = route(page === 'home' ? 'home' : 'search', value);
+    if (location.hash !== next) {
+      preserveViewOnNavigate.current = preserveView;
+      location.hash = next;
+    }
+  }
+
+  function goHome(event) {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    preserveViewOnNavigate.current = false;
+    setHomeVersion(version => version + 1);
+    location.hash = route('home');
   }
 
   return <div className="shell">
@@ -293,8 +342,8 @@ function App() {
       main.tabIndex = -1;
       main.focus();
     }}>본문 바로가기</a>
-    <TopNavigation page={page} />
-    {page === 'home' ? <Home history={history} onSearch={search} onRemoveHistory={item => setHistory(previous => previous.filter(value => value !== item))} />
+    <TopNavigation page={page} onHome={goHome} />
+    {page === 'home' ? <Home key={homeVersion} question={question} history={history} onSearch={search} onRemoveHistory={item => setHistory(previous => previous.filter(value => value !== item))} />
       : <Research page={page} question={question} history={history} onSearch={search} clearHistory={() => setHistory([])} />}
     <NewsCollectionStatus />
   </div>;

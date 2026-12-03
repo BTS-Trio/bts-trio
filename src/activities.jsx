@@ -1,21 +1,7 @@
 import React, { useState } from 'react';
 import { evidenceLink, Status } from './research.jsx';
-
-const topicMatches = {
-  music: item => item.kind === 'grammy',
-  achievements: item => item.kind === 'grammy',
-  content: item => item.kind === 'popup' || item.kind === 'tour',
-  timeline: item => Boolean(item.event_date),
-};
-
-export function topicEvidence(records, page) {
-  const matches = topicMatches[page];
-  return matches ? records.filter(matches) : [];
-}
-
-export function hasTopicEvidence(page) {
-  return Object.hasOwn(topicMatches, page);
-}
+import { topicEvidence } from './topic-data.js';
+export { hasTopicEvidence } from './topic-data.js';
 
 export function latestVerification(records) {
   return records.reduce((latest, item) => item.verified_on > latest ? item.verified_on : latest, '');

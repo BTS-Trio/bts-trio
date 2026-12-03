@@ -79,11 +79,12 @@ h1, h2, p { margin: 0; }
 #root:has(.home) {
   min-height: 100svh;
   background:
-    radial-gradient(ellipse at 18% 52%, #5132ad45, transparent 47%),
-    radial-gradient(ellipse at 86% 68%, #50239736, transparent 45%),
-    linear-gradient(transparent 65%, #08091f9c),
+    radial-gradient(ellipse at 18% 52%, #7754c150, transparent 47%),
+    radial-gradient(ellipse at 86% 68%, #7845b847, transparent 45%),
+    linear-gradient(145deg, #3022492e, #38215124),
+    linear-gradient(transparent 65%, #18112f69),
     url('/home-nebula.webp') center top / cover no-repeat,
-    #08091f;
+    #100d27;
 }
 .shell:has(.home) { background: transparent; }
 .home { display: grid; grid-template-columns: minmax(216px, 1fr) minmax(0, 1080px) minmax(216px, 1fr); align-items: start; }
