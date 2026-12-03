@@ -121,25 +121,13 @@ def request_bytes(url, headers=None):
             raise RuntimeError("network_error") from None
 
 
-def fetch_naver_news(query="방탄소년단", limit=20, requester=request_bytes):
-    key, secret = os.getenv("NAVER_CLIENT_ID", ""), os.getenv("NAVER_CLIENT_SECRET", "")
-    if not key or not secret:
-        return [], {"status": "not_configured", "count": 0}
-    url = "https://openapi.naver.com/v1/search/news.json?"+urlencode({"query": query, "display": limit, "sort": "date"})
-    payload = json.loads(requester(url, {"X-Naver-Client-Id": key, "X-Naver-Client-Secret": secret}))
-    if not isinstance(payload.get("items"), list):
-        raise ValueError("invalid_naver_response")
-    rows = []
-    for item in payload["items"][:limit]:
-        row = article("KR_NEWS", item.get("title"), item.get("description"),
-                      item.get("originallink") or item.get("link"), item.get("pubDate"))
-        if row:
-            rows.append(row)
-    return rows, {"status": "ok", "count": len(rows), "query": query}
-
-
-def fetch_google_rss(query="BTS (Bangtan OR music OR K-pop)", limit=20, requester=request_bytes):
-    url = "https://news.google.com/rss/search?"+urlencode({"q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"})
+def fetch_google_rss(query="BTS (Bangtan OR music OR K-pop)", limit=20, requester=request_bytes, language="en"):
+    locales = {"ko": {"hl": "ko", "gl": "KR", "ceid": "KR:ko"},
+               "en": {"hl": "en-US", "gl": "US", "ceid": "US:en"}}
+    if language not in locales:
+        raise ValueError("unsupported_news_language")
+    source = "GOOGLE_KR_RSS" if language == "ko" else "GLOBAL_RSS"
+    url = "https://news.google.com/rss/search?"+urlencode({"q": query, **locales[language]})
     raw = requester(url)
     if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
         raise ValueError("unsupported_xml")
@@ -157,7 +145,7 @@ def fetch_google_rss(query="BTS (Bangtan OR music OR K-pop)", limit=20, requeste
         description = clean_text(item.findtext("description", ""), 280)
         if description.casefold() in {(clean_text(title)+" "+clean_text(publisher)).casefold(), clean_text(title).casefold()}:
             description = ""
-        row = article("GLOBAL_RSS", title, description, item.findtext("link"), item.findtext("pubDate"), publisher)
+        row = article(source, title, description, item.findtext("link"), item.findtext("pubDate"), publisher)
         if row:
             media = item.find("{http://search.yahoo.com/mrss/}thumbnail")
             if media is None:
@@ -170,8 +158,9 @@ def fetch_google_rss(query="BTS (Bangtan OR music OR K-pop)", limit=20, requeste
                 row["image_url"] = image_url
             # Google RSS is a discovery link, not a verified original publisher URL.
             row["url_kind"] = "google_news_link"
+            row["search_language"] = language
             rows.append(row)
-    return rows, {"status": "ok", "count": len(rows), "query": query}
+    return rows, {"status": "ok", "count": len(rows), "query": query, "search_language": language}
 
 
 def deduplicate(rows):
@@ -238,21 +227,22 @@ def build_news_archive(path=ARCHIVE, limit=20, song=None, requester=request_byte
         raise ValueError("limit_must_be_1_to_100")
     previous = read_json(path)
     collected, source_states = [], {}
-    queries = {"KR_NEWS": "방탄소년단"+(" "+song if song else ""),
+    queries = {"GOOGLE_KR_RSS": "방탄소년단"+(" "+song if song else ""),
                "GLOBAL_RSS": ('BTS "'+song+'"') if song else "BTS (Bangtan OR music OR K-pop)"}
-    for source, fetcher in [("KR_NEWS", fetch_naver_news), ("GLOBAL_RSS", fetch_google_rss)]:
+    for source, language in [("GOOGLE_KR_RSS", "ko"), ("GLOBAL_RSS", "en")]:
         try:
-            rows, source_states[source] = fetcher(queries[source], limit, requester)
+            rows, source_states[source] = fetch_google_rss(queries[source], limit, requester, language=language)
             collected.extend(rows)
         except (RuntimeError, ValueError, ET.ParseError, TypeError, KeyError):
             # Exception strings may contain URLs or credentials; never persist them.
             source_states[source] = {"status": "error", "count": 0, "error": "collection_failed"}
     successful = sum(s["status"] == "ok" for s in source_states.values())
-    rows = deduplicate(collected + previous.get("articles", []))
+    previous_rows = [r for r in previous.get("articles", []) if isinstance(r, dict) and r.get("source_type") != "KR_NEWS"]
+    rows = deduplicate(collected + previous_rows)
     attempted_at = utc_now()
     catalog_path = CATALOG if CATALOG.exists() else ROOT / "dist/data/bts_song_catalog.json"
     catalog = read_json(catalog_path)
-    payload = {"schema_version": 1, "status": "ok" if successful == 2 else "partial" if successful else "error",
+    payload = {"schema_version": 2, "collection_provider": "google_news_rss_only", "status": "ok" if successful == 2 else "partial" if successful else "error",
                "last_attempt_at": attempted_at,
                "last_successful_fetch_at": attempted_at if successful else previous.get("last_successful_fetch_at"),
                "last_updated": attempted_at if collected else previous.get("last_updated"),

@@ -103,3 +103,10 @@ docs/supabase_research_draft.sql: 온라인 자료 보관함의 설계안입니�
 카드 검수: 문서 본문의 별도 카드, 고정 위치, 너비 400px, 기사 버튼 20개, 영역 밖 포인터 이동 후 카드 닫힘 확인.
 검사: 뉴스 관련 11개 통과, 웹사이트 빌드 성공.
 제한: 임시 서버는 작업 환경 종료 후 중지될 수 있습니다. PC에서 start-news-preview.cmd를 직접 실행하고 창을 유지해야 계속 접속됩니다. 실제 사진·설명 제공 여부는 기존과 같습니다.
+
+
+추가 증빙: Google 뉴스 RSS 전용 전환
+수집·화면·자동화: server/news.py, src/news.jsx, src/NewsCard.jsx, src/home-lower.jsx, .github/workflows/update_news.yml.
+실제 자료: public/data/bts_news.json — 한국어 20건·영문 20건 새 수집, 이전 자료 포함 43건 보관.
+검사: server/test_news.py 13개. 추가 검사 로그는 docs/daily/2026-12-03/rss_only_check.txt.
+사용법과 범위: docs/heum-news-20261203.md. 네이버 API 신청과 카드 등록은 중단했습니다.

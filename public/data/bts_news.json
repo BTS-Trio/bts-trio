@@ -1,32 +1,74 @@
 {
-  "schema_version": 1,
-  "status": "partial",
-  "last_attempt_at": "2026-12-03T05:51:04+00:00",
-  "last_successful_fetch_at": "2026-12-03T05:51:04+00:00",
-  "last_updated": "2026-12-03T05:51:04+00:00",
-  "total_count": 20,
-  "fetched_count": 20,
+  "schema_version": 2,
+  "collection_provider": "google_news_rss_only",
+  "status": "ok",
+  "last_attempt_at": "2026-12-03T07:08:45+00:00",
+  "last_successful_fetch_at": "2026-12-03T07:08:45+00:00",
+  "last_updated": "2026-12-03T07:08:45+00:00",
+  "total_count": 43,
+  "fetched_count": 40,
   "retention_limit": 250,
   "sources": {
-    "KR_NEWS": {
-      "status": "not_configured",
-      "count": 0
+    "GOOGLE_KR_RSS": {
+      "status": "ok",
+      "count": 20,
+      "query": "방탄소년단",
+      "search_language": "ko"
     },
     "GLOBAL_RSS": {
       "status": "ok",
       "count": 20,
-      "query": "BTS (Bangtan OR music OR K-pop)"
+      "query": "BTS (Bangtan OR music OR K-pop)",
+      "search_language": "en"
     }
   },
   "articles": [
     {
-      "id": "NEWS-6d513f91dbbf1923c16f",
-      "title": "BTS lead Spotify Wrapped’s 2026 K-pop rankings alongside Stray Kids, BLACKPINK members, ENHYPEN, ILLIT & more",
+      "id": "NEWS-d3e84e79c3be0c17194c",
+      "title": "7개월 만에 1조 벌었다…방탄소년단, 역대 투어 매출 '톱 10'",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNVzhpeXIyRzN5UjNhUnlhcnp2RGkzLWk4anI0VGhMeTVVT1A0RDlTMmxCT1Z4NXg0V1Zybk45ZXhfbktjdnZFLWhwekt4cUExdlpWTEIwNmJCVXpVUGtreDhxOE1IVmpndGJZUWQxMVc0M080cVV2NXpaZVlqNXlFWElIa29NWmVfWVc2RmgzR2NRWVdlaGxOSWg1XzF6d3FqbFlEM2xXQTZQYTJRUzJaaERnWHUyYk9hTDk4Tnd0MVZGV1ZZS3JZYUNEYTVBWnktek9hWXB3?oc=5",
-      "publisher": "Bandwagon",
-      "published_at": "2026-12-03T04:58:00+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5RTHNBdDh4S2dJeU9FdFZwZG9zcnpmblZabGpIdzFFOHdBUVl0NnBia3hURTFpblJIZU9OZTNtbTF1b2tvdnVsdW4wdWRjdk9vdHZFQjdoMjVQblU2RnFFZzh1aFdheTF1YzlkbTRkNEkwUjTSAXhBVV95cUxObC1iUFNOWlhmUVFyZUJwZ1pfUHdJOVZPcV9KQnJQWjhHWExuYVZhNXlwdjZxMS1hVGNoX3d5UVh0RDltMGpQT1EyYXVJcUE2c3BUWGFKS3Fvby03RVdaRkVlRnNEQnA2dENOZVRsZUkzdlFOcnpaU0Q?oc=5",
+      "publisher": "머니투데이",
+      "published_at": "2026-12-03T07:03:28+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-af0e3b8755f249229128",
+      "title": "방탄소년단, 월드투어 매출 ‘1조원’ 육박…역대 ‘톱10’",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE11eG5VdDZ2UzBMQ3NscGwydlljRWMtS09JeGVVYlRJekhmTDVhMjRzdWlEX0kzRkN6cU1qWTZ0QXNYVG4tS3N0enRiNW9RUkUt?oc=5",
+      "publisher": "문화일보",
+      "published_at": "2026-12-03T06:50:39+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-70cdaedee6fcd224612c",
+      "title": "BTS remains Spotify's most-streamed K-pop artist globally in 2026, with its single \"Swim\" topping the platform's list of the most-streamed K-pop songs of the year. (📷: Spotify) | via Jaehwa Bernardo, ABS-CBN News",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNUzNuZ00xbVZlNGZsZ1pXWkZ2YXdBUGhSZ0tnQnFCeTJpTExhcHl3dDZrbzdKdmZ3UUU2QzBTWG1YUVJrZVB2UXNjZS1CYUtaUmowT3pMcHdzUkFJdTNqS1NsQUpTNVo2OVkwNWs2UG10QkFvN1pwNEVwbUFxZVNfeHZ3eTdwRGl5ZXI3Nlc4WnN4YmFMWHRaSnRrRDJVWm5MbVRWZmM2QTczRzZBNms1al9vdFRDYl9vUVVmZ1dURmdTS2hfbzYyOFk1QU1ReEthaFVHSUMybw?oc=5",
+      "publisher": "Facebook",
+      "published_at": "2026-12-03T06:42:23+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -35,7 +77,141 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-afcd8529ee749d1f8ffb",
+      "title": "방탄소년단, 누적 티켓매출 1조 눈앞",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5qRFh6SDc3NTM2RWtJVDk3RHVqZXRpTFN2aEpMSGtfVFp2S2MwX3RvYU1zbTZma25rSEF5ajNteDl2QzRwSGp6c254Wl9LaEVaQjlTcGJnUU13dXBubkHSAWNBVV95cUxOTUJQcHFWNlhqa3NZUjFqenhEcXpTa0tSM2k0TzVGRWcxcGdaV1U1LVFLX2FVRHNEVlYxMzhzaGVWdVZYOUhkNDVTTllJaURLb2VSS0hsTl9YMlZOZ3N4eXI3N1E?oc=5",
+      "publisher": "스포츠경향",
+      "published_at": "2026-12-03T06:36:00+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-c246e609374532f7c96c",
+      "title": "BTS' Jung Kook records for 6 hours without a break, leaving producer in awe",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNWdFTVVPcmZqT3dkc29qM0V1bm5PRGxYZFNQVllfQWtsalRnSnpKb2xSUVo0akFFODhtMXB1THNTb2xJNVA0QWtLZ2IzZGxrdU1TaFB5TDg0WVlqUUloSVNyQzJST1pPbUUtVTR4MkdLNEFVVnhkckozeUpET2poNUZfR3lzMUMxcDkxWlNJM0U4R3VSbXZPb2FhUVI3N0Y4US14TGJaWnFZY0g5VVBVOE9zVm54aXl3a2gwV3dGT1p1al9ZbU9YOG54a9IB0AFBVV95cUxOLVh4aDU1MHQxVDI0Z0RIQmMxX2puRldoelRlTkhuckdMMkM4d2VlME9ZT0VQRkZTbnJ6cmJCYmx2bkhSajNVR2JZekZ5NjBPYXdXZk1pZ1FMMU4zMFYwcUswMG1YTUZwQjlKSW9OSG45akdGSExjUFJEa1hWNXVsbjduTHRHa3NjVTVhQXZTNFgwbVVzd29wQWluVHFULTNuaVRoZHZCYmVTRW1PSThhOEZsOWdmeGFmSTl0cHZ0OWFKZlFxX1k3QkNIZXJnMkwx?oc=5",
+      "publisher": "The Korea Times",
+      "published_at": "2026-12-03T05:58:02+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-e7f8dc15c6deb0037655",
+      "title": "방탄소년단, 스포티파이 연말 결산 3개 부문 글로벌 ‘톱5’..한국 가수 유일",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1YdU5zY0JtYWZ6RFlRczlJQ1VZVHJwV1hFMU13TFRXckpxSHM5eXZZWDIzSWtUalg5NjNLcmVqV3hGdw?oc=5",
+      "publisher": "브레이크뉴스",
+      "published_at": "2026-12-03T05:57:00+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-2754f317827b243de01f",
+      "title": "\"방탄소년단 진이 만든 이 술\"…미국 와인대회서 금메달",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5lTU0wYjFjZENQdGlWQkxMME1NVWx0QUp0VXVGMFBtR01nU3YycmpkT2hXUzVzUHJQWVJ4UzBkcU9zM0FMckVaNmdrM1haQTRkano1bHpVWWFZUQ?oc=5",
+      "publisher": "한국경제",
+      "published_at": "2026-12-03T05:07:03+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-6d513f91dbbf1923c16f",
+      "title": "BTS lead Spotify Wrapped’s 2026 K-pop rankings alongside Stray Kids, BLACKPINK members, ENHYPEN, ILLIT & more",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNVzhpeXIyRzN5UjNhUnlhcnp2RGkzLWk4anI0VGhMeTVVT1A0RDlTMmxCT1Z4NXg0V1Zybk45ZXhfbktjdnZFLWhwekt4cUExdlpWTEIwNmJCVXpVUGtreDhxOE1IVmpndGJZUWQxMVc0M080cVV2NXpaZVlqNXlFWElIa29NWmVfWVc2RmgzR2NRWVdlaGxOSWg1XzF6d3FqbFlEM2xXQTZQYTJRUzJaaERnWHUyYk9hTDk4Tnd0MVZGV1ZZS3JZYUNEYTVBWnktek9hWXB3?oc=5",
+      "publisher": "Bandwagon",
+      "published_at": "2026-12-03T04:58:00+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-196310f220326c4c3e19",
+      "title": "BTS 진 발효주 ‘온더램프’, 美 국제 와인 품평회서 금메달",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kekhCSno5V1A5aXN5QXV0bFdIanlNX0l0TWEtUk9pYldjcE5VTWNXdlAxMXBDRDBJVHo0anJlODdPS0U1UnlzczZEbzU0aGhMeUt0ZXRwWUtRcGs?oc=5",
+      "publisher": "경기일보",
+      "published_at": "2026-12-03T03:58:48+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-4db6a1c6ae9dae4ae58c",
+      "title": "방탄소년단 '아리랑', 인도서 해외앨범 유일하게 연간 차트 톱10 진입",
+      "summary": "방탄소년단 '아리랑', 인도서 해외앨범 유일하게 연간 차트 톱10 진입 파이낸셜뉴스방탄소년단, 스포티파이 연말 3개 부문 톱5 '세계 유일' 더팩트BTS, 스포티파이 글로벌 연간 스트리밍 5위…'아리랑' 앨범 2위(종합) 연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9nMW5OY2prZDlCVThoa050UUFNNTM1R3hhMjI1MmI5Y0gtazBObTNRQ2lNdFl1eUIyWkU4SkhBU2FxZHdYQmFncUhxTktGc0hCeWxhSWMxWDFVdw?oc=5",
+      "publisher": "파이낸셜뉴스",
+      "published_at": "2026-12-03T03:41:56+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
     },
     {
       "id": "NEWS-45169a25cca9e7dd60ea",
@@ -44,7 +220,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1KaG8wN0NmV1ZrM3V5UkUtTFJPRGMtOVlVVDF2ZDJHNXB2UExtN2tUV3JRdEs4Ym5oSWxqSXVjTlN2WGZZVHRxRTRzWWFmNVFYclhkdkhsbw?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-12-03T02:51:23+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -53,7 +229,8 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-be3a7c8333200937e041",
@@ -62,7 +239,7 @@
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUk9Za09OM3RkOHV1T1lkUGZ0b2JjaldCTjE5VWlmN1pZTXhidjc0NVoxTUF1d2VweG5xSThXYVR1YzVPSzhUR3IzYUpDSHE3M1FBS3ZaR1JGYUhBQmNkdnVncDZTd2RTeDFPcllEZTZoTG5vT25KdkFDQmlzcWNWZk5zdEdIWlMt0gGcAUFVX3lxTE5QSUhKbTJvQl82UnJyZzNka0FRbHUwLU9rLUs4QUlwSnpYWmdVazlqNnBrczlNWmltZmotemhjeDlWLUJpZ2lPSWNITktCZHVENGlzRzNabV9TQ3d3WDdkTEVEMzVyVTdLNDJSd3JQbzNkTkJ3X2Zkek5WYjR0YVR3YUdQWjI2dy1hb09aaC1JWm92ZXd1VGQ5bXVobg?oc=5",
       "publisher": "Chosunbiz",
       "published_at": "2026-12-03T02:07:00+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -71,7 +248,103 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-23480acd2d43023fa787",
+      "title": "코쿤, BTS 정국에 감탄 “한 번도 안 쉬고 6시간 녹음해”",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE03Xzl3ek9nWmpzcjl0M0pQaWxaeFBsenJ0LTZkTnlMWUlmMFNoZW15UzRpTzBwenRHaUNPR1FoTFp5cEY4MGZHMGpvVGRWdlBiaGd3Z0lkdVF1VHJMUFHSAWNBVV95cUxPNmNVN29hZDA5dGwzTHgxM3NsQkxyR1M5VnVCa0FlbUpDTW1SUk54WnBOTjh2YmdpejRZSlp2S2NJekJ1T1B1Z3hQc0dqMHh5WGtCT09HZnA2MnIybTBpdzE0Vkk?oc=5",
+      "publisher": "스포츠경향",
+      "published_at": "2026-12-03T01:06:00+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-5d3d9840e591ee7d249b",
+      "title": "제일기획, 대한민국광고대상 14개 수상…BTS·맥심 캠페인 대상",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBLeFJCbTZMQW9BSWJSS0Y4X3FjdDI0M0p2b2JPdEw2Mk5YcXduWmZCX0FZNkZ6bWJpR2ZuT01IX1kxbnNndS1EaHlwRUlETDJrbXhwWmRiR0wyZw?oc=5",
+      "publisher": "한국경제",
+      "published_at": "2026-12-03T00:49:43+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-7afe8d11ca4c9d862956",
+      "title": "BTS 정국, 코드쿤스트 새 앨범 지원사격 나선다",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9IZUxxUkdURzdaSHRHMk1RZVRvOF9TbDNCYjJJVGd5RGZmTDU4ZU10aTZua3JIMl92endJMUlHT3dKUFlMVkxla2FKbEdXY3VySGc5VWJuaHhvVVA2RV9TeNIBeEFVX3lxTFB1RjlSaDJjczhGZmRYQ2lTTFBXaDdhaUJQV3Fxa0R2dW14al9maU5XRnFTWUlhR1plaEhlVFZSUzluVWVweERJcEhjdDhhV3FCSGJaRmgtV21UUVROOGVXQzBZM1hLTWlhVDdZZ1Y1RXAwc3IxcmhqUg?oc=5",
+      "publisher": "뉴시스",
+      "published_at": "2026-12-03T00:40:32+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-a908da2e166b58a1ef2f",
+      "title": "BTS, 남미서 한달간 2248억원 벌어…‘아리랑’ 투어 10월 매출 세계 1위",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CMTVwV2hEa2hGYlc0bG1kUlpwNndhdm5KQXptbnZJanZQTElhYWlrRVdhbVQ0d3J6STlzWmhOU2pFQV92RTFVRUVIOXN0M1B4NXpxSjlB?oc=5",
+      "publisher": "헤럴드경제",
+      "published_at": "2026-12-03T00:39:33+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-ba1f6e9a7d8902db7305",
+      "title": "코드 쿤스트, 오늘 정규 6집 '프랭크스타'…BTS 정국 피처링",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBTVW9fRmFmT3NHX0V0VFh4LWZIYzJuUG0tRkczR2kybTE2MzVaT0V4THFFTTJnN0FKLWxtaXpRWW5EX05OQnJkM3dnVFNvc2xINndzblhPclJYaUHSAWBBVV95cUxNcDR5YlZxbTg2Ykg2T3N3eVBRVDBUcmRpb1RJSlpRa1ZBbzNCUVkwSnU0ZzFLYWl1ZzVyQzRKZzBrZ1I0VjVRTkY0MFN3d1dxSlhpaW5kVzB3eVpndjN1cXk?oc=5",
+      "publisher": "연합뉴스",
+      "published_at": "2026-12-03T00:29:37+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
     },
     {
       "id": "NEWS-6967ee686c626228ae7b",
@@ -80,7 +353,7 @@
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQjNOZmVlLWt2MWpjTTZMQkJnTTI1b3VURVdhMXY1RHpyQmMzRDNDdERpem43dGZrX1diNnN5YUNabVFYUkViTUh6ZFhhNHd5TlFJaTF5cm5HcTJaellFWm1wcmYtT1RwV19zWXVRSDVhd3pINzAyZVJTWVlBOHFLZ285Q3RrRFV0cVU2SjlZbE10YU5NYklPU091NkFnZTBHWnNPZVdfWXNOTnBubUVJdjhHcTJHRS1CWEHSAb8BQVVfeXFMTl9HSGpzUGRnR3JJWF9hTVRlOHJ3a3BKZVl5RzhEUTlhbFJtNXo2M0FqWTFYTEwta2syRllrUTZSUWtFb3NNdzFTZ2FkNFJPbWpqRXhqRVNOWVJuMkdMOWpsMHlreElEWjB6R0JreVppd0hlSUx4bFlkVEEzYTVDTVBaaEQ3MDhfRVZKSzIyeDBtaHZLYmtQaTRESENPdGp6RjU0ZGVUeE9SbExsSFRsaW0tMW1fMjJmYjJlMVZhNUk?oc=5",
       "publisher": "The Korea Times",
       "published_at": "2026-12-03T00:02:03+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -89,7 +362,8 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-c71e23a1f5123cc9dd3a",
@@ -98,7 +372,7 @@
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQQXhhNWQ3djlSdTN1WUc0UVkydk1uVWpjd2Q0VTE2MllDYjNWc2NuOU81RjdFeExiYXhwMlI1Q283c0sxa0FxY0NZYVU0RHByNUtmT3BNa0l0b2ZTWEhXaEpoN1c0c2tXQ0F4YlBoNVVPbXpLc2tOQ2lKYURobmxEZTY1MTRMRkFYZ0NtSUhVTmxPbVE?oc=5",
       "publisher": "hellokpop",
       "published_at": "2026-12-03T00:00:20+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -107,7 +381,8 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-119acc36b0dab6db0b1f",
@@ -116,7 +391,7 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5VSFo0WlplbVJ3czRXNzNrR0dyUGNhNjcyWEVnSUZNRHlqOHdTSzN5RUpoTGR3Nk91aEIxVzc0blIwdVdPV2wybzBCSXNNX3Q1dDZxYnB3?oc=5",
       "publisher": "매일경제",
       "published_at": "2026-12-02T23:28:58+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -125,7 +400,46 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-5bf45a6f5a1bb9fd106c",
+      "title": "'방콕 공연 D-DAY' BTS 뷔, 멤버들과 현지 맛집 포착…무대 밖 장꾸美 폭발",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVl9Ia0FhQW9YaXIxZ2RIZC1fVTNyelVQZEtzQThKbi1JLWtIRE5PZmpkb2lNVGRDSWlpdGZLQllyektyQWZyX0xMZzRxM2NVVEN4ckthaHFfSXBHODhLWFNUdUliOE5aSVZ3MXM2anNQeE9xQ0J3MnN3Z3VHMzA2VGNmOXVDWVVaMFQycTMtZw?oc=5",
+      "publisher": "조선일보",
+      "published_at": "2026-12-02T21:06:00+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-0b4115a8cf5ee52ee91f",
+      "title": "BTS 정국이 공유한 '드리밍' 차임스, 서울 정착…\"이 도시는 모든 구간이 하이퍼팝\"",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBpQlpMWTNuaVRMbE9yWmFIdV9rTmtwalZvSzZPeDlKSlhwb1VJVWNnR0xpSUpxWEg0OTg0M05MWFhnN05zLS1hc192bDd1WElBV1UxMjNSVGE2Y3lMRks0TtIBeEFVX3lxTE55c1hFWjI0Skt6cHIzZVBDd2pqczhqMWxKT0JpLWtZemw0RUt1cHEyc3hmWGVTYVllUGt4dGdMdVZaejRDYU5vVGhOeFBkeTZtaUtMWGgzdkpqbV9fUVc0RkotR2Q1TG51Zl8tVndKVWd6ZG5aa29EMg?oc=5",
+      "publisher": "뉴시스",
+      "published_at": "2026-12-02T21:02:17+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
     },
     {
       "id": "NEWS-1c990407136745ad0c01",
@@ -152,7 +466,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE80R2p6N3hvVEZQZjFZQmhGY0UyU3I0YzlVamU1aGJMNG9vYkpTOVdwdjBrbzFuOTQ4cUZhZ01HbTZyM3N3UktobEVlLUZlMFNKRngwdkFJWQ?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-12-02T05:40:22+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -161,7 +475,8 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-25e6f61fadfb53c910e7",
@@ -170,7 +485,7 @@
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOaE51SnJWNWFlOHV5UHFQVHJRMmFEVXA5SVpMbHRWcFJqdXpFLU5TTFhDaldHR3VJY05oclB1R0lyVUxoVXhoTGJWY19UVEE2NVVjcVlqVFJ1a1JsaU1yRUtWczk5emZaRFZsOFB3dGxxeU1GWmRFRzVMOGxKTUk1ZF9WUkRxMzNiZndqQVpDbkRpSnVOeUwxdlk2VXhqSGJRaEViTWw1c3FqQlIyOWNfYkI3alRmSi0wcFVyZEJvOVlEY21CaDlr?oc=5",
       "publisher": "Korea JoongAng Daily",
       "published_at": "2026-12-02T04:12:32+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -179,7 +494,84 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-c179424084b525bb3296",
+      "title": "[ET포토] BTS 뷔, '영화 한컷 같은 하차 모습'",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9yNm9Xa1ZpNHZSUzBXUm9nd2RuVkUwQ2VpZ0ZMZUw5WGNTN3Y3YnVlLVZQczdSZUljamh0SHE4eGYyWjhQWEUydXR1Y2o2Zw?oc=5",
+      "publisher": "전자신문",
+      "published_at": "2026-12-02T02:01:08+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-ed4962b37c8405cbd261",
+      "title": "BTS 진, 아직 비몽사몽",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Hem8tanhQYXpKeHFscGZqdDhGRUlTYzlYMi1GV3N0R3NHUUF6ZFF4LTltZVRiRVppUXBQdVpSX2xEMC1LMkxCdzk5Yw?oc=5",
+      "publisher": "뉴스1",
+      "published_at": "2026-12-02T01:15:02+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-b5392c61f63218b236ac",
+      "title": "방탄소년단 '더 시티 아리랑', '대한민국광고대상' 4관왕",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1iMzNiYzlsQWlRUXZ0YnpKd1RjY2hNdk1QMVdLSHZJVnJfMm96c1NGSVU5ek9rVkVKLXRzR2xNYUxicUZKbElCaEtzUXR4eHJDSHNUUnJidkRLZFVCcWpnNNIBeEFVX3lxTE1BcVdmbWpGX3ZFVmVWbFdHdHN2ZlpwNE8xOTJFV1JGV0hySzhSWjgybkFkY2tmM1R6SVZWSk9RVnVpQ1BwN1RsbDFHS0N1dmZpVnM3amVndlItdXNqUlBJOWxrb2NEMnJYU1MyR0JDRndZZUtKZ2FlXw?oc=5",
+      "publisher": "뉴시스",
+      "published_at": "2026-12-02T00:58:17+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-79d55c5112351ed5976d",
+      "title": "‘BTS 더 시티 아리랑’, ‘2026 대한민국광고대상’ 디자인 부문 대상",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE04eklxV0RodDE1dV9ieFU0dS1zNllCSEVlMC1GaUFnR2VpYWdYWUZod3V5UGgzekdKWkxrUUxGNjE5Qkw2WHhhSnV5ZXZPN1k3?oc=5",
+      "publisher": "문화일보",
+      "published_at": "2026-12-01T23:54:21+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
     },
     {
       "id": "NEWS-7ecf274f8a3bb0bfb93c",
@@ -188,7 +580,7 @@
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMl82X2IzOXowTFpEZVFyb1p4ZDc4RVViM0pNclhHX1VJX0Z5OXAxVS1XZVdEVWExNEx2dHdVTW9Ma09UQ2FWUjNNalc5U2htNDRHcWw1UmZmcDctRmlRdk1oLVB3M3EwRWFmRnF1Y2NtT3o4VzRRWFBVLVJXYXZIeGZfNlZzaWpOQV9R0gGLAUFVX3lxTE0wc00yem42czZzb2t4TlZBLXpLSzhvRFBFbkxfbS1jbC13U3A0S0NrN1ludFBfenlBblBGYmVLc1ZNMVNfWFRBa1IyT0JoaVl3T29OTC1KbU85U2VQbEk4VmR1djY2ZWMyUk9xaDM4eEU3TkphcE1KXzFqT1J2QVRXR1dFOWlhYTJHZ2c?oc=5",
       "publisher": "Qazinform",
       "published_at": "2026-12-01T20:31:18+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -197,7 +589,8 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-868a39be1ee44fb66f63",
@@ -206,7 +599,7 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPS1RiUW5nbUZ3dGdVV21nc0UwWks1SXBld2pCWG1zNkpHTHYxb3JMWXZpeG85UmFULVJVdzZlNEMxeFhmZ3FHN1RJYl9LamFrZGZJT19JVHlBNXoyLU1kMGV2a2JNaldKNUpjTTZKY21ia0tnR0I0UGQtMzZtU1IyVWRFZkpvUUVUYk54WnBGTjVkNXQ2UUE?oc=5",
       "publisher": "Billboard",
       "published_at": "2026-12-01T18:56:14+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -215,7 +608,8 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-1a6092e52365d83318db",
@@ -224,7 +618,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1XQ2VDa3cwdV93eUcyOWRKdzVLQ1FPRDkyQmdRM1p5NEkzRHp2NllJWWNyb0VtRzJWZnJCdW9mVExucElRWUFUMjYwekh4Q1pwOXlxQW1rWQ?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-12-01T05:52:39+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -233,7 +627,8 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-70eabefb83f211de9b64",
@@ -242,7 +637,7 @@
       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTFU3VWlfTHR0SjIxVlF3LXFLUGUyN19PWmNCckhJY0tCUnI4VDFRZWlrYU5qSUNHdmRHbVZwd3BLbnZ6TW1jcmd1cE45V08zOVNKWEo5R1VOS21pcVJ1UEg2bHdXVGhJc0l3dW92RWFzNlQxMk1IVEd5REhCTmhYVmZ4eWdxaEl6T0l0aG1xUG5ubmNMWXVEdWo0azEtczdPUk92OVloVTF2a0d3U0VrOEstQ09ZdjBzSWl5TGN3?oc=5",
       "publisher": "Korea JoongAng Daily",
       "published_at": "2026-12-01T03:50:03+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -251,7 +646,8 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-907b19113f02a4ca25d6",
@@ -260,7 +656,7 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5SVM5VGRlaWNWV2dPZE95aDFiSEhvRlByYjV4ODVTRnRvejQ5V0VGTmJ4QUQzbDk0bEpCckJ1WnZudjBPQ3QwYmd3T3R5YWotMHlqZnRUdjJEQQ?oc=5",
       "publisher": "Yonhap News Agency",
       "published_at": "2026-11-30T23:32:41+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -269,7 +665,8 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-cc4a3e03398c47f25182",
@@ -278,7 +675,7 @@
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQaXQ5dkNua1A1clVDR2dmb2ZQek1nbkVyaURqWFREZXgxY1ZJcDd1TV8zdXJINmxkNkZJSjdHX2MwSlgyZ0RVanBrYTZxd3UtTDUyMmd4UVFMVUl4UDYwaEs4bThtR2FSNGZhLWhHZUlta0hlYUowdW1sN3NJbWxWTEJfWkFnalhP?oc=5",
       "publisher": "Billboard",
       "published_at": "2026-11-30T16:00:01+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -287,7 +684,8 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-77f670968762a703683b",
@@ -296,7 +694,7 @@
       "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNcFhOSkpCMVhQMkV4LXM0aTNJeUFnOU9CSUotdXRhbjlrYnM1NXp2MHc2cDVuU2pJNHVTSzRFcHBKODZNby1FbUdkQnhSRGFIOVRpY3RQTG9pZy1Za1NSSUZ3b05PZWlMU2ctQ3g5a2M5VUtkX3V0VEpydHJjcUo4eWtKSDE4TG1sRUMwZGQyOGdXdTNiQjU4QkVZNW5vd1FtbVNWMGJCcUVxLUVUTlRzcW16T2xseWRGZ2V3QjNPTmJLclBtZDlsdU9uYkF3eUEwdGVqUlZhMS1KUWFQQVpFYnVwdXhtRW5HM3FweWEtQmpmc1g4ODFPbGxHd3NidktSS29jNjhxNEt1U2YtdERMRQ?oc=5",
       "publisher": "Bozeman Daily Chronicle",
       "published_at": "2026-11-30T11:00:38+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -305,7 +703,27 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-4c6eae17e785fdc181a3",
+      "title": "BTS | Songs, Members, Meaning, Albums, K-Pop, Army, & Facts",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE82a0hoSTFZVFNVaXlsNjlXZjZVQ1dyTEZBeWtfZEVjeGoyLTIxcHJqTFF5eGwydTZERUtHUHd0SnM5MDBCZmUzVXRQbHk?oc=5",
+      "publisher": "Britannica",
+      "published_at": "2026-11-30T08:00:00+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
     },
     {
       "id": "NEWS-44c868f3ae3a5585ffee",
@@ -314,7 +732,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBuaHBOZXBHOERQeFNTcDI0LU1yUDNwSUhVejkwLXdIT0U0M3lnZkJMMm5FYjdOcFpoNEthS2NzSFM1aVFTd2VCcWdoazJlQUpJS3g4RlpxUQ?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-11-30T02:52:30+00:00",
-      "collected_at": "2026-12-03T05:51:04+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -323,7 +741,27 @@
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link"
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-6bf7b0d7e96eecce8dea",
+      "title": "[단독] 방탄소년단 또 ‘억까’ 소송 당했다···“입으로 낸 리듬 표절해”",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE01OUNmdWNWcE0tVkZ4Yl9XQ0NIZ1l6TUlXRWZqcndXbGpHSExQTjdtcGlmdUZTNE5UbThuaXhZYzdHNjdNUHNTMHdpTzlGM2p6ckVBZXFndjdwODZrZ1HSAWNBVV95cUxQaE11aENYR3VtMGJtR3NCTnp1djhvRUR3SWU2RDlOWjFadWF0N0NidXAtUmg4Z1lrSDJOeFpmaXh6R2FlNFlqNjdONnh0NmJwekg5OHZBV3h2eHAyRWNNUUwxNlk?oc=5",
+      "publisher": "스포츠경향",
+      "published_at": "2026-11-30T01:28:00+00:00",
+      "collected_at": "2026-12-03T07:08:39+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
     },
     {
       "id": "NEWS-297d55d47a54fa5da5bb",
@@ -378,6 +816,25 @@
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
       "url_kind": "google_news_link"
+    },
+    {
+      "id": "NEWS-c0b0def3b97bd87393b1",
+      "title": "Light It Up Like Dynamite: Arlington Welcomes K-Pop Icons BTS and Fans",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOb1ZqaW1fYTBZQW5zRm1ORWtYbXh6cnZPbFlCbnNWejQ1N3A3ME1hSThZUGwwQVBDcFlQX213d2lnc0xEeDB1YTNsWGhjZzhlOHItYXJFdFBHMjUwWkFLbEdrdHBpWmgwSXRTYXNFbUV5bkZJblpjc2kxeDJsX1o5c1ZjRVBGRUgtYmdvZXV5Vmh3SWFBdVRPbFhQUUUzWHdfTkUzQWgybWpRU1VnLUxXQUtzYVp1NkVQSUMyNENLbXM?oc=5",
+      "publisher": "City of Arlington (.gov)",
+      "published_at": "2026-08-13T07:00:00+00:00",
+      "collected_at": "2026-12-03T07:08:45+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
     }
   ],
   "collection_scope": "artist_news_not_complete_per_song_collection",

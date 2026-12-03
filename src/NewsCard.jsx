@@ -45,7 +45,7 @@ export default function NewsCard({ article: a, compact }) {
     onBlurCapture={leave}
     onKeyDown={e => { if (e.key === 'Escape') { close(); e.stopPropagation(); } }}>
     <a className="news-item" href={safeLink(a.url)} target="_blank" rel="noopener noreferrer">
-      <span className="news-badge">{a.source_type === 'KR_NEWS' ? '국내 보도' : '해외 보도'} · {a.publisher}</span>
+      <span className="news-badge">Google 뉴스 · {a.source_type === 'GOOGLE_KR_RSS' ? '한국어 검색' : '영문 검색'} · {a.publisher}</span>
       <strong>{a.title}</strong>
       {!compact && a.summary && <span className="news-summary">{a.summary}</span>}
       <time dateTime={a.published_at}>발행: {dateText(a.published_at)}</time>

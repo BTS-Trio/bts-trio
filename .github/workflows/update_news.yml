@@ -30,9 +30,6 @@ jobs:
           python-version: '3.11'
       - name: 뉴스 제목과 출처 수집
         id: collect
-        env:
-          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
-          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
         run: python fetch_bts_news.py
       - name: 수집 기록 파일 보관
         if: ${{ always() && steps.collect.outcome != 'skipped' }}
