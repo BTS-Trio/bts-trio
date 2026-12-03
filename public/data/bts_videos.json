@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "last_attempt_at": "2026-12-03T07:37:02+00:00",
+  "last_successful_fetch_at": "2026-12-03T07:37:02+00:00",
+  "sources": {
+    "UCLkAepWjdylmXSltofFvsYQ": {
+      "name": "BANGTANTV",
+      "status": "ok",
+      "fetched_count": 15
+    },
+    "UC3IZKseVpdzPSBaWxBxundA": {
+      "name": "HYBE LABELS",
+      "status": "ok",
+      "fetched_count": 0
+    }
+  },
+  "total_count": 15,
+  "videos": [
+    {
+      "id": "_-ezOAQghvw",
+      "title": "BTS WORLD TOUR ‘ARIRANG’ IN NORTH AMERICA Part 2 Sketch",
+      "published_at": "2026-12-01T10:59:55+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=_-ezOAQghvw",
+      "thumbnail_url": "https://i.ytimg.com/vi/_-ezOAQghvw/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "PkBCdnKqWaE",
+      "title": "THE ARIRANG TOUR ROLLS ON",
+      "published_at": "2026-11-30T11:00:17+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=PkBCdnKqWaE",
+      "thumbnail_url": "https://i.ytimg.com/vi/PkBCdnKqWaE/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "8DYe7IqHK2E",
+      "title": "공연 전 입 풀기",
+      "published_at": "2026-11-30T11:00:15+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=8DYe7IqHK2E",
+      "thumbnail_url": "https://i.ytimg.com/vi/8DYe7IqHK2E/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "X7551QK9NJk",
+      "title": "그대들을 웃길 수만 있다면야",
+      "published_at": "2026-11-30T11:00:11+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=X7551QK9NJk",
+      "thumbnail_url": "https://i.ytimg.com/vi/X7551QK9NJk/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "8CrIYk8Bw5M",
+      "title": "생일파티에 너무 일찍 도착한 주인공",
+      "published_at": "2026-11-30T11:00:07+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=8CrIYk8Bw5M",
+      "thumbnail_url": "https://i.ytimg.com/vi/8CrIYk8Bw5M/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "8iUuErY0qvk",
+      "title": "생일이라고 뭐 이벤트 같은 거 준비하지 마라. 마.",
+      "published_at": "2026-11-30T11:00:03+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=8iUuErY0qvk",
+      "thumbnail_url": "https://i.ytimg.com/vi/8iUuErY0qvk/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "1rVtZ4taoaE",
+      "title": "슬리퍼 좀 돌려주면 안 될까",
+      "published_at": "2026-11-30T10:59:58+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=1rVtZ4taoaE",
+      "thumbnail_url": "https://i.ytimg.com/vi/1rVtZ4taoaE/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "cS6F7PMKCO4",
+      "title": "[PREVIEW] BTS WORLD TOUR ‘ARIRANG’ IN LONDON SPOT",
+      "published_at": "2026-11-07T12:59:59+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=cS6F7PMKCO4",
+      "thumbnail_url": "https://i.ytimg.com/vi/cS6F7PMKCO4/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "D8MKy5Aax6U",
+      "title": "BTS (방탄소년단) 'SWIM' Stage CAM @ iHeartRadio Music Festival 2026",
+      "published_at": "2026-11-06T10:00:00+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=D8MKy5Aax6U",
+      "thumbnail_url": "https://i.ytimg.com/vi/D8MKy5Aax6U/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "xzTFYPnoum8",
+      "title": "BTS WORLD TOUR 'ARIRANG' LIVE VIEWING FROM KAOHSIUNG & JAKARTA - Official Trailer",
+      "published_at": "2026-11-05T13:00:01+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=xzTFYPnoum8",
+      "thumbnail_url": "https://i.ytimg.com/vi/xzTFYPnoum8/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "Z4hrFgiZHVo",
+      "title": "BTS 'iHeartRadio Music Festival 2026' Sketch",
+      "published_at": "2026-10-30T09:59:59+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=Z4hrFgiZHVo",
+      "thumbnail_url": "https://i.ytimg.com/vi/Z4hrFgiZHVo/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "1qOJvWakMz0",
+      "title": "3 DAYS IN LA l V’s VLOG",
+      "published_at": "2026-10-15T10:00:07+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=1qOJvWakMz0",
+      "thumbnail_url": "https://i.ytimg.com/vi/1qOJvWakMz0/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "EvKMPk3ArNQ",
+      "title": "BTS WORLD TOUR ‘ARIRANG’ IN BUENOS AIRES & SÃO PAULO: LIVE VIEWING - Special Trailer",
+      "published_at": "2026-10-14T13:00:06+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=EvKMPk3ArNQ",
+      "thumbnail_url": "https://i.ytimg.com/vi/EvKMPk3ArNQ/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "rGb4rH-P8eE",
+      "title": "오케이! 이해했다 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "published_at": "2026-10-11T11:01:17+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=rGb4rH-P8eE",
+      "thumbnail_url": "https://i.ytimg.com/vi/rGb4rH-P8eE/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "g3HeFiHI2aA",
+      "title": "난 이제 소년이 아니에요 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "published_at": "2026-10-11T11:01:09+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=g3HeFiHI2aA",
+      "thumbnail_url": "https://i.ytimg.com/vi/g3HeFiHI2aA/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-03T07:36:56+00:00",
+      "review_status": "unreviewed"
+    }
+  ]
+}

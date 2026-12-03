@@ -1,4 +1,4 @@
-name: BTS 뉴스 자료 갱신
+name: BTS 뉴스·공식 영상 자료 갱신
 
 on:
   schedule:
@@ -26,26 +26,34 @@ jobs:
           git fetch origin main
           git merge --ff-only origin/main
       - uses: actions/setup-python@v5
+        id: python
         with:
           python-version: '3.11'
       - name: 뉴스 제목과 출처 수집
         id: collect
         run: python fetch_bts_news.py
+      - name: 공식 유튜브 영상 정보 수집
+        id: videos
+        if: ${{ always() && steps.python.outcome == 'success' }}
+        run: python fetch_bts_videos.py
       - name: 수집 기록 파일 보관
-        if: ${{ always() && steps.collect.outcome != 'skipped' }}
+        if: ${{ always() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure' || steps.videos.outcome == 'success' || steps.videos.outcome == 'failure') }}
         uses: actions/upload-artifact@v4
         with:
           name: bts-news-archive
-          path: public/data/bts_news.json
+          path: |
+            public/data/bts_news.json
+            public/data/bts_videos.json
           if-no-files-found: warn
           retention-days: 7
       - name: 기존 흠 브랜치에만 갱신 내용 저장
-        if: ${{ always() && steps.collect.outcome != 'skipped' }}
+        if: ${{ always() && steps.python.outcome == 'success' }}
         run: |
           test -f public/data/bts_news.json
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
           git add public/data/bts_news.json
+          if test -f public/data/bts_videos.json; then git add public/data/bts_videos.json; fi
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "자료: BTS 뉴스 수집 기록 갱신"
+          git commit -m "자료: BTS 뉴스·공식 영상 수집 기록 갱신"
           git push origin HEAD:feat/heum-agent-history

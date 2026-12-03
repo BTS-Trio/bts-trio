@@ -110,3 +110,9 @@ docs/supabase_research_draft.sql: 온라인 자료 보관함의 설계안입니�
 실제 자료: public/data/bts_news.json — 한국어 20건·영문 20건 새 수집, 이전 자료 포함 43건 보관.
 검사: server/test_news.py 13개. 추가 검사 로그는 docs/daily/2026-12-03/rss_only_check.txt.
 사용법과 범위: docs/heum-news-20261203.md. 네이버 API 신청과 카드 등록은 중단했습니다.
+공식 유튜브 영상 수집과 로컬 접속 오류 처리
+코드: server/videos.py, server/test_videos.py, src/videos.jsx, src/videos.css, fetch_bts_videos.py, start-preview.ps1, start-news-preview.cmd.
+자료: public/data/bts_videos.json. 검사 기록: docs/daily/2026-12-03/video_check.txt. 사용 설명: docs/heum-videos-20261203.md.
+원본 피드: https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ 와 https://www.youtube.com/feeds/videos.xml?channel_id=UC3IZKseVpdzPSBaWxBxundA
+영상 파일은 내려받지 않았다. 제목과 공식 영상 주소 등 메타정보만 저장했다. 영상 내용, 원문과 게시일의 독립 검증은 별도다.
+
