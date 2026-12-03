@@ -6,6 +6,7 @@ import { ActivityRecords, hasTopicEvidence } from './activities.jsx';
 import { OfficialVideos } from './videos.jsx';
 import { MusicLibrary } from './music.jsx';
 import { CollectedSearch } from './collected-search.jsx';
+import { TeamCatalog } from './team-catalog.jsx';
 import { Galaxy, GalaxyResults } from './galaxy-explorer.jsx';
 import { searchEvidence, topicEvidence } from './topic-data.js';
 import { RadarCandidates } from './radar.jsx';
@@ -212,6 +213,7 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
         heading?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }}>오늘의 아카이브 ↓</button>}
       {question && <CollectedSearch key={question} question={question} />}
+      {question && <TeamCatalog section="all" question={question} />}
       {exploring && <GalaxyResults records={records} result={evidence} question={question}
         selectedTopic={selectedTopic} onSelect={selectTopic} />}
     </div>
@@ -253,11 +255,15 @@ function Research({ page, question, history, onSearch, clearHistory }) {
       <p className="muted search-scope">{searchScope}</p>
       <SearchForm key={question} question={question} onSearch={onSearch} />
     </>}
-    {page === 'sources' ? <SourceDirectory result={evidence} /> : <div className={page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
+    {page === 'sources' ? <><SourceDirectory result={evidence} /><TeamCatalog section="sources" /></> : <div className={page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
       <section className="panel research-content">
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'content' && <OfficialVideos />}
         {page === 'music' && <MusicLibrary />}
+        {page === 'music' && <TeamCatalog section="music" />}
+        {page === 'achievements' && <TeamCatalog section="achievements" />}
+        {page === 'timeline' && <TeamCatalog section="activities" />}
+        {page === 'search' && question && <TeamCatalog section="all" question={question} />}
         {page === 'music' && <AlbumCollection />}
         {page === 'search' && question && <CollectedSearch key={question} question={question} />}
         {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
