@@ -19,20 +19,43 @@ class NewsTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.path = Path(self.temp.name) / "archive.json"
 
-    def test_naver_real_endpoint_encoding_and_credential_boundary(self):
+    def test_rss_only_never_uses_naver_even_when_credentials_exist(self):
         calls = []
         def request(url, headers=None):
             calls.append((url, headers))
-            return json.dumps({"items": [{"title": "<b>Butter</b> &amp; BTS", "description": "<script>bad()</script>short", "originallink": "https://example.org/a?utm_source=x", "pubDate": DATE}]}).encode()
+            return RSS
         with patch.dict(os.environ, {"NAVER_CLIENT_ID": "test-id", "NAVER_CLIENT_SECRET": "synthetic-secret"}):
-            rows, status = news.fetch_naver_news("BTS & Butter", 5, request)
-        self.assertTrue(calls[0][0].startswith("https://openapi.naver.com/v1/search/news.json?"))
-        self.assertIn("query=BTS+%26+Butter", calls[0][0])
-        self.assertNotIn("synthetic-secret", calls[0][0])
-        self.assertEqual(rows[0]["title"], "Butter & BTS")
-        self.assertEqual(rows[0]["summary"], "short")
-        self.assertEqual(rows[0]["url"], "https://example.org/a")
-        self.assertNotIn("synthetic-secret", json.dumps([rows, status]))
+            result = news.build_news_archive(self.path, requester=request)
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(all(url.startswith('https://news.google.com/rss/search?') and headers is None for url, headers in calls))
+        self.assertEqual(result['collection_provider'], 'google_news_rss_only')
+        self.assertEqual(set(result['sources']), {'GOOGLE_KR_RSS', 'GLOBAL_RSS'})
+        self.assertNotIn('synthetic-secret', self.path.read_text(encoding='utf-8'))
+
+    def test_korean_feed_uses_korean_locale_and_search_language(self):
+        from urllib.parse import parse_qs, urlsplit
+        calls = []
+        def request(url, headers=None):
+            calls.append(parse_qs(urlsplit(url).query))
+            return RSS
+        rows, state = news.fetch_google_rss('방탄소년단 Spring Day', requester=request, language='ko')
+        self.assertEqual(calls[0]['hl'], ['ko'])
+        self.assertEqual(calls[0]['gl'], ['KR'])
+        self.assertEqual(calls[0]['ceid'], ['KR:ko'])
+        self.assertEqual(calls[0]['q'], ['방탄소년단 Spring Day'])
+        self.assertEqual(rows[0]['source_type'], 'GOOGLE_KR_RSS')
+        self.assertEqual(rows[0]['search_language'], 'ko')
+
+    def test_one_locale_failure_keeps_other_feed_and_prior_articles(self):
+        news.atomic_json(self.path, {'articles': [news.article('GOOGLE_KR_RSS', 'Earlier Korean result', '', 'https://example.org/old', DATE)]})
+        def request(url, headers=None):
+            if 'ceid=KR%3Ako' in url: raise RuntimeError('network failure')
+            return RSS
+        result = news.build_news_archive(self.path, requester=request)
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual(result['sources']['GOOGLE_KR_RSS']['status'], 'error')
+        self.assertEqual(result['sources']['GLOBAL_RSS']['status'], 'ok')
+        self.assertEqual(result['total_count'], 2)
 
     def test_google_endpoint_publisher_time_and_no_invented_summary(self):
         calls = []
@@ -94,7 +117,7 @@ class NewsTests(unittest.TestCase):
             first = news.build_news_archive(self.path, requester=lambda *args: RSS)
             second = news.build_news_archive(self.path, requester=lambda *args: RSS)
         self.assertEqual(second["total_count"], first["total_count"])
-        self.assertEqual(second["status"], "partial")
+        self.assertEqual(second["status"], "ok")
         self.assertEqual(second["articles"][0]["review_status"], "unreviewed")
         self.assertFalse(second["articles"][0]["source_verified"])
         self.assertFalse(second["complete_discography_verified"])

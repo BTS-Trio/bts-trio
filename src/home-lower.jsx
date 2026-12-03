@@ -97,7 +97,7 @@ function SourceDirectory({ result, documents }) {
   const articles = linkedDocuments(newsData?.articles ?? []);
   const archiveDate = Date.parse(newsData?.last_successful_fetch_at);
   const archiveSync = Number.isFinite(archiveDate) ? syncFormat.format(archiveDate) + ' KST' : noSync;
-  const newsRows = [['GLOBAL_RSS', 'Google 뉴스'], ['KR_NEWS', '네이버 뉴스']].map(([key, label]) => {
+  const newsRows = [['GOOGLE_KR_RSS', 'Google 뉴스 · 한국어 검색'], ['GLOBAL_RSS', 'Google 뉴스 · 영문 검색']].map(([key, label]) => {
     const channel = newsData?.sources?.[key]?.status;
     const count = articles.filter(item => (item.sources ?? [item.source_type]).includes(key)).length;
     const state = news.status === 'loading' ? '확인 중' : news.status === 'error' ? '조회 실패'

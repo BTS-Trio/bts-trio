@@ -1,4 +1,4 @@
-"""BTS 뉴스 제목·출처·발행일을 모읍니다. 비밀키는 환경변수로만 읽습니다."""
+"""Google 뉴스 RSS 한국어·영문 검색 결과를 수집합니다. 인증키는 필요 없습니다."""
 import argparse
 import json
 from pathlib import Path
