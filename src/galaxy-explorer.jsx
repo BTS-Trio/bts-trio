@@ -3,6 +3,7 @@ import { topics } from './content.js';
 import { GalaxyParticles } from './galaxy-motion.jsx';
 import { evidenceLink, Status } from './research.jsx';
 import { recentEvidence, recordTopics, topicEvidence } from './topic-data.js';
+import { AlbumCollection } from './era-window.jsx';
 
 export function Galaxy({ motionPaused, toggleMotion, records, result, question, selectedTopic, onSelect, onReset, exploring }) {
   const [preview, setPreview] = useState(null);
@@ -117,6 +118,7 @@ export function GalaxyResults({ records, result, question, selectedTopic, onSele
         onKeyDown={event => moveTab(event, index)} onClick={() => onSelect(topic.id)}>{topic.label}</button>)}
     </div>
     <div role="tabpanel" id="galaxy-result-panel" aria-labelledby={`galaxy-tab-${selectedTopic}`} tabIndex={0}>
+      {selectedTopic === 'music' && <AlbumCollection compact />}
       {result.status !== 'ready' ? <Status status={result.status} /> : <>
         <p className="galaxy-filter-status" role="status">{topicLabel} · {filtered.length}건</p>
         {filtered.length > 0 ? <ul className="galaxy-result-list">

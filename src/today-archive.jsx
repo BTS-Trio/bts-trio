@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { evidenceLink, Status } from './research.jsx';
 import { anniversaries, dayIndex, demoDayRecords, koreanDate, nextAnniversary, nextMidnightDelay, pastOnThisDay } from './archive-calendar.js';
 import { recommendedContent } from './recommended-content.js';
+import { EraWindowButton } from './era-window.jsx';
 
 function useKoreanToday() {
   const [today, setToday] = useState(() => koreanDate());
@@ -48,6 +49,7 @@ function RecommendedContent({ today }) {
     </div>
     <div className="recommendation-actions">
       <a href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} 공식 영상 보기 (새 창)`}>영상 보기 ↗</a>
+      <EraWindowButton videoId={item.id} />
       <button type="button" onClick={() => setSelection({ day: today, index: (index + 1) % recommendedContent.length })}>다른 콘텐츠 추천 ↻</button>
     </div>
     <p className="archive-panel-note">등록된 공식 영상 중 한 편을 추천합니다.</p>

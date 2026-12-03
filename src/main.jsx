@@ -13,6 +13,7 @@ import { RightRail } from './right-rail.jsx';
 import { HomeLeftRail, filterHomeEvidence } from './home-left-rail.jsx';
 import { TodayArchive } from './today-archive.jsx';
 import { HomeConstellation, SourceDirectory } from './home-lower.jsx';
+import { AlbumCollection, EraWindowButton, EraWindowProvider } from './era-window.jsx';
 import { NewsProvider, LatestNews, NewsCollectionStatus } from './news.jsx';
 import './styles.css';
 import './right-rail.css';
@@ -79,6 +80,7 @@ function TopNavigation({ page, onHome }) {
           {navigationLink('galaxy', '전체 주제 보기')}
         </NavigationMenu>
         {['radar', 'archive', 'reports'].map(id => navigationLink(id))}
+        <EraWindowButton albumId="hwayangyeonhwa-pt2" />
       </div>
       <NavigationMenu label={<span aria-hidden="true">☰</span>} accessibleLabel="프로젝트 메뉴">
         {['about', 'sources', 'settings'].map(id => navigationLink(id))}
@@ -256,6 +258,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'content' && <OfficialVideos />}
         {page === 'music' && <MusicLibrary />}
+        {page === 'music' && <AlbumCollection />}
         {page === 'search' && question && <CollectedSearch key={question} question={question} />}
         {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
           : page === 'search' && question ? <SearchResult question={question} result={searchResult} />
@@ -349,4 +352,4 @@ function App() {
   </div>;
 }
 
-createRoot(document.getElementById('root')).render(<NewsProvider><App /></NewsProvider>);
+createRoot(document.getElementById('root')).render(<NewsProvider><EraWindowProvider><App /></EraWindowProvider></NewsProvider>);
