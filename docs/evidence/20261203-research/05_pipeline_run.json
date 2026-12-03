@@ -1,0 +1,14 @@
+{
+  "id": "db07850ee51046cb8e0512dfa103568d",
+  "started_at": "2026-12-03T10:53:41+09:00",
+  "status": "completed",
+  "source": "saved_team_snapshot",
+  "imported": {
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 317
+  },
+  "candidates": 5,
+  "attempts": 1,
+  "finished_at": "2026-12-03T10:53:41+09:00"
+}

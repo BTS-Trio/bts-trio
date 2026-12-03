@@ -1,0 +1,19 @@
+{
+  "records": 324,
+  "team_records": 317,
+  "chart_summary_records": 41,
+  "weekly_observations": 0,
+  "peak_non_null": 40,
+  "weeks_non_null": 36,
+  "candidates": 5,
+  "drafts": 1,
+  "counts": {
+    "versions": 324,
+    "reviews": 0,
+    "audit": 335,
+    "jobs": 1
+  },
+  "source_scope": "saved_team_snapshot_not_independently_verified",
+  "storage": "local_sqlite",
+  "supabase_applied": false
+}

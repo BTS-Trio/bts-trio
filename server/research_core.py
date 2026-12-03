@@ -1,0 +1,287 @@
+"""Local research pipeline. Imported values remain unverified until human review."""
+
+import hashlib
+import json
+import os
+import sqlite3
+import uuid
+from contextlib import contextmanager
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from .evidence_search import search_records
+
+ROOT = Path(__file__).resolve().parent.parent
+SNAPSHOT = ROOT / "data/team/tae_standard_20261203.json"
+KST = timezone(timedelta(hours=9))
+
+
+def now():
+    return datetime.now(KST).isoformat(timespec="seconds")
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def safe_url(value):
+    url = urlsplit(value)
+    if url.scheme not in {"https", "http"} or not url.hostname or url.username or url.password:
+        raise ValueError("Invalid source URL")
+    return value
+
+
+def optional_int(value, maximum=None):
+    if value in (None, ""):
+        return None
+    if isinstance(value, bool) or not str(value).isdigit():
+        raise ValueError("Invalid numeric value")
+    result = int(value)
+    if result < 1 or (maximum is not None and result > maximum):
+        raise ValueError("Numeric value outside range")
+    return result
+
+
+def normalize_team(raw):
+    kind = raw["자료 구분"]
+    required = ["프로젝트 ID", "표준 제목", "출처명", "날짜 정밀도"]
+    if any(not str(raw.get(k, "")).strip() for k in required):
+        raise ValueError("Required field missing")
+    peak = optional_int(raw.get("최고 순위"), 100) if kind == "미국 차트" else None
+    weeks = optional_int(raw.get("진입 주 수")) if kind == "미국 차트" else None
+    return {
+        "id": raw["프로젝트 ID"], "title": raw["표준 제목"],
+        "kind": kind, "song_id": raw.get("곡 ID") or None,
+        "aliases": [raw["표준 제목"]], "source": raw["출처명"],
+        "url": safe_url(raw["source_url"]),
+        "source_status": raw.get("확인 상태") or "未確認",
+        "record": " / ".join(str(raw.get(k, "")) for k in
+                 ["자료 구분", "원본 날짜", "표준 차트명", "최고 순위", "진입 주 수", "검증·수집 메모"]),
+        "metric_scope": "chart_summary" if kind == "미국 차트" else "reference",
+        "peak_position": peak, "weeks_on_chart": weeks,
+        "country": raw.get("국가 코드") or None,
+        "chart": raw.get("표준 차트명") or None,
+        "original_date": raw.get("원본 날짜"),
+        "date_precision": raw.get("날짜 정밀도"),
+        "start_date": raw.get("시작일") or None, "end_date": raw.get("종료일") or None,
+        "review_status": "pending", "original": raw,
+    }
+
+
+class ResearchStore:
+    def __init__(self, path=None):
+        self.path = Path(path or os.environ.get("BTS_TRIO_RESEARCH_DB", ROOT / "var/research.sqlite3"))
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.connect() as db:
+            db.executescript("""
+            CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY, body TEXT NOT NULL,
+                revision INTEGER NOT NULL, hash TEXT NOT NULL, updated_at TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS versions(id INTEGER PRIMARY KEY AUTOINCREMENT,
+                record_id TEXT NOT NULL REFERENCES records(id), revision INTEGER NOT NULL,
+                body TEXT NOT NULL, created_at TEXT NOT NULL, UNIQUE(record_id, revision));
+            CREATE TABLE IF NOT EXISTS candidates(id TEXT PRIMARY KEY, body TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS drafts(id TEXT PRIMARY KEY, body TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS reviews(id TEXT PRIMARY KEY, entity_type TEXT NOT NULL,
+                entity_id TEXT NOT NULL, body TEXT NOT NULL, created_at TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT,
+                event TEXT NOT NULL, body TEXT NOT NULL, created_at TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, body TEXT NOT NULL);
+            """)
+
+    @contextmanager
+    def connect(self):
+        db = sqlite3.connect(self.path, timeout=10)
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys=ON")
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
+
+    @staticmethod
+    def audit(db, event, body):
+        db.execute("INSERT INTO audit(event,body,created_at) VALUES(?,?,?)",
+                   (event, json.dumps(body, ensure_ascii=False), now()))
+
+    def import_records(self, rows, provenance):
+        identifiers = [r["id"] for r in rows]
+        if len(identifiers) != len(set(identifiers)):
+            raise ValueError("Duplicate record IDs in import")
+        inserted = updated = unchanged = 0
+        with self.connect() as db:
+            for original in rows:
+                row = dict(original)
+                if not row.get("id") or not row.get("title"):
+                    raise ValueError("Missing record ID or title")
+                safe_url(row["url"])
+                row["review_status"] = "pending"
+                row["provenance"] = provenance
+                body = json.dumps(row, ensure_ascii=False, sort_keys=True)
+                hashed = digest(row)
+                old = db.execute("SELECT * FROM records WHERE id=?", (row["id"],)).fetchone()
+                if old and old["hash"] == hashed:
+                    unchanged += 1
+                    continue
+                revision = old["revision"]+1 if old else 1
+                db.execute("INSERT INTO records VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body,revision=excluded.revision,hash=excluded.hash,updated_at=excluded.updated_at",
+                           (row["id"], body, revision, hashed, now()))
+                db.execute("INSERT INTO versions(record_id,revision,body,created_at) VALUES(?,?,?,?)",
+                           (row["id"], revision, body, now()))
+                self.audit(db, "record_updated" if old else "record_imported", {"id": row["id"], "revision": revision})
+                if old:
+                    updated += 1
+                else:
+                    inserted += 1
+            self.audit(db, "import_completed", {"inserted": inserted, "updated": updated, "unchanged": unchanged})
+        return {"inserted": inserted, "updated": updated, "unchanged": unchanged}
+
+    def bootstrap(self):
+        snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+        rows = [normalize_team(r) for r in snapshot["records"]]
+        summary = self.import_records(rows, {"type": "team_sheet_snapshot", "sheet_id": snapshot["source_spreadsheet_id"],
+                   "sheet": snapshot["source_sheet"], "retrieved_on": snapshot["retrieved_on"], "hash": digest(snapshot)})
+        legacy = json.loads((ROOT / "server/evidence.json").read_text(encoding="utf-8-sig"))
+        self.import_records(legacy, {"type": "legacy_repository_snapshot", "hash": digest(legacy)})
+        return summary
+
+    def get(self, entity_type, identifier):
+        table = {"record": "records", "candidate": "candidates", "draft": "drafts"}.get(entity_type)
+        if not table:
+            raise ValueError("Unknown entity type")
+        with self.connect() as db:
+            row = db.execute("SELECT body FROM "+table+" WHERE id=?", (identifier,)).fetchone()
+        if row is None:
+            raise KeyError(identifier)
+        return json.loads(row["body"])
+
+    def list(self, entity_type):
+        table = {"record": "records", "candidate": "candidates", "draft": "drafts"}[entity_type]
+        with self.connect() as db:
+            return [json.loads(r["body"]) for r in db.execute("SELECT body FROM "+table+" ORDER BY id")]
+
+    def search(self, question):
+        return search_records(self.list("record"), question)
+
+    def detect(self):
+        """Flag missing summary values. Never infer weekly movements from peaks."""
+        found = []
+        for row in self.list("record"):
+            if row.get("metric_scope") != "chart_summary":
+                continue
+            missing = [k for k in ["peak_position", "weeks_on_chart"] if row.get(k) is None]
+            if not missing:
+                continue
+            found.append({"id": "CHECK-"+row["id"], "type": "missing_summary",
+                "title": row["title"]+" 자료 보완 필요", "reason": "Missing: "+", ".join(missing),
+                "evidence_ids": [row["id"]], "status": "pending", "missing_fields": missing,
+                "causation": "not_inferred", "source_scope": "team_snapshot"})
+        with self.connect() as db:
+            # Replace only this detector's output; other detector types are preserved.
+            for row in db.execute("SELECT id,body FROM candidates").fetchall():
+                if json.loads(row["body"]).get("type") == "missing_summary":
+                    db.execute("DELETE FROM candidates WHERE id=?", (row["id"],))
+            for candidate in found:
+                db.execute("INSERT OR REPLACE INTO candidates VALUES(?,?)", (candidate["id"], json.dumps(candidate, ensure_ascii=False)))
+            self.audit(db, "missing_summary_detection", {"count": len(found)})
+        return found
+
+    def verify(self, record_id, field, expected):
+        row = self.get("record", record_id)
+        allowed = {"title", "peak_position", "weeks_on_chart", "country", "chart"}
+        actual = row.get(field) if field in allowed else None
+        numeric = field in {"peak_position", "weeks_on_chart"}
+        if actual is None:
+            verdict = "insufficient"
+        elif numeric and (isinstance(expected, bool) or not isinstance(expected, (int, float))):
+            verdict = "insufficient"
+        else:
+            verdict = "match" if actual == expected else "mismatch"
+        result = {"id": uuid.uuid4().hex, "record_id": record_id, "field": field,
+                  "expected": expected, "actual": actual, "verdict": verdict,
+                  "scope": "comparison_with_imported_record_not_external_fact_verification",
+                  "record_hash": digest(row), "human_review": "pending", "at": now()}
+        with self.connect() as db:
+            self.audit(db, "claim_compared", result)
+        return result
+
+    def make_draft(self, record_ids):
+        if not record_ids or len(record_ids) > 8 or len(set(record_ids)) != len(record_ids):
+            raise ValueError("Select one to eight distinct records")
+        records = [self.get("record", identifier) for identifier in record_ids]
+        lines = []
+        for row in records:
+            if row.get("metric_scope") == "chart_summary":
+                peak = str(row["peak_position"])+"위" if row.get("peak_position") is not None else "확인 보류"
+                weeks = str(row["weeks_on_chart"])+"주" if row.get("weeks_on_chart") is not None else "확인 보류"
+                lines.append(f"팀 조사표에는 {row['title']}의 {row.get('chart')} 최고 순위가 {peak}, 누적 진입 기간이 {weeks}로 기록돼 있다. [{row['id']}]")
+            else:
+                lines.append(f"저장 자료에는 {row['title']}에 관해 다음 내용이 기록돼 있다: {row.get('record', '')} [{row['id']}]")
+        draft = {"id": "DRAFT-"+uuid.uuid4().hex[:12], "title": "BTS 자료 조사 기사 초안",
+                 "text": "\n\n".join(lines)+"\n\n이 초안은 미검증 저장 자료를 요약한 것으로 원문 대조와 편집자 검토가 필요하다.",
+                 "evidence_ids": record_ids, "evidence_hashes": {r["id"]: digest(r) for r in records},
+                 "status": "pending", "generator": "rule_template_not_llm", "created_at": now()}
+        with self.connect() as db:
+            db.execute("INSERT INTO drafts VALUES(?,?)", (draft["id"], json.dumps(draft, ensure_ascii=False)))
+            self.audit(db, "draft_created", {"id": draft["id"], "evidence_ids": record_ids})
+        return draft
+
+    def review(self, entity_type, identifier, decision, reviewer, note, source_url="", source_quote=""):
+        entity = self.get(entity_type, identifier)
+        if entity_type not in {"record", "draft"} or decision not in {"approved", "rejected", "correction_requested"}:
+            raise ValueError("Invalid review")
+        if not reviewer.strip() or not note.strip():
+            raise ValueError("Reviewer and reason required")
+        if entity_type == "record" and decision == "approved":
+            safe_url(source_url)
+            if not source_quote.strip():
+                raise ValueError("Source quote required for source approval")
+        event = {"id": uuid.uuid4().hex, "entity_type": entity_type, "entity_id": identifier,
+                 "decision": decision, "reviewer": reviewer.strip(), "note": note.strip(),
+                 "source_url": source_url, "source_quote": source_quote,
+                 "entity_hash": digest(entity), "at": now(), "kind": "human_submitted_review"}
+        with self.connect() as db:
+            db.execute("INSERT INTO reviews VALUES(?,?,?,?,?)", (event["id"], entity_type, identifier, json.dumps(event, ensure_ascii=False), now()))
+            self.audit(db, "human_review_submitted", event)
+        return event
+
+    def latest_review(self, entity_type, identifier):
+        with self.connect() as db:
+            row = db.execute("SELECT body FROM reviews WHERE entity_type=? AND entity_id=? ORDER BY rowid DESC LIMIT 1", (entity_type, identifier)).fetchone()
+        if not row:
+            return {"decision": "pending"}
+        review = json.loads(row["body"])
+        if review["entity_hash"] != digest(self.get(entity_type, identifier)):
+            return {"decision": "stale_review"}
+        return review
+
+    def export_draft(self, identifier):
+        draft = self.get("draft", identifier)
+        if self.latest_review("draft", identifier)["decision"] != "approved":
+            raise ValueError("Draft human approval required")
+        for rid in draft["evidence_ids"]:
+            if digest(self.get("record", rid)) != draft["evidence_hashes"][rid]:
+                raise ValueError("Evidence changed; create a new draft")
+            if self.latest_review("record", rid)["decision"] != "approved":
+                raise ValueError("Source human approval required")
+        with self.connect() as db:
+            self.audit(db, "approved_draft_exported", {"id": identifier})
+        return draft
+
+    def status(self):
+        records = self.list("record")
+        charts = [r for r in records if r.get("metric_scope") == "chart_summary"]
+        with self.connect() as db:
+            counts = {t: db.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ["versions", "reviews", "audit", "jobs"]}
+        return {"records": len(records), "team_records": sum(r.get("provenance", {}).get("type") == "team_sheet_snapshot" for r in records),
+                "chart_summary_records": len(charts), "weekly_observations": 0,
+                "peak_non_null": sum(r.get("peak_position") is not None for r in charts),
+                "weeks_non_null": sum(r.get("weeks_on_chart") is not None for r in charts),
+                "candidates": len(self.list("candidate")), "drafts": len(self.list("draft")),
+                "counts": counts, "source_scope": "saved_team_snapshot_not_independently_verified",
+                "storage": "local_sqlite", "supabase_applied": False}
+
+    def audit_log(self):
+        with self.connect() as db:
+            return [dict(r) for r in db.execute("SELECT * FROM audit ORDER BY id DESC LIMIT 100")]
