@@ -72,3 +72,9 @@ Drive에는 구글 문서만 한 개씩 둡니다. Word 파일은 내려받기�
 유튜브 공식 안내: https://developers.google.com/youtube/data/determine_quota_cost
 스포티파이 공식 안내: https://developer.spotify.com/documentation/web-api/concepts/quota-modes
 보관 폴더: https://drive.google.com/drive/folders/1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV
+
+
+추가 결정: 실제 뉴스 수집 연결
+사용자가 전달한 네이버 뉴스·Google 뉴스 수집안을 기존 프로젝트에 적용합니다. 목적은 BTS 관련 최신 소식을 직접 찾고 옮기는 시간을 줄이는 것입니다.
+기본 대상은 BTS 전체 관련 보도입니다. 팀 자료의 곡 목록 190개는 참고 목록이며, 전곡이 빠짐없다는 확인은 아직 끝나지 않았습니다.
+기존 흠 브랜치 하나만 사용하며, 기사 수집과 사실 검증을 구별합니다. 자동 수집된 기사도 사람이 원문을 확인해야 합니다.

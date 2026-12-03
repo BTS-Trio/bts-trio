@@ -75,3 +75,14 @@ docs/supabase_research_draft.sql: 온라인 자료 보관함의 설계안입니�
 공식 보관 폴더: https://drive.google.com/drive/folders/1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV
 회의록·개발로그·증빙 목록은 각각 구글 문서 한 개로 보관합니다. 같은 날짜 문서는 덮어 고치며, Word 파일은 다운로드용으로만 만듭니다.
 매일 오후 6시에 정리하도록 설정했습니다. 컴퓨터나 계정에 접근하지 못하면 그 부분은 확인하지 못했다고 알립니다.
+
+
+추가 증빙: 실제 뉴스 연결
+수집 코드: fetch_bts_news.py, server/news.py
+실제 기사 저장 파일: public/data/bts_news.json — Google 뉴스 20건, 기사 내용의 사실 확인은 대기.
+팀 곡 목록: public/data/bts_song_catalog.json — 190개, 전곡 누락 여부 확인 대기.
+화면 코드: src/news.jsx, src/news.css, src/main.jsx
+예약 설정: .github/workflows/update_news.yml — 한국 시간 오전 9시·오후 6시, 실제 예약 실행은 확인 전.
+검사 코드: server/test_news.py. 총 36개 검사 통과, 웹사이트 빌드 성공.
+직접 확인: http://127.0.0.1:8004/#press (이 컴퓨터 전용 주소).
+쉬운 사용 안내와 남은 일: docs/heum-news-20261203.md

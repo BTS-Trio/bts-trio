@@ -13,6 +13,8 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 BTS_TRIO_REQUIRE_PREVIEW_PASSWO
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY server ./server
+COPY experiments/heum_agent/*.py ./experiments/heum_agent/
+COPY public/heum-ai.html public/heum-research.html ./public/
 COPY --from=frontend /app/dist ./dist
 USER 10001
 EXPOSE 10000

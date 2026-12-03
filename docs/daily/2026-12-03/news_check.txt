@@ -1,0 +1,52 @@
+Python 3.10 syntax check: PASS. Runtime: 3.13.17
+HTTP /api/news: PASS; actual RSS 20; Naver not_configured; catalog 190; unreviewed
+Browser: home four articles, press list, empty search, review warning and source status confirmed.
+C:\Users\PC\Documents\ChatGPT\BTS_TRIO\bts-trio-agent-work\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_api_reads_archive_without_calling_external_sources (server.test_news.NewsTests.test_api_reads_archive_without_calling_external_sources) ... ok
+test_catalog_is_not_two_songs_or_claimed_complete (server.test_news.NewsTests.test_catalog_is_not_two_songs_or_claimed_complete) ... ok
+test_cross_provider_deduplication_and_latest_first (server.test_news.NewsTests.test_cross_provider_deduplication_and_latest_first) ... ok
+test_empty_feed_does_not_erase_prior_data (server.test_news.NewsTests.test_empty_feed_does_not_erase_prior_data) ... ok
+test_google_endpoint_publisher_time_and_no_invented_summary (server.test_news.NewsTests.test_google_endpoint_publisher_time_and_no_invented_summary) ... ok
+test_invalid_urls_dates_and_entity_xml_are_rejected (server.test_news.NewsTests.test_invalid_urls_dates_and_entity_xml_are_rejected) ... ok
+test_naver_real_endpoint_encoding_and_credential_boundary (server.test_news.NewsTests.test_naver_real_endpoint_encoding_and_credential_boundary) ... ok
+test_provider_failure_preserves_previous_articles_and_success_time (server.test_news.NewsTests.test_provider_failure_preserves_previous_articles_and_success_time) ... ok
+test_rss_only_then_repeat_has_no_duplicate_and_no_false_approval (server.test_news.NewsTests.test_rss_only_then_repeat_has_no_duplicate_and_no_false_approval) ... ok
+test_api_contract_and_review_gate (server.test_research.ResearchTests.test_api_contract_and_review_gate) ... ok
+test_bert_unconfigured_does_not_claim_a_fact_verdict (server.test_research.ResearchTests.test_bert_unconfigured_does_not_claim_a_fact_verdict) ... ok
+test_butter_does_not_match_dynamite_or_butterfly (server.test_research.ResearchTests.test_butter_does_not_match_dynamite_or_butterfly) ... ok
+test_changed_evidence_invalidates_review_and_old_draft (server.test_research.ResearchTests.test_changed_evidence_invalidates_review_and_old_draft) ... ok
+test_draft_export_requires_source_and_draft_approval (server.test_research.ResearchTests.test_draft_export_requires_source_and_draft_approval) ... ok
+test_import_idempotence_versioning_and_transaction_rollback (server.test_research.ResearchTests.test_import_idempotence_versioning_and_transaction_rollback) ... ok
+test_job_runs_saved_snapshot_and_records_status (server.test_research.ResearchTests.test_job_runs_saved_snapshot_and_records_status) ... ok
+test_multi_song_and_id_search (server.test_research.ResearchTests.test_multi_song_and_id_search) ... ok
+test_real_team_snapshot_counts_and_missing_not_zero (server.test_research.ResearchTests.test_real_team_snapshot_counts_and_missing_not_zero) ... ok
+test_review_requires_real_source_quote_and_preserves_prior_events (server.test_research.ResearchTests.test_review_requires_real_source_quote_and_preserves_prior_events) ... ok
+test_three_verdicts_and_summary_is_not_weekly (server.test_research.ResearchTests.test_three_verdicts_and_summary_is_not_weekly) ... ok
+test_blank_and_unknown_mode_are_rejected (server.test_ai_workbench.AIWorkbenchTests.test_blank_and_unknown_mode_are_rejected) ... ok
+test_cross_origin_and_simultaneous_request_rejected (server.test_ai_workbench.AIWorkbenchTests.test_cross_origin_and_simultaneous_request_rejected) ... ok
+test_demo_returns_evidence_and_persisted_history (server.test_ai_workbench.AIWorkbenchTests.test_demo_returns_evidence_and_persisted_history) ... ok
+test_live_requires_enable_and_credentials (server.test_ai_workbench.AIWorkbenchTests.test_live_requires_enable_and_credentials) ... ok
+test_llm_response_failure_and_key_redaction (server.test_ai_workbench.AIWorkbenchTests.test_llm_response_failure_and_key_redaction) ... ok
+test_missing_evidence_remains_empty (server.test_ai_workbench.AIWorkbenchTests.test_missing_evidence_remains_empty) ... ok
+test_page_and_existing_health_route (server.test_ai_workbench.AIWorkbenchTests.test_page_and_existing_health_route) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.012s
+
+OK
+
+test_history_redacts_credentials (test_lab.AgentLabTests.test_history_redacts_credentials) ... ok
+test_html_history_escapes_question (test_lab.AgentLabTests.test_html_history_escapes_question) ... ok
+test_incomplete_model_response_is_not_success (test_lab.AgentLabTests.test_incomplete_model_response_is_not_success) ... ok
+test_missing_evidence_does_not_invent_answer (test_lab.AgentLabTests.test_missing_evidence_does_not_invent_answer) ... ok
+test_model_loop_has_hard_stop (test_lab.AgentLabTests.test_model_loop_has_hard_stop) ... ok
+test_real_loop_contract_with_synthetic_model_responses (test_lab.AgentLabTests.test_real_loop_contract_with_synthetic_model_responses) ... ok
+test_search_and_detail_use_existing_record (test_lab.AgentLabTests.test_search_and_detail_use_existing_record) ... ok
+test_tool_boundary_rejects_bad_calls (test_lab.AgentLabTests.test_tool_boundary_rejects_bad_calls) ... ok
+test_unknown_citation_and_missing_citation_need_review (test_lab.AgentLabTests.test_unknown_citation_and_missing_citation_need_review) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.073s
+
+OK

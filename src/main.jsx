@@ -5,6 +5,7 @@ import { ProofRecord, SearchResult, useApi } from './research.jsx';
 import { ActivityRecords, hasTopicEvidence } from './activities.jsx';
 import { GalaxyParticles } from './galaxy-motion.jsx';
 import { RadarCandidates } from './radar.jsx';
+import { NewsProvider, LatestNews, NewsCollectionStatus } from './news.jsx';
 import './styles.css';
 
 const historyKey = 'bts-trio:search-history';
@@ -164,12 +165,7 @@ function RightRail() {
         <button type="button" aria-pressed={issueTab === 'issues'} onClick={() => setIssueTab('issues')}>주요 이슈</button>
         <button type="button" aria-pressed={issueTab === 'updates'} onClick={() => setIssueTab('updates')}>최근 업데이트</button>
       </header>
-      <div className="art concert-art" aria-hidden="true" />
-      <a className="issue-link" href={route('issues', issueTab === 'updates' ? 'updates' : '')}>
-        <span><strong>{issueTab === 'issues' ? '검증된 이슈 준비 중' : '등록된 업데이트 없음'}</strong>
-          <small>{issueTab === 'issues' ? '자료 연결 후 확인된 이슈를 표시합니다.' : '등록된 자료의 업데이트가 여기에 표시됩니다.'}</small></span>
-        <Arrow />
-      </a>
+      <LatestNews compact updates={issueTab === 'updates'} />
     </section>
   </aside>;
 }
@@ -232,7 +228,8 @@ function Research({ page, question, history, onSearch, clearHistory }) {
     <div className={page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
       <section className="panel research-content">
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
-        {page === 'search' && question ? <SearchResult key={question} question={question} />
+        {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
+          : page === 'search' && question ? <SearchResult key={question} question={question} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />
           : hasRecords ? <ActivityRecords key={page} page={page} result={evidence} />
           : page === 'proof' && question ? <ProofRecord key={question} id={question} />
@@ -299,7 +296,8 @@ function App() {
     <TopNavigation page={page} />
     {page === 'home' ? <Home history={history} onSearch={search} onRemoveHistory={item => setHistory(previous => previous.filter(value => value !== item))} />
       : <Research page={page} question={question} history={history} onSearch={search} clearHistory={() => setHistory([])} />}
+    <NewsCollectionStatus />
   </div>;
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<NewsProvider><App /></NewsProvider>);
