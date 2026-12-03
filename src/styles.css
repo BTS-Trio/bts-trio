@@ -260,6 +260,11 @@ a.panel:hover { border-color: #bc96ff; box-shadow: 0 0 14px #a078ff65; }
 .topic-list a { display: grid; gap: 4px; border-bottom: 1px solid #65548f55; padding: 12px 0; }
 .topic-list a:hover strong { color: #d2a4ff; }
 .topic-list a span { font-size: 13px; color: var(--muted); }
+.team-catalog { margin-block: 20px; }
+.team-catalog h3 { margin-top: 0; }
+.team-catalog-card { display: grid; gap: 5px; border-bottom: 1px solid #65548f55; padding: 12px 0; }
+.team-catalog-card > span, .team-catalog-card > a { font-size: 13px; color: var(--muted); }
+.team-catalog-card > a { width: fit-content; color: var(--accent, #d2a4ff); }
 
 @media (max-width: 1100px) {
   .home { grid-template-columns: minmax(0, 1fr); }
