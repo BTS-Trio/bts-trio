@@ -125,3 +125,10 @@ docs/supabase_research_draft.sql: 온라인 자료 보관함의 설계안입니�
 표지 출처: https://musicbrainz.org/doc/Cover_Art_Archive/API
 음원과 가사는 수집하지 않는다. 앨범 표지 연결은 실패 시 기호로 대체한다. 발매일과 곡 구성은 공식 원문 확인이 필요하다.
 
+통합 검색 작업 증빙 추가
+코드: server/knowledge.py, server/knowledge_api.py, server/test_knowledge.py, build_bts_knowledge.py, src/knowledge-search.js, src/collected-search.jsx, scripts/test_knowledge_search.mjs.
+자료: public/data/bts_knowledge.json. 로컬 숫자 검색 자료함: var/knowledge.sqlite3. DB와 개인 질문 실행 기록은 GitHub에 올리지 않는다.
+검사 기록: docs/daily/2026-12-03/knowledge_check.json. 설명: docs/heum-knowledge-20261203.md. Python 검사 64개와 검색 코드 결과 비교 8개 질문을 확인했다.
+재현: 프로젝트 폴더에서 python build_bts_knowledge.py, node scripts/test_knowledge_search.mjs를 실행한다. 기본 자료 찾기는 LLM 호출이 없다. 실제 LLM 요약 실행 증거는 이번 기록에 포함되지 않는다.
+근거 번호는 시스템의 자료 구분 이름이다. MUSIC 번호는 음악 자료, VIDEO 번호는 영상 자료, NEWS 번호는 기사 제목 자료이며 공식 기관이 부여한 인증 번호가 아니다.
+

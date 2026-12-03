@@ -5,6 +5,7 @@ import { ProofRecord, SearchResult, useApi } from './research.jsx';
 import { ActivityRecords, hasTopicEvidence } from './activities.jsx';
 import { OfficialVideos } from './videos.jsx';
 import { MusicLibrary } from './music.jsx';
+import { CollectedSearch } from './collected-search.jsx';
 import { Galaxy, GalaxyResults } from './galaxy-explorer.jsx';
 import { searchEvidence, topicEvidence } from './topic-data.js';
 import { RadarCandidates } from './radar.jsx';
@@ -20,7 +21,7 @@ import './today-archive.css';
 import './home-left-rail.css';
 
 const historyKey = 'bts-trio:search-history';
-const searchScope = '현재 연결된 자료에서 그래미 기록, 팝업 공지, 투어 일정을 검색할 수 있습니다.';
+const searchScope = '기존 그래미·행사 자료와 새로 수집한 기사·영상·음악 자료를 각각 검색합니다.';
 const route = (page, question = '') => '#' + page + (question ? '?' + new URLSearchParams({ q: question }) : '');
 
 function readRoute() {
@@ -208,6 +209,7 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
         heading?.focus({ preventScroll: true });
         heading?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }}>오늘의 아카이브 ↓</button>}
+      {question && <CollectedSearch key={question} question={question} />}
       {exploring && <GalaxyResults records={records} result={evidence} question={question}
         selectedTopic={selectedTopic} onSelect={selectTopic} />}
     </div>
@@ -254,6 +256,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'content' && <OfficialVideos />}
         {page === 'music' && <MusicLibrary />}
+        {page === 'search' && question && <CollectedSearch key={question} question={question} />}
         {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
           : page === 'search' && question ? <SearchResult question={question} result={searchResult} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />

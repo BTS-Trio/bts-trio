@@ -16,6 +16,7 @@ from .research_api import router as research_router
 from .news import served_archive
 from .videos import served_videos
 from .music import served_music
+from .knowledge_api import router as knowledge_router
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -109,6 +110,7 @@ def health() -> dict[str, str]:
 
 app.include_router(ai_router)
 app.include_router(research_router)
+app.include_router(knowledge_router)
 
 
 @app.get("/api/news")
