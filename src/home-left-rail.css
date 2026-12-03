@@ -16,6 +16,7 @@
 .home-index-row progress::-webkit-progress-bar { background: #100d2273; }
 .home-index-row progress::-webkit-progress-value { border-radius: 99px; background: linear-gradient(90deg, #9561d7, var(--glow)); }
 .home-index-row progress::-moz-progress-bar { border-radius: 99px; background: var(--glow); }
+.home-source-link { display: inline-block; margin-top: 10px; color: var(--glow); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 .home-scope-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .home-scope-chips button { border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; background: transparent; font-size: 11px; color: var(--muted); }
 .home-scope-chips button[aria-pressed='true'] { border-color: var(--glow); background: #8056b273; color: #fff1ff; }
