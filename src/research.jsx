@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react';
 
 export function useApi(path, question) {
-  const [state, setState] = useState({ status: 'loading' });
+  const requestKey = JSON.stringify([path, question]);
+  const [state, setState] = useState({ status: 'loading', requestKey: null });
 
   useEffect(() => {
     if (!path) return;
     const controller = new AbortController();
+    const update = value => {
+      if (!controller.signal.aborted) setState({ ...value, requestKey });
+    };
+    update({ status: 'loading' });
     const request = question === undefined ? {} : {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -16,26 +21,26 @@ export function useApi(path, question) {
       try {
         const response = await fetch(path, { ...request, signal: controller.signal });
         if (response.status === 404) {
-          setState({ status: 'missing' });
+          update({ status: 'missing' });
           return;
         }
         if (response.status === 503) {
-          setState({ status: 'unavailable' });
+          update({ status: 'unavailable' });
           return;
         }
         if (!response.ok) throw new Error('Request failed');
         const data = await response.json();
-        if (!controller.signal.aborted) setState({ status: 'ready', data });
+        update({ status: 'ready', data });
       } catch {
-        if (!controller.signal.aborted) setState({ status: 'error' });
+        update({ status: 'error' });
       }
     }
 
     load();
     return () => controller.abort();
-  }, [path, question]);
+  }, [path, question, requestKey]);
 
-  return state;
+  return !path ? { status: 'idle' } : state.requestKey === requestKey ? state : { status: 'loading' };
 }
 
 export function Status({ status }) {
@@ -52,8 +57,7 @@ export function evidenceLink(id) {
   return '#proof?' + new URLSearchParams({ q: id });
 }
 
-export function SearchResult({ question }) {
-  const result = useApi('/api/search', question);
+export function SearchResult({ question, result }) {
   return <div className="empty">
     <p className="submitted">{question}</p>
     {result.status === 'ready' ? <>
