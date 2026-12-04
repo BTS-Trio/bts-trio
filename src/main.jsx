@@ -14,7 +14,8 @@ import { RightRail } from './right-rail.jsx';
 import { HomeLeftRail, filterHomeEvidence } from './home-left-rail.jsx';
 import { TodayArchive } from './today-archive.jsx';
 import { HomeConstellation, SourceDirectory } from './home-lower.jsx';
-import { AlbumCollection, EraWindowButton, EraWindowProvider } from './era-window.jsx';
+import { EraWindowButton, EraWindowProvider } from './era-window.jsx';
+import { MusicArchiveProvider } from './music-archive.jsx';
 import { NewsProvider, LatestNews, NewsCollectionStatus } from './news.jsx';
 import './styles.css';
 import './right-rail.css';
@@ -264,7 +265,6 @@ function Research({ page, question, history, onSearch, clearHistory }) {
         {page === 'achievements' && <TeamCatalog section="achievements" />}
         {page === 'timeline' && <TeamCatalog section="activities" />}
         {page === 'search' && question && <TeamCatalog section="all" question={question} />}
-        {page === 'music' && <AlbumCollection />}
         {page === 'search' && question && <CollectedSearch key={question} question={question} />}
         {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
           : page === 'search' && question ? <SearchResult question={question} result={searchResult} />
@@ -358,4 +358,4 @@ function App() {
   </div>;
 }
 
-createRoot(document.getElementById('root')).render(<NewsProvider><EraWindowProvider><App /></EraWindowProvider></NewsProvider>);
+createRoot(document.getElementById('root')).render(<NewsProvider><MusicArchiveProvider><EraWindowProvider><App /></EraWindowProvider></MusicArchiveProvider></NewsProvider>);

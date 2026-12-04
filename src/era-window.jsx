@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { albumForVideo, otherAlbum, playableAlbums } from './era-window-data.js';
+import { albumForVideo, otherAlbum } from './era-window-data.js';
+import { AlbumArtwork, useMusicArchive } from './music-archive.jsx';
+import { EraLyrics, EraSummary, useEraReading } from './era-window-reading.jsx';
 import './era-window.css';
 
 const WindowContext = createContext(null);
@@ -86,6 +88,8 @@ function OfficialPlayer({ track, volume, playerRef, onStatus, onReady }) {
 }
 
 export function EraWindowProvider({ children }) {
+  const archive = useMusicArchive();
+  const albums = archive.albums;
   const [selection, setSelection] = useState(null);
   const [closing, setClosing] = useState(false);
   const [volume, setVolume] = useState(50);
@@ -97,14 +101,18 @@ export function EraWindowProvider({ children }) {
   const closeTimer = useRef(null);
   const playbackTimer = useRef(null);
   const isOpen = Boolean(selection);
-  const album = playableAlbums.find(item => item.id === selection?.albumId);
-  const track = album?.tracks[selection?.trackIndex ?? 0];
-  function open(albumId, videoId) {
-    const next = playableAlbums.find(item => item.id === albumId);
+  const album = selection ? albums.find(item => item.id === selection.albumId || item.windowId === selection.albumId) : null;
+  const track = album?.tracks.find(item => item.id === selection?.trackId || item.catalogSongId === selection?.trackId) ?? album?.tracks[0];
+  const reading = useEraReading(album, track);
+  const playable = albums.filter(item => item.tracks.some(song => song.videoId));
+  function open(albumId, trackOrVideoId) {
+    if (!albumId) return;
+    const next = albums.find(item => item.id === albumId || item.windowId === albumId);
     if (!next) return;
+    const nextTrack = next.tracks.find(item => [item.id, item.videoId, item.catalogSongId].includes(trackOrVideoId)) ?? next.tracks[0];
     returnFocus.current = document.activeElement;
-    setClosing(false); setReady(false); setStatus('공식 플레이어 연결 중');
-    setSelection({ albumId, trackIndex: Math.max(0, next.tracks.findIndex(item => item.videoId === videoId)) });
+    setClosing(false); setReady(false); setStatus(nextTrack?.videoId ? '공식 플레이어 연결 중' : '공식 재생 영상 연결 대기');
+    setSelection({ albumId: next.id, trackId: nextTrack?.id });
   }
   function close() {
     if (closeTimer.current) return;
@@ -123,7 +131,7 @@ export function EraWindowProvider({ children }) {
     const keys = event => {
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); }
       if (event.key !== 'Tab') return;
-      const elements = [...dialog.current.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), iframe')];
+      const elements = [...dialog.current.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), iframe, [tabindex="0"]')];
       const first = elements[0], last = elements.at(-1);
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -140,12 +148,25 @@ export function EraWindowProvider({ children }) {
   }, [isOpen]);
   useEffect(() => { clearTimeout(playbackTimer.current); }, [track?.id, status]);
   function changeTrack(delta) {
-    player.current?.stopVideo?.(); setReady(false); setStatus('공식 플레이어 연결 중');
-    setSelection(current => ({ ...current, trackIndex: (current.trackIndex + delta + album.tracks.length) % album.tracks.length }));
+    if (!album?.tracks.length) return;
+    const index = album.tracks.findIndex(item => item.id === track?.id);
+    selectTrack(album.tracks[(index + delta + album.tracks.length) % album.tracks.length]);
+  }
+  function selectTrack(nextTrack) {
+    player.current?.stopVideo?.(); setReady(false);
+    setStatus(nextTrack?.videoId ? '공식 플레이어 연결 중' : '공식 재생 영상 연결 대기');
+    setSelection(current => ({ ...current, trackId: nextTrack?.id }));
+  }
+  function selectAlbum(nextId) {
+    const next = albums.find(item => item.id === nextId);
+    if (!next) return;
+    player.current?.stopVideo?.(); setReady(false);
+    setStatus(next.tracks[0]?.videoId ? '공식 플레이어 연결 중' : '공식 재생 영상 연결 대기');
+    setSelection({ albumId: next.id, trackId: next.tracks[0]?.id });
   }
   function randomAlbum() {
-    const next = otherAlbum(album.id);
-    if (next) { player.current?.stopVideo?.(); setReady(false); setStatus('공식 플레이어 연결 중'); setSelection({ albumId: next.id, trackIndex: 0 }); }
+    const next = otherAlbum(album.id, Math.random, albums);
+    if (next) selectAlbum(next.id);
   }
   function togglePlay() {
     if (!ready || !player.current) return;
@@ -159,7 +180,7 @@ export function EraWindowProvider({ children }) {
       }, 8000);
     }
   }
-  return <WindowContext.Provider value={{ open, isOpen }}>
+  return <WindowContext.Provider value={{ open, isOpen, albums, archiveStatus: archive.status }}>
     <div className={`exploration-layer${isOpen ? ' viewport-hidden' : ''}`} inert={isOpen} aria-hidden={isOpen || undefined}>{children}</div>
     {album && createPortal(<section ref={dialog} className={`era-window${closing ? ' is-closing' : ''}`}
       style={{ '--era-accent': album.accent, '--era-glow': album.glow }} data-theme={album.background.theme}
@@ -168,26 +189,38 @@ export function EraWindowProvider({ children }) {
         <button type="button" onClick={close} aria-label="ERA WINDOW 닫기">닫기 ×</button></header>
       <div className="era-frame">
         <img key={album.id} className="era-landscape" data-album-id={album.id}
-          src={album.background.image} alt={`${album.background.description} · 앨범 표지 색감에서 착안한 AI 풍경`}
+          src={album.background.image} alt={`${album.background.description} · ${album.hasCustomBackground ? '앨범 표지 색감에서 착안한 AI 풍경' : '앨범 전용 풍경 연결 전 사용하는 공통 AI 풍경'}`}
           fetchPriority="high" />
       </div>
+      {!album.hasCustomBackground && <p className="era-scene-note">공통 기본 풍경 · 이 앨범의 전용 풍경은 아직 연결되지 않았습니다.</p>}
       <div className="era-window-bottom">
+        <div className="era-context-column"><div className="era-context-top">
         <div className="era-album-info">
-          <a href={album.sourceUrl} target="_blank" rel="noopener noreferrer" className="era-cover-link" aria-label={`${album.title} 공식 앨범 정보`}>
-            <img className="era-cover" src={album.cover} alt={`${album.title} 공식 표지`} width="72" height="72" />
+          <a href={album.sourceUrl} target="_blank" rel="noopener noreferrer" className="era-cover-link" aria-label={`${album.title} ${album.officialSource ? '공식 앨범 정보' : '자료실 출처'}`}>
+            <AlbumArtwork className="era-cover" album={album} />
           </a>
           <div className="era-album-meta"><span className="era-eyebrow">{album.era}</span>
             <h1 id="era-window-title">{album.title}</h1>
-            <time dateTime={album.releaseDate}>{album.releaseDate}</time>
-            <div className="era-palette" aria-label="공식 표지 참고 색감">{album.palette.map(color => <i key={color} style={{ backgroundColor: color }} />)}</div>
+            <time dateTime={album.releaseDate || undefined}>{album.releaseDate || '발매일 미등록'}</time>
+            {album.palette.length > 0 && <div className="era-palette" aria-label="공식 표지 참고 색감">{album.palette.map(color => <i key={color} style={{ backgroundColor: color }} />)}</div>}
           </div>
-          <p className="era-selected-track"><span>NOW SELECTED</span><b>{track.title}</b></p>
+          <p className="era-selected-track"><span>NOW SELECTED</span><b>{track?.title ?? '수록곡 수집 대기'}</b></p>
+          <p className="era-catalog-note">{album.tracks.length}개 수록곡 연결 · 공식 재생 {album.tracks.filter(item => item.videoId).length}곡
+            {!album.officialSource && <><br />MusicBrainz 자료 · 공식 정보 대조 필요</>}
+            {album.dateDiscrepancy && <><br />발매일은 공식 출처 기준입니다. 자료실 날짜와 달라 확인이 필요합니다.</>}
+          </p>
         </div>
+        <EraSummary album={album} track={track} reading={reading} />
+        </div><EraLyrics track={track} reading={reading} /></div>
         <div className="era-listening">
-        <button type="button" className="era-random" onClick={randomAlbum} disabled={closing || playableAlbums.length < 2}>✦ 다른 시간의 창문 열기</button>
-        <div className="era-album-picker"><label>앨범 선택 <select aria-label="앨범 선택" value={album.id} disabled={closing} onChange={event => {
-          player.current?.stopVideo?.(); setReady(false); setStatus('공식 플레이어 연결 중'); setSelection({ albumId: event.target.value, trackIndex: 0 });
-        }}>{playableAlbums.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label></div>
+        <div className="era-album-picker"><label>앨범 선택 <select aria-label="앨범 선택" value={album.id} disabled={closing} onChange={event => selectAlbum(event.target.value)}>
+          {albums.map(item => <option key={item.id} value={item.id}>{item.releaseDate ?? '날짜 미등록'} · {item.artist_name ?? 'BTS'} · {item.title}</option>)}</select></label></div>
+        <div className="era-album-picker"><label>수록곡 선택 <select aria-label="수록곡 선택" value={track?.id ?? ''} disabled={closing || !album.tracks.length}
+          onChange={event => selectTrack(album.tracks.find(item => item.id === event.target.value))}>
+          {!album.tracks.length && <option value="">수록곡 수집 대기</option>}
+          {album.tracks.map(item => <option key={item.id} value={item.id}>{item.disc ?? 1}-{item.number} · {item.title}{item.videoId ? ' · 재생 연결' : ''}</option>)}
+        </select></label></div>
+        <p className="era-catalog-status" role="status">{archive.status === 'ready' ? `자료실 ${albums.length}개 앨범과 연결 · 오래된 발매순` : archive.status === 'loading' ? '전체 앨범 목록 연결 중' : '자료실 연결 실패 · 기존 감상 앨범만 표시 중'}</p>
         <div className="era-controls" role="group" aria-label="음악 재생 제어">
           <button type="button" disabled={closing || album.tracks.length < 2} onClick={() => changeTrack(-1)} aria-label="이전 곡">⏮</button>
           <button type="button" className="era-play" disabled={!ready || closing} onClick={togglePlay}>{status === '재생 중' ? '일시정지' : '재생'}</button>
@@ -196,35 +229,43 @@ export function EraWindowProvider({ children }) {
             onChange={event => { const value = Number(event.target.value); setVolume(value); player.current?.setVolume(value); }} /></label>
         </div><p className="era-playback-status" role="status">{status}</p>
         </div>
-        <div className="era-player-area">{!closing && <OfficialPlayer key={track.id} track={track} volume={volume} playerRef={player} onStatus={setStatus} onReady={setReady} />}
-          <a href={`https://www.youtube.com/watch?v=${track.videoId}`} target="_blank" rel="noopener noreferrer">{track.title} · 공식 영상 보기 ↗</a>
+        <div className="era-player-area">{!closing && track?.videoId
+          ? <OfficialPlayer key={track.id} track={track} volume={volume} playerRef={player} onStatus={setStatus} onReady={setReady} />
+          : <div className="era-media-pending"><span aria-hidden="true">♫</span><p>{track ? '이 곡의 공식 재생 영상은 아직 연결되지 않았습니다.' : '이 앨범의 수록곡을 아직 수집하지 못했습니다.'}</p><small>자료실 정보와 재생 영상의 연결 상태는 다를 수 있습니다.</small></div>}
+          <div className="era-player-actions"><button type="button" className="era-random" onClick={randomAlbum} disabled={closing || playable.filter(item => item.id !== album.id).length === 0} title="공식 재생 영상이 연결된 다른 앨범으로 이동">✦ 다른 시간의 창문 열기</button></div>
         </div>
       </div>
       <footer className="era-window-footer">
-        <p className="era-window-note" id="era-media-note">풍경은 공식 표지의 색감에서 착안한 AI 창작 이미지입니다. · {track.channel ?? 'HYBE LABELS'} 공식 플레이어</p>
-        <div className="era-return"><button type="button" onClick={close}>← 탐색으로 돌아가기</button>
-          <a href={album.sourceUrl} target="_blank" rel="noopener noreferrer">공식 표지 · 앨범 출처 ↗</a></div>
+        <p className="era-window-note" id="era-media-note">{album.hasCustomBackground ? '풍경은 공식 표지의 색감에서 착안한 AI 창작 이미지입니다.' : '현재 풍경은 앨범과 별개인 공통 AI 창작 이미지입니다.'}
+          {track?.videoId && <> · {track.channel ?? 'HYBE LABELS'} 공식 플레이어</>}</p>
+        <div className="era-return">
+          {track?.videoId && <a href={`https://www.youtube.com/watch?v=${track.videoId}`} target="_blank" rel="noopener noreferrer">공식 영상 보기 ↗</a>}
+          <a href={album.sourceUrl} target="_blank" rel="noopener noreferrer">{album.officialSource ? '공식 표지 · 앨범 출처' : '앨범 자료 출처 확인'} ↗</a>
+          <button type="button" onClick={close}>← 탐색으로 돌아가기</button></div>
       </footer>
     </section>, document.body)}
   </WindowContext.Provider>;
 }
 
-export function EraWindowButton({ albumId, videoId, label = 'ERA WINDOW', ...props }) {
-  const { open } = useEraWindow();
-  const album = albumId ? playableAlbums.find(item => item.id === albumId) : albumForVideo(videoId);
+export function EraWindowButton({ albumId, videoId, trackId, label = 'ERA WINDOW', ...props }) {
+  const { open, albums } = useEraWindow();
+  const album = albumId ? albums.find(item => item.id === albumId || item.windowId === albumId) : albumForVideo(videoId, albums);
   return <button type="button" className="era-entry" {...props} disabled={!album}
-    title={album ? '앨범의 시간 속에서 감상하기' : '감상 가능한 공식 미디어 연결 예정'}
-    onClick={() => album && open(album.id, videoId)}>{label}</button>;
+    title={album ? '앨범과 수록곡을 ERA WINDOW에서 열기' : '자료실 연결 예정'}
+    onClick={() => album && open(album.id, trackId ?? videoId)}>{label}</button>;
 }
 
 export function AlbumCollection({ compact = false }) {
+  const { albums, archiveStatus } = useEraWindow();
+  const [limit, setLimit] = useState(compact ? 6 : 24);
   return <section className={`album-collection${compact ? ' compact' : ''}`} aria-label="앨범 상세와 음악 감상">
-    <h3>앨범 상세 · ERA WINDOW</h3><p>앨범 정보를 펼쳐 감상을 시작하세요. 소개 자료는 RAG 검색 근거와 별도로 관리합니다.</p>
-    <div>{playableAlbums.map(album => <details key={album.id}><summary>{album.title}</summary>
-      <div className="era-collection-album"><img src={album.cover} alt={`${album.title} 공식 표지`} width="64" height="64" loading="lazy" />
-        <div><p>{album.era} · {album.releaseDate}</p><p>{album.tracks.map(track => track.title).join(' · ')}</p></div></div>
-      <a href={album.sourceUrl} target="_blank" rel="noopener noreferrer">공식 앨범 정보 ↗</a>{' '}
+    <h3>앨범 상세 · ERA WINDOW</h3><p>{archiveStatus === 'ready' ? `자료실 ${albums.length}개 앨범 · 오래된 발매순` : '자료실 연결 확인 중'} · <a href="#music">전체 앨범·수록곡 보기 ↗</a></p>
+    <div>{albums.slice(0, limit).map(album => <details key={album.id}><summary>{album.releaseDate ?? '날짜 미등록'} · {album.title}</summary>
+      <div className="era-collection-album"><AlbumArtwork album={album} size={64} loading="lazy" />
+        <div><p>{album.artist_name ?? album.era} · {album.releaseDate}</p><p>{album.tracks.length ? `${album.tracks.length}개 수록곡 연결` : '수록곡 수집 대기'}</p></div></div>
+      <a href={album.sourceUrl} target="_blank" rel="noopener noreferrer">앨범 출처 ↗</a>{' '}
       <EraWindowButton albumId={album.id} />
     </details>)}</div>
+    {albums.length > limit && <button type="button" className="era-entry" onClick={() => setLimit(value => value + 24)}>앨범 더 보기</button>}
   </section>;
 }
