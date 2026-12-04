@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './videos.css';
 
-export function OfficialVideos() {
+export function OfficialVideos({ searchQuery = '' }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
   const [channel, setChannel] = useState('');
@@ -19,7 +19,8 @@ export function OfficialVideos() {
     return () => { disposed = true; controller.abort(); clearTimeout(timer); };
   }, []);
   const videos = (data?.videos || []).filter(v => /^[A-Za-z0-9_-]{11}$/.test(v.id)
-    && (!channel || v.channel_name === channel) && v.title.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+    && (!channel || v.channel_name === channel) && [query, searchQuery].every(term =>
+      [v.title, v.channel_name, v.description].join(' ').normalize('NFKC').toLocaleLowerCase().includes(term.trim().normalize('NFKC').toLocaleLowerCase())));
   return <section className="official-videos" aria-label="공식 유튜브 영상">
     <h3>공식 채널의 새 영상</h3>
     <p>공식 채널의 제목·게시일·썸네일을 모았습니다. 영상 내용의 사실 검증을 마쳤다는 뜻은 아닙니다.</p>

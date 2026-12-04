@@ -8,7 +8,7 @@ const typeLabels = { Album: '앨범', EP: '미니앨범', Single: '싱글' };
 const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase();
 function duration(ms) { return ms ? `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}` : '길이 미등록'; }
 
-export function MusicLibrary() {
+export function MusicLibrary({ searchQuery = '' }) {
   const archive = useMusicArchive();
   const { data } = archive;
   const [query, setQuery] = useState('');
@@ -17,14 +17,14 @@ export function MusicLibrary() {
   const [year, setYear] = useState('');
   const [order, setOrder] = useState('oldest');
   const [limit, setLimit] = useState(24);
-  useEffect(() => setLimit(24), [query, member, kind, year, order]);
+  useEffect(() => setLimit(24), [query, searchQuery, member, kind, year, order]);
   const albums = data ? archive.albums : [];
   const sources = data?.sources || {};
   const members = [...new Set(Object.values(sources).map(s => s.member))].filter(Boolean);
   const years = [...new Set(albums.map(a => a.releaseDate?.slice(0, 4)).filter(Boolean))].sort().reverse();
   const shown = sortAlbums(albums.filter(a => (!member || a.artist_ids?.some(id => sources[id]?.member === member))
     && (!kind || a.primary_type === kind) && (!year || a.releaseDate?.startsWith(year))
-    && normalize([a.title, a.artist_name, ...(a.tracks || []).map(t => t.title)].join(' ')).includes(normalize(query.trim()))), order);
+    && [query, searchQuery].every(term => normalize([a.title, a.artist_name, ...(a.tracks || []).map(t => t.title)].join(' ')).includes(normalize(term.trim())))), order);
   const trackCount = albums.reduce((sum, album) => sum + album.tracks.length, 0);
   const mediaCount = albums.reduce((sum, album) => sum + album.tracks.filter(track => track.videoId).length, 0);
   return <section className="music-library" aria-label="앨범과 수록곡 자료실">

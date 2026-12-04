@@ -23,14 +23,17 @@ import './galaxy-explorer.css';
 import './today-archive.css';
 import './home-left-rail.css';
 import './navigation.css';
+import { ArchivePage, ReportsPage } from './archive-pages.jsx';
+import { pageDestination } from './archive-data.js';
 
 const historyKey = 'bts-trio:search-history';
 const searchScope = '홈과 같은 전체 자료에서 검색하고, 결과와 근거를 함께 확인합니다.';
-const route = (page, question = '') => '#' + page + (question ? '?' + new URLSearchParams({ q: question }) : '');
+const route = (page, question = '') => '#' + pageDestination(page) + (question ? '?' + new URLSearchParams({ q: question }) : '');
 
 function readRoute() {
   const [name, query] = location.hash.slice(1).split('?');
-  return { page: Object.hasOwn(pages, name) ? name : 'home', question: new URLSearchParams(query).get('q') ?? '' };
+  const params = new URLSearchParams(query);
+  return { page: Object.hasOwn(pages, name) ? pageDestination(name) : 'home', question: params.get('q') ?? '', section: params.get('tab') ?? '' };
 }
 
 function readHistory() {
@@ -102,7 +105,7 @@ function NavigationIcon({ id }) {
 }
 
 function TopNavigation({ page, onHome }) {
-  const navigationLink = (id, label = pages[id].label) => <a key={id} href={route(id)} aria-current={page === id ? 'page' : undefined}>
+  const navigationLink = (id, label = pages[id].label) => <a key={id} href={route(id)} aria-current={page === pageDestination(id) ? 'page' : undefined}>
     <NavigationIcon id={id} /><span className="navigation-label">{label}</span>
   </a>;
 
@@ -268,7 +271,7 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
   </main>;
 }
 
-function Research({ page, question, history, onSearch, clearHistory }) {
+function Research({ page, question, section, history, onSearch, clearHistory }) {
   const info = pages[page];
   const hasRecords = hasTopicEvidence(page);
   const evidence = useApi(hasRecords || page === 'sources' ? '/api/evidence' : null);
@@ -298,14 +301,16 @@ function Research({ page, question, history, onSearch, clearHistory }) {
       <p className="muted search-scope">{searchScope}</p>
       <SearchForm key={question} question={question} onSearch={onSearch} />
     </>}
-    {page === 'sources' ? <><SourceDirectory result={evidence} /><TeamCatalog section="sources" /></> : <div className={page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
+    {page === 'sources' ? <><SourceDirectory result={evidence} /><TeamCatalog section="sources" /></> : <div className={['archive', 'reports'].includes(page) ? 'research-grid archive-layout' : page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
       <section className="panel research-content">
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'content' && <OfficialVideos />}
         {page === 'music' && <MusicLibrary />}
         {page === 'music' && <TeamCatalog section="music" />}
         {page === 'achievements' && <TeamCatalog section="achievements" />}
-        {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
+        {page === 'archive' ? <ArchivePage section={section} />
+          : page === 'reports' ? <ReportsPage section={section} />
+          : page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
           : page === 'search' && question ? <UnifiedSearch question={question} result={searchResult} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />
           : page === 'music' && !(evidence.status === 'ready' && topicEvidence(evidence.data, 'music').length) ? null
@@ -322,7 +327,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
         {page === 'timeline' && <TeamCatalog section="activities" />}
       </section>
       {page === 'search' ? <RightRail question={question} result={question ? searchResult : undefined} />
-      : page !== 'radar' && page !== 'timeline' && <aside className="panel research-content">
+      : !['radar', 'timeline', 'archive', 'reports'].includes(page) && <aside className="panel research-content">
         <h2>출처와 근거</h2><p className="muted">검색 결과에서 근거 ID를 선택하면 Proof Lab에서 출처와 원문 링크를 확인할 수 있습니다.</p>
         {page === 'proof' ? <a className="action" href="#sources">데이터 &amp; 출처 →</a> : <a className="action" href="#proof">Proof Lab 열기 →</a>}
       </aside>}
@@ -331,7 +336,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
 }
 
 function App() {
-  const [{ page, question }, setRoute] = useState(readRoute);
+  const [{ page, question, section }, setRoute] = useState(readRoute);
   const [history, setHistory] = useState(readHistory);
   const [homeVersion, setHomeVersion] = useState(0);
   const firstRender = useRef(true);
@@ -393,7 +398,7 @@ function App() {
     }}>본문 바로가기</a>
     <TopNavigation page={page} onHome={goHome} />
     {page === 'home' ? <Home key={homeVersion} question={question} history={history} onSearch={search} onRemoveHistory={item => setHistory(previous => previous.filter(value => value !== item))} />
-      : <Research page={page} question={question} history={history} onSearch={search} clearHistory={() => setHistory([])} />}
+      : <Research page={page} question={question} section={section} history={history} onSearch={search} clearHistory={() => setHistory([])} />}
     <NewsCollectionStatus />
   </div>;
 }
