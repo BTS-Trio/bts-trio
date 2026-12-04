@@ -20,7 +20,7 @@ export function recordTopics(item) {
 }
 
 export function uniqueEvidence(records) {
-  return [...new Map(records.map(item => [item.id, item])).values()];
+  return [...new Map(records.filter(item => item?.id && !item.is_demo).map(item => [item.id, item])).values()];
 }
 
 export function topicEvidence(records, topic) {
