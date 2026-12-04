@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Seoul",
+  "branch": "feat/heum-agent-history",
+  "submission_folder_id": "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV",
+  "editable_folder_id": "1bgle3WmCvSBeuft7-yFDjwm4ngvdZvOi",
+  "report_document_id": "1T5RlqRiJSrXRrmiL0Oz9k0Cdrw38DyYuioLCcT65p6E",
+  "files": [
+    {
+      "kind": "내 작업 회의록 로그일지",
+      "markdown": "01_meeting.md",
+      "original_id": "1vWHPm3Otrjrc7p_J06inuYBMNF9xGOz1qfJg_RVnZLY",
+      "word_id": "1k7ZJ-q7RPOFDw2Y2vGpcDuBeZ8-j03og",
+      "download_url": "https://drive.google.com/uc?export=download&id=1k7ZJ-q7RPOFDw2Y2vGpcDuBeZ8-j03og",
+      "pc_path": "C:\\Users\\PC\\Documents\\ChatGPT\\BTS_TRIO\\submission-materials\\20261204_Heum\\daily-records\\내 작업 회의록 로그일지_2026-12-04_박찬흠.docx"
+    },
+    {
+      "kind": "데일리 개발로그 일지",
+      "markdown": "02_development.md",
+      "original_id": "1-Ns5WUkejqRd3xON1n7dUc0HPSeVI-OLCCyDtn_igIA",
+      "word_id": "1hdiZY6yQkBcZQ-n9snn7ROm5GUuccsdp",
+      "download_url": "https://drive.google.com/uc?export=download&id=1hdiZY6yQkBcZQ-n9snn7ROm5GUuccsdp",
+      "pc_path": "C:\\Users\\PC\\Documents\\ChatGPT\\BTS_TRIO\\submission-materials\\20261204_Heum\\daily-records\\데일리 개발로그 일지_2026-12-04_박찬흠.docx"
+    },
+    {
+      "kind": "작업 증빙자료 목록",
+      "markdown": "03_evidence.md",
+      "original_id": "17E-94p6P_71c2v6QAuM-PIRYhKehpxar94DsNdKwgvQ",
+      "word_id": "1fvGsRgwdu2uzSBVgfKdt7_cR7-d8XO46",
+      "download_url": "https://drive.google.com/uc?export=download&id=1fvGsRgwdu2uzSBVgfKdt7_cR7-d8XO46",
+      "pc_path": "C:\\Users\\PC\\Documents\\ChatGPT\\BTS_TRIO\\submission-materials\\20261204_Heum\\daily-records\\작업 증빙자료 목록_2026-12-04_박찬흠.docx"
+    }
+  ],
+  "github_result": "최종 GitHub PR·머지 결과는 고정 결과 보고서에 기록합니다."
+}
