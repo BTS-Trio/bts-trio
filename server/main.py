@@ -142,14 +142,14 @@ app.include_router(knowledge_router)
 @app.get("/api/news")
 def news_archive():
     try:
-        return served_archive()
+        return database.overlay(served_archive(), "articles", "news", "published_at")
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="news_archive_unavailable") from None
 
 @app.get("/api/videos")
 def video_archive():
     try:
-        return served_videos()
+        return database.overlay(served_videos(), "videos", "video", "published_at")
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="video_archive_unavailable") from None
 
@@ -157,7 +157,7 @@ def video_archive():
 @app.get("/api/music")
 def music_archive():
     try:
-        return served_music()
+        return database.overlay(served_music(), "albums", "music", "first_release_date")
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="music_archive_unavailable") from None
 

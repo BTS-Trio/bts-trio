@@ -6,9 +6,12 @@ or returned. The existing SQLite stores are not switched by this module.
 
 import logging
 import os
+import time
 from contextlib import contextmanager
 
 log = logging.getLogger(__name__)
+CACHE_SECONDS = 60
+_cache = {}
 
 SCHEMA = "bts_trio"
 TABLES = (
@@ -60,3 +63,49 @@ def status(timeout=5):
         "schema_tables": tables,
         "schema_ready": tables == len(TABLES),
     }
+
+
+def load_bodies(kind, timeout=5):
+    """Saved JSON bodies of one kind from bts_trio.records, or None when unavailable.
+
+    Results (and failures) are kept for CACHE_SECONDS so pages stay fast and a
+    down database does not slow every request.
+    """
+    if not is_configured():
+        return None
+    now = time.monotonic()
+    cached = _cache.get(kind)
+    if cached and now - cached[0] < CACHE_SECONDS:
+        return cached[1]
+    try:
+        with connect(timeout=timeout) as conn:
+            rows = [row[0] for row in conn.execute(
+                "SELECT body FROM bts_trio.records WHERE kind = %s", (kind,))]
+    except Exception as error:  # fall back to JSON; never expose the URL
+        log.warning("Shared database read failed (%s); using JSON files", type(error).__name__)
+        rows = None
+    _cache[kind] = (now, rows)
+    return rows
+
+
+def clear_cache():
+    _cache.clear()
+
+
+def overlay(payload, key, kind, sort_field):
+    """Replace payload[key] with database rows when the database has them.
+
+    The JSON file still supplies the page metadata (status, sources, dates) and
+    is used as-is when the database is not configured, down or empty.
+    """
+    rows = load_bodies(kind)
+    if not rows:
+        return {**payload, "data_source": "json"}
+    # Newest first; rows with the same date keep the JSON file's order.
+    position = {r.get("id"): i for i, r in enumerate(payload.get(key) or []) if isinstance(r, dict)}
+    rows = sorted(rows, key=lambda r: (position.get(r.get("id"), len(position)), str(r.get("id") or "")))
+    rows.sort(key=lambda r: str(r.get(sort_field) or ""), reverse=True)
+    result = {**payload, key: rows, "total_count": len(rows), "data_source": "database"}
+    if "track_count" in payload:
+        result["track_count"] = sum(len(r.get("tracks") or []) for r in rows)
+    return result

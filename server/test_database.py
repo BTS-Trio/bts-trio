@@ -65,3 +65,69 @@ class RealDatabaseTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DatabaseReadTests(unittest.TestCase):
+    def setUp(self):
+        database.clear_cache()
+
+    def tearDown(self):
+        database.clear_cache()
+
+    def test_overlay_uses_json_without_database(self):
+        payload = {"status": "ok", "articles": [{"id": "A"}], "total_count": 1}
+        with patch.dict(os.environ, {"DATABASE_URL": ""}):
+            result = database.overlay(payload, "articles", "news", "published_at")
+        self.assertEqual(result["articles"], [{"id": "A"}])
+        self.assertEqual(result["data_source"], "json")
+
+    def test_overlay_replaces_rows_newest_first(self):
+        payload = {"status": "ok", "articles": [], "total_count": 0, "sources": {"x": 1}}
+        rows = [{"id": "old", "published_at": "2026-01-01"}, {"id": "new", "published_at": "2026-12-01"}]
+        with patch.object(database, "load_bodies", return_value=rows):
+            result = database.overlay(payload, "articles", "news", "published_at")
+        self.assertEqual([r["id"] for r in result["articles"]], ["new", "old"])
+        self.assertEqual((result["total_count"], result["data_source"], result["sources"]), (2, "database", {"x": 1}))
+
+    def test_failed_database_falls_back_and_is_cached(self):
+        url = "postgresql://u:synthetic-SECRET@127.0.0.1:1/bts_trio?sslmode=disable"
+        with patch.dict(os.environ, {"DATABASE_URL": url}), self.assertLogs("server.database", logging.WARNING):
+            self.assertIsNone(database.load_bodies("news", timeout=2))
+        with patch.dict(os.environ, {"DATABASE_URL": url}), patch("psycopg.connect") as connect:
+            self.assertIsNone(database.load_bodies("news"))
+            connect.assert_not_called()
+
+    def test_routes_report_json_source_without_database(self):
+        from server.main import app
+
+        client = TestClient(app)
+        with patch.dict(os.environ, {"DATABASE_URL": ""}):
+            for path in ("/api/news", "/api/videos", "/api/music"):
+                self.assertEqual(client.get(path).json()["data_source"], "json", path)
+            self.assertEqual(len(client.get("/api/evidence").json()), 7)
+
+
+@unittest.skipUnless(TEST_URL, "BTS_TRIO_TEST_DATABASE_URL not set")
+class RealDatabaseReadTests(unittest.TestCase):
+    """Run after scripts/import_json_to_db.py --apply on the test database."""
+
+    def test_routes_read_database_rows(self):
+        import json
+        from pathlib import Path
+        from server.main import app
+
+        root = Path(__file__).resolve().parent.parent
+        database.clear_cache()
+        client = TestClient(app)
+        with patch.dict(os.environ, {"DATABASE_URL": TEST_URL}):
+            for path, key, file in (("/api/news", "articles", "bts_news.json"),
+                                    ("/api/videos", "videos", "bts_videos.json"),
+                                    ("/api/music", "albums", "bts_music.json")):
+                body = client.get(path).json()
+                expected = json.loads((root / "public/data" / file).read_text(encoding="utf-8"))[key]
+                self.assertEqual(body["data_source"], "database", path)
+                self.assertEqual([r["id"] for r in body[key]], [r["id"] for r in expected], path)
+            evidence = client.get("/api/evidence").json()
+            self.assertEqual(len(evidence), 7)
+            self.assertEqual(client.get("/api/evidence/G-01").json()["title"], "Dynamite")
+        database.clear_cache()
