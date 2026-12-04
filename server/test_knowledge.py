@@ -89,6 +89,21 @@ class KnowledgeTests(unittest.TestCase):
         self.assertTrue(valid['generated_by_llm'])
         self.assertTrue(valid['citation_ids_checked'])
 
+    def test_provider_failures_are_distinct_and_never_expose_raw_messages(self):
+        expected = {401:'ai_authentication_failed',403:'ai_permission_denied',404:'ai_model_unavailable',429:'ai_quota_or_rate_limit',500:'ai_connection_failed'}
+        with patch.dict(os.environ,{'BTS_TRIO_ENABLE_AI':'1','OPENAI_API_KEY':'synthetic-key','OPENAI_MODEL':'synthetic'}),patch('server.knowledge_api.load_index',return_value=self.index):
+            for code, detail in expected.items():
+                with self.subTest(code=code),patch.object(lab,'call_openai',side_effect=RuntimeError('OpenAI HTTP '+str(code))):
+                    response=TestClient(app).post('/api/collected-search',json={'question':'GOLDEN','mode':'llm'})
+                    self.assertEqual(response.status_code,502)
+                    self.assertEqual(response.json()['detail'],detail)
+            with patch.object(lab,'call_openai',side_effect=RuntimeError('do not expose synthetic-key')):
+                response=TestClient(app).post('/api/collected-search',json={'question':'GOLDEN','mode':'llm'})
+                self.assertNotIn('synthetic-key',response.text)
+                self.assertEqual(response.json()['detail'],'ai_connection_failed')
+        self.assertTrue(__import__('server.ai_workbench',fromlist=['active_run']).active_run.acquire(blocking=False))
+        __import__('server.ai_workbench',fromlist=['active_run']).active_run.release()
+
     def test_empty_sources_do_not_trigger_paid_generation(self):
         with patch.dict(os.environ,{'BTS_TRIO_ENABLE_AI':'1','OPENAI_API_KEY':'synthetic-key','OPENAI_MODEL':'synthetic'}),patch('server.knowledge_api.load_index',return_value=self.index),patch.object(lab,'call_openai',side_effect=AssertionError('not needed')):
             result=TestClient(app).post('/api/collected-search',json={'question':'zzzzmissing','mode':'llm'}).json()
