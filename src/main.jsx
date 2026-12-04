@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { pages, suggestions, topics } from './content.js';
-import { ProofRecord, SearchResult, useApi } from './research.jsx';
+import { ProofRecord, useApi } from './research.jsx';
 import { ActivityRecords, hasTopicEvidence } from './activities.jsx';
 import { OfficialVideos } from './videos.jsx';
 import { MusicLibrary } from './music.jsx';
-import { CollectedSearch } from './collected-search.jsx';
+import { UnifiedSearch } from './unified-search.jsx';
 import { TeamCatalog } from './team-catalog.jsx';
 import { Galaxy, GalaxyResults } from './galaxy-explorer.jsx';
-import { searchEvidence, topicEvidence } from './topic-data.js';
+import { topicEvidence } from './topic-data.js';
 import { RadarCandidates } from './radar.jsx';
 import { RightRail } from './right-rail.jsx';
 import { HomeLeftRail, filterHomeEvidence } from './home-left-rail.jsx';
@@ -24,7 +24,7 @@ import './today-archive.css';
 import './home-left-rail.css';
 
 const historyKey = 'bts-trio:search-history';
-const searchScope = '기존 그래미·행사 자료와 새로 수집한 기사·영상·음악 자료를 각각 검색합니다.';
+const searchScope = '홈과 같은 전체 자료에서 검색하고, 결과와 근거를 함께 확인합니다.';
 const route = (page, question = '') => '#' + page + (question ? '?' + new URLSearchParams({ q: question }) : '');
 
 function readRoute() {
@@ -94,6 +94,7 @@ function TopNavigation({ page, onHome }) {
 function SearchForm({ question = '', onSearch, history = [], onRemoveHistory }) {
   const [value, setValue] = useState(question);
   const [showHistory, setShowHistory] = useState(false);
+  const [validation, setValidation] = useState('');
   const input = useRef(null);
   const historyOpen = showHistory && !value.trim() && history.length > 0;
   useEffect(() => setValue(question), [question]);
@@ -108,15 +109,17 @@ function SearchForm({ question = '', onSearch, history = [], onRemoveHistory }) 
   }}>
   <form className="search-form" role="search" onSubmit={event => {
     event.preventDefault();
-    if (value.trim()) { setShowHistory(false); onSearch(value.trim()); }
+    if (value.trim()) { setValidation(''); setShowHistory(false); onSearch(value.trim()); }
+    else setValidation('검색어를 입력해 주세요.');
   }}>
     <span className="spark" aria-hidden="true">✦</span>
-    <input ref={input} aria-label="BTS에 대해 질문하기" value={value} onChange={event => setValue(event.target.value)}
+    <input ref={input} aria-label="BTS에 대해 질문하기" aria-invalid={Boolean(validation)} value={value} onChange={event => { setValue(event.target.value); setValidation(''); }}
       onKeyDown={event => { if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault(); }}
       onFocus={() => setShowHistory(true)} onClick={() => setShowHistory(true)}
       placeholder="BTS에 대해 궁금한 내용을 질문하세요." required maxLength={300} />
     <button type="submit" aria-label="검색"><span className="magnifier" aria-hidden="true" /></button>
   </form>
+  {validation && <p role="status" className="muted">{validation}</p>}
   {historyOpen && <section className="panel search-history" aria-label="최근 검색어">
     <h2>최근 검색어</h2>
     <ul>
@@ -147,15 +150,19 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
   const [browseOpen, setBrowseOpen] = useState(false);
   const [searchResetVersion, setSearchResetVersion] = useState(0);
   const keepLayoutOnReset = useRef(false);
-  const evidence = useApi('/api/evidence');
-  const records = useMemo(() => searchEvidence(filterHomeEvidence(evidence.data ?? [], scope), question),
-    [evidence.data, question, scope]);
+  const evidence = useApi('/api/search/catalog');
+  const searchResult = useApi(question ? '/api/search' : null, question);
+  const activeResult = question ? searchResult : evidence;
+  const available = question ? searchResult.data?.evidence : evidence.data;
+  const registeredResult = evidence.status === 'ready'
+    ? {...evidence, data:evidence.data.filter(row => row.dataset === '등록 근거')} : evidence;
+  const records = useMemo(() => filterHomeEvidence(available ?? [], scope), [available, scope]);
   const selectedRecords = selectedTopic === 'all' ? records : topicEvidence(records, selectedTopic);
-  const relatedCount = topics.filter(topic => topicEvidence(records, topic.id).length > 0).length;
+  const relatedCount = topics.filter(topic => topicEvidence(selectedRecords, topic.id).length > 0).length;
   const exploring = Boolean(question) || browseOpen || scope !== 'all';
   const selectedLabel = topics.find(topic => topic.id === selectedTopic)?.label;
-  const proofResult = !exploring ? undefined : evidence.status === 'ready'
-    ? { status: 'ready', data: { evidence: selectedRecords } } : evidence;
+  const proofResult = !exploring ? undefined : activeResult.status === 'ready'
+    ? { status: 'ready', data: { evidence: selectedRecords } } : activeResult;
 
   useEffect(() => {
     setSelectedTopic('all');
@@ -197,14 +204,14 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
           {suggestions.map(suggestion => <button type="button" key={suggestion} onClick={() => searchHome(suggestion)}>{suggestion}</button>)}
         </div>
         {exploring && <div className="galaxy-search-status">
-          <p role="status">{evidence.status === 'ready' ? <>{question ? '관련' : '등록'} 자료 <b>{records.length}건</b> · {question ? '관련' : '연결'} 주제 <b>{relatedCount}개</b></>
-            : evidence.status === 'loading' ? '등록 자료를 확인하고 있습니다.' : '자료를 불러오지 못했습니다.'}</p>
+          <p role="status">{activeResult.status === 'ready' ? <>{question ? '관련' : '등록'} 자료 <b>{selectedRecords.length}건</b> · {question ? '관련' : '연결'} 주제 <b>{relatedCount}개</b></>
+            : activeResult.status === 'loading' ? '등록 자료를 확인하고 있습니다.' : '자료를 불러오지 못했습니다.'}</p>
           <div><button type="button" onClick={showResults}>결과 보기 ↓</button>
             <button type="button" onClick={resetSearch}>초기화</button></div>
         </div>}
       </div>
       <Galaxy motionPaused={motionPaused} toggleMotion={() => setMotionPaused(paused => !paused)} records={records}
-        result={evidence} question={question} selectedTopic={selectedTopic} onSelect={selectTopic} onReset={resetSearch} exploring={exploring} />
+        result={activeResult} question={question} selectedTopic={selectedTopic} onSelect={selectTopic} onReset={resetSearch} exploring={exploring} />
       <p className="galaxy-guide">{exploring ? (question ? '빛나는 행성을 선택하면 아래에서 해당 항목의 결과를 볼 수 있어요.'
         : '행성을 선택하면 아래에서 해당 항목의 전체 자료를 볼 수 있어요.')
         : '행성 위에 마우스를 올려 미리 보고, 선택해서 자료를 탐색하세요.'}</p>
@@ -213,16 +220,15 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
         heading?.focus({ preventScroll: true });
         heading?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }}>오늘의 아카이브 ↓</button>}
-      {question && <CollectedSearch key={question} question={question} />}
-      {question && <TeamCatalog section="all" question={question} />}
-      {exploring && <GalaxyResults records={records} result={evidence} question={question}
+      {question && <UnifiedSearch question={question} result={activeResult} records={selectedRecords} />}
+      {exploring && !question && <GalaxyResults records={records} result={activeResult} question={question}
         selectedTopic={selectedTopic} onSelect={selectTopic} />}
     </div>
     <HomeLeftRail result={evidence} scope={scope} onScopeChange={setScope} />
     <RightRail question={question ? question + (selectedLabel ? ` · ${selectedLabel}` : '') : selectedLabel ?? '전체 자료'}
-      result={proofResult} sourceLabel="탐색 자료의 출처" />
-    <TodayArchive result={evidence} />
-    <HomeConstellation result={evidence} />
+      result={proofResult} sourceLabel="검색 자료의 출처" />
+    <TodayArchive result={registeredResult} />
+    <HomeConstellation result={registeredResult} />
   </main>;
 }
 
@@ -264,10 +270,8 @@ function Research({ page, question, history, onSearch, clearHistory }) {
         {page === 'music' && <TeamCatalog section="music" />}
         {page === 'achievements' && <TeamCatalog section="achievements" />}
         {page === 'timeline' && <TeamCatalog section="activities" />}
-        {page === 'search' && question && <TeamCatalog section="all" question={question} />}
-        {page === 'search' && question && <CollectedSearch key={question} question={question} />}
         {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
-          : page === 'search' && question ? <SearchResult question={question} result={searchResult} />
+          : page === 'search' && question ? <UnifiedSearch question={question} result={searchResult} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />
           : page === 'music' && !(evidence.status === 'ready' && topicEvidence(evidence.data, 'music').length) ? null
           : hasRecords ? <ActivityRecords key={page} page={page} result={evidence} />

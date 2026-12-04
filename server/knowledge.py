@@ -137,5 +137,5 @@ def retrieve(question, index=None, limit=5):
 
 def extract_answer(records):
     if not records:
-        return '확인 불가: 저장한 수집 자료에서 근거를 찾지 못했습니다.'
-    return '저장한 수집 자료를 그대로 정리한 결과입니다. 원문 확인이 필요합니다.\n\n'+'\n\n'.join(r['record']+' ['+r['id']+']' for r in records)
+        return '확인 불가: 저장한 자료에서 근거를 찾지 못했습니다.'
+    return '저장한 자료를 그대로 정리한 결과입니다. 원문 확인이 필요합니다.\n\n'+'\n\n'.join(r['record']+' ['+r['id']+']' for r in records)

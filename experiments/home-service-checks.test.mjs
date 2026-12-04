@@ -51,3 +51,11 @@ test('invalid records are excluded and duplicate IDs keep the last stored record
   assert.deepEqual(uniqueEvidence(rows), [{id:'a', title:'new'}]);
   assert.deepEqual(searchEvidence(rows, '').map(item => item.id), ['a']);
 });
+
+test('song search distinguishes Butter from Butterfly, including Korean aliases', () => {
+  const rows = [{id:'butter', title:'Butter'}, {id:'butterfly', title:'Butterfly'}];
+  for (const query of ['Butter', '버터', 'Butter는?']) {
+    assert.deepEqual(searchEvidence(rows, query).map(row => row.id), ['butter']);
+  }
+  assert.deepEqual(searchEvidence(rows, 'Butterfly').map(row => row.id), ['butterfly']);
+});
