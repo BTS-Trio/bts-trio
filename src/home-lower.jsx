@@ -74,9 +74,9 @@ const channelLabels = [
 ];
 
 function sourceChannel(item) {
-  const source = item.source ?? '';
+  const source = [item.source, item.url].filter(Boolean).join(' ');
   if (/weverse/i.test(source)) return 'Weverse 공식 공지';
-  if (/\bbig\s*hit\b/i.test(source)) return 'BIGHIT MUSIC';
+  if (/\bbig\s*hit\b|ibighit\.com/i.test(source)) return 'BIGHIT MUSIC';
   if (/billboard/i.test(source)) return 'Billboard';
   if (/recording academy|grammy/i.test(source)) return 'GRAMMY';
   if (/BTS 공식 투어/.test(source)) return 'BTS 공식 투어';

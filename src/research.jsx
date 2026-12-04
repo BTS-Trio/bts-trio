@@ -11,6 +11,7 @@ export function useApi(path, question) {
       if (!controller.signal.aborted) setState({ ...value, requestKey });
     };
     update({ status: 'loading' });
+    const timeout = setTimeout(() => { update({ status: 'error' }); controller.abort(); }, 15000);
     const request = question === undefined ? {} : {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -30,14 +31,18 @@ export function useApi(path, question) {
         }
         if (!response.ok) throw new Error('Request failed');
         const data = await response.json();
+        if (path === '/api/evidence' && (!Array.isArray(data) || data.some(item => !item || typeof item.id !== 'string'))) throw Error('Invalid evidence response');
+        if (path === '/api/search' && (!Array.isArray(data?.evidence) || typeof data.answer !== 'string')) throw Error('Invalid search response');
         update({ status: 'ready', data });
       } catch {
         update({ status: 'error' });
+      } finally {
+        clearTimeout(timeout);
       }
     }
 
     load();
-    return () => controller.abort();
+    return () => { clearTimeout(timeout); controller.abort(); };
   }, [path, question, requestKey]);
 
   return !path ? { status: 'idle' } : state.requestKey === requestKey ? state : { status: 'loading' };
