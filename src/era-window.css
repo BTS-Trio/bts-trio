@@ -21,7 +21,7 @@
   background: #ffffff08; border: 1px solid #aca0c34d; border-radius: 999px; padding: 8px 13px; color: #eee8f5;
 }
 .era-window button:hover:not(:disabled) { border-color: var(--era-accent); background-color: #ffffff12; }
-.era-window :is(button, select, input, a):focus-visible { outline: 2px solid var(--era-accent); outline-offset: 5px; }
+.era-window :is(button, select, input, a, [tabindex]):focus-visible { outline: 2px solid var(--era-accent); outline-offset: 5px; }
 .era-window button:disabled { opacity: .4; cursor: default; }
 .era-window select option { background: #2b253d; color: #f5efff; }
 
@@ -44,9 +44,27 @@
 
 .era-window-bottom {
   max-width: 1440px; margin: 30px auto 0; display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 1.1fr) minmax(280px, 340px);
+  grid-template-columns: minmax(0, 1.9fr) minmax(250px, .9fr) minmax(280px, 340px);
   align-items: start; gap: 24px 34px;
 }
+.era-context-column { min-width: 0; }
+.era-context-top { display: grid; grid-template-columns: minmax(170px, .85fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+.era-context-top .era-album-info { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
+.era-context-top .era-cover { width: 64px; height: 64px; }
+.era-context-top .era-album-meta h1 { font-size: 19px; }
+.era-reading-panel { min-width: 0; }
+.era-reading-panel header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.era-reading-panel h2 { margin: 0; font-size: 12px; font-weight: 500; color: #f3ecfb; }
+.era-reading-panel header > span { min-width: 0; font-size: 10px; color: #c5bbd2; overflow-wrap: anywhere; text-align: right; }
+.era-reading-content { max-height: 130px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #8e7b9b66 transparent; font-size: 12px; line-height: 1.85; color: #ded5e8; padding-right: 5px; }
+.era-reading-content p { margin: 0; }
+.era-reading-content .era-reading-title { margin-bottom: 6px; font-size: 11px; color: var(--era-accent); }
+.era-reading-empty { color: #aaa0b8; }
+.era-reading-credit { display: flex; flex-wrap: wrap; gap: 5px 10px; margin-top: 9px; font-size: 9px; line-height: 1.6; color: #aaa0b8; }
+.era-reading-credit a { color: #c5bbd2; text-underline-offset: 3px; }
+.era-lyrics { margin-top: 18px; padding-top: 13px; border-top: 1px solid #bba3d522; }
+.era-lyrics .era-reading-content { min-height: 54px; max-height: 140px; }
+.era-lyrics-text { white-space: pre-wrap; }
 .era-album-info { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 14px; min-width: 0; padding-top: 5px; }
 .era-cover-link { display: block; line-height: 0; border-radius: 5px; }
 .era-cover { display: block; width: 72px; height: 72px; object-fit: contain; border-radius: 5px; background: #fff; box-shadow: 0 4px 14px #0003; }
@@ -60,10 +78,13 @@
 .era-selected-track b { font-size: 15px; font-weight: 400; color: var(--era-accent); }
 .era-listening { text-align: center; min-width: 0; }
 .era-random {
-  max-width: 100%; padding: 12px 23px; border: 1px solid color-mix(in srgb, var(--era-accent) 60%, #66577b);
+  max-width: 100%; min-height: 34px; padding: 8px 17px; border: 1px solid color-mix(in srgb, var(--era-accent) 60%, #66577b);
   border-radius: 999px; color: #faf5ff; background: linear-gradient(110deg, #64507885, #3a435c80);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--era-accent) 8%, transparent); font-size: 13px;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--era-accent) 8%, transparent); font-size: 11px;
 }
+.era-window .era-random { font-size: 11px; }
+.era-player-actions { width: 100%; display: flex; justify-content: center; margin-top: 12px; }
+.era-listening > .era-album-picker:first-child { margin-top: 0; }
 .era-album-picker { margin: 14px 0; font-size: 11px; color: #c9bfd4; }
 .era-album-picker label { display: flex; justify-content: center; align-items: center; gap: 9px; }
 .era-album-picker select { max-width: min(100%, 240px); min-width: 0; padding: 6px 10px; }
@@ -72,13 +93,20 @@
 .era-volume { display: flex; align-items: center; gap: 7px; color: #c9bfd4; }
 .era-volume input { width: 65px; accent-color: var(--era-accent); }
 .era-playback-status { margin: 10px 0 0; color: #c6bad2; font-size: 10px; line-height: 1.6; min-height: 16px; }
+.era-scene-note { max-width: 1440px; margin: 14px auto -12px; text-align: center; font-size: 10px; color: #c9bfd4; }
+.era-catalog-note { grid-column: 1 / -1; font-size: 10px; line-height: 1.7; color: #c9bfd4; }
+.era-catalog-status { margin: 10px 0; font-size: 10px; line-height: 1.6; color: #c9bfd4; }
+.era-media-pending { min-height: 200px; border: 1px solid #86739466; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 20px; background: #ffffff04; }
+.era-media-pending > span { font-size: 24px; color: var(--era-accent); }
+.era-media-pending p { font-size: 12px; line-height: 1.7; }
+.era-media-pending small { font-size: 10px; line-height: 1.7; color: #c9bfd4; }
+.album-artwork-placeholder { display: inline-grid; place-items: center; flex-shrink: 0; background: #514075; color: #ede9fe; font-size: 28px; line-height: 1; }
 .era-player-area { min-width: 0; text-align: center; }
 .era-official-player { width: 100%; height: 200px; min-height: 200px; background: #191523; border: 1px solid #86739466; border-radius: 10px; overflow: hidden; }
 .era-official-player iframe { display: block; width: 100%; height: 100%; min-width: 200px; min-height: 200px; }
-.era-player-area > a { display: inline-block; margin-top: 8px; font-size: 10px; color: #cec2dc; text-decoration: underline; text-underline-offset: 3px; }
 .era-window-footer { max-width: 1440px; margin: 20px auto 0; padding-top: 15px; border-top: 1px solid #bba3d522; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .era-window-note { margin: 0; max-width: 720px; font-size: 10px; line-height: 1.8; color: #b9aec6; }
-.era-return { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; font-size: 10px; }
+.era-return { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 15px; margin-left: auto; font-size: 10px; }
 .era-return a { color: #c6bad2; text-underline-offset: 3px; }
 .era-window .era-return button { padding: 6px 10px; }
 
@@ -95,9 +123,11 @@
 @keyframes era-appear { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 1050px) {
   .era-window-bottom { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 22px 30px; }
-  .era-album-info { grid-column: 1; }
+  .era-context-column { grid-column: 1; }
+  .era-context-top { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .era-context-top .era-album-info { grid-template-columns: 64px minmax(0, 1fr); }
   .era-listening { grid-column: 1; grid-row: 2; }
-  .era-player-area { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .era-player-area { grid-column: 2; grid-row: 1 / span 2; }
   .era-frame { height: clamp(300px, 50svh, 560px); }
 }
 @media (max-width: 690px) {
@@ -109,15 +139,16 @@
   .era-window[data-theme='youth'] .era-landscape { object-position: 8% center; }
   .era-window[data-theme='love'] .era-landscape { object-position: 15% center; }
   .era-window-bottom { grid-template-columns: minmax(0, 1fr); margin-top: 24px; gap: 22px; }
+  .era-context-column { grid-column: 1; grid-row: 1; }
+  .era-context-top { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .era-album-info { grid-column: 1; grid-row: 1; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 0 5px; }
   .era-cover { width: 64px; height: 64px; }
   .era-album-meta h1 { font-size: 20px; }
   .era-selected-track { grid-column: 2; margin-top: -4px; }
   .era-listening { grid-column: 1; grid-row: 2; }
   .era-player-area { grid-column: 1; grid-row: 3; width: min(100%, 400px); margin: auto; }
-  .era-random { padding: 12px 25px; }
   .era-window-footer { margin-top: 22px; justify-content: center; text-align: center; }
-  .era-return { justify-content: center; }
+  .era-return { justify-content: center; margin-left: 0; }
   .era-window-note { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
