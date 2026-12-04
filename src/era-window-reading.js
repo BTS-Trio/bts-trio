@@ -18,8 +18,11 @@ function trackEntry(entries, track) {
 }
 export function resolveEraReading(data, album, track) {
   const albumId = album?.musicBrainzId ?? album?.id;
-  const summary = summaryEntry(trackEntry(data?.track_summaries?.[albumId], track), 'track')
-    ?? summaryEntry(data?.album_summaries?.[albumId], 'album');
+  const songSummary = trackEntry(data?.track_summaries?.[albumId], track);
+  // An album introduction or genre description is not a summary of this song's lyrics.
+  const summary = songSummary?.summary_kind === 'lyrics-meaning'
+    && ['lyrics', 'official-track-notes'].includes(songSummary.basis)
+    ? summaryEntry(songSummary, 'track') : null;
   const entry = trackEntry(data?.lyrics?.[albumId], track);
   const source = readingSource(entry?.source);
   const lyrics = entry?.display_allowed === true && nonempty(entry?.text) && nonempty(entry?.rights) && source

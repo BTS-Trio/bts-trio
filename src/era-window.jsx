@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { albumForVideo, otherAlbum } from './era-window-data.js';
 import { AlbumArtwork, useMusicArchive } from './music-archive.jsx';
@@ -87,6 +87,60 @@ function OfficialPlayer({ track, volume, playerRef, onStatus, onReady }) {
   return <div className="era-official-player" ref={host} />;
 }
 
+function AlbumSearchPicker({ albums, album, disabled, onSelect }) {
+  const [expanded, setExpanded] = useState(false);
+  const [query, setQuery] = useState('');
+  const root = useRef(null);
+  const trigger = useRef(null);
+  const panelId = useId();
+  const normalized = query.normalize('NFKC').trim().toLocaleLowerCase();
+  const filtered = albums.filter(item => `${item.title} ${item.artist_name ?? ''} ${item.releaseDate ?? ''}`.normalize('NFKC').toLocaleLowerCase().includes(normalized));
+  useEffect(() => {
+    if (!expanded) return;
+    const outside = event => { if (!root.current?.contains(event.target)) setExpanded(false); };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+    };
+  }, [expanded]);
+  function dismiss() { setExpanded(false); trigger.current?.focus(); }
+  return <div className="era-album-picker era-search-picker" ref={root}>
+    <span className="era-picker-label">앨범</span>
+    <button ref={trigger} type="button" className="era-album-trigger" disabled={disabled}
+      aria-label={`앨범 선택: ${album.title}`} aria-expanded={expanded} aria-haspopup="dialog" aria-controls={expanded ? panelId : undefined}
+      onClick={() => { setQuery(''); setExpanded(value => !value); }}>
+      <span>{album.title}</span><svg className="era-picker-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" strokeLinejoin="miter" /></svg>
+    </button>
+    {expanded && <div id={panelId} className="era-album-popover" role="dialog" aria-label="앨범 검색 및 선택"
+      onKeyDown={event => {
+        if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); dismiss(); }
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          const buttons = [...event.currentTarget.querySelectorAll('.era-album-result')];
+          if (!buttons.length) return;
+          event.preventDefault();
+          const current = buttons.indexOf(document.activeElement);
+          const next = current < 0 ? (event.key === 'ArrowDown' ? 0 : buttons.length - 1) : (current + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length;
+          buttons[next].focus();
+        }
+      }}>
+      <div className="era-album-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" aria-label="앨범 검색" placeholder="앨범명 · 아티스트 · 발매일 검색" autoFocus value={query} onChange={event => setQuery(event.target.value)} />
+      </div>
+      <p className="era-search-count" role="status">{query.trim() ? '검색 결과' : '전체 앨범'} {filtered.length}개</p>
+      <div className="era-album-results">
+        {filtered.map(item => <button key={item.id} type="button" className="era-album-result" aria-pressed={item.id === album.id}
+          onClick={() => { onSelect(item.id); dismiss(); }}>
+          <span><span className="era-result-title">{item.title}</span><small>{item.releaseDate?.replaceAll('-', '.') || '발매일 미등록'}</small></span>
+          {item.id === album.id && <svg className="era-result-check" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" strokeWidth="1.8"/></svg>}
+        </button>)}
+        {!filtered.length && <p className="era-search-empty">검색 결과가 없습니다. 다른 검색어를 입력해 주세요.</p>}
+      </div>
+    </div>}
+  </div>;
+}
+
 export function EraWindowProvider({ children }) {
   const archive = useMusicArchive();
   const albums = archive.albums;
@@ -129,7 +183,10 @@ export function EraWindowProvider({ children }) {
     document.body.classList.add('viewport-mode');
     dialog.current?.querySelector('button')?.focus({ preventScroll: true });
     const keys = event => {
-      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); }
+      if (event.key === 'Escape') {
+        if (event.target.closest?.('.era-album-popover')) return;
+        event.preventDefault(); event.stopPropagation(); close();
+      }
       if (event.key !== 'Tab') return;
       const elements = [...dialog.current.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), iframe, [tabindex="0"]')];
       const first = elements[0], last = elements.at(-1);
@@ -193,6 +250,30 @@ export function EraWindowProvider({ children }) {
           fetchPriority="high" />
       </div>
       {!album.hasCustomBackground && <p className="era-scene-note">공통 기본 풍경 · 이 앨범의 전용 풍경은 아직 연결되지 않았습니다.</p>}
+      <div className="era-listening">
+        <div className="era-toolbar" role="group" aria-label="앨범 선택 및 음악 조작">
+        <div className="era-selection-group">
+        <AlbumSearchPicker albums={albums} album={album} disabled={closing} onSelect={selectAlbum} />
+        <div className="era-album-picker"><label><span className="era-picker-label">곡</span> <span className="era-track-select"><select aria-label="수록곡 선택" value={track?.id ?? ''} disabled={closing || !album.tracks.length}
+          onChange={event => selectTrack(album.tracks.find(item => item.id === event.target.value))}>
+          {!album.tracks.length && <option value="">수록곡 수집 대기</option>}
+          {album.tracks.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+        </select><svg className="era-picker-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" strokeLinejoin="miter" /></svg></span></label></div>
+        </div>
+        <div className="era-controls" role="group" aria-label="음악 재생 제어">
+          <button type="button" disabled={closing || album.tracks.length < 2} onClick={() => changeTrack(-1)} aria-label="이전 곡"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h2v14H5zm3 7 11-7v14z"/></svg></button>
+          <button type="button" className="era-play" disabled={!ready || closing} onClick={togglePlay} aria-label={status === '재생 중' ? '일시정지' : '재생'}><span aria-hidden="true">{status === '재생 중' ? 'Ⅱ' : '▶'}</span></button>
+          <button type="button" disabled={closing || album.tracks.length < 2} onClick={() => changeTrack(1)} aria-label="다음 곡"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button>
+          <label className="era-volume"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg><input aria-label="음량" type="range" min="0" max="100" value={volume} disabled={!ready || closing}
+            onChange={event => { const value = Number(event.target.value); setVolume(value); player.current?.setVolume(value); }} /></label>
+        </div>
+          <button type="button" className="era-random" onClick={randomAlbum} disabled={closing || playable.filter(item => item.id !== album.id).length === 0} title="공식 재생 영상이 연결된 다른 앨범으로 이동">✦ 다른 시간의 창문 열기 <span aria-hidden="true">→</span></button>
+        </div>
+        <div className="era-toolbar-notes">
+        <p className="era-catalog-status" role="status">{archive.status === 'ready' ? `자료실 ${albums.length}개 앨범과 연결 · 오래된 발매순` : archive.status === 'loading' ? '전체 앨범 목록 연결 중' : '자료실 연결 실패 · 기존 감상 앨범만 표시 중'}</p>
+          <p className="era-playback-status" role="status">{status}</p>
+        </div>
+      </div>
       <div className="era-window-bottom">
         <div className="era-context-column"><div className="era-context-top">
         <div className="era-album-info">
@@ -210,29 +291,11 @@ export function EraWindowProvider({ children }) {
             {album.dateDiscrepancy && <><br />발매일은 공식 출처 기준입니다. 자료실 날짜와 달라 확인이 필요합니다.</>}
           </p>
         </div>
-        <EraSummary album={album} track={track} reading={reading} />
+        <EraSummary track={track} reading={reading} />
         </div><EraLyrics track={track} reading={reading} /></div>
-        <div className="era-listening">
-        <div className="era-album-picker"><label>앨범 선택 <select aria-label="앨범 선택" value={album.id} disabled={closing} onChange={event => selectAlbum(event.target.value)}>
-          {albums.map(item => <option key={item.id} value={item.id}>{item.releaseDate ?? '날짜 미등록'} · {item.artist_name ?? 'BTS'} · {item.title}</option>)}</select></label></div>
-        <div className="era-album-picker"><label>수록곡 선택 <select aria-label="수록곡 선택" value={track?.id ?? ''} disabled={closing || !album.tracks.length}
-          onChange={event => selectTrack(album.tracks.find(item => item.id === event.target.value))}>
-          {!album.tracks.length && <option value="">수록곡 수집 대기</option>}
-          {album.tracks.map(item => <option key={item.id} value={item.id}>{item.disc ?? 1}-{item.number} · {item.title}{item.videoId ? ' · 재생 연결' : ''}</option>)}
-        </select></label></div>
-        <p className="era-catalog-status" role="status">{archive.status === 'ready' ? `자료실 ${albums.length}개 앨범과 연결 · 오래된 발매순` : archive.status === 'loading' ? '전체 앨범 목록 연결 중' : '자료실 연결 실패 · 기존 감상 앨범만 표시 중'}</p>
-        <div className="era-controls" role="group" aria-label="음악 재생 제어">
-          <button type="button" disabled={closing || album.tracks.length < 2} onClick={() => changeTrack(-1)} aria-label="이전 곡">⏮</button>
-          <button type="button" className="era-play" disabled={!ready || closing} onClick={togglePlay}>{status === '재생 중' ? '일시정지' : '재생'}</button>
-          <button type="button" disabled={closing || album.tracks.length < 2} onClick={() => changeTrack(1)} aria-label="다음 곡">⏭</button>
-          <label className="era-volume">음량 <input type="range" min="0" max="100" value={volume} disabled={!ready || closing}
-            onChange={event => { const value = Number(event.target.value); setVolume(value); player.current?.setVolume(value); }} /></label>
-        </div><p className="era-playback-status" role="status">{status}</p>
-        </div>
         <div className="era-player-area">{!closing && track?.videoId
           ? <OfficialPlayer key={track.id} track={track} volume={volume} playerRef={player} onStatus={setStatus} onReady={setReady} />
           : <div className="era-media-pending"><span aria-hidden="true">♫</span><p>{track ? '이 곡의 공식 재생 영상은 아직 연결되지 않았습니다.' : '이 앨범의 수록곡을 아직 수집하지 못했습니다.'}</p><small>자료실 정보와 재생 영상의 연결 상태는 다를 수 있습니다.</small></div>}
-          <div className="era-player-actions"><button type="button" className="era-random" onClick={randomAlbum} disabled={closing || playable.filter(item => item.id !== album.id).length === 0} title="공식 재생 영상이 연결된 다른 앨범으로 이동">✦ 다른 시간의 창문 열기</button></div>
         </div>
       </div>
       <footer className="era-window-footer">
