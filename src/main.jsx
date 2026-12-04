@@ -269,7 +269,6 @@ function Research({ page, question, history, onSearch, clearHistory }) {
         {page === 'music' && <MusicLibrary />}
         {page === 'music' && <TeamCatalog section="music" />}
         {page === 'achievements' && <TeamCatalog section="achievements" />}
-        {page === 'timeline' && <TeamCatalog section="activities" />}
         {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
           : page === 'search' && question ? <UnifiedSearch question={question} result={searchResult} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />
@@ -284,6 +283,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
             <button type="button" className="action" disabled={!history.length} onClick={clearHistory}>검색 기록 지우기</button></div>
           : <div className="empty">
             <p className="muted">{empty[page] ?? '데이터 연동 후 확인된 자료를 표시합니다.'}</p></div>}
+        {page === 'timeline' && <TeamCatalog section="activities" />}
       </section>
       {page === 'search' ? <RightRail question={question} result={question ? searchResult : undefined} />
       : page !== 'radar' && page !== 'timeline' && <aside className="panel research-content">
