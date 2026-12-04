@@ -104,4 +104,3 @@ Supabase 전용 로그인·공개 API 정책이나 자동 실시간 갱신은 �
 - 제약 조건: https://www.postgresql.org/docs/15/ddl-constraints.html
 - 처리 함수: https://www.postgresql.org/docs/15/sql-createfunction.html
 - 실행 도구: https://www.postgresql.org/docs/15/app-psql.html
-
