@@ -99,6 +99,44 @@ Supabase 전용 로그인·공개 API 정책이나 자동 실시간 갱신은 �
 일반 PostgreSQL 15~18 설치 서버와 실제 팀 서버에서 실행한 결과는 아닙니다.
 기존 앱의 PostgreSQL 연결·세 PC 동시 접속은 아직 검사하지 않았습니다.
 
+## GCP Cloud SQL 적용 기록 (2026-12-04)
+
+| 항목 | 값 |
+|---|---|
+| 인스턴스 | `bts-trio-db` · PostgreSQL 18.6 · asia-northeast3(서울) · 공유 코어 |
+| 데이터베이스 | `bts_trio` |
+| 접속 | 공개 IP + 승인된 네트워크(팀원 PC·배포 서버 IP) · SSL 연결만 허용 |
+| 서버용 계정 | `bts_trio_app` · cloudsqlsuperuser 제외 · NOCREATEROLE NOCREATEDB · 위 GRANT 목록만 부여 |
+
+- Cloud SQL Studio에서 001 실행 후 표 10개·뷰 2개·트리거 10개를 확인했습니다.
+- 002는 오류 없이 끝났고 ROLLBACK 뒤 모든 표가 0행인 것을 확인했습니다.
+  Studio는 NOTICE를 표시하지 않으므로 PASS 문구는 화면에서 확인하지 못했습니다.
+- 콘솔에서 만든 사용자는 cloudsqlsuperuser와 CREATEROLE·CREATEDB가 자동으로 붙습니다.
+  서버용 계정은 `postgres`로 아래를 실행해 권한을 줄였습니다.
+
+```sql
+REVOKE cloudsqlsuperuser FROM bts_trio_app;
+ALTER ROLE bts_trio_app NOCREATEROLE NOCREATEDB;
+-- 이어서 위 '세 사람의 접속과 권한'의 GRANT 목록을 실행
+```
+
+공개 IP·비밀번호·`DATABASE_URL` 값은 이 저장소에 적지 않습니다.
+
+## 서버에서 연결 확인
+
+`.env` 또는 배포 환경 변수에 `DATABASE_URL`을 넣고 아래를 실행합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts\check_database.py
+```
+
+- 성공하면 `연결 성공`과 `bts_trio 표 10/10개 확인`이 나옵니다.
+- 서버 실행 중에는 `/api/db/status`로도 확인합니다. 배포 서버에서는 팀 비밀번호 뒤에 있습니다.
+- 주소·계정·비밀번호와 오류 원문은 출력하지 않고 오류 종류만 보여 줍니다.
+- `sslmode`를 적지 않으면 `require`로 접속합니다.
+- 이 연결 코드는 기존 SQLite 저장소(ResearchStore 등)를 바꾸지 않습니다. 저장 어댑터는 별도 작업입니다.
+
 ## 공식 참고 자료
 
 - 제약 조건: https://www.postgresql.org/docs/15/ddl-constraints.html

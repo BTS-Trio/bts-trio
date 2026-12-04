@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
+from . import database
 from .evidence import Evidence, load_evidence, project_url, retrieve
 from .ai_workbench import router as ai_router
 from .research_api import router as research_router
@@ -106,6 +107,12 @@ def get_evidence(evidence_id: str) -> Evidence:
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "evidence_source": "supabase" if project_url else "local"}
+
+
+@app.get("/api/db/status")
+def database_status():
+    # Behind the preview password on the hosted server; /api/health stays DB-free.
+    return database.status()
 
 
 app.include_router(ai_router)

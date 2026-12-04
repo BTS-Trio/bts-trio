@@ -23,7 +23,8 @@ BTS_TRIO_ENABLE_AI=1
 
 위 키 자리 문구는 예시입니다. 실제 키는 PC의 파일 안에서만 입력합니다.
 Supabase의 주소와 서버 키는 실제 해당 기능을 사용할 때만 둘 다 채웁니다.
-`DATABASE_URL`은 향후 PostgreSQL 연결용 자리이며 입력만으로 SQLite가 전환되지 않습니다.
+`DATABASE_URL`은 팀 공동 PostgreSQL(GCP Cloud SQL) 주소입니다. `scripts/check_database.py`로 연결을 확인합니다.
+입력만으로 기존 SQLite 저장 위치가 바뀌지는 않습니다.
 비밀번호의 `$`나 `#` 등을 그대로 보존하려면 해당 값을 작은따옴표로 감싸세요.
 값의 `${...}`는 자동 치환하지 않습니다.
 
