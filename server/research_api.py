@@ -5,6 +5,8 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, StrictStr, StrictInt, StrictFloat
 from .research_core import ROOT, ResearchStore
+from .news import served_archive
+from .news_review import news_record
 
 
 def local_request(request: Request):
@@ -102,6 +104,41 @@ def verify(payload: Claim, request: Request):
 def draft(payload: DraftInput, request: Request):
     local_request(request)
     return respond(lambda: ResearchStore().make_draft(payload.evidence_ids))
+
+
+@router.get("/api/research/news")
+def saved_news(request: Request):
+    local_request(request)
+    try:
+        archive = served_archive()
+        rows = [news_record(row) for row in archive.get("articles", [])]
+    except (ValueError, OSError, TypeError):
+        raise HTTPException(503, detail="저장된 기사 목록을 읽지 못했습니다.") from None
+    return {"records": rows, "last_updated": archive.get("last_updated"),
+            "scope": "saved_news_metadata_not_verified_article_content"}
+
+
+@router.post("/api/research/news/{news_id}/draft")
+def news_draft(news_id: str, request: Request):
+    local_request(request)
+    try:
+        archive = served_archive()
+        article = next((r for r in archive.get("articles", []) if r.get("id") == news_id), None)
+        if article is None:
+            raise HTTPException(404, detail="저장된 기사 번호를 찾지 못했습니다.")
+        record = news_record(article)
+    except (ValueError, OSError, TypeError):
+        raise HTTPException(503, detail="저장된 기사 자료를 확인하지 못했습니다.") from None
+    store = ResearchStore()
+    store.import_records([record], {"type": "selected_news_metadata", "provider": "google_news_rss"})
+    draft = store.make_draft([record["id"]])
+    return store.draft_review_packet(draft["id"])
+
+
+@router.get("/api/research/drafts/{draft_id}/review")
+def draft_review(draft_id: str, request: Request):
+    local_request(request)
+    return respond(lambda: ResearchStore().draft_review_packet(draft_id))
 
 
 @router.get("/api/research/drafts/{draft_id}/export")

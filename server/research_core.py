@@ -55,7 +55,7 @@ def normalize_team(raw):
         "kind": kind, "song_id": raw.get("곡 ID") or None,
         "aliases": [raw["표준 제목"]], "source": raw["출처명"],
         "url": safe_url(raw["source_url"]),
-        "source_status": raw.get("확인 상태") or "未確認",
+        "source_status": raw.get("확인 상태") or "미확인",
         "record": " / ".join(str(raw.get(k, "")) for k in
                  ["자료 구분", "원본 날짜", "표준 차트명", "최고 순위", "진입 주 수", "검증·수집 메모"]),
         "metric_scope": "chart_summary" if kind == "미국 차트" else "reference",
@@ -216,6 +216,11 @@ class ResearchStore:
                 peak = str(row["peak_position"])+"위" if row.get("peak_position") is not None else "확인 보류"
                 weeks = str(row["weeks_on_chart"])+"주" if row.get("weeks_on_chart") is not None else "확인 보류"
                 lines.append(f"팀 조사표에는 {row['title']}의 {row.get('chart')} 최고 순위가 {peak}, 누적 진입 기간이 {weeks}로 기록돼 있다. [{row['id']}]")
+            elif row.get("metric_scope") == "news_metadata":
+                lines.append(f"{row['source']}의 보도 목록에 ‘{row['title']}’라는 제목이 등록돼 있다. "
+                             f"표시된 게시일은 {row['published_at']}이다. [{row['id']}]\n"
+                             f"원문 확인 주소: {row['url']}\n"
+                             "기사 본문과 사건의 사실 여부는 사람이 따로 확인해야 한다.")
             else:
                 lines.append(f"저장 자료에는 {row['title']}에 관해 다음 내용이 기록돼 있다: {row.get('record', '')} [{row['id']}]")
         draft = {"id": "DRAFT-"+uuid.uuid4().hex[:12], "title": "BTS 자료 조사 기사 초안",
@@ -256,6 +261,26 @@ class ResearchStore:
             return {"decision": "stale_review"}
         return review
 
+    def draft_review_packet(self, identifier):
+        draft = self.get("draft", identifier)
+        sources, blockers = [], []
+        review = self.latest_review("draft", identifier)
+        if review["decision"] != "approved":
+            blockers.append("기사 초안의 사람 승인이 필요합니다.")
+        for rid in draft["evidence_ids"]:
+            record = self.get("record", rid)
+            source_review = self.latest_review("record", rid)
+            unchanged = digest(record) == draft["evidence_hashes"][rid]
+            if not unchanged:
+                blockers.append(f"{rid}: 자료가 바뀌었습니다. 새 초안을 만드세요.")
+            if source_review["decision"] != "approved":
+                blockers.append(f"{rid}: 원문을 사람이 확인하고 승인해야 합니다.")
+            sources.append({"record": record, "review": source_review,
+                            "matches_draft": unchanged})
+        return {"draft": draft, "review": review, "sources": sources,
+                "ready_to_export": not blockers, "blockers": blockers,
+                "notice": "이 상태는 사람이 입력한 검토 기록입니다. 자동 사실 인증이 아닙니다."}
+
     def export_draft(self, identifier):
         draft = self.get("draft", identifier)
         if self.latest_review("draft", identifier)["decision"] != "approved":
@@ -267,7 +292,8 @@ class ResearchStore:
                 raise ValueError("Source human approval required")
         with self.connect() as db:
             self.audit(db, "approved_draft_exported", {"id": identifier})
-        return draft
+        return {**draft, "status": "approved", "human_review": "human_submitted_approval",
+                "notice": "사람이 입력한 원문·초안 승인을 확인한 내보내기입니다. 자동 사실 인증이 아닙니다."}
 
     def status(self):
         records = self.list("record")

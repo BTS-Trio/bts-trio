@@ -30,7 +30,9 @@ def configuration(request: Request):
     enabled = os.environ.get('BTS_TRIO_ENABLE_AI') == '1'
     credentials = bool(os.environ.get('OPENAI_API_KEY')) and bool(os.environ.get('OPENAI_MODEL'))
     reason = 'local_only' if not local else 'live_disabled' if not enabled else 'configuration_required' if not credentials else 'ready'
-    return {'available':reason == 'ready', 'reason':reason, 'backend_version':'collected-search-v1'}
+    return {'available':reason == 'ready', 'reason':reason, 'backend_version':'collected-search-v1',
+            'check_scope':'local_configuration_only_not_provider_connection',
+            'notice':'설정 여부만 확인했습니다. 실제 AI 응답 성공은 실행 후 확인해야 합니다.'}
 
 
 @router.post('/api/collected-search')
@@ -70,7 +72,14 @@ def search(payload: CollectedQuestion, request: Request):
                 result.update(generated_by_llm=True, citation_ids_checked=passed,
                               status='review_required' if not passed else 'found',
                               answer=lab.redact(answer) if passed else 'AI 답변의 근거 번호를 확인하지 못해 답변을 보류했습니다.')
-            except (RuntimeError, ValueError, OSError):
+            except RuntimeError as error:
+                # Only recognize our own bounded status format; never expose raw provider errors.
+                match = re.fullmatch(r'OpenAI HTTP (\d{3})', str(error))
+                code = int(match.group(1)) if match else None
+                detail = {401:'ai_authentication_failed',403:'ai_permission_denied',
+                          404:'ai_model_unavailable',429:'ai_quota_or_rate_limit'}.get(code,'ai_connection_failed')
+                raise HTTPException(502, detail=detail) from None
+            except (ValueError, OSError):
                 raise HTTPException(502, detail='generation_failed') from None
             finally:
                 active_run.release()

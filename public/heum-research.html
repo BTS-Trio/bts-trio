@@ -28,4 +28,4 @@ $('reviewForm').onsubmit=async e=>{e.preventDefault();try{const r=await api('rev
 $('selectDraft').onclick=()=>{if(!draft)return;$('reviewType').value='draft';$('reviewId').value=draft.id;$('sourceUrl').value='';$('sourceQuote').value='';$('note').value='';state('기사 초안을 검토 대상으로 선택했습니다.')};
 $('export').onclick=async()=>{try{const d=await api('drafts/'+encodeURIComponent(draft.id)+'/export');download(d,d.id+'_approved.json');state('승인된 기사 JSON을 저장했습니다. 외부 게시를 수행한 것은 아닙니다.')}catch(e){state('내보내기 보류: 자료와 초안의 사람 승인 및 최신 상태를 확인하세요. '+e.message,true)}};
 $('downloadDraft').onclick=()=>draft&&download(draft,draft.id+'_unreviewed.json');$('audit').onclick=async()=>{try{$('auditText').textContent=JSON.stringify(await api('audit'),null,2)}catch(e){state(e.message,true)}};refresh().catch(e=>state('서버 연결을 확인하세요. '+e.message,true));
-</script></html>
+</script><script src="/research-review.js"></script></html>

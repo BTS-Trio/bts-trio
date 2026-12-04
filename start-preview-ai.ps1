@@ -1,29 +1,34 @@
-param([ValidateRange(1024,65535)][int]$Port = 8007)
+﻿param([ValidateRange(1024,65535)][int]$Port = 8007)
 $ErrorActionPreference = 'Stop'
 try {
     $existing=Invoke-RestMethod "http://127.0.0.1:$Port/api/health" -TimeoutSec 2
 } catch { $existing=$null }
-if ($existing) { throw "Port $Port already has a running server. Choose another port or close that server first." }
+if ($existing) { throw "$Port 번 포트에 서버가 실행 중입니다. 다른 포트를 지정하거나 본인이 시작한 서버를 먼저 종료해 주세요." }
 $previousKey=$env:OPENAI_API_KEY
 $previousModel=$env:OPENAI_MODEL
 $previousEnabled=$env:BTS_TRIO_ENABLE_AI
 try {
     if (-not $env:OPENAI_API_KEY) {
-        $null=Read-Host 'Copy your API key in the browser, return here, then press Enter. Do not paste the key into chat'
-        $copiedKey=([string](Get-Clipboard -Raw)).Trim()
-        if ($copiedKey -notmatch '^sk-\S{20,}$') { throw 'The clipboard does not contain an API key. Nothing was printed or saved.' }
-        $env:OPENAI_API_KEY=$copiedKey
-        Remove-Variable copiedKey
+        $secureKey=Read-Host '본인 API 키를 이 터미널에 입력하세요. 화면에 표시하거나 파일로 저장하지 않습니다. 채팅에는 보내지 마세요' -AsSecureString
+        $keyPointer=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKey)
+        try {
+            $env:OPENAI_API_KEY=([Runtime.InteropServices.Marshal]::PtrToStringBSTR($keyPointer)).Trim()
+        } finally {
+            [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($keyPointer)
+            $secureKey.Dispose()
+            Remove-Variable secureKey,keyPointer
+        }
+        if ($env:OPENAI_API_KEY -notmatch '^sk-\S{20,}$') { throw 'API 키 형식을 확인해 주세요. 키는 화면이나 파일에 남기지 않았습니다.' }
     }
     if (-not $env:OPENAI_MODEL) {
-        $modelName=Read-Host 'Enter the API model name you used successfully in the earlier exercise'
-        if ([string]::IsNullOrWhiteSpace($modelName)) { throw 'A model name is required.' }
+        $modelName=Read-Host '본인 계정에서 사용할 API 모델 이름을 입력하세요'
+        if ([string]::IsNullOrWhiteSpace($modelName)) { throw '모델 이름이 필요합니다.' }
         $env:OPENAI_MODEL=$modelName.Trim()
     }
     $env:BTS_TRIO_ENABLE_AI='1'
     & (Join-Path $PSScriptRoot 'start-preview.ps1') -Port $Port
-    Write-Host "AI preview: http://127.0.0.1:$Port/#search?q=GOLDEN"
-    Write-Host 'The key was passed to the server process; no credential file was created.'
+    Write-Host "AI 확인 주소: http://127.0.0.1:$Port/#search?q=GOLDEN"
+    Write-Host '키를 서버에 전달했습니다. 실제 연결 성공 여부는 AI 요약을 실행한 뒤 확인합니다. API 이용료가 발생할 수 있습니다.'
 } finally {
     $env:OPENAI_API_KEY=$previousKey
     $env:OPENAI_MODEL=$previousModel
