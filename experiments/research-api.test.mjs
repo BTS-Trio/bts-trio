@@ -49,7 +49,7 @@ test('search keeps POST body and accepts a valid answer/evidence response', asyn
   let request;
   const h = requestHarness(async (path, options) => {
     request = {path, options};
-    return response({answer:'Answer', evidence:[]});
+    return response({answer:'Answer', evidence:[], catalog_count:593, returned_count:0});
   }, '/api/search', 'Butter');
   await settle();
   assert.equal(request.options.method, 'POST');

@@ -65,7 +65,7 @@ function ExternalLink({ item, children }) {
   return safe ? <a href={item.url} target="_blank" rel="noopener noreferrer">{children} <span aria-hidden="true">↗</span></a> : null;
 }
 
-function ProofPanel({ question, result, sourceLabel = '답변에 사용된 출처' }) {
+function ProofPanel({ question, result, sourceLabel = '검색 자료의 출처' }) {
   const status = result?.status ?? 'idle';
   const evidence = status === 'ready' ? result.data.evidence : [];
   return <section className="panel proof-panel" aria-label="근거 검증 Proof Lab">
@@ -86,11 +86,10 @@ function ProofPanel({ question, result, sourceLabel = '답변에 사용된 출�
           {evidence.map(item => <li key={item.id}>
             <a className="proof-source-title" href={evidenceLink(item.id)}><span className="evidence-id">{item.id}</span><strong>{item.title}</strong></a>
             <p>{item.source}</p>
-            <div className="proof-source-meta"><span>원문 확인 {item.verified_on}</span><ExternalLink item={item}>원문</ExternalLink></div>
+            <div className="proof-source-meta"><span>{item.verified_on ? `원문 확인 ${item.verified_on}` : '원문 대조·검토 필요'}</span><ExternalLink item={item}>원문</ExternalLink></div>
           </li>)}
         </ul>
-      </details> : <p className="proof-empty">{sourceLabel === '답변에 사용된 출처'
-        ? '기존 등록 자료에서 답변 근거를 찾지 못했습니다.' : '선택한 조건에 연결된 기존 자료가 없습니다. 자동 수집 자료의 출처는 해당 검색 결과에서 확인하세요.'}</p>
+      </details> : <p className="proof-empty">검색 결과 0건 · 검색어 또는 선택한 필터와 일치하는 자료가 없습니다.</p>
         : <Status status={status} />}
     </div>}
     <footer className="proof-footnote">출처와 원문을 함께 확인하세요.</footer>

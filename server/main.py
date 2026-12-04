@@ -8,15 +8,17 @@ from fastapi.responses import PlainTextResponse
 from fastapi.security import HTTPBasic
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
-from .evidence import Evidence, load_evidence, project_url, retrieve
+from .evidence import Evidence, load_evidence, project_url
 from .ai_workbench import router as ai_router
 from .research_api import router as research_router
 from .news import served_archive
 from .videos import served_videos
 from .music import served_music
 from .knowledge_api import router as knowledge_router
+from .knowledge_api import CollectedQuestion, answer_from_evidence
+from .search_catalog import SearchRecord, catalog, search_catalog
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,6 +30,16 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="BTS TRIO API", version="0.1.0", lifespan=lifespan)
+
+
+@app.middleware('http')
+async def refresh_frontend_entrypoint(request: Request, call_next):
+    response = await call_next(request)
+    if request.method == 'GET' and request.url.path in {'/', '/index.html'}:
+        response.headers['Cache-Control'] = 'no-store'
+    return response
+
+
 preview_password = os.environ.get("BTS_TRIO_PREVIEW_PASSWORD", "").strip()
 if os.environ.get("BTS_TRIO_REQUIRE_PREVIEW_PASSWORD") == "1" and not preview_password:
     raise RuntimeError("Set BTS_TRIO_PREVIEW_PASSWORD before starting the hosted preview.")
@@ -61,31 +73,38 @@ if preview_password:
         return response
 
 
-class SearchRequest(BaseModel):
-    question: str = Field(min_length=1, max_length=300)
+class SearchRequest(CollectedQuestion):
+    pass
 
 
 class SearchResult(BaseModel):
+    model_config = {'extra': 'allow'}
     answer: str
-    evidence: list[Evidence]
+    evidence: list[SearchRecord]
 
 
 @app.post("/api/search", response_model=SearchResult)
-def search(payload: SearchRequest) -> SearchResult:
+def search(payload: SearchRequest, request: Request) -> SearchResult:
     question = payload.question.strip()
     if not question:
         raise HTTPException(status_code=422, detail="질문을 입력해 주세요.")
-    found = retrieve(question)
-    if not found:
-        return SearchResult(
-            answer="현재 연결된 자료에서 이 질문에 답할 근거를 찾지 못했습니다.",
-            evidence=[],
-        )
+    payload = payload.model_copy(update={'question': question})
+    found, index, metadata = search_catalog(question)
+    result = answer_from_evidence(payload, request, index, found)
+    return SearchResult(**(result | metadata))
 
-    lines = ["등록된 공식 자료에서 찾은 기록입니다."]
-    for item in found:
-        lines.append(f"{item.record} [{item.id}]")
-    return SearchResult(answer="\n".join(lines), evidence=found)
+
+@app.get('/api/search/catalog', response_model=list[SearchRecord])
+def search_records():
+    return catalog()[0]
+
+
+@app.get('/api/search/evidence/{evidence_id}', response_model=SearchRecord)
+def search_record(evidence_id: str):
+    row = next((row for row in catalog()[0] if row['id'] == evidence_id), None)
+    if row is None:
+        raise HTTPException(404, detail='등록된 근거를 찾을 수 없습니다.')
+    return row
 
 
 @app.get("/api/evidence", response_model=list[Evidence])

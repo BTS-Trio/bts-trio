@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { searchEvidence } from './topic-data.js';
+import { externalSourceURL } from './research.jsx';
 
-const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase();
 const sourceURL = item => item.source_url || item.url;
 
 function useTeamCatalog() {
@@ -23,7 +24,7 @@ function pendingLabel(item) {
 }
 
 function RecordCard({ item, description }) {
-  const url = sourceURL(item);
+  const url = externalSourceURL(sourceURL(item));
   return <li><article className="team-catalog-card">
     <strong>{item.id} · {item.title}</strong>
     <span>{description}</span>
@@ -44,11 +45,10 @@ export function TeamCatalog({ section = 'all', question = '' }) {
     const all = [...songs, ...charts, ...research, ...sources];
     const selected = section === 'music' ? songs : section === 'achievements' ? charts
       : section === 'activities' ? research : section === 'sources' ? sources : all;
-    const terms = normalize(question).trim().split(/\s+/u).filter(Boolean);
-    return selected.filter(({ item, description }) => !terms.length || terms.every(term => normalize([
-      item.id, item.song_id, item.title, item.chart, item.country, item.source, item.note,
-      item.verification_note, description,
-    ].join(' ')).includes(term)));
+    const matched = new Set(searchEvidence(selected.map(({item, description}) => ({
+      ...item, record: [item.song_id, item.chart, item.country, item.note, item.verification_note, description].join(' '),
+    })), question).map(item => item.id));
+    return selected.filter(({item}) => matched.has(item.id));
   }, [catalog, section, question]);
 
   const title = section === 'music' ? '팀 자료의 곡 목록' : section === 'achievements' ? '팀 자료의 차트 기록'

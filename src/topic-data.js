@@ -47,6 +47,12 @@ const ignoredTerms = new Set(['bts', 'bts의', '방탄', '방탄소년단', '방
   '보여줘', '보여주세요', '찾아줘', '관련', '자료', '기록', '기록은', '기록이', '공식', '정보', '정보는',
   '언제', '뭐야', '무엇', '어떤', '있나요', '있어', '궁금해', '해주세요', '대해', '대한', '좀', '다음', '예정', '앞으로']);
 
+function containsTerm(text, term) {
+  if (!/[a-z0-9]/i.test(term)) return text.includes(term);
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${escaped}(?![a-z0-9])`, 'u').test(text);
+}
+
 export function searchEvidence(records, question) {
   const unique = uniqueEvidence(records);
   const query = normalize(question).trim();
@@ -63,12 +69,12 @@ export function searchEvidence(records, question) {
     let text = normalize([item.id, item.title, item.category, item.record, item.source,
       item.event_date, ...(item.aliases ?? []), kindTerms[item.kind] ?? ''].join(' '));
     for (const group of aliases) {
-      if (group.some(alias => text.includes(alias))) text += ' ' + group.join(' ');
+      if (group.some(alias => containsTerm(text, alias))) text += ' ' + group.join(' ');
     }
     return terms.every(term => {
-      if (text.includes(term)) return true;
+      if (containsTerm(text, term)) return true;
       const stem = term.replace(/(?:했나요|하나요|인가요|인가|나요|은|는|을|를|의)$/u, '');
-      return stem.length >= 2 && stem !== term && text.includes(stem);
+      return stem.length >= 2 && stem !== term && containsTerm(text, stem);
     });
   }));
 }
