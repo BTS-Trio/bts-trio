@@ -22,8 +22,8 @@ export function mergeRegisteredTracks(collected, registered = []) {
     const match = registered.find(item => normalizeTrackTitle(item.title) === normalizeTrackTitle(track.title));
     if (!match) return { ...track };
     remaining.delete(match);
-    return { ...track, videoId: match.videoId, channel: match.channel, catalogSongId: match.id, mediaSource: 'registered-official-video' };
+    return { ...track, videoId: match.videoId, channel: match.channel, alternateVideoId: match.alternateVideoId, alternateChannel: match.alternateChannel, catalogSongId: match.id, mediaSource: match.videoId ? 'registered-official-video' : undefined };
   });
-  for (const track of remaining) tracks.push({ ...track, mediaSource: 'registered-official-video' });
+  for (const track of remaining) tracks.push({ ...track, mediaSource: track.videoId ? 'registered-official-video' : undefined });
   return sortTracks(tracks);
 }

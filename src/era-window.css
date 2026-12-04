@@ -84,6 +84,7 @@
 .era-selection-group { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, max-content); justify-content: start; align-items: center; gap: clamp(18px, 2vw, 34px); min-width: 0; }
 .era-toolbar-notes { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; }
 .era-toolbar-notes .era-catalog-status, .era-toolbar-notes .era-playback-status { margin: 10px 0 0; color: #aaa0b8; }
+.era-window .era-toolbar-notes .era-reconnect { margin-left: 8px; padding: 3px 8px; font-size: 10px; }
 .era-toolbar .era-album-picker { margin: 0; min-width: 0; }
 .era-toolbar .era-album-picker label { justify-content: flex-start; white-space: nowrap; gap: 14px; }
 .era-picker-label { font-size: 10px; color: #b9aec6; flex-shrink: 0; }

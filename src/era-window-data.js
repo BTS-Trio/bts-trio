@@ -1,14 +1,16 @@
 // Album keys reuse the official discography slugs; track IDs reuse bts_song_catalog.json.
 // Presentation metadata is separate from RAG evidence and never enters its statistics.
 import { mergeRegisteredTracks, sortAlbums, sortTracks, validAlbumId } from './music-catalog.js';
+import { withReviewedTracklist } from './era-window-tracklists.js';
 const official = 'https://ibighit.com/ko/bts/discography/detail/';
 export const windowAlbums = [
   { id: 'hwayangyeonhwa-pt2', title: '화양연화 pt.2', releaseDate: '2015-11-30', eraId: 'youth', era: '화양연화',
+    preferredTrackId: 'BTS-057',
     musicBrainzId: 'c1df4acf-cd59-4b44-be2c-0b2df5de7c96',
     cover: '/era-window/covers/hwayangyeonhwa-pt2.jpg',
     palette: ['#b0e4f4', '#ecedef', '#46788b'], accent: '#a9e1ec', glow: '#438a9f',
     background: { theme: 'youth', image: '/era-window/landscapes/hwayangyeonhwa-pt2.webp', description: '하늘색 호수와 흰 구름, 푸른 나비가 머무는 밝은 풍경', kind: 'ai-generated' },
-    tracks: [{ id: 'BTS-056', title: 'RUN', disc: 1, number: '2', videoId: 'wKysONrSmew' },
+    tracks: [{ id: 'BTS-056', title: 'RUN', disc: 1, number: '2', videoId: 'wKysONrSmew', alternateVideoId: 'LYUCYSszl7w', alternateChannel: 'BTS - Topic · 공식 음원' },
       { id: 'BTS-057', title: 'Butterfly', disc: 1, number: '3', videoId: 'Z4o7-6cFUF8', channel: 'BTS - Topic · 공식 음원' }],
     sourceUrl: official + 'hwayangyeonhwa-pt2' },
   { id: 'love_yourself-her', title: 'LOVE YOURSELF 承 Her', releaseDate: '2017-09-18', eraId: 'love', era: 'LOVE YOURSELF',
@@ -25,7 +27,7 @@ export const windowAlbums = [
     palette: ['#ffffff', '#24538b', '#49abc7', '#f4cf45'], accent: '#9bc9ed', glow: '#3469aa',
     background: { theme: 'soul', image: '/era-window/landscapes/map_of_the_soul-7.webp', description: '겹겹의 푸른 호수와 흰 설산, 노란 햇살이 닿은 능선', kind: 'ai-generated' },
     tracks: [{ id: 'BTS-135', title: 'Black Swan', disc: 1, number: '7', videoId: '0lapF4DQPKQ' },
-      { id: 'BTS-140', title: 'ON', disc: 1, number: '11', videoId: 'gwMa6gpoE9I' }],
+      { id: 'BTS-140', title: 'ON', disc: 1, number: '11', videoId: 'gwMa6gpoE9I', alternateVideoId: 'mPVDGOVjRQ0', alternateChannel: 'HYBE LABELS' }],
     sourceUrl: official + 'map_of_the_soul-7' },
   // Keep the two existing daily recommendations usable without changing their behavior.
   { id: 'be', title: 'BE', releaseDate: '2020-11-20', eraId: 'proof', era: 'BE/Proof',
@@ -41,6 +43,7 @@ export const windowAlbums = [
     background: { theme: 'butter', image: '/era-window/landscapes/butter.webp', description: '선명한 버터색 햇살과 황금빛 해변이 펼쳐지는 여름 풍경', kind: 'ai-generated' },
     tracks: [{ id: 'BTS-164', title: 'Butter', disc: 1, number: '1', videoId: 'WMweEpGlu_U' }], sourceUrl: official + 'butter' },
 ];
+const reviewedWindowAlbums = windowAlbums.map(withReviewedTracklist);
 export const playableAlbums = windowAlbums.filter(album => album.tracks.some(track => track.videoId));
 export function albumForVideo(videoId, albums = playableAlbums) {
   if (!videoId) return undefined;
@@ -53,15 +56,17 @@ export function otherAlbum(currentId, random = Math.random, albums = playableAlb
 
 export function buildWindowCatalog(archive) {
   const collected = (archive?.albums ?? []).filter(album => validAlbumId(album?.id));
-  if (!collected.length) return sortAlbums(windowAlbums.map(album => ({ ...album, windowId: album.id, artist_name: 'BTS', member: 'BTS', officialSource: true, hasCustomBackground: true, tracks: sortTracks(album.tracks), archiveTrackCount: 0 })));
+  if (!collected.length) return sortAlbums(reviewedWindowAlbums.map(album => ({ ...album, windowId: album.id, artist_name: 'BTS', member: 'BTS', officialSource: true, hasCustomBackground: true, tracks: sortTracks(album.tracks), archiveTrackCount: 0 })));
   return sortAlbums(collected.map(item => {
     // Join by a reviewed release-group ID; title-only joins would mix remixes and editions.
-    const registered = windowAlbums.find(album => album.musicBrainzId === item.id);
+    const registered = reviewedWindowAlbums.find(album => album.musicBrainzId === item.id);
     const tracks = mergeRegisteredTracks(Array.isArray(item.tracks) ? item.tracks : [], registered?.tracks);
     return { ...item, windowId: registered?.id, releaseDate: registered?.releaseDate ?? item.first_release_date,
       archiveReleaseDate: item.first_release_date, dateDiscrepancy: Boolean(registered && item.first_release_date && registered.releaseDate !== item.first_release_date),
       era: registered?.era ?? item.artist_name, eraId: registered?.eraId,
       cover: registered?.cover ?? `https://coverartarchive.org/release-group/${item.id}/front-250`,
+      tracklistSource: registered?.tracklistSource, tracklistNote: registered?.tracklistNote,
+      preferredTrackId: registered?.preferredTrackId,
       sourceUrl: registered?.sourceUrl ?? `https://musicbrainz.org/release-group/${item.id}`, officialSource: Boolean(registered), hasCustomBackground: Boolean(registered),
       background: registered?.background ?? { theme: 'archive', image: '/era-window/landscapes/be.webp', description: '공통 기본 풍경 · 은빛 안개와 호수', kind: 'shared-ai-generated' },
       accent: registered?.accent ?? '#dedee4', glow: registered?.glow ?? '#71717e', palette: registered?.palette ?? [],
