@@ -8,23 +8,29 @@ const data = JSON.parse(fs.readFileSync(new URL('../public/data/era-window-readi
 const archive = JSON.parse(fs.readFileSync(new URL('../public/data/bts_music.json', import.meta.url)));
 const source = { label: 'Provided text', url: 'https://example.com/provided' };
 
-test('saved introductions resolve for both the complete archive and fallback albums', () => {
+test('all eight listening tracks have song-specific meaning summaries in both catalog modes', () => {
   for (const albums of [buildWindowCatalog(archive), buildWindowCatalog(null)]) {
     for (const curated of windowAlbums) {
       const album = albums.find(item => item.windowId === curated.id);
-      assert.ok(resolveEraReading(data, album, album.tracks[0]).summary);
+      for (const track of album.tracks) {
+        const summary = resolveEraReading(data, album, track).summary;
+        assert.equal(summary.scope, 'track');
+        assert.equal(summary.summary_kind, 'lyrics-meaning');
+      }
     }
   }
   const seven = archive.albums.find(item => item.id === '0fcf2223-0d9c-45cc-8eb2-f91293f282ea');
-  assert.equal(resolveEraReading(data, seven).summary.scope, 'album');
+  assert.equal(resolveEraReading(data, seven).summary, null);
 });
 
-test('switching songs drops the previous song summary and labels the album fallback', () => {
-  const album = { id: '7917fe48-906d-464f-9909-0e4d18d59192' };
-  assert.equal(resolveEraReading(data, album, { catalogSongId: 'BTS-154' }).summary.scope, 'track');
+test('switching songs changes the interpretation and a missing song cannot inherit an album introduction', () => {
+  const album = { id: 'c1df4acf-cd59-4b44-be2c-0b2df5de7c96' };
+  const first = resolveEraReading(data, album, { catalogSongId: 'BTS-056' }).summary;
+  const second = resolveEraReading(data, album, { id: 'BTS-057' }).summary;
+  assert.notEqual(first.text, second.text);
   const next = resolveEraReading(data, album, { id: 'another-track' });
-  assert.equal(next.summary.scope, 'album');
-  assert.equal(next.summary.text, data.album_summaries[album.id].text);
+  assert.equal(next.summary, null);
+  assert.equal(resolveEraReading(data, album).summary, null);
   assert.equal(resolveEraReading(data, { id: 'another-album' }, { id: 'BTS-154' }).summary, null);
   assert.equal(resolveEraReading(data, null, null).summary, null);
 });
@@ -49,11 +55,13 @@ test('lyrics require an exact album and song match plus display permission and a
 });
 
 test('entries without a usable source are not presented as sourced reading material', () => {
-  const fixture = { album_summaries: { album: { text: 'Example', source: { label: 'Invalid', url: 'javascript:alert(1)' } } } };
-  assert.equal(resolveEraReading(fixture, { id: 'album' }).summary, null);
+  const fixture = { track_summaries: { album: { track: { summary_kind: 'lyrics-meaning', basis: 'lyrics', text: 'Example', source: { label: 'Invalid', url: 'javascript:alert(1)' } } } } };
+  assert.equal(resolveEraReading(fixture, { id: 'album' }, { id: 'track' }).summary, null);
+  fixture.track_summaries.album.track.source = source;
+  assert.equal(resolveEraReading(fixture, { id: 'album' }, { id: 'track' }).summary.text, 'Example');
 });
 
-test('every saved entry points to a known album and an official introduction', () => {
+test('every saved song interpretation has a known ID, reading basis and a primary source', () => {
   const albumIds = new Set(archive.albums.map(album => album.id));
   for (const [albumId, entry] of Object.entries(data.album_summaries)) {
     assert.ok(albumIds.has(albumId));
@@ -63,7 +71,16 @@ test('every saved entry points to a known album and an official introduction', (
     const album = buildWindowCatalog(archive).find(item => item.id === albumId);
     for (const [trackId, entry] of Object.entries(entries)) {
       assert.ok(album.tracks.some(track => track.id === trackId || track.catalogSongId === trackId));
-      assert.equal(new URL(entry.source.url).hostname, 'ibighit.com');
+      assert.ok(['music.bugs.co.kr', 'www.melon.com'].includes(new URL(entry.source.url).hostname));
+      assert.equal(entry.summary_kind, 'lyrics-meaning');
+      assert.ok(['lyrics', 'official-track-notes'].includes(entry.basis));
     }
   }
+});
+
+test('legacy genre summaries and entries with an unknown basis cannot be shown as lyrics interpretations', () => {
+  const fixture = { track_summaries: { album: { track: { text: 'Old album or genre introduction', source } } }, album_summaries: { album: { text: 'Album context', source } } };
+  assert.equal(resolveEraReading(fixture, { id: 'album' }, { id: 'track' }).summary, null);
+  Object.assign(fixture.track_summaries.album.track, { summary_kind: 'lyrics-meaning', basis: 'unknown' });
+  assert.equal(resolveEraReading(fixture, { id: 'album' }, { id: 'track' }).summary, null);
 });
