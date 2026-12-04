@@ -1,46 +1,49 @@
-# 작업 증빙자료 목록, 2026년 12월 4일
+작업 증빙자료 목록
+2026년 12월 4일, 박찬흠(흠), BTS_TRIO 프로젝트2
 
-박찬흠(흠), BTS_TRIO 프로젝트2
+이 목록의 뜻
+증빙 번호는 자료를 찾는 이름입니다. 번호가 있다는 이유로 사실 확인 완료가 되는 것은 아닙니다. 아래는 실제 확인, 사용자 보고, 미확인을 나누었습니다.
 
-## 실제 확인 자료
+E-01 개발·검사 기록
+GitHub 기능 PR 23과 키 입력 보완 PR 24, 오늘 폴더의 review_check.json을 확인했습니다. 초기 71개 Python 검사, 날짜 10개, 검색 비교 8개, 빌드와 가상 키 5개 검사 기록입니다. 초기 AI 미실행 표시는 당시 상태이며 이후 실제 성공 결과와 구분합니다.
 
-- `server/news_review.py`: 저장 기사 제목·매체·게시일·원문 주소를 검토 자료로 바꿉니다. 기사 전문은 가져오지 않습니다.
-- `server/research_api.py`, `server/research_core.py`: 선택 기사 초안과 원문·초안 검토 상태를 연결합니다.
-- `public/heum-research.html`, `public/research-review.js`: 기사 선택과 승인 전 확인 기능입니다.
-- `server/test_news_review.py`: 중복 자료 방지, 승인 전 내보내기 차단, 자료 변경 후 재검토, 잘못된 날짜·주소와 외부 접근 차단 검사입니다.
-- `server/knowledge_api.py`, `src/collected-search.jsx`, `server/test_knowledge.py`: AI 연결 오류 구분과 비밀정보를 반환하지 않는 검사입니다.
-- `start-preview-ai.ps1`: 본인 터미널의 숨김 키 입력과 한국어 안내입니다. 실제 모델 성공 증거가 아닙니다.
-- [review_check.json](review_check.json): 실제 저장 기사 43건 중 한 건으로 임시 초안을 만든 검사와 승인 전 내보내기 차단 결과입니다.
+E-02 실제 AI 실행
+실행 번호: 27f1e349edea4887a3a8f596d907f62a.
+실제 응답의 generated_by_llm=true, status=found, history_saved=true를 확인했습니다. 키는 기록하지 않았습니다. 저장 자료를 사용한 답변 생성 성공이며 내용의 사실 인증은 아닙니다.
 
-## 실행 명령과 결과
+E-03 공식 음악 자료 대조
+사용자 제공 빅히트뮤직 GOLDEN 페이지 캡처와 AI 답변을 비교했습니다. 가수·앨범, 11곡과 순서, 대표곡, 발매 월일이 맞았습니다. 공식 캡처에는 연도가 없어 2023년은 추가 확인 대상입니다. 영상은 재생·내용을 검사하지 않았습니다.
 
-프로젝트 폴더에서 다음 명령을 실행했습니다.
+E-04 실제 기사 검토
+자료 번호 NEWS-d3e84e79c3be0c17194c, 초안 번호 DRAFT-4e3b85e4b9f3.
+사용자 화면과 실제 조회 응답에서 원문 수정 요청(12:21:25), 초안 수정 요청(12:44:28), ready_to_export=false를 확인했습니다. 제목·매체·게시 시각을 대조했습니다. 기사의 10월 매출은 비교 보도와 차이가 있어 빌보드 원자료 확인 전 승인 보류입니다.
 
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s server -p 'test_*.py' -v
-.\.venv\Scripts\python.exe -m unittest discover -s experiments/heum_agent -p 'test_*.py' -v
-node --check public/research-review.js
-node scripts/test_collected_calendar.mjs
-node scripts/test_knowledge_search.mjs
-npm run build
-```
+E-05 다운로드와 작업 기록
+사용자 다운로드 화면에서 DRAFT-4e3b85e4b9f3_unreviewed.json, 1,210바이트, 완료 표시를 확인했습니다. 파일 내용·실제 보관 경로는 미검사입니다. 검색 기록 다운로드는 사용자 보고와 다운로드 목록에서 확인했으며 파일 내용은 미검사입니다. 작업 기록 화면에 자료 가져오기·초안 생성·사람 검토가 보입니다.
 
-서버 62개, 기존 AI 실험 9개, 날짜 조회 10개, 검색 비교 8개와 빌드가 통과했습니다. AI 실험을 처음에 모듈 이름으로 실행했을 때 검사 파일의 import 경로 문제로 실패했으며, 해당 폴더를 지정한 위 명령으로 다시 실행해 통과했습니다.
+E-06 오늘 작성·제출 기록
+오늘 편집 원본, 제출 Word, GitHub 반영 결과의 고정 번호는 같은 폴더의 제출 기록(delivery_manifest.json)과 별도 결과모음 보고서에 남깁니다. 12월 3일 파일을 덮어쓰지 않습니다. 제출 폴더에는 오늘 Word를 종류별 한 개씩만 두고 편집 원본은 별도 폴더에 보관합니다.
 
-PowerShell 구문과 Python 3.10 문법 검사도 통과했습니다. 3.10.10에서 직접 실행한 것은 아닙니다.
+없는 자료와 미확인
+실제 회의 원문·참석자별 발언·시작·종료 시각, 영상 증빙, 별도 저장한 사용자 캡처 원본 파일은 미확인입니다. 빌보드 원자료, 최종 기사 승인, 공개 배포, 운영 권한, 실제 분류 모델 성능과 팀 전체 완료도 미확인입니다. 가정한 예시는 실제 검사 증거로 계산하지 않았습니다.
 
-## 미확인과 주의
+원본 링크
+업무분담표(12월 4일 읽음, 파일 수정일 12월 1일): https://drive.google.com/file/d/1M_GtSkM-WDmHbs3mv07Nk8E-tOfap5lv/view
+공식 GOLDEN 원본(내용은 사용자 캡처로 대조): https://ibighit.com/ko/bts/discography/jung-kook/detail/golden
+기사 원문(사용자 캡처): https://www.mt.co.kr/entertainment/2026/12/03/2026120315310029951
+비교 보도(검색에서 금액 차이 확인, 빌보드 원자료 아님): https://news.sbs.co.kr/english/article.do?news_id=N1008876910
+기능 반영 PR: https://github.com/BTS-Trio/bts-trio/pull/23
+키 입력 보완 PR: https://github.com/BTS-Trio/bts-trio/pull/24
 
-실제 AI 응답은 키·모델 입력 후 확인해야 합니다. 새 화면의 직접 조작·캡처·영상·실제 기사 원문 검증·공개 배포는 이번 증거에 포함되지 않습니다. 자료 번호와 자동 검사 통과는 기사 내용의 사실 인증이 아닙니다. 운영 DB·키·개인 질문 기록은 Git에 넣지 않습니다.
+GitHub 오늘 기록: https://github.com/BTS-Trio/bts-trio/tree/feat/heum-agent-history/docs/daily/2026-12-04
+제출 폴더: https://drive.google.com/drive/folders/1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV
+편집 폴더: https://drive.google.com/drive/folders/1bgle3WmCvSBeuft7-yFDjwm4ngvdZvOi
+결과모음: https://drive.google.com/drive/folders/1IcApJTx8zd3VBBV9PD6JEc0DFbHDi6ie
 
-Word 3종과 Google 결과 보고서는 오후 예약 정리에서 지정한 날짜별 규칙으로 저장·갱신할 대상입니다. 이 Markdown 작성만으로 Drive 제출까지 완료했다고 하지 않습니다.
+자료 번호는 자료를 찾는 이름이며 사실 확인 완료 표시가 아닙니다. 글을 분류하는 인공지능(BERT)만으로 가짜 뉴스라 확정하지 않습니다. 비밀키·비밀번호·토큰·운영 자료함·기사 전문은 싣지 않았습니다.
 
-## 추가 증빙: 키 입력 방식 선택
-
-`scripts/test_ai_launcher.ps1`은 시작 파일을 별도의 임시 검사 폴더에 복사해 가상 클립보드·가상 키·가상 서버 실행으로 검사합니다. 실제 클립보드와 키를 읽거나 외부 API에 요청하지 않습니다. 선택한 경로에서만 클립보드를 읽는지, 가려진 키·빈 값을 거부하는지, 키를 출력하지 않고 기존 환경을 복구하는지를 포함한 5개 사례가 통과했습니다.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\test_ai_launcher.ps1
-```
-
-실행 초기에는 검사 복사본을 둔 시스템 임시 경로의 서명 확인 때문에 검사하지 못했습니다. 실행 정책을 더 완화하지 않고 프로젝트의 별도 검사 폴더에서 다시 실행해 통과했습니다. 이것은 실제 API 키 붙여넣기 성공 증거가 아닙니다.
+날짜별 고정 보관 번호
+편집 원본: https://docs.google.com/document/d/17E-94p6P_71c2v6QAuM-PIRYhKehpxar94DsNdKwgvQ
+제출 Word ID: 1fvGsRgwdu2uzSBVgfKdt7_cR7-d8XO46
+Word 다운로드: https://drive.google.com/uc?export=download&id=1fvGsRgwdu2uzSBVgfKdt7_cR7-d8XO46
+같은 날 추가 작업은 위 번호를 갱신합니다. 다음 날짜는 전날 자료를 보존합니다.

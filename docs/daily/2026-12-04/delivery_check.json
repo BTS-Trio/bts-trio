@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04",
+  "checks": [
+    {
+      "kind": "내 작업 회의록 로그일지",
+      "word_id": "1k7ZJ-q7RPOFDw2Y2vGpcDuBeZ8-j03og",
+      "bytes": 9291,
+      "sha256": "d2f8f53273d12231b94ac7fec6ce786f9c19c86cf3e92a3cb8622bd53ef7c103",
+      "download_matches_pc": true,
+      "font": "Malgun Gothic"
+    },
+    {
+      "kind": "데일리 개발로그 일지",
+      "word_id": "1hdiZY6yQkBcZQ-n9snn7ROm5GUuccsdp",
+      "bytes": 11895,
+      "sha256": "9c0cfcab25a8131f5e0dbba225f756aabd05dfe194d4193f3d2179f1d4356b69",
+      "download_matches_pc": true,
+      "font": "Malgun Gothic"
+    },
+    {
+      "kind": "작업 증빙자료 목록",
+      "word_id": "1fvGsRgwdu2uzSBVgfKdt7_cR7-d8XO46",
+      "bytes": 9669,
+      "sha256": "ce552d70596406ce6d60669e430909d6971d5cd67633c2fb9375ea9ca2b2f9a0",
+      "download_matches_pc": true,
+      "font": "Malgun Gothic"
+    }
+  ],
+  "git_scope": "documents only; no new code tests required"
+}
