@@ -1,4 +1,4 @@
-﻿param([ValidateRange(1024,65535)][int]$Port = 8007)
+﻿param([ValidateRange(1024,65535)][int]$Port = 8007, [switch]$KeyFromClipboard)
 $ErrorActionPreference = 'Stop'
 try {
     $existing=Invoke-RestMethod "http://127.0.0.1:$Port/api/health" -TimeoutSec 2
@@ -9,14 +9,25 @@ $previousModel=$env:OPENAI_MODEL
 $previousEnabled=$env:BTS_TRIO_ENABLE_AI
 try {
     if (-not $env:OPENAI_API_KEY) {
-        $secureKey=Read-Host '본인 API 키를 이 터미널에 입력하세요. 화면에 표시하거나 파일로 저장하지 않습니다. 채팅에는 보내지 마세요' -AsSecureString
-        $keyPointer=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKey)
-        try {
-            $env:OPENAI_API_KEY=([Runtime.InteropServices.Marshal]::PtrToStringBSTR($keyPointer)).Trim()
-        } finally {
-            [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($keyPointer)
-            $secureKey.Dispose()
-            Remove-Variable secureKey,keyPointer
+        if ($KeyFromClipboard) {
+            $null=Read-Host '전체 API 키를 복사한 뒤 여기서 Enter만 누르세요. 이 입력칸에는 붙여넣지 마세요'
+            try {
+                $clipboardKey=([string](Get-Clipboard -Raw)).Trim()
+                if ($clipboardKey -notmatch '^sk-\S{20,}$' -or $clipboardKey.Contains('*')) {
+                    throw '클립보드에 전체 API 키가 없습니다. 별표로 가려진 표시가 아닌 원래 키를 복사한 뒤 다시 실행해 주세요.'
+                }
+                $env:OPENAI_API_KEY=$clipboardKey
+            } finally { Remove-Variable clipboardKey -ErrorAction SilentlyContinue }
+        } else {
+            $secureKey=Read-Host '본인 API 키를 이 터미널에 입력하세요. 화면에 표시하거나 파일로 저장하지 않습니다. 채팅에는 보내지 마세요' -AsSecureString
+            $keyPointer=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKey)
+            try {
+                $env:OPENAI_API_KEY=([Runtime.InteropServices.Marshal]::PtrToStringBSTR($keyPointer)).Trim()
+            } finally {
+                [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($keyPointer)
+                $secureKey.Dispose()
+                Remove-Variable secureKey,keyPointer
+            }
         }
         if ($env:OPENAI_API_KEY -notmatch '^sk-\S{20,}$') { throw 'API 키 형식을 확인해 주세요. 키는 화면이나 파일에 남기지 않았습니다.' }
     }

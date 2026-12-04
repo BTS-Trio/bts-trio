@@ -19,10 +19,18 @@
 프로젝트 폴더에서 아래 명령을 실행합니다.
 
 ```powershell
-powershell.exe -NoProfile -File .\start-preview-ai.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\start-preview-ai.ps1
 ```
 
 API 키를 본인 터미널의 숨김 입력창에 입력하고 사용할 API 모델 이름을 입력합니다. 키는 채팅·문서·Git에 넣지 않습니다. 파일이나 클립보드에서 자동으로 키를 가져오지 않습니다. Windows PowerShell에서도 한글 안내가 읽히도록 파일 인코딩을 지정했습니다.
+
+터미널 붙여넣기가 제대로 전달되지 않으면 아래 선택 명령을 사용합니다. 사용자가 이 옵션을 지정한 경우에만 시작 파일이 클립보드를 읽습니다. ChatGPT 도구는 실제 키나 클립보드를 읽지 않습니다.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\start-preview-ai.ps1 -KeyFromClipboard
+```
+
+명령을 먼저 실행합니다. 복사 안내가 나오면 전체 API 키를 복사하고 터미널로 돌아와 Enter만 누릅니다. 별표로 가려진 문자열은 전체 키가 아닙니다. 이어지는 모델 이름은 터미널에 직접 입력합니다. 키 자체는 출력하거나 파일에 저장하지 않습니다. `RemoteSigned`는 이번 PowerShell에만 적용되며 컴퓨터의 실행 정책을 영구적으로 바꾸지 않습니다.
 
 http://127.0.0.1:8007/#search?q=GOLDEN 에서 `LLM으로 요약하기`를 실행합니다. 이때 API 이용료가 발생할 수 있습니다. 설정이 있다는 것과 실제 응답 성공은 다릅니다. 인증 실패, 권한 부족, 모델 사용 불가, 사용량·요청 한도, 연결 실패를 구분해 안내하며 저장 자료 검색은 유지합니다.
 
