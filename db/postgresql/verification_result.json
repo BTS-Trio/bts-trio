@@ -1,0 +1,10 @@
+{
+  "checked_on": "2026-12-04",
+  "engine": "PGlite isolated PostgreSQL engine, no team DB connection",
+  "version": "PostgreSQL 19.0 (PGlite 0.6.1) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "tables": 10,
+  "approval_and_history_checks": "passed",
+  "rollback_removes_test_rows": true,
+  "repeat_ddl_rejected_without_schema_loss": true,
+  "notices": []
+}
