@@ -82,7 +82,7 @@ export function Galaxy({ motionPaused, toggleMotion, records, result, question, 
         <button type="button" aria-label="행성 미리보기 닫기" onClick={closePreview}>×</button></div>
       {result.status === 'ready' ? <>
         <p className="node-preview-count">{searching ? '검색 자료' : '등록 자료'} <b>{previewRecords.length}건</b></p>
-        {latest ? <><p className="node-preview-latest">{latest.title}</p><p className="node-preview-date">최근 원문 확인 {latest.verified_on}</p></>
+        {latest ? <><p className="node-preview-latest">{latest.title}</p><p className="node-preview-date">{latest.verified_on ? `최근 원문 확인 ${latest.verified_on}` : '원문 대조·검토 필요'}</p></>
           : <p className="node-preview-empty">{searching ? '이 검색어와 일치하는 자료가 없습니다.' : '자료 연결 대기 중입니다.'}</p>}
       </> : <Status status={result.status} />}
       <a href={'#' + previewTopic.id} className="node-preview-link">이 주제 전체 보기 <span aria-hidden="true">↗</span></a>
@@ -110,7 +110,7 @@ export function GalaxyResults({ records, result, question, selectedTopic, onSele
   return <section className="panel galaxy-results" id="galaxy-results" aria-label="갤럭시 자료 탐색">
     <header className="galaxy-results-heading"><div><span className="panel-eyebrow">GALAXY EXPLORER</span>
       <h2 tabIndex={-1} id="galaxy-results-title">{question ? `‘${question}’ 검색 결과` : selectedTopic === 'all' ? '전체 등록 자료' : '주제별 자료 탐색'}</h2></div>
-      <span className="results-origin">기존 등록 자료 기준 / 자동 수집 자료는 별도 검색 결과 참고</span></header>
+      <span className="results-origin">전체 연결 자료 기준 · 원문과 검토 상태를 함께 확인하세요.</span></header>
     <div className="galaxy-tabs" role="tablist" aria-label="검색 항목">
       {[{ id: 'all', label: '전체' }, ...topics].map((topic, index) => <button key={topic.id} type="button"
         role="tab" id={`galaxy-tab-${topic.id}`} aria-selected={selectedTopic === topic.id}

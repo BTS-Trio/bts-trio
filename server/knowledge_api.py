@@ -41,6 +41,11 @@ def search(payload: CollectedQuestion, request: Request):
         raise HTTPException(422, detail='question_required')
     index = load_index()
     found = retrieve(payload.question, index)
+    return answer_from_evidence(payload, request, index, found)
+
+
+def answer_from_evidence(payload, request, index, found):
+    """Use the exact retrieved records for extraction, generation and citations."""
     result = {'question': payload.question, 'mode': payload.mode, 'method': index['method'],
               'index_fingerprint': index['fingerprint'], 'index_built_at': index['built_at'],
               'source_counts': index['source_counts'], 'evidence': found,
