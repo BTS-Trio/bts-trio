@@ -19,7 +19,7 @@ test('the entire shared archive is exposed once without altering collection data
 test('official media are attached only to reviewed release-group IDs', () => {
   const albums = buildWindowCatalog(archive);
   const videos = albums.flatMap(album => album.tracks.filter(track => track.videoId));
-  assert.equal(videos.length, windowAlbums.flatMap(album => album.tracks).length);
+  assert.equal(videos.length, windowAlbums.flatMap(album => album.tracks).filter(track => track.videoId).length);
   assert.equal(albums.filter(album => album.hasCustomBackground).length, windowAlbums.length);
   const remix = albums.find(album => album.id === '0a2eb4c9-2bf1-496f-b74d-ff5684373978');
   assert.ok(remix);
@@ -64,11 +64,27 @@ test('unavailable archives retain the existing five listening albums', () => {
   const fallback = buildWindowCatalog(null);
   assert.equal(fallback.length, 5);
   assert.ok(fallback.every(album => album.officialSource && album.hasCustomBackground));
-  assert.deepEqual(fallback[0].tracks.map(track => track.title), ['RUN', 'Butterfly']);
+  assert.equal(fallback[0].tracks.length, 9);
+  assert.deepEqual(fallback[0].tracks.slice(1, 3).map(track => track.title), ['RUN', 'Butterfly']);
 });
 
 test('an absent media ID cannot select an unlinked catalog track', () => {
   const albums = buildWindowCatalog(archive);
   assert.equal(albumForVideo(undefined, albums), undefined);
   assert.equal(albumForVideo('', albums), undefined);
+});
+
+test('collected identities retain reviewed alternate video metadata', () => {
+  const tracks = mergeRegisteredTracks([{ id: 'collected-run', title: 'RUN', number: '2' }],
+    [{ id: 'BTS-056', title: 'RUN', videoId: 'wKysONrSmew', alternateVideoId: 'LYUCYSszl7w', alternateChannel: 'BTS - Topic' }]);
+  assert.equal(tracks[0].id, 'collected-run');
+  assert.equal(tracks[0].alternateVideoId, 'LYUCYSszl7w');
+  assert.equal(tracks[0].alternateChannel, 'BTS - Topic');
+});
+
+test('adding a track list never marks unconnected songs as official videos', () => {
+  const tracks = mergeRegisteredTracks([{ id: 'collected', title: 'Intro', number: '1' }],
+    [{ id: 'local', title: 'Intro', number: '1' }, { id: 'another', title: 'Another', number: '2' }]);
+  assert.equal(tracks.length, 2);
+  assert.ok(tracks.every(track => !track.videoId && !track.mediaSource));
 });

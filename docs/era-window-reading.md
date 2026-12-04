@@ -40,3 +40,47 @@
 최신 main에 추가된 `TeamCatalog`의 곡 190건은 앨범 식별자가 없는 별도 검토 대기 자료입니다. 해당 메뉴는 보존했으며 제목·발매일만으로 ERA WINDOW의 앨범에 임의 연결하지 않았습니다. 전체 곡의 재생·가사·요약 연결을 완료했다는 의미가 아닙니다.
 
 2026-12-04 감상 조작부 검수: 앨범 검색과 선택, 곡 전환, 다른 앨범 이동, 검색 결과 없음 및 Esc로 목록만 닫기를 브라우저에서 확인했습니다. 390px 화면의 가로 넘침을 검사했습니다. 글자 크기는 기존 스타일로 복원했고 재생 가능·불가 상태의 대비를 구분했습니다. 최종 변경은 자동 검사 15개와 프로덕션 빌드를 통과했습니다. YouTube가 오류 150으로 제한하는 영상은 그대로 비활성화되며, 전체 영상 재생을 보장하지 않습니다.
+
+## 2026-12-04 순차 마무리 검수 (최신)
+
+아래는 GitHub 반영 전 완료한 로컬 검수 기록입니다. 위의 83곡 수치는 보완 이전 기록입니다. 현재 음악 자료실 211개 항목은 유지하고, 감상용 5개 앨범의 표시 목록을 48곡으로 보완하여 전체 연결 항목은 123곡입니다. 수집 원본 `bts_music.json`, SQLite, RAG 근거와 TeamCatalog는 수정하지 않았습니다.
+
+| 앨범 | 표시 트랙 수 | 목록 기준·출처 |
+|---|---:|---|
+| 화양연화 pt.2 | 9 | [Weverse Shop](https://shop.weverse.io/ko/shop/KRW/artists/2/sales/7) |
+| LOVE YOURSELF 承 ‘Her’ | 9 | [Weverse Shop](https://shop.weverse.io/ko/shop/CNY/artists/2/sales/5), 히든 트랙 2곡 제외 |
+| MAP OF THE SOUL : 7 | 20 | [Weverse Shop](https://shop.weverse.io/ko/shop/USD/artists/2/sales/3398), 디지털 전용 ON (Feat. Sia) 포함 |
+| BE | 8 | [BIGHIT 보관 페이지](https://ibighit.com/legacy/bts/be-en.html) |
+| Butter | 2 | [멜론 디지털 싱글](https://www.melon.com/album/detail.htm?albumId=10612483), 2021.05.21 버전. 원본 페이지는 이번 조회 환경에서 읽을 수 없었으며 접근 재확인 필요. 7월 CD 트랙과 혼합하지 않음 |
+
+보완 목록은 `src/era-window-tracklists.js`에서 관리합니다. 새 ID는 앨범 ID와 트랙 번호로 범위를 한정한 표시용 ID이며, MusicBrainz recording ID나 RAG 근거 ID를 새로 만든 것이 아닙니다. 기존 공식 미디어 8곡의 BTS ID와 요약 연결은 보존했습니다. 영상·해설이 없는 곡은 다른 곡의 자료로 대체하지 않고 준비 상태를 표시합니다.
+
+### 실제 재생 확인
+
+로컬 `http://127.0.0.1:8766/#home`의 브라우저에서 확인한 결과입니다. 전곡 완주·음질·모든 브라우저 및 지역에서의 재생을 보증하는 검사는 아닙니다.
+
+| 곡 | 확인 결과 |
+|---|---|
+| RUN | 원본 `wKysONrSmew`, 대체 공식 음원 `LYUCYSszl7w` 모두 오류 150 |
+| Butterfly | 재생 중 이벤트 확인 |
+| Intro: Serendipity | 재생 중 이벤트 확인 |
+| DNA | 재생 중 이벤트 확인 |
+| Black Swan | 재생 중 이벤트 확인 |
+| ON | 원본 `gwMa6gpoE9I`, 대체 공식 MV `mPVDGOVjRQ0` 모두 오류 150 |
+| Dynamite | 재생 중 이벤트 확인 |
+| Butter | 재생 중 이벤트 확인 |
+
+YouTube 공식 오류 정의: https://developers.google.com/youtube/iframe_api_reference#onError
+대체 영상 출처: https://www.youtube.com/watch?v=LYUCYSszl7w 및 https://www.youtube.com/watch?v=mPVDGOVjRQ0
+
+같은 곡·앨범 재선택 시 준비 상태만 초기화되는 문제를 수정했습니다. 오류 뒤 늦게 도착한 상태 이벤트가 실패 사유를 덮어쓰지 않게 했고, 오류 원인별 안내와 다시 연결 버튼을 추가했습니다. RUN·ON은 사용자가 대체 공식 영상 연결을 선택할 수 있지만, 검수 환경에서는 대체 영상 역시 제한됐습니다. 첫 진입 및 화양연화 앨범 선택 시에는 재생을 확인한 Butterfly를 선택하며, RUN을 직접 지정하는 기존 진입은 유지합니다.
+
+브라우저에서 음량 슬라이더 0 변경, 같은 곡 재선택 후 버튼 활성 유지, 곡 전환과 닫기 후 iframe 제거, 미연결 곡의 버튼 비활성화 및 요약 준비 표시를 확인했습니다. 음량의 실제 청감은 측정하지 않았습니다.
+
+### 반응형·회귀 검수
+
+실제 앱을 iframe 안에 표시해 **320·360·390·768·1024·1100·1280·1440px**에서 검사했습니다. 각 너비의 앱 대화상자에서 scrollWidth가 clientWidth를 넘지 않았고 조작부 사이의 겹침을 확인하지 못했습니다. 390px에서 긴 곡명과 앨범 검색, 검색 결과 없음, Esc로 검색 목록만 닫히는 동작을 확인했습니다. 이는 브라우저 너비 검사이며 실제 휴대폰 터치·운영체제 검수와 구분합니다. 임시 검수 HTML은 dist에만 생성했으며 최종 빌드 때 제거됩니다.
+
+`node --test experiments/era-window-reading.test.mjs experiments/music-catalog.test.mjs experiments/era-window-playback.test.mjs experiments/home-service-checks.test.mjs`: **26개 통과**. `npm run build` 및 `git diff --check` 통과.
+
+남은 콘텐츠 범위: 40개 보완 트랙의 영상·해설, 전곡 가사 원문, 나머지 206개 항목의 전용 풍경. 이번 변경에서 임의의 영상·가사·해설은 생성하거나 연결하지 않았습니다.
