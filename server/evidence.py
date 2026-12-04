@@ -46,9 +46,24 @@ if project_url or secret_key:
         raise RuntimeError("Set SUPABASE_URL and SUPABASE_SECRET_KEY together.")
 
 
+def shared_records() -> list[Evidence]:
+    """Evidence rows from the shared PostgreSQL (kind=reference), else the local JSON."""
+    from . import database
+
+    bodies = database.load_bodies("reference")
+    if bodies:
+        try:
+            rows = [Evidence.model_validate(body) for body in bodies]
+            return sorted(rows, key=lambda r: (r.event_date is None, r.event_date or date.min, r.id))
+        except ValidationError:
+            log.warning("Shared database evidence rows did not match; using evidence.json")
+    return local_records
+
+
 def load_evidence(*, limit: int = 1000, **filters: str) -> list[Evidence]:
     if not project_url:
-        return [row for row in local_records if all(getattr(row, key) == value[3:] for key, value in filters.items())][:limit]
+        rows = shared_records()
+        return [row for row in rows if all(getattr(row, key) == value[3:] for key, value in filters.items())][:limit]
 
     query = urlencode({"select": columns, "order": "event_date.asc.nullslast,id.asc", "limit": limit, **filters})
     request = Request(f"{project_url}/rest/v1/bts_evidence?{query}", headers={"apikey": secret_key})

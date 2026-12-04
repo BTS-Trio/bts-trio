@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel
 
+from . import database
 from .evidence import Evidence, load_evidence, project_url
 from .ai_workbench import router as ai_router
 from .research_api import router as research_router
@@ -127,6 +128,12 @@ def health() -> dict[str, str]:
     return {"status": "ok", "evidence_source": "supabase" if project_url else "local"}
 
 
+@app.get("/api/db/status")
+def database_status():
+    # Behind the preview password on the hosted server; /api/health stays DB-free.
+    return database.status()
+
+
 app.include_router(ai_router)
 app.include_router(research_router)
 app.include_router(knowledge_router)
@@ -135,14 +142,14 @@ app.include_router(knowledge_router)
 @app.get("/api/news")
 def news_archive():
     try:
-        return served_archive()
+        return database.overlay(served_archive(), "articles", "news", "published_at")
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="news_archive_unavailable") from None
 
 @app.get("/api/videos")
 def video_archive():
     try:
-        return served_videos()
+        return database.overlay(served_videos(), "videos", "video", "published_at")
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="video_archive_unavailable") from None
 
@@ -150,7 +157,7 @@ def video_archive():
 @app.get("/api/music")
 def music_archive():
     try:
-        return served_music()
+        return database.overlay(served_music(), "albums", "music", "first_release_date")
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="music_archive_unavailable") from None
 
