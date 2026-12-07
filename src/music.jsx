@@ -41,7 +41,7 @@ export function MusicLibrary({ searchQuery = '' }) {
     {!data ? <p role="status">{archive.status === 'error' ? '앨범 자료 연결에 실패했습니다. 새로고침해 주세요.' : '앨범 자료를 불러오는 중입니다.'}</p> : <>
       <p role="status">발매 묶음 {albums.length}개 / 연결 수록곡 {trackCount}항목 / 공식 재생 연결 {mediaCount}곡 / 검색 결과 {shown.length}개</p>
       <p className="muted">자료실에서 수집한 수록곡 {data.track_count}항목에 기존 공식 영상 연결을 보완했습니다. 모든 발매판·전곡·재생 영상을 확보했다는 뜻은 아닙니다.</p>
-      <p className="muted">최근 수집: {data.last_successful_fetch_at ? new Date(data.last_successful_fetch_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '기록 없음'}. 날짜는 출처에 기록된 정밀도 그대로 표시합니다.</p>
+      <p className="muted">최근 수집: {(data.data_last_collected_at || data.last_successful_fetch_at) ? new Date((data.data_last_collected_at || data.last_successful_fetch_at)).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '기록 없음'}. 날짜는 출처에 기록된 정밀도 그대로 표시합니다.</p>
       {data.status !== 'ok' && <p className="music-warning" role="status">일부 수집을 완료하지 못했습니다. 이전에 저장한 자료가 포함될 수 있습니다.</p>}
     </>}
     <ul className="music-grid">{shown.slice(0, limit).map(a => <li key={a.id}><article>
