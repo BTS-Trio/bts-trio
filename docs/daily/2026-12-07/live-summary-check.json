@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-07",
+  "scope": "local_testclient_real_provider_call_not_hosted",
+  "http_status": 200,
+  "generated_by_llm": true,
+  "citation_ids_checked": true,
+  "status": "found",
+  "human_review": "pending",
+  "evidence_count": 9,
+  "provider_error": null
+}
