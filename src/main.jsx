@@ -16,6 +16,7 @@ import { TodayArchive } from './today-archive.jsx';
 import { HomeConstellation, SourceDirectory } from './home-lower.jsx';
 import { EraWindowProvider } from './era-window.jsx';
 import { MusicArchiveProvider } from './music-archive.jsx';
+import { TaeWebsiteData } from './tae-website-data.jsx';
 import { NewsProvider, LatestNews, NewsCollectionStatus } from './news.jsx';
 import './styles.css';
 import './right-rail.css';
@@ -301,7 +302,7 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
       <p className="muted search-scope">{searchScope}</p>
       <SearchForm key={question} question={question} onSearch={onSearch} />
     </>}
-    {page === 'sources' ? <><SourceDirectory result={evidence} /><TeamCatalog section="sources" /></> : <div className={['archive', 'reports'].includes(page) ? 'research-grid archive-layout' : page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
+    {page === 'sources' ? <><SourceDirectory result={evidence} /><TeamCatalog section="sources" /><TaeWebsiteData /></> : <div className={['archive', 'reports'].includes(page) ? 'research-grid archive-layout' : page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
       <section className="panel research-content">
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'content' && <OfficialVideos />}
