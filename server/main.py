@@ -3,7 +3,7 @@ import secrets
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import PlainTextResponse
 from fastapi.security import HTTPBasic
 from fastapi.staticfiles import StaticFiles
@@ -15,6 +15,7 @@ from .ai_workbench import router as ai_router
 from .research_api import router as research_router
 from .news import served_archive
 from .videos import served_videos
+from .tae_website_data import load_website_records
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -123,6 +124,16 @@ def video_archive():
         return served_videos()
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="video_archive_unavailable") from None
+
+
+@app.get("/api/team-data")
+def team_data(response: Response):
+    try:
+        records = load_website_records()
+    except (ValueError, OSError):
+        raise HTTPException(status_code=503, detail="team_data_unavailable") from None
+    response.headers["Cache-Control"] = "no-store"
+    return {"records": records}
 
 
 if (ROOT / "dist").is_dir():
