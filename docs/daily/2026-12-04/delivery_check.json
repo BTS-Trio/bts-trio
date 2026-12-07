@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-04",
+  "source_head_sha": "fd15d5ecdf5d17613a03c9234056d290046650a2",
+  "source_prs": [
+    30,
+    31
+  ],
+  "checks": [
+    {
+      "index": 0,
+      "bytes": 10023,
+      "sha256": "61e4db1c69527f2357b26b21cbb2413e9fe8edb30e23503520063afd42ec73ac",
+      "word_structure": true,
+      "text_matches_original": true,
+      "font": "Malgun Gothic",
+      "kind": "내 작업 회의록 로그일지",
+      "word_id": "1k7ZJ-q7RPOFDw2Y2vGpcDuBeZ8-j03og",
+      "redownload_verified": true,
+      "download_matches_pc": null,
+      "pc_save_status": "unavailable_in_current_linux_environment"
+    },
+    {
+      "index": 1,
+      "bytes": 13021,
+      "sha256": "8cff2573c4a9280067f4d6ecb971647f1518d0b61d2021de85fc32dbb1b237cd",
+      "word_structure": true,
+      "text_matches_original": true,
+      "font": "Malgun Gothic",
+      "kind": "데일리 개발로그 일지",
+      "word_id": "1hdiZY6yQkBcZQ-n9snn7ROm5GUuccsdp",
+      "redownload_verified": true,
+      "download_matches_pc": null,
+      "pc_save_status": "unavailable_in_current_linux_environment"
+    },
+    {
+      "index": 2,
+      "bytes": 10572,
+      "sha256": "50680ec4c9b699f4d1796a5e9d1b34e7536c01d72d9db172731e1fe9c7cb7d38",
+      "word_structure": true,
+      "text_matches_original": true,
+      "font": "Malgun Gothic",
+      "kind": "작업 증빙자료 목록",
+      "word_id": "1fvGsRgwdu2uzSBVgfKdt7_cR7-d8XO46",
+      "redownload_verified": true,
+      "download_matches_pc": null,
+      "pc_save_status": "unavailable_in_current_linux_environment"
+    }
+  ],
+  "previous_verified_pc_submission": {
+    "date": "2026-12-04",
+    "checks": [
+      {
+        "kind": "내 작업 회의록 로그일지",
+        "word_id": "1k7ZJ-q7RPOFDw2Y2vGpcDuBeZ8-j03og",
+        "bytes": 9291,
+        "sha256": "d2f8f53273d12231b94ac7fec6ce786f9c19c86cf3e92a3cb8622bd53ef7c103",
+        "download_matches_pc": true,
+        "font": "Malgun Gothic"
+      },
+      {
+        "kind": "데일리 개발로그 일지",
+        "word_id": "1hdiZY6yQkBcZQ-n9snn7ROm5GUuccsdp",
+        "bytes": 11895,
+        "sha256": "9c0cfcab25a8131f5e0dbba225f756aabd05dfe194d4193f3d2179f1d4356b69",
+        "download_matches_pc": true,
+        "font": "Malgun Gothic"
+      },
+      {
+        "kind": "작업 증빙자료 목록",
+        "word_id": "1fvGsRgwdu2uzSBVgfKdt7_cR7-d8XO46",
+        "bytes": 9669,
+        "sha256": "ce552d70596406ce6d60669e430909d6971d5cd67633c2fb9375ea9ca2b2f9a0",
+        "download_matches_pc": true,
+        "font": "Malgun Gothic"
+      }
+    ],
+    "git_scope": "documents only; no new code tests required"
+  },
+  "git_scope": "documents only; content, links, source diff and latest-main integration checked; no added code tests"
+}

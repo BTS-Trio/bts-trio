@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "before": {
+    "source_count": 303,
+    "new_count": 34,
+    "changed_count": 29,
+    "unchanged_count": 240
+  },
+  "after": {
+    "source_count": 303,
+    "new_count": 0,
+    "changed_count": 0,
+    "unchanged_count": 303
+  },
+  "db_counts": {
+    "music": 211,
+    "news": 76,
+    "reference": 7,
+    "video": 16,
+    "total": 310
+  },
+  "web": {
+    "news": {
+      "count": 76,
+      "data_source": "database",
+      "newest_collected_at": "2026-12-07T05:27:39+00:00",
+      "archive_last_updated": "2026-12-03T07:08:45+00:00",
+      "human_review": "pending"
+    },
+    "videos": {
+      "count": 16,
+      "data_source": "database"
+    },
+    "music": {
+      "count": 211,
+      "data_source": "database",
+      "tracks": 142
+    }
+  },
+  "render_new_deploy": false
+}

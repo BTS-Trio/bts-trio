@@ -1,0 +1,43 @@
+{
+  "today": [
+    {
+      "id": "MUSIC-13ecafd6-b1ac-4dd6-b85b-d7572bf0d11d",
+      "title": "Winter Ahead (silent carol ver.)",
+      "date": "2024-12-03"
+    },
+    {
+      "id": "MUSIC-35754383-7f59-4ca2-95a6-62377a5b57c1",
+      "title": "Butter (Holiday remix)",
+      "date": "2021-12-03"
+    },
+    {
+      "id": "MUSIC-a91487bb-c520-44d5-9276-6f4d351e2ace",
+      "title": "Abyss",
+      "date": "2020-12-03"
+    }
+  ],
+  "november3": [
+    {
+      "id": "MUSIC-c11cc8c8-a2dc-4e89-8c14-334921c34164",
+      "title": "Standing Next to You",
+      "date": "2023-11-03"
+    },
+    {
+      "id": "MUSIC-e51c54ea-71d2-413a-9fbe-1be9389b0fa6",
+      "title": "GOLDEN",
+      "date": "2023-11-03"
+    }
+  ],
+  "llm_configuration": {
+    "available": false,
+    "reason": "live_disabled",
+    "backend_version": "collected-search-v1"
+  },
+  "free_search_status": 200,
+  "real_llm_execution": "not performed; credentials absent",
+  "browser_UI": "not directly inspected",
+  "calendar_checks": 10,
+  "search_parity_queries": 8,
+  "python_tests": 65,
+  "reported_by_user": "GOLDEN explanation expanded and the corresponding MusicBrainz release page opened; screenshots supplied. LLM error reported."
+}

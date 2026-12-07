@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useEraWindow } from './era-window.jsx';
 
 function safeLink(value) {
   try { const u = new URL(value); return ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password ? u.href : null; }
@@ -10,6 +11,7 @@ function dateText(value) {
   return value && Number.isFinite(d.valueOf()) ? d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '발행 기록 없음';
 }
 export default function NewsCard({ article: a, compact }) {
+  const eraWindow = useEraWindow();
   const id = useId();
   const anchor = useRef(null), panel = useRef(null);
   const [position, setPosition] = useState({ left: 12, top: 12 });
@@ -18,7 +20,7 @@ export default function NewsCard({ article: a, compact }) {
   const [pinned, setPinned] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
-  const open = !dismissed && (hovered || focused || pinned);
+  const open = !eraWindow?.isOpen && !dismissed && (hovered || focused || pinned);
   const image = safeLink(a.image_url);
   const close = () => { setPinned(false); setDismissed(true); };
   const place = () => {

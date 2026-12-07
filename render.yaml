@@ -7,3 +7,7 @@ services:
     envVars:
       - key: BTS_TRIO_PREVIEW_PASSWORD
         sync: false
+      # 팀 공동 PostgreSQL(GCP Cloud SQL). 값은 Render 대시보드 Environment에서만 입력합니다.
+      # 비워 두면 서버는 JSON 자료로 동작합니다. Render Outbound IP를 GCP 승인된 네트워크에 등록해야 연결됩니다.
+      - key: DATABASE_URL
+        sync: false

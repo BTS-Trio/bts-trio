@@ -4,6 +4,8 @@ import { useNewsArchive } from './news.jsx';
 import { evidenceLink } from './research.jsx';
 import { uniqueEvidence } from './topic-data.js';
 import './home-lower.css';
+import { EraWindowButton } from './era-window.jsx';
+import { playableAlbums } from './era-window-data.js';
 
 const noSync = '확인 기록 없음';
 const number = new Intl.NumberFormat('ko-KR');
@@ -19,6 +21,7 @@ function EraConstellation({ result, documents }) {
   const [selected, setSelected] = useState(0);
   const tabs = useRef([]);
   const era = eras[selected];
+  const album = playableAlbums.find(item => item.eraId === era.id);
   const linked = documents.filter(item => era.evidenceIds?.includes(item.id));
   function handleKey(event, index) {
     const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: eras.length - 1 };
@@ -45,13 +48,14 @@ function EraConstellation({ result, documents }) {
     </div>
     <article className="panel era-detail" id="era-detail" role="tabpanel" aria-labelledby={'era-tab-' + era.id}>
       <h3>{era.name}</h3>
-      <p className="panel-eyebrow">시대 소개</p>
+      <p className="panel-eyebrow">시대 소개 · 정적 편집 자료 (RAG 근거와 별도)</p>
       <dl>
         <div><dt>대표 앨범</dt><dd>{era.albums} <a href={era.albumUrl} target="_blank" rel="noopener noreferrer">공식 음반 정보 ↗</a></dd></div>
         <div><dt>핵심 키워드</dt><dd>{era.keywords}</dd></div>
         <div><dt>주요 성과</dt><dd>{era.achievement ?? '등록 자료 없음'}
           {era.achievementUrl && <> <a href={era.achievementUrl} target="_blank" rel="noopener noreferrer">성과 출처 ↗</a></>}</dd></div>
       </dl>
+      <EraWindowButton albumId={album?.id} label={album ? `ERA WINDOW · ${album.title}` : 'ERA WINDOW · 미디어 연결 예정'} />
       <div className="era-evidence">
         <h4>연결된 RAG 근거</h4>
         {linked.length ? <ul>{linked.map(item => <li key={item.id}>
@@ -70,9 +74,9 @@ const channelLabels = [
 ];
 
 function sourceChannel(item) {
-  const source = item.source ?? '';
+  const source = [item.source, item.url].filter(Boolean).join(' ');
   if (/weverse/i.test(source)) return 'Weverse 공식 공지';
-  if (/\bbig\s*hit\b/i.test(source)) return 'BIGHIT MUSIC';
+  if (/\bbig\s*hit\b|ibighit\.com/i.test(source)) return 'BIGHIT MUSIC';
   if (/billboard/i.test(source)) return 'Billboard';
   if (/recording academy|grammy/i.test(source)) return 'GRAMMY';
   if (/BTS 공식 투어/.test(source)) return 'BTS 공식 투어';
@@ -97,7 +101,7 @@ export function SourceDirectory({ result }) {
   });
   const newsData = news.data;
   const articles = linkedDocuments(newsData?.articles ?? []);
-  const archiveDate = Date.parse(newsData?.last_successful_fetch_at);
+  const archiveDate = Date.parse((newsData?.data_last_collected_at || newsData?.last_successful_fetch_at));
   const archiveSync = Number.isFinite(archiveDate) ? syncFormat.format(archiveDate) + ' KST' : noSync;
   const newsRows = [['GOOGLE_KR_RSS', 'Google 뉴스 · 한국어 검색'], ['GLOBAL_RSS', 'Google 뉴스 · 영문 검색']].map(([key, label]) => {
     const channel = newsData?.sources?.[key]?.status;

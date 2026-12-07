@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-04T10:10:50.059084+09:00",
+  "database": "temporary isolated database; no real human approvals written",
+  "saved_news_count": 43,
+  "selected_news_id": "NEWS-d3e84e79c3be0c17194c",
+  "draft_status": "pending",
+  "draft_has_source_id": true,
+  "source_review": "pending",
+  "draft_review": "pending",
+  "ready_to_export": false,
+  "export_before_human_approval_status": 422,
+  "real_source_content_verified": false,
+  "browser_interaction": "not performed",
+  "ai_configuration": {
+    "available": false,
+    "reason": "live_disabled",
+    "backend_version": "collected-search-v1",
+    "check_scope": "local_configuration_only_not_provider_connection",
+    "notice": "설정 여부만 확인했습니다. 실제 AI 응답 성공은 실행 후 확인해야 합니다."
+  },
+  "real_llm_execution": "pending user local key/model setup",
+  "python_3_10_syntax": "passed; runtime is Python 3.13.17",
+  "local_http": [
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/research-workbench",
+      "status": 200
+    },
+    {
+      "path": "/research-review.js",
+      "status": 200
+    },
+    {
+      "path": "/api/research/news",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "server_tests": 62,
+    "agent_lab_tests": 9,
+    "python_total": 71,
+    "calendar_checks": 10,
+    "retrieval_parity_queries": 8,
+    "vite_build": "passed",
+    "powershell_syntax": "passed",
+    "new_javascript_syntax": "passed"
+  }
+}

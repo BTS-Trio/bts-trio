@@ -89,6 +89,8 @@ Docker 빌드는 React를 먼저 빌드하고 FastAPI로 화면과 API를 함께
 
 ## Supabase 근거 테이블 연결
 
+로컬 키 파일 사용 방법은 [환경 설정 안내](docs/local-env.md)를 참고하세요. 서버는 프로젝트 루트의 `.env`만 읽고, 기존 서버 환경 변수를 덮어쓰지 않습니다.
+
 Supabase의 `public.bts_evidence`에는 행 단위 보안이 켜져 있습니다. FastAPI는 서버 전용 키로 읽습니다. Render의 **bts-trio-preview → Environment**에서 아래 두 값을 함께 설정하고 배포합니다.
 
 - `SUPABASE_URL` · Supabase 프로젝트의 API URL

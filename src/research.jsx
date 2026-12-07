@@ -11,6 +11,7 @@ export function useApi(path, question) {
       if (!controller.signal.aborted) setState({ ...value, requestKey });
     };
     update({ status: 'loading' });
+    const timeout = setTimeout(() => { update({ status: 'error' }); controller.abort(); }, 15000);
     const request = question === undefined ? {} : {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -30,14 +31,23 @@ export function useApi(path, question) {
         }
         if (!response.ok) throw new Error('Request failed');
         const data = await response.json();
+        if (['/api/evidence', '/api/search/catalog'].includes(path) && (!Array.isArray(data) || data.some(item => !item || typeof item.id !== 'string'))) throw Error('Invalid evidence response');
+        if (['/api/search', '/api/collected-search'].includes(path)
+          && (!Array.isArray(data?.evidence) || typeof data.answer !== 'string'
+            || data.evidence.some(item => !item || typeof item.id !== 'string'))) throw Error('Invalid search response');
+        if (path === '/api/search' && (!Number.isInteger(data.catalog_count)
+          || data.returned_count !== data.evidence.length)) throw Error('Inconsistent unified search response');
+        if (path === '/api/collected-search' && (!data.source_counts || typeof data.source_counts !== 'object')) throw Error('Invalid search metadata');
         update({ status: 'ready', data });
       } catch {
         update({ status: 'error' });
+      } finally {
+        clearTimeout(timeout);
       }
     }
 
     load();
-    return () => controller.abort();
+    return () => { clearTimeout(timeout); controller.abort(); };
   }, [path, question, requestKey]);
 
   return !path ? { status: 'idle' } : state.requestKey === requestKey ? state : { status: 'loading' };
@@ -57,34 +67,25 @@ export function evidenceLink(id) {
   return '#proof?' + new URLSearchParams({ q: id });
 }
 
-export function SearchResult({ question, result }) {
-  return <div className="empty">
-    <p className="submitted">{question}</p>
-    {result.status === 'ready' ? <>
-      <p className="answer">{result.data.evidence.length ? result.data.answer
-        : '연결된 자료에서 답변 근거를 찾지 못했습니다. 곡명, 행사명, 도시명을 넣어 다시 검색해 보세요.'}</p>
-      {result.data.evidence.length > 0 && <ul className="topic-list evidence-list" aria-label="검색 근거">
-        {result.data.evidence.map(item => <li key={item.id}>
-          <a href={evidenceLink(item.id)}>
-            <strong>{item.id} · {item.title}</strong>
-            <span>{item.source} · Proof Lab에서 검증 기록 보기 →</span>
-          </a>
-        </li>)}
-      </ul>}
-    </> : <Status status={result.status} />}
-  </div>;
+export function externalSourceURL(value) {
+  try {
+    const url = new URL(value);
+    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
 }
 
 export function ProofRecord({ id }) {
-  const result = useApi('/api/evidence/' + encodeURIComponent(id));
+  const result = useApi('/api/search/evidence/' + encodeURIComponent(id));
   if (result.status !== 'ready') return <div className="empty"><Status status={result.status} /></div>;
   const item = result.data;
+  const sourceURL = externalSourceURL(item.url);
   return <article className="empty proof-record">
     <p className="submitted">{item.id} · {item.title}</p>
     <p>{item.category}</p>
     <p>{item.record}</p>
     <p className="muted">출처 · {item.source}</p>
-    <p className="muted">원문 확인일 · {item.verified_on}</p>
-    <a className="action" href={item.url} target="_blank" rel="noopener noreferrer">공식 원문 열기 ↗</a>
+    <p className="muted">{item.verified_on ? `원문 확인일 · ${item.verified_on}` : '원문 대조·사람 검토 필요'}</p>
+    {sourceURL ? <a className="action" href={sourceURL} target="_blank" rel="noopener noreferrer">출처 원문 열기 ↗</a>
+      : <p role="status">원문 주소를 확인할 수 없습니다.</p>}
   </article>;
 }
