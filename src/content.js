@@ -10,7 +10,7 @@ export const topics = [
 
 export const pages = {
   radar: { label: 'AI 탐사 레이더', icon: '◎', description: '탐사 후보를 선택해 지표 변화와 관련 근거를 확인합니다.' },
-  search: { label: 'AI 검색2 (RAG)', icon: '✧', description: '질문을 입력하고 관련 자료와 답변의 근거를 함께 확인하는 공간입니다.' },
+  search: { label: 'AI 검색 (RAG)', icon: '✧', description: '질문을 입력하고 관련 자료와 답변의 근거를 함께 확인하는 공간입니다.' },
   galaxy: { label: '데이터 갤럭시', icon: '✣', description: '일곱 가지 주제별로 BTS 관련 자료를 탐색하는 공간입니다.' },
   archive: { label: '아카이브', icon: '▱', description: '공연·투어, 팝업·전시, 공식 영상·콘텐츠와 음악을 모아 보는 공간입니다.' },
   reports: { label: '보도·분석 리포트', icon: '▥', description: '수집 보도·기사와 등록된 분석리포트를 구분해 확인하는 공간입니다.' },
