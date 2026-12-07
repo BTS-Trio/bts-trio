@@ -36,7 +36,7 @@ export function LatestNews({ compact = false, updates = false }) {
   if (!data) return <p className="news-message" role="status">{status === 'loading' ? '최신 기사 목록을 확인하고 있습니다.' : '기사 목록에 연결하지 못했습니다. 잠시 후 다시 확인해 주세요.'}</p>;
   const items = data.articles.filter(a => typeof a.title === 'string' && safeLink(a.url));
   const shown = items.filter(a => (language === 'all' || (language === 'ko' ? a.source_type === 'GOOGLE_KR_RSS' : a.source_type === 'GLOBAL_RSS')) && (a.title + ' ' + (a.publisher || '')).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).slice(0, compact ? 4 : 250);
-  const stale = data.last_successful_fetch_at && Date.now() - new Date(data.last_successful_fetch_at).valueOf() > 36 * 60 * 60 * 1000;
+  const stale = (data.data_last_collected_at || data.last_successful_fetch_at) && Date.now() - new Date((data.data_last_collected_at || data.last_successful_fetch_at)).valueOf() > 36 * 60 * 60 * 1000;
   return <div className={`news-list ${compact ? 'news-compact' : ''}`}>
     <p className="news-note">수집된 보도입니다. 사실 확인을 마친 기사라는 뜻은 아닙니다.</p>
     {(status === 'error' || data.status === 'error') && <p className="news-warning" role="status">최근 수집·연결에 실패했습니다. 이전에 저장한 목록을 보여 줍니다.</p>}
@@ -55,5 +55,5 @@ export function LatestNews({ compact = false, updates = false }) {
 }
 export function NewsCollectionStatus() {
   const { data, status } = useContext(NewsContext);
-  return <footer className="news-syncbar" aria-label="뉴스 수집 상태">{data ? <>뉴스 수집: {status === 'error' || data.status === 'error' ? '연결 확인 필요' : data.status === 'not_collected' ? '수집 대기' : data.status === 'partial' ? '일부 출처 연결' : '수집 확인'} · 최근 확인 {dateText(data.last_successful_fetch_at)} · 보관 기사 {data.total_count}건</> : status === 'loading' ? '뉴스 수집 기록 확인 중' : '뉴스 수집 기록 연결 실패'}</footer>;
+  return <footer className="news-syncbar" aria-label="뉴스 수집 상태">{data ? <>뉴스 수집: {status === 'error' || data.status === 'error' ? '연결 확인 필요' : data.status === 'not_collected' ? '수집 대기' : data.status === 'partial' ? '일부 출처 연결' : '수집 확인'} · 최근 확인 {dateText((data.data_last_collected_at || data.last_successful_fetch_at))} · 보관 기사 {data.total_count}건</> : status === 'loading' ? '뉴스 수집 기록 확인 중' : '뉴스 수집 기록 연결 실패'}</footer>;
 }

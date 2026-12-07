@@ -101,7 +101,7 @@ function UpdateFeed() {
   const news = useNewsArchive();
   const [view, setView] = useState('news');
   const showingNews = view === 'news';
-  const newsDate = new Date(news.data?.last_successful_fetch_at);
+  const newsDate = new Date((news.data?.data_last_collected_at || news.data?.last_successful_fetch_at));
   const newsTime = Number.isFinite(newsDate.valueOf()) ? newsDate.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) + ' KST' : '기록 없음';
   const newsState = news.status === 'error' || news.data?.status === 'error' ? '연결 확인 필요'
     : !news.data ? '수집 기록 확인 중' : news.data.status === 'partial' ? '일부 출처 연결'

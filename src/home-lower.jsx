@@ -101,7 +101,7 @@ export function SourceDirectory({ result }) {
   });
   const newsData = news.data;
   const articles = linkedDocuments(newsData?.articles ?? []);
-  const archiveDate = Date.parse(newsData?.last_successful_fetch_at);
+  const archiveDate = Date.parse((newsData?.data_last_collected_at || newsData?.last_successful_fetch_at));
   const archiveSync = Number.isFinite(archiveDate) ? syncFormat.format(archiveDate) + ' KST' : noSync;
   const newsRows = [['GOOGLE_KR_RSS', 'Google 뉴스 · 한국어 검색'], ['GLOBAL_RSS', 'Google 뉴스 · 영문 검색']].map(([key, label]) => {
     const channel = newsData?.sources?.[key]?.status;

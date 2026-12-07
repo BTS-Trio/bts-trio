@@ -22,7 +22,7 @@ export function UnifiedSearch({ question, result, records = result.data?.evidenc
     const timer = setTimeout(() => controller.abort(),5000);
     fetch('/api/collected-search/config',{signal:controller.signal,cache:'no-store'})
       .then(async response => { if (!response.ok) throw Error(); return response.json(); })
-      .then(data => { if (!controller.signal.aborted) setReadiness({available:data.available === true}); })
+      .then(data => { if (!controller.signal.aborted) setReadiness({available:data.available === true, reason:data.reason}); })
       .catch(() => { if (!controller.signal.aborted) setReadiness({available:false}); })
       .finally(() => clearTimeout(timer));
     return () => { controller.abort(); clearTimeout(timer); };
@@ -65,7 +65,7 @@ export function UnifiedSearch({ question, result, records = result.data?.evidenc
           <button className="action" type="button" onClick={summarize} disabled={busy || !readiness.available || filtered}>AI로 요약하기</button>
           <button className="action" type="button" onClick={download}>검색 기록 내려받기</button>
         </div>
-        <p className="muted">{filtered ? '전체 검색 결과에서 AI 요약을 사용할 수 있습니다.' : readiness.available ? 'AI 요약을 실행하면 API 이용료가 발생할 수 있습니다.' : 'AI 요약 연결 대기 · 자료 검색과 근거 확인은 이용할 수 있습니다.'}</p>
+        <p className="muted">{filtered ? '전체 검색 결과에서 AI 요약을 사용할 수 있습니다.' : readiness.available ? 'AI 요약을 실행하면 API 이용료가 발생할 수 있습니다.' : readiness.reason === 'local_only' ? '이 웹의 AI 요약은 현재 PC 실행에서만 사용할 수 있도록 설정돼 있습니다. 자료 검색과 근거 확인은 이용할 수 있습니다.' : readiness.reason === 'live_disabled' ? 'AI 요약 실행이 꺼져 있습니다. 담당자가 실행 설정을 확인해야 합니다.' : readiness.reason === 'configuration_required' ? 'AI 요약에 필요한 설정이 없습니다. 담당자가 연결 설정을 확인해야 합니다.' : 'AI 요약 연결을 확인하지 못했습니다. 자료 검색과 근거 확인은 이용할 수 있습니다.'}</p>
         {!readiness.available && <button type="button" className="action" onClick={() => setRevision(value => value + 1)}>AI 연결 다시 확인</button>}
         {message && <p role="status">{message}</p>}
         {generated?.generated_by_llm && <p className="collected-answer">{generated.answer.split(/(\[[A-Za-z0-9_-]{2,100}\])/g).map((part,index) => {
