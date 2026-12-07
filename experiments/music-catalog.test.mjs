@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { albumForVideo, buildWindowCatalog, windowAlbums } from '../src/era-window-data.js';
+import { albumLandscapes } from '../src/era-window-landscapes.js';
 import { mergeRegisteredTracks, sortAlbums, sortTracks } from '../src/music-catalog.js';
 
 const archive = JSON.parse(fs.readFileSync(new URL('../public/data/bts_music.json', import.meta.url)));
@@ -9,18 +10,31 @@ const archive = JSON.parse(fs.readFileSync(new URL('../public/data/bts_music.jso
 test('the entire shared archive is exposed once without altering collection data', () => {
   const before = JSON.stringify(archive);
   const albums = buildWindowCatalog(archive);
-  assert.equal(albums.length, archive.albums.length);
+  const archiveIds = new Set(archive.albums.map(album => album.id));
+  assert.equal(albums.filter(album => archiveIds.has(album.id)).length, archive.albums.length);
   assert.equal(new Set(albums.map(album => album.id)).size, albums.length);
   assert.equal(albums.reduce((sum, album) => sum + album.archiveTrackCount, 0), archive.track_count);
   assert.equal(JSON.stringify(archive), before);
-  for (const album of albums) assert.ok(archive.albums.some(item => item.id === album.id));
+  for (const album of albums.filter(item => !archiveIds.has(item.id))) {
+    assert.ok(albumLandscapes.some(scene => scene.id === album.id));
+    assert.equal(album.officialSource, false);
+    assert.equal(album.archiveTrackCount, 0);
+    assert.deepEqual(album.tracks, []);
+  }
 });
 
 test('official media are attached only to reviewed release-group IDs', () => {
   const albums = buildWindowCatalog(archive);
   const videos = albums.flatMap(album => album.tracks.filter(track => track.videoId));
   assert.equal(videos.length, windowAlbums.flatMap(album => album.tracks).filter(track => track.videoId).length);
-  assert.equal(albums.filter(album => album.hasCustomBackground).length, windowAlbums.length);
+  for (const album of albums.filter(item => item.windowId)) assert.ok(album.hasCustomBackground);
+  for (const scene of albumLandscapes) {
+    const matches = albums.filter(album => album.background.image === scene.background.image);
+    assert.equal(matches.length, 1, scene.title);
+    assert.equal(matches[0].hasCustomBackground, true);
+    const image = fs.readFileSync(new URL('../public' + scene.background.image, import.meta.url));
+    assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', scene.fileName);
+  }
   const remix = albums.find(album => album.id === '0a2eb4c9-2bf1-496f-b74d-ff5684373978');
   assert.ok(remix);
   assert.equal(remix.officialSource, false);

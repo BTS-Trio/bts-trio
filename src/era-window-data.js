@@ -2,6 +2,7 @@
 // Presentation metadata is separate from RAG evidence and never enters its statistics.
 import { mergeRegisteredTracks, sortAlbums, sortTracks, validAlbumId } from './music-catalog.js';
 import { withReviewedTracklist } from './era-window-tracklists.js';
+import { withAlbumLandscapes } from './era-window-landscapes.js';
 const official = 'https://ibighit.com/ko/bts/discography/detail/';
 export const windowAlbums = [
   { id: 'hwayangyeonhwa-pt2', title: '화양연화 pt.2', releaseDate: '2015-11-30', eraId: 'youth', era: '화양연화',
@@ -43,7 +44,7 @@ export const windowAlbums = [
     background: { theme: 'butter', image: '/era-window/landscapes/butter.webp', description: '선명한 버터색 햇살과 황금빛 해변이 펼쳐지는 여름 풍경', kind: 'ai-generated' },
     tracks: [{ id: 'BTS-164', title: 'Butter', disc: 1, number: '1', videoId: 'WMweEpGlu_U' }], sourceUrl: official + 'butter' },
 ];
-const reviewedWindowAlbums = windowAlbums.map(withReviewedTracklist);
+const reviewedWindowAlbums = withAlbumLandscapes(windowAlbums.map(withReviewedTracklist));
 export const playableAlbums = windowAlbums.filter(album => album.tracks.some(track => track.videoId));
 export function albumForVideo(videoId, albums = playableAlbums) {
   if (!videoId) return undefined;
@@ -57,7 +58,7 @@ export function otherAlbum(currentId, random = Math.random, albums = playableAlb
 export function buildWindowCatalog(archive) {
   const collected = (archive?.albums ?? []).filter(album => validAlbumId(album?.id));
   if (!collected.length) return sortAlbums(reviewedWindowAlbums.map(album => ({ ...album, windowId: album.id, artist_name: 'BTS', member: 'BTS', officialSource: true, hasCustomBackground: true, tracks: sortTracks(album.tracks), archiveTrackCount: 0 })));
-  return sortAlbums(collected.map(item => {
+  return sortAlbums(withAlbumLandscapes(collected.map(item => {
     // Join by a reviewed release-group ID; title-only joins would mix remixes and editions.
     const registered = reviewedWindowAlbums.find(album => album.musicBrainzId === item.id);
     const tracks = mergeRegisteredTracks(Array.isArray(item.tracks) ? item.tracks : [], registered?.tracks);
@@ -71,5 +72,5 @@ export function buildWindowCatalog(archive) {
       background: registered?.background ?? { theme: 'archive', image: '/era-window/landscapes/be.webp', description: '공통 기본 풍경 · 은빛 안개와 호수', kind: 'shared-ai-generated' },
       accent: registered?.accent ?? '#dedee4', glow: registered?.glow ?? '#71717e', palette: registered?.palette ?? [],
       tracks, archiveTrackCount: item.tracks?.length ?? 0 };
-  }));
+  }), true));
 }

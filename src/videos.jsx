@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './videos.css';
 
-export function OfficialVideos() {
+export function OfficialVideos({ searchQuery = '' }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
   const [channel, setChannel] = useState('');
@@ -19,7 +19,8 @@ export function OfficialVideos() {
     return () => { disposed = true; controller.abort(); clearTimeout(timer); };
   }, []);
   const videos = (data?.videos || []).filter(v => /^[A-Za-z0-9_-]{11}$/.test(v.id)
-    && (!channel || v.channel_name === channel) && v.title.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+    && (!channel || v.channel_name === channel) && [query, searchQuery].every(term =>
+      [v.title, v.channel_name, v.description].join(' ').normalize('NFKC').toLocaleLowerCase().includes(term.trim().normalize('NFKC').toLocaleLowerCase())));
   return <section className="official-videos" aria-label="공식 유튜브 영상">
     <h3>공식 채널의 새 영상</h3>
     <p>공식 채널의 제목·게시일·썸네일을 모았습니다. 영상 내용의 사실 검증을 마쳤다는 뜻은 아닙니다.</p>
@@ -29,7 +30,7 @@ export function OfficialVideos() {
       <label>영상 제목 검색<input value={query} onChange={e => setQuery(e.target.value)} placeholder="예: 정국, BTS" /></label>
     </div>
     {!data && <p role="status">{error ? '영상 목록 연결에 실패했습니다. 서버 실행 상태를 확인하고 새로고침해 주세요.' : '공식 영상 목록을 불러오는 중입니다.'}</p>}
-    {data && <p role="status">보관 영상 {data.total_count}개 · 검색 결과 {videos.length}개 · 최근 수집 {data.last_successful_fetch_at ? new Date(data.last_successful_fetch_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '기록 없음'}{data.status !== 'ok' ? ' · 일부 또는 전체 채널 수집을 확인해야 합니다.' : ''}</p>}
+    {data && <p role="status">보관 영상 {data.total_count}개 · 검색 결과 {videos.length}개 · 최근 수집 {(data.data_last_collected_at || data.last_successful_fetch_at) ? new Date((data.data_last_collected_at || data.last_successful_fetch_at)).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '기록 없음'}{data.status !== 'ok' ? ' · 일부 또는 전체 채널 수집을 확인해야 합니다.' : ''}</p>}
     <ul className="official-video-grid">{videos.map(v => <li key={v.id}>
       <article>
         {playing === v.id ? <div className="video-player"><iframe title={v.title} src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0`} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /><button type="button" onClick={() => setPlaying(null)}>플레이어 닫기</button></div>

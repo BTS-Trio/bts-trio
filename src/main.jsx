@@ -14,7 +14,7 @@ import { RightRail } from './right-rail.jsx';
 import { HomeLeftRail, filterHomeEvidence } from './home-left-rail.jsx';
 import { TodayArchive } from './today-archive.jsx';
 import { HomeConstellation, SourceDirectory } from './home-lower.jsx';
-import { EraWindowButton, EraWindowProvider } from './era-window.jsx';
+import { EraWindowProvider } from './era-window.jsx';
 import { MusicArchiveProvider } from './music-archive.jsx';
 import { NewsProvider, LatestNews, NewsCollectionStatus } from './news.jsx';
 import './styles.css';
@@ -22,14 +22,18 @@ import './right-rail.css';
 import './galaxy-explorer.css';
 import './today-archive.css';
 import './home-left-rail.css';
+import './navigation.css';
+import { ArchivePage, ReportsPage } from './archive-pages.jsx';
+import { pageDestination } from './archive-data.js';
 
 const historyKey = 'bts-trio:search-history';
 const searchScope = '홈과 같은 전체 자료에서 검색하고, 결과와 근거를 함께 확인합니다.';
-const route = (page, question = '') => '#' + page + (question ? '?' + new URLSearchParams({ q: question }) : '');
+const route = (page, question = '') => '#' + pageDestination(page) + (question ? '?' + new URLSearchParams({ q: question }) : '');
 
 function readRoute() {
   const [name, query] = location.hash.slice(1).split('?');
-  return { page: Object.hasOwn(pages, name) ? name : 'home', question: new URLSearchParams(query).get('q') ?? '' };
+  const params = new URLSearchParams(query);
+  return { page: Object.hasOwn(pages, name) ? pageDestination(name) : 'home', question: params.get('q') ?? '', section: params.get('tab') ?? '' };
 }
 
 function readHistory() {
@@ -51,8 +55,20 @@ function TopicIcon({ id }) {
   return <span aria-hidden="true">{pages[id].icon}</span>;
 }
 
-function NavigationMenu({ label, children, className = '', accessibleLabel }) {
-  return <details className={`project-menu ${className}`} name="header-navigation" onKeyDown={event => {
+function NavigationMenu({ label, children, className = '', accessibleLabel, active = false }) {
+  const menu = useRef(null);
+  useEffect(() => {
+    const close = event => {
+      if (menu.current && !menu.current.contains(event.target)) menu.current.open = false;
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('focusin', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('focusin', close);
+    };
+  }, []);
+  return <details ref={menu} className={`project-menu ${className}`} data-active={active || undefined} name="header-navigation" onKeyDown={event => {
     if (event.key === 'Escape' && event.currentTarget.open) {
       event.currentTarget.open = false;
       event.currentTarget.querySelector('summary').focus();
@@ -65,9 +81,32 @@ function NavigationMenu({ label, children, className = '', accessibleLabel }) {
   </details>;
 }
 
+const galaxyNavigation = [
+  ['achievements', '주요성과'], ['impact', '글로벌영향력'], ['timeline', '활동타임라인'],
+  ['music', '음악활동'], ['members', '멤버정보'], ['content', '활동콘텐츠'],
+];
+
+function NavigationIcon({ id }) {
+  const paths = {
+    search: <><circle cx="10" cy="10" r="6.5" /><path d="m15 15 5 5" /></>,
+    radar: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><path d="M12 2v3m0 14v3M2 12h3m14 0h3m-10-10v8l5-5" /></>,
+    galaxy: <><circle cx="12" cy="12" r="7" /><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-25 12 12)" /></>,
+    archive: <path d="M3 6h6l2 2h10v12H3zM3 6V4h6l2 2" />,
+    reports: <><path d="M4 20V13h3v7zm7 0V8h3v12zm7 0V3h3v17z" /></>,
+    achievements: <><path d="M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4M12 13v6m-4 2h8m-6-2h4" /></>,
+    impact: <><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18M5 6h14M5 18h14" /></>,
+    timeline: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 2v6m10-6v6M3 10h18M7 14h2m3 0h2m3 0h1M7 18h2m3 0h2" /></>,
+    music: <><path d="M9 17V5l11-2v12M9 8l11-2" /><ellipse cx="6" cy="18" rx="3" ry="2" /><ellipse cx="17" cy="16" rx="3" ry="2" /></>,
+    members: <><circle cx="9" cy="7" r="3" /><path d="M3 21v-3a6 6 0 0 1 12 0v3zm14-17a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5v3" /></>,
+    content: <><rect x="2" y="5" width="20" height="14" rx="3" /><path d="m10 9 6 3-6 3z" /></>,
+  };
+  if (!paths[id]) return <TopicIcon id={id} />;
+  return <svg className="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[id]}</svg>;
+}
+
 function TopNavigation({ page, onHome }) {
-  const navigationLink = (id, label = pages[id].label) => <a key={id} href={route(id)} aria-current={page === id ? 'page' : undefined}>
-    <TopicIcon id={id} />{label}
+  const navigationLink = (id, label = pages[id].label) => <a key={id} href={route(id)} aria-current={page === pageDestination(id) ? 'page' : undefined}>
+    <NavigationIcon id={id} /><span className="navigation-label">{label}</span>
   </a>;
 
   return <header className="top-bar">
@@ -75,14 +114,14 @@ function TopNavigation({ page, onHome }) {
       <Mark /><b>BTS RAG Data Galaxy</b>
     </a>
     <nav aria-label="주 메뉴">
-      <div className="nav-group">
-        {navigationLink('search')}
-        <NavigationMenu className="galaxy-menu" label={<>데이터 갤럭시 <span aria-hidden="true">▾</span></>}>
-          {topics.map(topic => navigationLink(topic.id))}
-          {navigationLink('galaxy', '전체 주제 보기')}
+      <div className="nav-group primary-navigation">
+        {navigationLink('search', 'AI 검색')}
+        {navigationLink('radar', 'AI 탐사 레이더')}
+        <NavigationMenu className="galaxy-menu" active={page === 'galaxy' || galaxyNavigation.some(([id]) => page === id)} label={<><NavigationIcon id="galaxy" />데이터 갤럭시 <span className="navigation-chevron" aria-hidden="true">▾</span></>}>
+          {galaxyNavigation.map(([id, label]) => navigationLink(id, label))}
         </NavigationMenu>
-        {['radar', 'archive', 'reports'].map(id => navigationLink(id))}
-        <EraWindowButton albumId="hwayangyeonhwa-pt2" />
+        {navigationLink('archive', '아카이브')}
+        {navigationLink('reports', '보도·분석 리포트')}
       </div>
       <NavigationMenu label={<span aria-hidden="true">☰</span>} accessibleLabel="프로젝트 메뉴">
         {['about', 'sources', 'settings'].map(id => navigationLink(id))}
@@ -232,7 +271,7 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
   </main>;
 }
 
-function Research({ page, question, history, onSearch, clearHistory }) {
+function Research({ page, question, section, history, onSearch, clearHistory }) {
   const info = pages[page];
   const hasRecords = hasTopicEvidence(page);
   const evidence = useApi(hasRecords || page === 'sources' ? '/api/evidence' : null);
@@ -262,15 +301,16 @@ function Research({ page, question, history, onSearch, clearHistory }) {
       <p className="muted search-scope">{searchScope}</p>
       <SearchForm key={question} question={question} onSearch={onSearch} />
     </>}
-    {page === 'sources' ? <><SourceDirectory result={evidence} /><TeamCatalog section="sources" /></> : <div className={page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
+    {page === 'sources' ? <><SourceDirectory result={evidence} /><TeamCatalog section="sources" /></> : <div className={['archive', 'reports'].includes(page) ? 'research-grid archive-layout' : page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
       <section className="panel research-content">
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'content' && <OfficialVideos />}
         {page === 'music' && <MusicLibrary />}
         {page === 'music' && <TeamCatalog section="music" />}
         {page === 'achievements' && <TeamCatalog section="achievements" />}
-        {page === 'timeline' && <TeamCatalog section="activities" />}
-        {page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
+        {page === 'archive' ? <ArchivePage section={section} />
+          : page === 'reports' ? <ReportsPage section={section} />
+          : page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
           : page === 'search' && question ? <UnifiedSearch question={question} result={searchResult} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />
           : page === 'music' && !(evidence.status === 'ready' && topicEvidence(evidence.data, 'music').length) ? null
@@ -284,9 +324,10 @@ function Research({ page, question, history, onSearch, clearHistory }) {
             <button type="button" className="action" disabled={!history.length} onClick={clearHistory}>검색 기록 지우기</button></div>
           : <div className="empty">
             <p className="muted">{empty[page] ?? '데이터 연동 후 확인된 자료를 표시합니다.'}</p></div>}
+        {page === 'timeline' && <TeamCatalog section="activities" />}
       </section>
       {page === 'search' ? <RightRail question={question} result={question ? searchResult : undefined} />
-      : page !== 'radar' && page !== 'timeline' && <aside className="panel research-content">
+      : !['radar', 'timeline', 'archive', 'reports'].includes(page) && <aside className="panel research-content">
         <h2>출처와 근거</h2><p className="muted">검색 결과에서 근거 ID를 선택하면 Proof Lab에서 출처와 원문 링크를 확인할 수 있습니다.</p>
         {page === 'proof' ? <a className="action" href="#sources">데이터 &amp; 출처 →</a> : <a className="action" href="#proof">Proof Lab 열기 →</a>}
       </aside>}
@@ -295,7 +336,7 @@ function Research({ page, question, history, onSearch, clearHistory }) {
 }
 
 function App() {
-  const [{ page, question }, setRoute] = useState(readRoute);
+  const [{ page, question, section }, setRoute] = useState(readRoute);
   const [history, setHistory] = useState(readHistory);
   const [homeVersion, setHomeVersion] = useState(0);
   const firstRender = useRef(true);
@@ -357,7 +398,7 @@ function App() {
     }}>본문 바로가기</a>
     <TopNavigation page={page} onHome={goHome} />
     {page === 'home' ? <Home key={homeVersion} question={question} history={history} onSearch={search} onRemoveHistory={item => setHistory(previous => previous.filter(value => value !== item))} />
-      : <Research page={page} question={question} history={history} onSearch={search} clearHistory={() => setHistory([])} />}
+      : <Research page={page} question={question} section={section} history={history} onSearch={search} clearHistory={() => setHistory([])} />}
     <NewsCollectionStatus />
   </div>;
 }

@@ -85,7 +85,7 @@ export function Galaxy({ motionPaused, toggleMotion, records, result, question, 
         {latest ? <><p className="node-preview-latest">{latest.title}</p><p className="node-preview-date">{latest.verified_on ? `최근 원문 확인 ${latest.verified_on}` : '원문 대조·검토 필요'}</p></>
           : <p className="node-preview-empty">{searching ? '이 검색어와 일치하는 자료가 없습니다.' : '자료 연결 대기 중입니다.'}</p>}
       </> : <Status status={result.status} />}
-      <a href={'#' + previewTopic.id} className="node-preview-link">이 주제 전체 보기 <span aria-hidden="true">↗</span></a>
+      <a href={'#' + (previewTopic.id === 'content' ? 'archive' : previewTopic.id === 'press' ? 'reports' : previewTopic.id)} className="node-preview-link">이 주제 전체 보기 <span aria-hidden="true">↗</span></a>
     </aside>}
   </section>;
 }
