@@ -2,8 +2,8 @@
   "date_kst": "2026-12-08",
   "kind": "actual_authenticated_Render_browser_summary",
   "question": "G-02",
-  "answer": "‘Butter’는 해당 부문 후보에 올랐지만 수상하지 않았습니다. 자료에는 부문명이 명시되어 있지 않습니다. [G-02]",
-  "answered_at": "2026-12-08T06:15:32+00:00",
+  "answer": "‘Butter’는 제64회 그래미 어워드 **Best Pop Duo/Group Performance** 부문 후보에 올랐으나 수상하지 않았습니다. [G-02]\n\n자료의 검토 상태는 대기 중입니다. [G-02]",
+  "answered_at": "2026-12-08T06:22:04+00:00",
   "generated_by_llm": true,
   "citation_ids_checked": true,
   "summary_cached": false,
@@ -23,6 +23,38 @@
     "schema_ready": true,
     "schema_tables": 10
   },
-  "finding": "Actual response succeeded but incorrectly said no category was provided. Search evidence has the category; AI input whitelist omitted it. Fix forwards kind, category, event_date and human_review. Post-fix hosted verification pending at commit preparation.",
-  "article_publication": "New AI result is not automatically approved or published as an article."
+  "finding": "First answer omitted category context. Fixed by PR #59; actual post-fix browser response includes the category and nominee/non-win distinction. Initial answer preserved below.",
+  "article_publication": "New AI result is not automatically approved or published as an article.",
+  "initial_response": {
+    "answer": "‘Butter’는 해당 부문 후보에 올랐지만 수상하지 않았습니다. 자료에는 부문명이 명시되어 있지 않습니다. [G-02]",
+    "answered_at": "2026-12-08T06:15:32+00:00",
+    "generated_by_llm": true,
+    "citation_ids_checked": true,
+    "summary_cached": false
+  },
+  "post_fix_merge": "https://github.com/BTS-Trio/bts-trio/pull/59",
+  "source_comparison": {
+    "checked_on_kst": "2026-12-08",
+    "method": "AI compared official source text and followed actual browser evidence links; not a human sign-off",
+    "official_urls": [
+      "https://www.grammy.com/artists/bts/287749/",
+      "https://www.grammy.com/awards/categories/best-pop-duo-group-performance/2022/"
+    ],
+    "claims_checked": [
+      "BTS / Butter",
+      "2022 / 64th Annual Grammy Awards",
+      "Best Pop Duo/Group Performance nominee",
+      "category winner Doja Cat Featuring SZA / Kiss Me More; Butter not category winner"
+    ],
+    "result": "matches_for_these_claims_only",
+    "human_review": "pending"
+  },
+  "actual_link_check": {
+    "search_to_proof": "passed",
+    "proof_url": "https://bts-trio-preview.onrender.com/#proof?q=G-02",
+    "proof_to_official_artist_page": "passed",
+    "official_artist_Butter_row_to_2022_category_page": "passed",
+    "scope": "text and links observed; not screenshot or video evidence"
+  },
+  "additional_paid_calls_this_followup": 0
 }
