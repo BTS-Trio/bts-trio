@@ -88,7 +88,7 @@ function NavigationMenu({ label, children, className = '', accessibleLabel, acti
 
 const galaxyNavigation = [
   ['achievements', '주요성과'], ['impact', '글로벌영향력'], ['timeline', '활동타임라인'],
-  ['music', '음악활동'], ['members', '멤버정보'], ['content', '활동콘텐츠'],
+  ['music', '앨범·음악'], ['members', '멤버정보'], ['content', '활동콘텐츠'],
 ];
 
 function NavigationIcon({ id }) {
