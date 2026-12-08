@@ -42,3 +42,68 @@
 .home-mini-radar .rg-mini-view .rg-node text{display:block;font-size:30px;stroke-width:7px}
 .home-mini-radar .rg-mini-view .rg-focus text{font-size:34px}
 .home-mini-radar .rg-mini-view .rg-update-label{font-size:24px!important}
+/* Relationship exploration: luminous real paths over quiet stardust. */
+.rg-path-strip{min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:10px 2px;color:#dfc6f5;font-size:11px}
+.rg-path-strip>span{font-size:9px;color:#b89bcd;border:1px solid #a777c83d;border-radius:14px;padding:4px 8px;margin-right:5px}
+.rg-path-strip button{font-size:11px;border-radius:6px;padding:4px 6px;background:#aa72d01b}.rg-path-strip small{font-size:9px;color:#ac91c2}
+.rg-path-stage{height:560px;background:radial-gradient(ellipse at 48% 50%,#45215d20,transparent 70%);border:1px solid #ac7ed018;border-radius:14px}
+.rg-path-stage .rg-mesh{filter:none;opacity:.8}
+.rg-path-link{cursor:pointer;transition:opacity .25s}.rg-link .rg-link-hit{stroke:transparent!important;stroke-width:18px!important;filter:none!important;opacity:1!important;pointer-events:stroke}
+.rg-path-link .rg-edge-visible{pointer-events:none}.rg-path-link text{pointer-events:none}
+.rg-path-link.rg-route-muted{opacity:.14}.rg-path-link.rg-route-active{opacity:1}
+.rg-path-link:hover,.rg-path-link:focus-visible{opacity:1;outline:none}.rg-path-link:focus-visible .rg-edge-visible{stroke:white;stroke-width:2.5}
+.rg-node-muted{opacity:.35;transition:opacity .25s}.rg-node-muted:hover,.rg-node-muted:focus-visible{opacity:1}.rg-route-active .rg-data-ring{stroke:#f8e8ff}
+.rg-depth-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:13px 0}.rg-depth-controls button{border:1px solid #b489df77;padding:8px 12px;border-radius:8px;font-size:11px;background:#9361be22}.rg-depth-controls button:first-child{background:#a16fcd35}.rg-depth-controls>span{font-size:9px;color:#a88fbd}.rg-depth-controls button:disabled{opacity:.35}
+.rg-edge-inspector{border:1px solid #b888e380;background:#532b713d;border-radius:11px;padding:16px;margin-bottom:14px}.rg-edge-inspector header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.rg-edge-inspector h2{font-size:12px}.rg-edge-inspector header button{font-size:19px}.rg-edge-inspector p{display:grid;gap:6px;line-height:1.6}.rg-edge-inspector b{font-size:12px;font-weight:500}.rg-edge-inspector p>span{font-size:10px;color:#cba6ea}.rg-edge-inspector>div{font-size:10px;color:#d7bfe7;line-height:1.9;border-top:1px solid #b899ce33;padding-top:11px;margin-top:12px}.rg-edge-inspector>a{display:block;margin-top:9px;font-size:10px;color:#ecd4ff}
+.home-mini-radar .rg-mini-view .rg-path-strip,.home-mini-radar .rg-mini-view .rg-depth-controls{display:none}
+.home-mini-radar .rg-mini-view .rg-path-stage{height:210px;border:0;background:radial-gradient(ellipse at center,#7732ad25,transparent 70%)}
+.home-mini-radar .rg-mini-view .rg-edge-inspector{padding:9px;margin-top:8px}.home-mini-radar .rg-mini-view .rg-edge-inspector h2{font-size:10px}.home-mini-radar .rg-mini-view .rg-edge-inspector b{font-size:10px}
+@media(max-width:600px){.rg-path-stage{height:390px}.rg-path-strip button{font-size:10px}.rg-depth-controls span{flex-basis:100%}}
+/* Milky Way: violet dust and tiny background stars, never fake data nodes. */
+.rg-path-stage{background:radial-gradient(ellipse at 48% 52%,#28133e50,transparent 76%),#100c1b}
+.rg-path-stage .rg-mesh{opacity:1;filter:saturate(1.18)}
+.home-mini-radar .rg-mini-view .rg-path-stage{background:#120d20;border-radius:10px}
+.home-mini-radar .rg-mini-view .rg-path-stage .rg-mesh{opacity:.95;filter:saturate(1.25)}
+
+/* Overview-first discovery: keep the entire constellation present. */
+.rg-overview .rg-layout{grid-template-columns:170px minmax(0,1fr) 260px;gap:18px}
+.rg-overview-intro{font-size:11px;line-height:1.9;color:#cbb7df;padding:17px 5px}
+.rg-discovery-title{font-size:11px;font-weight:500;padding:14px 5px 8px;border-top:1px solid #b38ac332}
+.rg-overview-caption{font-size:10px;color:#bda5d0;padding:12px 4px;line-height:1.8}
+.rg-find{border:1px solid #c194df70!important;border-radius:8px;padding:8px!important;white-space:nowrap;background:#7945a32b!important}.rg-find:disabled{opacity:.4;cursor:default}
+.rg-galaxy-stage{height:620px;overflow:hidden}
+.rg-overview-link .rg-edge-visible{stroke-width:.65;opacity:.4;filter:none}
+.rg-galaxy-stage .rg-route-muted{opacity:.12}
+.rg-galaxy-stage .rg-node-muted{opacity:.27}
+.rg-galaxy-stage .rg-overview-node text{font-size:9px;stroke-width:3px}.rg-galaxy-stage .rg-focus text{font-size:13px}
+.rg-overview-node .rg-star-core{filter:drop-shadow(0 0 3px #cc66ff);stroke-width:.25}
+.rg-overview-node.rg-type-video .rg-star-core{fill:#d19bff}.rg-overview-node.rg-type-activity .rg-star-core{fill:#ffbde7}.rg-overview-node.rg-type-achievement .rg-star-core{fill:#aea6ff}
+.rg-overview-node.rg-focus .rg-star-core,.rg-overview-node.rg-new .rg-star-core{fill:#fff;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #d160ff)}
+.home-mini-radar .rg-mini-view .rg-galaxy-stage{height:215px}
+.home-mini-radar .rg-mini-view .rg-overview-caption{display:none}
+.home-mini-radar .rg-mini-view .rg-overview-node text{font-size:24px;stroke-width:5px}
+.home-mini-radar .rg-mini-view .rg-focus text{font-size:28px}
+.home-mini-radar .rg-mini-view .rg-overview-link .rg-edge-visible{stroke-width:1;opacity:.6}
+.home-mini-radar .rg-mini-view .rg-data-hint{font-size:8px}
+@media(max-width:1200px){.rg-overview .rg-layout{grid-template-columns:145px minmax(0,1fr) 225px;gap:12px}.rg-galaxy-stage{height:550px}}
+@media(max-width:900px){.rg-overview .rg-layout{grid-template-columns:140px minmax(0,1fr)}.rg-galaxy-stage{height:490px}}
+@media(max-width:560px){.rg-overview .rg-layout{grid-template-columns:minmax(0,1fr)}.rg-galaxy-stage{height:420px}.rg-overview .rg-sidebar{max-height:250px}.rg-overview-intro{padding:8px}.rg-tabs{flex-wrap:wrap}.rg-searchbar label{flex-basis:75%}.rg-overview .rg-find{flex:none}}
+
+.rg-galaxy-stage .rg-node text{pointer-events:none}
+.rg-galaxy-stage .rg-edge-visible{vector-effect:non-scaling-stroke}
+.rg-galaxy-stage .rg-overview-node{transition:transform .28s ease,opacity .2s}
+@media(prefers-reduced-motion:reduce){.rg-galaxy-stage .rg-overview-node{transition:none}}
+
+/* Let the browser interpolate the camera instead of jumping between wheel ticks. */
+.rg-camera{transform-origin:0 0;transition:transform 320ms cubic-bezier(.2,.75,.25,1)}
+.rg-camera.rg-camera-dragging{transition:none}
+.rg-galaxy-stage .rg-overview-node{transition:transform 380ms cubic-bezier(.2,.75,.25,1),opacity 240ms ease}
+.rg-overview-node .rg-star-core,.rg-overview-node .rg-bloom,.rg-overview-node .rg-data-ring{transition:r 300ms ease}
+.rg-overview-node text{transition:font-size 300ms ease}
+@media(prefers-reduced-motion:reduce){.rg-camera,.rg-galaxy-stage .rg-overview-node,.rg-overview-node circle,.rg-overview-node text{transition:none}}
+
+/* SVG focus stays circular; mouse selection never gains a rectangular outline. */
+.rg-page .rg-stage .rg-node,.rg-page .rg-stage .rg-node:focus,.rg-page .rg-stage .rg-node:focus-visible{outline:none!important;box-shadow:none!important}
+.rg-page .rg-stage .rg-node:focus-visible .rg-star-core{stroke-width:.25}
+.rg-keyboard-ring{display:none;fill:none;stroke:#fff3ff;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none;filter:drop-shadow(0 0 4px #d280ff)}
+.rg-keyboard .rg-stage .rg-node:focus .rg-keyboard-ring{display:block}
