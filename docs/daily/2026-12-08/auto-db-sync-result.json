@@ -1,0 +1,21 @@
+{
+  "date_kst": "2026-12-08",
+  "workflow_run": "https://github.com/BTS-Trio/bts-trio/actions/runs/47978851642",
+  "run_number": 11,
+  "workflow_conclusion": "success",
+  "workflow_main": "35d697074e2ade2b18958cb99de1d23acd7510e8",
+  "status": "saved",
+  "readback_verified": true,
+  "source_count": 393,
+  "new_count": 78,
+  "changed_count": 74,
+  "unchanged_count": 241,
+  "attempts": 1,
+  "human_review": "pending",
+  "collection_status": {"news": "ok", "video": "ok", "music": "ok"},
+  "auto_sync_enabled": true,
+  "new_ai_call": "not performed",
+  "render_live_db_read": "not verified",
+  "report_id": "16pCNyLlXN9xbUu-I4gQPF0384gxJAHwD0oUb4oWomHA",
+  "note": "Counts are this batch, not all DB rows or fact-checked records. Success was logged at 2026-12-08T03:28:11Z."
+}
