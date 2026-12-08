@@ -59,7 +59,8 @@ def answer_from_evidence(payload, request, index, found):
             from .ai_workbench import active_run
             from experiments.heum_agent import lab
             # Bound input and describe exactly which search records were summarized.
-            fields = ('id', 'title', 'record', 'source', 'url', 'review_status', 'verified_on')
+            fields = ('id', 'title', 'kind', 'category', 'record', 'source', 'url',
+                      'event_date', 'review_status', 'human_review', 'verified_on')
             evidence = [{k: str(row[k])[:1200] if row[k] is not None else None
                          for k in fields if k in row} for row in found[:12]]
             key = summary_access.cache_key(payload.question, index['fingerprint'], evidence)
