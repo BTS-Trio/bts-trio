@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-08",
+  "branch": "feat/heum-agent-history",
+  "integrated_main": "7840f9d",
+  "tests": {
+    "total": 75,
+    "passed": 73,
+    "skipped": 2,
+    "skip_reason": "real test database not configured",
+    "runtime": "Windows Python 3.13.17",
+    "python_3_10_syntax": "passed",
+    "python_3_10_10_execution": "not verified"
+  },
+  "public_source_plan": {
+    "news": 88,
+    "video": 16,
+    "music": 211,
+    "chart": 56,
+    "award": 3,
+    "total": 374,
+    "invalid": 0
+  },
+  "workflow_yaml": "passed",
+  "diff_check": "passed",
+  "gcp_direct_connection": "failed: OperationalError",
+  "hosted_db_check": "HTTP 401, not verified",
+  "auto_db_sync_enabled": false,
+  "actual_db_write": "not performed",
+  "human_review": "pending",
+  "new_ai_provider_call": "not performed",
+  "frontend_build": "passed"
+}

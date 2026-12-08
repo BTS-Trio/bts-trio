@@ -18,8 +18,8 @@ def main():
         print("DATABASE_URL이 비어 있습니다. .env에 값을 넣은 뒤 다시 실행하세요.")
         return 2
     if not result["connected"]:
-        print(f"연결 실패 ({result['error']})")
-        print("확인: ① 내 IP가 GCP 승인된 네트워크에 있는지 ② 비밀번호 기호를 %로 바꿨는지 ③ DB 이름이 bts_trio인지")
+        print(f"연결 실패 ({result['error']} · {result['reason']})")
+        print(result["hint"])
         return 1
     print(f"연결 성공: PostgreSQL {result['server_version']}")
     print(f"bts_trio 표 {result['schema_tables']}/{len(database.TABLES)}개 확인")

@@ -1,0 +1,89 @@
+import os
+import unittest
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+from server.catalog_database import read_catalog
+from server.search_catalog import catalog, catalog_status
+from scripts.import_json_to_db import collect, DEFAULT_SOURCES
+
+
+class CatalogDatabaseTests(unittest.TestCase):
+    def test_reads_current_revision_review_without_exposing_private_body(self):
+        captured = []
+
+        class Connection:
+            def execute(self, sql):
+                captured.append(sql)
+                return [('BTS-CHT-038', 'Butter', 'chart', 'Official', 'https://example.org/chart',
+                         {'chart': 'Chart', 'rank': 7, 'week': '2026-01-03',
+                          'human_review': 'approved', 'private_note': 'DO-NOT-EXPOSE'},
+                         2, datetime(2026, 1, 4, tzinfo=timezone.utc), None)]
+
+        @contextmanager
+        def connection(**kwargs):
+            yield Connection()
+
+        with patch('server.catalog_database.database.is_configured', return_value=True), \
+             patch('server.catalog_database.database.connect', connection):
+            rows, state = read_catalog()
+        self.assertEqual(state, 'connected')
+        self.assertIn('v.record_revision = r.revision', captured[0])
+        self.assertIn('v.created_at DESC, v.id DESC', captured[0])
+        self.assertEqual(rows[0]['review_status'], 'pending')
+        self.assertEqual(rows[0]['human_review'], 'pending')
+        self.assertNotIn('DO-NOT-EXPOSE', repr(rows))
+        self.assertEqual(rows[0]['revision'], 2)
+
+    def test_database_row_wins_and_search_proof_lookup_keeps_the_same_id(self):
+        row = {'id': 'BTS-CHT-038', 'title': 'Butter', 'kind': 'chart',
+               'chart': 'Official chart', 'rank': 7, 'week': '2026-01-03',
+               'source': 'Official', 'url': 'https://example.org/chart',
+               'data_source': 'database', 'revision': 2, 'review_status': 'pending'}
+        with patch('server.search_catalog.read_catalog', return_value=([row], 'connected')):
+            records, warnings = catalog()
+            self.assertFalse(warnings)
+            selected = [r for r in records if r['id'] == row['id']]
+            self.assertEqual(len(selected), 1)
+            self.assertEqual(selected[0]['rank'], 7)
+            self.assertEqual(selected[0]['event_date'], '2026-01-03')
+            from server.main import app
+            client = TestClient(app)
+            found = client.get('/api/search/evidence/BTS-CHT-038')
+            self.assertEqual(found.status_code, 200)
+            self.assertEqual(found.json()['data_source'], 'database')
+            status = client.get('/api/search/catalog/status').json()
+            self.assertEqual(status['database_state'], 'connected')
+            self.assertEqual(status['data_source_counts']['database'], 1)
+
+    def test_failure_is_explicit_and_keeps_json_available(self):
+        with patch('server.search_catalog.read_catalog', return_value=(None, 'connection_failed')):
+            result = catalog_status()
+        self.assertEqual(result['database_state'], 'connection_failed')
+        self.assertTrue(result['warnings'])
+        self.assertGreater(result['data_source_counts']['json'], 0)
+        self.assertNotIn('database', result['data_source_counts'])
+
+    def test_disconnected_database_does_not_leak_exception_text(self):
+        with patch('server.catalog_database.database.is_configured', return_value=True), \
+             patch('server.catalog_database.database.connect', side_effect=RuntimeError('SECRET URL')):
+            with self.assertLogs('server.catalog_database', level='WARNING') as logs:
+                result = read_catalog()
+        self.assertEqual(result, (None, 'unknown'))
+        self.assertNotIn('SECRET', repr(logs.output))
+
+    def test_chart_award_import_is_explicit_and_unique(self):
+        self.assertNotIn('chart', DEFAULT_SOURCES)
+        self.assertNotIn('award', DEFAULT_SOURCES)
+        rows, skipped = collect(['chart', 'award'])
+        self.assertFalse(skipped)
+        self.assertEqual(len(rows), len({r[0] for r in rows}))
+        self.assertTrue(any(r[0].startswith('CHART-') and r[5].get('week') for r in rows))
+        self.assertTrue(any(r[0] == 'BTS-N035' and r[2] == 'reference' for r in rows))
+
+
+if __name__ == '__main__':
+    unittest.main()

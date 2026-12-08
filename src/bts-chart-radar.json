@@ -1,0 +1,251 @@
+{
+  "observation_count": 15,
+  "series": [
+    {
+      "title": "Body to Body",
+      "chart": "Billboard Global Excl. U.S.",
+      "market": "미국 제외 글로벌",
+      "id": "BTS-176-billboard-global-excl-us",
+      "observations": [
+        {
+          "evidence_id": "CHART-BTS-176-billboard-global-excl-us-2026-04-04",
+          "week": "2026-04-04",
+          "rank": 2,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-04"
+        },
+        {
+          "evidence_id": "CHART-BTS-176-billboard-global-excl-us-2026-04-11",
+          "week": "2026-04-11",
+          "rank": 2,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-11"
+        },
+        {
+          "evidence_id": "CHART-BTS-176-billboard-global-excl-us-2026-04-18",
+          "week": "2026-04-18",
+          "rank": 4,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-18"
+        }
+      ]
+    },
+    {
+      "title": "Hooligan",
+      "chart": "Billboard Global Excl. U.S.",
+      "market": "미국 제외 글로벌",
+      "id": "BTS-177-billboard-global-excl-us",
+      "observations": [
+        {
+          "evidence_id": "CHART-BTS-177-billboard-global-excl-us-2026-04-04",
+          "week": "2026-04-04",
+          "rank": 3,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-04"
+        },
+        {
+          "evidence_id": "CHART-BTS-177-billboard-global-excl-us-2026-04-11",
+          "week": "2026-04-11",
+          "rank": 5,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-11"
+        },
+        {
+          "evidence_id": "CHART-BTS-177-billboard-global-excl-us-2026-04-18",
+          "week": "2026-04-18",
+          "rank": 7,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-18"
+        }
+      ]
+    },
+    {
+      "title": "2.0",
+      "chart": "Billboard Global Excl. U.S.",
+      "market": "미국 제외 글로벌",
+      "id": "BTS-180-billboard-global-excl-us",
+      "observations": [
+        {
+          "evidence_id": "CHART-BTS-180-billboard-global-excl-us-2026-04-04",
+          "week": "2026-04-04",
+          "rank": 8,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-04"
+        },
+        {
+          "evidence_id": "CHART-BTS-180-billboard-global-excl-us-2026-04-11",
+          "week": "2026-04-11",
+          "rank": 8,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-11"
+        },
+        {
+          "evidence_id": "CHART-BTS-180-billboard-global-excl-us-2026-04-18",
+          "week": "2026-04-18",
+          "rank": 5,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-18"
+        }
+      ]
+    },
+    {
+      "title": "SWIM",
+      "chart": "Billboard Global Excl. U.S.",
+      "market": "미국 제외 글로벌",
+      "id": "BTS-181-billboard-global-excl-us",
+      "observations": [
+        {
+          "evidence_id": "CHART-BTS-181-billboard-global-excl-us-2026-04-04",
+          "week": "2026-04-04",
+          "rank": 1,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-04"
+        },
+        {
+          "evidence_id": "CHART-BTS-181-billboard-global-excl-us-2026-04-11",
+          "week": "2026-04-11",
+          "rank": 1,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-11"
+        },
+        {
+          "evidence_id": "CHART-BTS-181-billboard-global-excl-us-2026-04-18",
+          "week": "2026-04-18",
+          "rank": 1,
+          "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-18"
+        }
+      ]
+    },
+    {
+      "title": "SWIM",
+      "chart": "Billboard Hot 100",
+      "market": "미국",
+      "id": "BTS-181-hot-100",
+      "observations": [
+        {
+          "evidence_id": "CHART-BTS-181-hot-100-2026-04-04",
+          "week": "2026-04-04",
+          "rank": 1,
+          "source_url": "https://ca.billboard.com/charts/hot-100/2026-04-04"
+        },
+        {
+          "evidence_id": "CHART-BTS-181-hot-100-2026-04-11",
+          "week": "2026-04-11",
+          "rank": 2,
+          "source_url": "https://ca.billboard.com/charts/hot-100/2026-04-11"
+        },
+        {
+          "evidence_id": "CHART-BTS-181-hot-100-2026-04-18",
+          "week": "2026-04-18",
+          "rank": 5,
+          "source_url": "https://ca.billboard.com/charts/hot-100/2026-04-18"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "title": "SWIM",
+      "chart": "Billboard Hot 100",
+      "market": "미국",
+      "id": "CHART-BTS-181-hot-100-2026-04-18",
+      "change": -3,
+      "previous": {
+        "evidence_id": "CHART-BTS-181-hot-100-2026-04-11",
+        "week": "2026-04-11",
+        "rank": 2,
+        "source_url": "https://ca.billboard.com/charts/hot-100/2026-04-11"
+      },
+      "current": {
+        "evidence_id": "CHART-BTS-181-hot-100-2026-04-18",
+        "week": "2026-04-18",
+        "rank": 5,
+        "source_url": "https://ca.billboard.com/charts/hot-100/2026-04-18"
+      }
+    },
+    {
+      "title": "2.0",
+      "chart": "Billboard Global Excl. U.S.",
+      "market": "미국 제외 글로벌",
+      "id": "CHART-BTS-180-billboard-global-excl-us-2026-04-18",
+      "change": 3,
+      "previous": {
+        "evidence_id": "CHART-BTS-180-billboard-global-excl-us-2026-04-11",
+        "week": "2026-04-11",
+        "rank": 8,
+        "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-11"
+      },
+      "current": {
+        "evidence_id": "CHART-BTS-180-billboard-global-excl-us-2026-04-18",
+        "week": "2026-04-18",
+        "rank": 5,
+        "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-18"
+      }
+    },
+    {
+      "title": "Hooligan",
+      "chart": "Billboard Global Excl. U.S.",
+      "market": "미국 제외 글로벌",
+      "id": "CHART-BTS-177-billboard-global-excl-us-2026-04-18",
+      "change": -2,
+      "previous": {
+        "evidence_id": "CHART-BTS-177-billboard-global-excl-us-2026-04-11",
+        "week": "2026-04-11",
+        "rank": 5,
+        "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-11"
+      },
+      "current": {
+        "evidence_id": "CHART-BTS-177-billboard-global-excl-us-2026-04-18",
+        "week": "2026-04-18",
+        "rank": 7,
+        "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-18"
+      }
+    },
+    {
+      "title": "Body to Body",
+      "chart": "Billboard Global Excl. U.S.",
+      "market": "미국 제외 글로벌",
+      "id": "CHART-BTS-176-billboard-global-excl-us-2026-04-18",
+      "change": -2,
+      "previous": {
+        "evidence_id": "CHART-BTS-176-billboard-global-excl-us-2026-04-11",
+        "week": "2026-04-11",
+        "rank": 2,
+        "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-11"
+      },
+      "current": {
+        "evidence_id": "CHART-BTS-176-billboard-global-excl-us-2026-04-18",
+        "week": "2026-04-18",
+        "rank": 4,
+        "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-18"
+      }
+    },
+    {
+      "title": "Hooligan",
+      "chart": "Billboard Global Excl. U.S.",
+      "market": "미국 제외 글로벌",
+      "id": "CHART-BTS-177-billboard-global-excl-us-2026-04-11",
+      "change": -2,
+      "previous": {
+        "evidence_id": "CHART-BTS-177-billboard-global-excl-us-2026-04-04",
+        "week": "2026-04-04",
+        "rank": 3,
+        "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-04"
+      },
+      "current": {
+        "evidence_id": "CHART-BTS-177-billboard-global-excl-us-2026-04-11",
+        "week": "2026-04-11",
+        "rank": 5,
+        "source_url": "https://ca.billboard.com/charts/billboard-global-excl-us/2026-04-11"
+      }
+    },
+    {
+      "title": "SWIM",
+      "chart": "Billboard Hot 100",
+      "market": "미국",
+      "id": "CHART-BTS-181-hot-100-2026-04-11",
+      "change": -1,
+      "previous": {
+        "evidence_id": "CHART-BTS-181-hot-100-2026-04-04",
+        "week": "2026-04-04",
+        "rank": 1,
+        "source_url": "https://ca.billboard.com/charts/hot-100/2026-04-04"
+      },
+      "current": {
+        "evidence_id": "CHART-BTS-181-hot-100-2026-04-11",
+        "week": "2026-04-11",
+        "rank": 2,
+        "source_url": "https://ca.billboard.com/charts/hot-100/2026-04-11"
+      }
+    }
+  ]
+}

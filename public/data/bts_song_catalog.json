@@ -1884,7 +1884,48 @@
       "source": "Hitstory · BTS Hot 100 요약 (보조)",
       "review_status": "pending",
       "source_status": "확인 대기",
-      "verification_note": "보조 집계 · Billboard 주간표 대조 필요."
+      "verification_note": "보조 집계 · Billboard 주간표 대조 필요.",
+      "chart_history": {
+        "start_date": "2020-09-05",
+        "end_date": "2021-04-10",
+        "positions": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          2,
+          2,
+          5,
+          7,
+          12,
+          16,
+          17,
+          14,
+          3,
+          10,
+          24,
+          9,
+          44,
+          5,
+          25,
+          35,
+          45,
+          46,
+          46,
+          43,
+          45,
+          50,
+          43,
+          43,
+          34,
+          26,
+          30
+        ],
+        "source": "Guinness World Records",
+        "source_url": "https://www.guinnessworldrecords.com/world-records/654607-most-weeks-on-the-us-hot-100-by-a-k-pop-track",
+        "checked_on": "2026-12-08"
+      }
     },
     {
       "id": "BTS-CHT-026",
@@ -3194,9 +3235,35 @@
       "note": "공연일과 VOD 공개 예정일은 별도. 시청은 디지털 코드 필요.",
       "record_type": "활동·조사",
       "review_status": "pending"
+    },
+    {
+      "id": "BTS-AWD-2023-01",
+      "title": "Yet To Come",
+      "award_year": "2023",
+      "record_type": "그래미 후보 · Best Music Video",
+      "note": "제65회 그래미 Best Music Video 후보 지명. 수상 기록과 구분합니다.",
+      "award_result": "nominee",
+      "source": "Recording Academy",
+      "source_url": "https://www.grammy.com/artists/bts/287749/",
+      "review_status": "pending",
+      "checked_on": "2026-12-08",
+      "date_precision": "연도"
+    },
+    {
+      "id": "BTS-AWD-2023-02",
+      "title": "My Universe",
+      "award_year": "2023",
+      "record_type": "그래미 후보 · Best Pop Duo/Group Performance",
+      "note": "Coldplay & BTS의 제65회 그래미 Best Pop Duo/Group Performance 후보 지명. 수상 기록과 구분합니다.",
+      "award_result": "nominee",
+      "source": "Recording Academy",
+      "source_url": "https://www.grammy.com/artists/bts/287749/",
+      "review_status": "pending",
+      "checked_on": "2026-12-08",
+      "date_precision": "연도"
     }
   ],
-  "research_record_count": 75,
+  "research_record_count": 77,
   "source_registry": [
     {
       "id": "BTS-S01",
