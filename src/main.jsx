@@ -131,7 +131,7 @@ function TopNavigation({ page, onHome }) {
         {navigationLink('reports', '보도·분석 리포트')}
       </div>
       <NavigationMenu label={<span aria-hidden="true">☰</span>} accessibleLabel="프로젝트 메뉴">
-        {['about', 'sources', 'settings'].map(id => navigationLink(id))}
+        {['about', 'proof', 'sources', 'settings'].map(id => navigationLink(id))}
       </NavigationMenu>
     </nav>
   </header>;
