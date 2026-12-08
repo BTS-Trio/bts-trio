@@ -41,7 +41,8 @@ def member_profiles():
 @router.get("/radar")
 def radar_candidates():
     try:
-        snapshot = json.loads(TAE_RADAR_SNAPSHOT.read_text(encoding="utf-8"))["records"]
+        data = json.loads(TAE_RADAR_SNAPSHOT.read_text(encoding="utf-8"))
+        snapshot = data["records"] + data.get("reentries", [])
     except (OSError, ValueError, KeyError):
         log.warning("Tae radar snapshot is unavailable")
         snapshot = None

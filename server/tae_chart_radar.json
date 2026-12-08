@@ -1,5 +1,5 @@
 {
-  "chart_count": 72,
+  "chart_count": 73,
   "win_count": 17,
   "nomination_count": 4,
   "nonconsecutive_interval_count": 7,
@@ -554,6 +554,41 @@
         "rank": 3,
         "source_name": "Billboard JAPAN",
         "source_url": "https://www.billboard-japan.com/charts/detail?a=hot100&year=2026&month=04&day=06"
+      }
+    }
+  ],
+  "reentries": [
+    {
+      "id": "CHART-BTS-154-circle-digital-2026-03-28",
+      "type": "reentry",
+      "title": "Dynamite · 써클 디지털 166위 재진입",
+      "reason": "2026-03-14 165위 → 2026-03-21 순위권 밖 → 2026-03-28 166위.",
+      "status": "pending",
+      "chart": "써클 디지털",
+      "market": "한국",
+      "last_ranked": {
+        "id": "CHART-BTS-154-circle-digital-2026-03-14",
+        "week": "2026-03-14",
+        "date_type": "집계 종료일",
+        "rank": 165,
+        "source_name": "써클차트",
+        "source_url": "https://circlechart.kr/page_chart/onoff.circle?hitYear=2026&nationGbn=T&serviceGbn=ALL&termGbn=week&targetTime=11"
+      },
+      "previous": {
+        "id": "CHART-BTS-154-circle-digital-2026-03-21",
+        "week": "2026-03-21",
+        "date_type": "집계 종료일",
+        "rank": null,
+        "source_name": "써클차트",
+        "source_url": "https://circlechart.kr/page_chart/onoff.circle?hitYear=2026&nationGbn=T&serviceGbn=ALL&termGbn=week&targetTime=12"
+      },
+      "current": {
+        "id": "CHART-BTS-154-circle-digital-2026-03-28",
+        "week": "2026-03-28",
+        "date_type": "집계 종료일",
+        "rank": 166,
+        "source_name": "써클차트",
+        "source_url": "https://circlechart.kr/page_chart/onoff.circle?hitYear=2026&nationGbn=T&serviceGbn=ALL&targetTime=13&termGbn=week"
       }
     }
   ]
