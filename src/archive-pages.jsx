@@ -5,6 +5,7 @@ import { MusicLibrary } from './music.jsx';
 import { LatestNews, useNewsArchive } from './news.jsx';
 import { archiveRecords, archiveSection, archiveSections, isAnalysisReport } from './archive-data.js';
 import './archive-pages.css';
+import { ArchiveExplorer } from './archive-explorer.jsx';
 import { ApprovedArticles } from './approved-articles.jsx';
 
 function SectionLinks({ page, sections, selected }) {
@@ -40,23 +41,7 @@ function SourceRecords({ records, title, empty }) {
 }
 
 export function ArchivePage({ section = 'all' }) {
-  const selected = archiveSections.some(([id]) => id === section) ? section : 'all';
-  const [query, setQuery] = useState('');
-  const result = useApi('/api/search/catalog');
-  const records = result.status === 'ready' ? archiveRecords(result.data, selected, query) : [];
-  // Dedicated media views retain playback, album filters and ERA WINDOW integration.
-  const activity = records.filter(row => !['video', 'music', 'track', 'album', 'credit', 'release'].includes(row.kind));
-  const showVideos = selected === 'all' || selected === 'content';
-  const showMusic = selected === 'all' || selected === 'music';
-  return <>
-    <SectionLinks page="archive" sections={archiveSections} selected={selected} />
-    <label className="archive-search">아카이브 통합 검색<input value={query} onChange={e => setQuery(e.target.value)} placeholder="제목·멤버·활동·근거 ID로 검색" /></label>
-    <p className="muted">공연·투어, 팝업·전시, 공식 영상·콘텐츠와 음악을 모았습니다. 뉴스·보도자료는 <a href="#reports">보도·분석 리포트</a>에서 확인하세요.</p>
-    {result.status !== 'ready' ? <Status status={result.status} />
-      : <SourceRecords key={`${selected}:${query}`} records={activity} title={selected === 'all' ? '활동·콘텐츠 기록' : `${archiveSections.find(([id]) => id === selected)[1]} 기록`} />}
-    {showVideos && <section className="archive-media"><OfficialVideos searchQuery={query} /></section>}
-    {showMusic && <section className="archive-media"><MusicLibrary searchQuery={query} /></section>}
-  </>;
+  return <ArchiveExplorer section={section} />;
 }
 
 export function ReportsPage({ section = 'press' }) {

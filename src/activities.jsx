@@ -75,6 +75,7 @@ export function ActivityRecords({ page, result }) {
       {records.map(item => <li key={item.id}><a href={evidenceLink(item.id)}>
         <strong>{item.title}</strong>
         <span>{item.category} · {item.source}</span>
+        {(page === 'members' || page === 'impact') && <span>{item.record}</span>}
         <span>{item.id} · Proof Lab에서 근거 보기 →</span>
       </a></li>)}
     </ul>}

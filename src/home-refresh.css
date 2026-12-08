@@ -1,0 +1,42 @@
+.home-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.home-result-actions .results-more { margin: 0; }
+.home-result-actions a.action { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.capsule-date-control { display: flex; align-items: center; gap: 10px; }
+.capsule-date-picker { position: relative; }
+.capsule-date-picker > summary { display: flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid #9c80bd66; border-radius: 999px; background: #46315840; color: #eadcff; font-size: 12px; cursor: pointer; list-style: none; }
+.capsule-date-picker > summary::marker { content: ''; }
+.capsule-date-picker > summary::-webkit-details-marker { display: none; }
+.capsule-date-picker[open] > summary { border-color: #be90e9; background: #62418655; }
+.capsule-calendar { position: absolute; top: calc(100% + 8px); left: 0; width: min(270px, calc(100vw - 50px)); padding: 14px; z-index: 8; border: 1px solid #9a78bb; border-radius: 15px; background: #211734; box-shadow: 0 14px 40px #08051999; }
+.capsule-calendar-month { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.capsule-calendar-month select { width: 100%; border: 1px solid #8b6da466; border-radius: 8px; padding: 5px; color: #f5eaff; background: #352343; font: inherit; font-size: 12px; }
+.capsule-calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.capsule-weekday { text-align: center; font-size: 10px; padding: 5px 0; color: #bda6d0; }
+.archive-reference .capsule-calendar-days button { padding: 0; height: 29px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #e9def6; font-size: 11px; }
+.archive-reference .capsule-calendar-days button:hover:not(:disabled) { background: #68418c; }
+.archive-reference .capsule-calendar-days button[aria-pressed="true"] { background: #935bcc; color: white; }
+.archive-reference .capsule-calendar-days button[aria-current="date"] { border-color: #b18ad1; }
+.archive-reference .capsule-calendar-days button:disabled { opacity: .25; }
+.archive-reference .capsule-calendar-today { display: block; width: 100%; margin-top: 10px; padding: 5px; font-size: 11px; background: #67458044; }
+.archive-reference .capsule-return-today { font-size: 11px; padding: 4px 6px; border: 0; background: none; color: #d3b8ec; text-decoration: underline; }
+.album-journey-detail { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; }
+.album-journey-cover { text-align: center; }
+.album-journey-cover img, .album-journey-cover .album-artwork-placeholder { width: 100%; max-width: 210px; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.album-journey-cover .album-artwork-placeholder, .album-journey-placeholder { display: inline-grid; place-items: center; background: #64448266; color: #d5beef; }
+.album-journey-cover p { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.album-journey-info { min-width: 0; }
+.album-journey-info h3 { font-size: 23px; }
+.album-journey-info .panel-eyebrow { font-size: 10px; line-height: 1.7; }
+.home .album-journey-detail dl { display: grid; grid-template-columns: 1fr; gap: 12px; font-size: 13px; line-height: 1.7; margin: 18px 0; }
+.album-journey-detail dl > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #84639933; }
+.album-journey-detail dt { font-size: 12px; margin: 0; }
+.album-journey-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.album-journey-actions a.action { text-decoration: none; font-size: 12px; }
+.album-journey-note { font-size: 10px; line-height: 1.8; margin-top: 14px; color: var(--muted); }
+.album-journey-detail .era-evidence { grid-column: 1 / -1; margin-top: 0; font-size: 12px; }
+.album-journey-detail .era-evidence summary { cursor: pointer; padding: 5px 0; color: var(--muted); }
+.home-lower .lower-heading h2 { font-size: 24px; }
+@media (max-width: 650px) {
+  .album-journey-detail { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .album-journey-cover img, .album-journey-cover .album-artwork-placeholder { width: 160px; height: 160px; }
+}
