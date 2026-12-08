@@ -10,6 +10,7 @@ import { TeamCatalog } from './team-catalog.jsx';
 import { Galaxy, GalaxyResults } from './galaxy-explorer.jsx';
 import { topicEvidence } from './topic-data.js';
 import { RadarCandidates } from './radar.jsx';
+import { MemberProfiles } from './members.jsx';
 import { RightRail } from './right-rail.jsx';
 import { HomeLeftRail, filterHomeEvidence } from './home-left-rail.jsx';
 import { TodayArchive } from './today-archive.jsx';
@@ -314,6 +315,11 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
           : page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
           : page === 'search' && question ? <UnifiedSearch question={question} result={searchResult} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />
+          : page === 'members' ? <>
+            <MemberProfiles />
+            {evidence.status === 'ready' && topicEvidence(evidence.data, page).length > 0
+              && <ActivityRecords key={page} page={page} result={evidence} />}
+          </>
           : page === 'music' && !(evidence.status === 'ready' && topicEvidence(evidence.data, 'music').length) ? null
           : hasRecords ? <ActivityRecords key={page} page={page} result={evidence} />
           : page === 'proof' && question ? <ProofRecord key={question} id={question} />
