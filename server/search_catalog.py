@@ -79,7 +79,7 @@ def catalog(*, db_result=None):
     prepared = []
     bundled = {row['id']: row for row in rows if row.get('id')}
     for item in db_rows or []:
-        when = item.get('event_date') or item.get('week') or item.get('date')
+        when = item.get('event_date') or item.get('award_date') or item.get('week') or item.get('date')
         details = [item.get('record'), item.get('note'), item.get('verification_note')]
         if item['kind'] == 'chart':
             details.insert(0, f"{item.get('chart', '')} {item.get('country') or item.get('market', '')} "
