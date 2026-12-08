@@ -10,7 +10,7 @@ from .evidence import local_records, load_evidence, project_url
 from .evidence_search import filter_records, named_in, normalize
 from .knowledge import ALIASES, metadata_documents
 from .news import ROOT, utc_now
-from .catalog_database import read_catalog
+from .catalog_database import read_catalog, public_chart_history
 
 
 class SearchRecord(BaseModel):
@@ -77,17 +77,30 @@ def catalog(*, db_result=None):
     for row in rows:
         row.setdefault('data_source', 'json')
     prepared = []
+    bundled = {row['id']: row for row in rows if row.get('id')}
     for item in db_rows or []:
         when = item.get('event_date') or item.get('week') or item.get('date')
         details = [item.get('record'), item.get('note'), item.get('verification_note')]
         if item['kind'] == 'chart':
             details.insert(0, f"{item.get('chart', '')} {item.get('country') or item.get('market', '')} "
                               f"주간 순위 {item.get('rank', '미기록')} 최고 순위 {item.get('peak_position', '미기록')}")
-        prepared.append({**item, 'category': item.get('category') or ('차트 기록' if item['kind'] == 'chart' else '등록 근거'),
+        prepared_row = {**item, 'category': item.get('category') or ('차트 기록' if item['kind'] == 'chart' else '등록 근거'),
                          'record': ' '.join(str(value) for value in [item['title'], *details] if value),
                          'event_date': day(when), 'verified_on': day(item.get('verified_on')),
                          'dataset': '공동 DB 자료',
-                         'topic_ids': item.get('topic_ids') or (['achievements'] if item['kind'] in ('chart', 'grammy') else [])})
+                         'topic_ids': item.get('topic_ids') or (['achievements'] if item['kind'] in ('chart', 'grammy') else [])}
+        # A DB summary can predate a checked-in weekly series. Preserve DB fields,
+        # and supplement only the matching record's missing series with explicit provenance.
+        original = bundled.get(item['id'], {})
+        if (item['kind'] == 'chart' and not item.get('chart_history')
+                and original.get('title') == item.get('title')
+                and original.get('chart') == item.get('chart')
+                and all(item.get(key) is None or original.get(key) == item[key]
+                        for key in ('peak_position', 'weeks_on_chart'))):
+            history = public_chart_history(original.get('chart_history'))
+            if history:
+                prepared_row.update(chart_history=history, chart_history_data_source='json')
+        prepared.append(prepared_row)
     unique = {}
     for row in prepared + rows:
         if not row.get('id') or row.get('is_demo'):

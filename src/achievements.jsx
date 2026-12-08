@@ -127,6 +127,7 @@ function ChartHistory({ item, expanded = false }) {
   const x = index => 40 + index / (positions.length - 1 || 1) * 440;
   const y = position => 20 + (position - 1) / (upper - 1 || 1) * 100;
   return <div className="achievement-chart-history">
+    <p className="achievement-chart-period">주간 순위 출처: {item.chart_history_data_source === 'database' ? '공동 DB 자료' : '등록 파일 자료'} · 원문 대조 필요</p>
     <p className="achievement-chart-period">{history.start_date} ~ {history.end_date} · 주간 순위 · 1위가 위쪽</p>
     <svg viewBox="0 0 500 145" role="img" aria-label={`${item.title} 실제 주간 순위 추이. 최고 ${Math.min(...positions)}위, ${positions.length}주. 아래 주차 선택으로 개별 순위를 확인할 수 있습니다.`}>
       {[1, upper].map(rank => <g key={rank}><line x1="40" x2="480" y1={y(rank)} y2={y(rank)} stroke="#e3d9ed" /><text x="3" y={y(rank) + 4} fill="#776287" fontSize="11">{rank}위</text></g>)}
