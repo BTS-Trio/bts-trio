@@ -1,0 +1,56 @@
+{
+  "crops": [
+    {
+      "x": 53,
+      "id": "rm",
+      "y": 265,
+      "width": 162,
+      "height": 168
+    },
+    {
+      "x": 48,
+      "id": "jin",
+      "y": 892,
+      "width": 145,
+      "height": 156
+    },
+    {
+      "x": 412,
+      "id": "suga",
+      "y": 893,
+      "width": 145,
+      "height": 155
+    },
+    {
+      "x": 768,
+      "id": "j-hope",
+      "y": 894,
+      "width": 145,
+      "height": 155
+    },
+    {
+      "x": 48,
+      "id": "jimin",
+      "y": 1099,
+      "width": 145,
+      "height": 162
+    },
+    {
+      "x": 412,
+      "id": "v",
+      "y": 1099,
+      "width": 145,
+      "height": 162
+    },
+    {
+      "x": 768,
+      "id": "jung-kook",
+      "y": 1099,
+      "width": 145,
+      "height": 162
+    }
+  ],
+  "method": "Pixel crops from original mockup; no regeneration or portrait substitution",
+  "source": "Approved generated mockup: BTS 멤버 정보 갤럭시 UI.png",
+  "source_sha256": "AD39843DC2F0F2CF0D16EA92A9059F2DA6937C63885F2C0D4B71714E0D18F386"
+}
