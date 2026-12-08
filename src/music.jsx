@@ -8,26 +8,31 @@ const typeLabels = { Album: '앨범', EP: '미니앨범', Single: '싱글' };
 const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase();
 function duration(ms) { return ms ? `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}` : '길이 미등록'; }
 
-export function MusicLibrary({ searchQuery = '' }) {
+export function MusicLibrary({ searchQuery = '', dashboard = false }) {
   const archive = useMusicArchive();
   const { data } = archive;
   const [query, setQuery] = useState('');
+  const [scope, setScope] = useState('all');
   const [member, setMember] = useState('');
   const [kind, setKind] = useState('');
   const [year, setYear] = useState('');
   const [order, setOrder] = useState('oldest');
   const [limit, setLimit] = useState(24);
-  useEffect(() => setLimit(24), [query, searchQuery, member, kind, year, order]);
+  useEffect(() => setLimit(24), [query, searchQuery, member, kind, year, order, scope]);
   const albums = data ? archive.albums : [];
   const sources = data?.sources || {};
   const members = [...new Set(Object.values(sources).map(s => s.member))].filter(Boolean);
   const years = [...new Set(albums.map(a => a.releaseDate?.slice(0, 4)).filter(Boolean))].sort().reverse();
   const shown = sortAlbums(albums.filter(a => (!member || a.artist_ids?.some(id => sources[id]?.member === member))
+    && (scope !== 'group' || /^(BTS|방탄소년단)$/i.test(a.artist_name || ''))
+    && (scope !== 'solo' || !/^(BTS|방탄소년단)$/i.test(a.artist_name || ''))
+    && (scope !== 'single' || a.primary_type === 'Single')
     && (!kind || a.primary_type === kind) && (!year || a.releaseDate?.startsWith(year))
     && [query, searchQuery].every(term => normalize([a.title, a.artist_name, ...(a.tracks || []).map(t => t.title)].join(' ')).includes(normalize(term.trim())))), order);
   const trackCount = albums.reduce((sum, album) => sum + album.tracks.length, 0);
   const mediaCount = albums.reduce((sum, album) => sum + album.tracks.filter(track => track.videoId).length, 0);
   return <section className="music-library" aria-label="앨범과 수록곡 자료실">
+    {dashboard && <nav className="music-scope" aria-label="음악 분류">{[['all', '전체'], ['group', '단체 앨범'], ['solo', '솔로 활동'], ['single', '싱글·기타']].map(([id, label]) => <button key={id} type="button" aria-pressed={scope === id} onClick={() => setScope(id)}>{label}</button>)}</nav>}
     <h3>앨범과 수록곡 자료실</h3>
     <p>앨범과 수록곡을 발매순으로 살펴보고, 선택한 앨범이나 곡을 ERA WINDOW에서 이어서 열어 보세요.</p>
     <p className="muted">MusicBrainz 수집 자료와 기존 공식 영상 연결을 함께 표시합니다. 수집 자료는 공식 대조가 필요하며, 수록곡 정보가 있어도 재생 영상은 아직 연결되지 않았을 수 있습니다.</p>
@@ -44,12 +49,12 @@ export function MusicLibrary({ searchQuery = '' }) {
       <p className="muted">최근 수집: {(data.data_last_collected_at || data.last_successful_fetch_at) ? new Date((data.data_last_collected_at || data.last_successful_fetch_at)).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '기록 없음'}. 날짜는 출처에 기록된 정밀도 그대로 표시합니다.</p>
       {data.status !== 'ok' && <p className="music-warning" role="status">일부 수집을 완료하지 못했습니다. 이전에 저장한 자료가 포함될 수 있습니다.</p>}
     </>}
-    <ul className="music-grid">{shown.slice(0, limit).map(a => <li key={a.id}><article>
+    <div className={dashboard ? "music-results-layout" : undefined}><div><ul className="music-grid">{shown.slice(0, limit).map(a => <li key={a.id}><article>
       <div className="music-card-heading"><AlbumArtwork album={a} className="music-cover" size={90} loading="lazy" /><div><span>{typeLabels[a.primary_type]}{a.secondary_types?.length ? ` (${a.secondary_types.join(', ')})` : ''}</span><h4>{a.title}</h4><p>{a.artist_name}</p><p>{a.officialSource ? '공식 발매일' : '자료실 최초 발매일'}: {a.releaseDate || '미등록'}</p></div></div>
       <div className="music-card-actions"><a href={`https://musicbrainz.org/release-group/${a.id}`} target="_blank" rel="noopener noreferrer">자료실 출처 ↗</a>
         <EraWindowButton albumId={a.id} label="ERA WINDOW · 앨범 열기" /></div>
       {a.dateDiscrepancy && <p className="music-warning">자료실 날짜({a.archiveReleaseDate})와 다릅니다. <a href={a.sourceUrl} target="_blank" rel="noopener noreferrer">공식 출처 날짜 확인 ↗</a></p>}
-      {a.tracks.length > 0 ? <details><summary>연결 수록곡 {a.tracks.length}개 펼치기</summary>
+      {a.tracks.length > 0 ? <details open={dashboard || undefined}><summary>연결 수록곡 {a.tracks.length}개 펼치기</summary>
         {a.selected_release ? <><p>수집 발매판: {a.selected_release.title} / {a.selected_release.country || '국가 미등록'} / {a.selected_release.date || '날짜 미등록'}</p>
           <a href={`https://musicbrainz.org/release/${a.selected_release.id}`} target="_blank" rel="noopener noreferrer">이 발매판 원본 ↗</a></>
           : <p className="muted">공식 영상으로 확인한 일부 곡입니다. 전체 수록곡은 수집 대기 중입니다.</p>}
@@ -60,6 +65,23 @@ export function MusicLibrary({ searchQuery = '' }) {
     </article></li>)}</ul>
     {shown.length > limit && <button className="action" type="button" onClick={() => setLimit(n => n + 24)}>앨범 24개 더 보기</button>}
     {data && !shown.length && <p>조건에 맞는 자료가 없습니다. 아직 수집하지 않은 수록곡은 제목 검색에 나타나지 않습니다.</p>}
+    </div>{dashboard && <aside className="music-source-panel" aria-label="자료와 출처">
+      <h2>자료·출처</h2>
+      <ul><li><a href="https://musicbrainz.org" target="_blank" rel="noopener noreferrer">앨범 정보 · MusicBrainz ↗</a></li><li><a href="https://ibighit.com/ko/bts/discography/" target="_blank" rel="noopener noreferrer">공식 정보 · BIGHIT MUSIC ↗</a></li><li><a href="https://coverartarchive.org" target="_blank" rel="noopener noreferrer">표지 · Cover Art Archive ↗</a></li></ul>
+      <h2>연결 상태 안내</h2>
+      <p><span className="music-state connected" />영상 연결 · ERA WINDOW에서 감상</p>
+      <p><span className="music-state pending" />연결 대기 · 곡 정보만 확인</p>
+      <p className="muted">발매일과 수록곡은 카드의 출처에서 확인할 수 있습니다.</p>
+      <a className="music-proof-link" href="#proof">Proof Lab 열기 ↗</a>
+    </aside>}</div>
     <p className="muted">표지 출처: Cover Art Archive, 별도 확인한 5개 음반은 BIGHIT MUSIC 공식 표지. 이미지가 연결되지 않으면 음악 기호를 표시합니다. 가사 데이터는 수집하지 않습니다.</p>
   </section>;
+}
+
+export function MusicPage({ children }) {
+  return <main id="main" className="music-dashboard">
+    <header className="music-page-heading"><a href="#home">홈 / 데이터 갤럭시</a><h1><span aria-hidden="true">♫</span> 앨범·음악</h1><p>BTS 단체·솔로 앨범과 수록곡을 찾아보고 연결된 음악을 감상합니다.</p></header>
+    <MusicLibrary dashboard />
+    <details className="music-related"><summary>관련 자료·팀 자료 더 보기</summary>{children}</details>
+  </main>;
 }

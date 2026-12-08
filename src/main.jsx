@@ -4,7 +4,7 @@ import { pages, suggestions, topics } from './content.js';
 import { ProofRecord, useApi } from './research.jsx';
 import { ActivityRecords, hasTopicEvidence } from './activities.jsx';
 import { OfficialVideos } from './videos.jsx';
-import { MusicLibrary } from './music.jsx';
+import { MusicLibrary, MusicPage } from './music.jsx';
 import { UnifiedSearch } from './unified-search.jsx';
 import { TeamCatalog } from './team-catalog.jsx';
 import { AchievementsPage } from './achievements.jsx';
@@ -290,6 +290,11 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
     about: '현재는 홈 화면, 주제별 탐색과 검색 기록을 이용할 수 있습니다.',
   };
 
+  if (page === 'music') return <MusicPage>
+    <TeamCatalog section="music" />
+    {evidence.status === 'ready' && topicEvidence(evidence.data, 'music').length > 0
+      && <ActivityRecords key={page} page={page} result={evidence} />}
+  </MusicPage>;
   if (page === 'achievements') return <AchievementsPage />;
   if (page === 'impact') return <ImpactPage />;
   if (page === 'timeline') return <TimelinePage />;
