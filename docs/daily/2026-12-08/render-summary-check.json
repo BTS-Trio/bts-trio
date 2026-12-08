@@ -1,0 +1,28 @@
+{
+  "date_kst": "2026-12-08",
+  "kind": "actual_authenticated_Render_browser_summary",
+  "question": "G-02",
+  "answer": "‘Butter’는 해당 부문 후보에 올랐지만 수상하지 않았습니다. 자료에는 부문명이 명시되어 있지 않습니다. [G-02]",
+  "answered_at": "2026-12-08T06:15:32+00:00",
+  "generated_by_llm": true,
+  "citation_ids_checked": true,
+  "summary_cached": false,
+  "summary_evidence_ids": [
+    "G-02"
+  ],
+  "human_review": "pending",
+  "catalog_count": 684,
+  "source_counts": {
+    "공동 DB 자료": 68,
+    "등록 근거": 7,
+    "팀 정리 자료": 275,
+    "수집 자료": 334
+  },
+  "db_status": {
+    "connected": true,
+    "schema_ready": true,
+    "schema_tables": 10
+  },
+  "finding": "Actual response succeeded but incorrectly said no category was provided. Search evidence has the category; AI input whitelist omitted it. Fix forwards kind, category, event_date and human_review. Post-fix hosted verification pending at commit preparation.",
+  "article_publication": "New AI result is not automatically approved or published as an article."
+}

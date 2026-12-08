@@ -104,7 +104,16 @@ class DatabaseReadTests(unittest.TestCase):
         with patch.dict(os.environ, {"DATABASE_URL": ""}):
             for path in ("/api/news", "/api/videos", "/api/music"):
                 self.assertEqual(client.get(path).json()["data_source"], "json", path)
-            self.assertEqual(len(client.get("/api/evidence").json()), 7)
+            import json
+            from pathlib import Path
+
+            # Bundled evidence grows as teammates add records; verify IDs, not a stale count.
+            folder = Path(__file__).resolve().parent
+            expected = {row['id'] for name in ('evidence.json', 'galaxy_evidence.json')
+                        for row in json.loads((folder / name).read_text(encoding='utf-8-sig'))}
+            response = client.get("/api/evidence")
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual({row['id'] for row in response.json()}, expected)
 
 
 @unittest.skipUnless(TEST_URL, "BTS_TRIO_TEST_DATABASE_URL not set")
