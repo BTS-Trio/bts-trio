@@ -11,6 +11,7 @@ from .evidence_search import filter_records, named_in, normalize
 from .knowledge import ALIASES, metadata_documents
 from .news import ROOT, utc_now
 from .catalog_database import read_catalog, public_chart_history
+from .radar_evidence import load_radar_evidence
 
 
 class SearchRecord(BaseModel):
@@ -74,6 +75,11 @@ def catalog(*, db_result=None):
     for item in metadata_documents():
         rows.append({**item, 'category': {'music': '음악 자료', 'news': '기사 제목', 'video': '공식 영상 제목'}[item['kind']],
                      'event_date': day(item.get('date')), 'verified_on': None, 'dataset': '수집 자료'})
+    try:
+        known_ids = {row['id'] for row in rows}
+        rows.extend(row for row in load_radar_evidence() if row['id'] not in known_ids)
+    except (OSError, ValueError, KeyError, TypeError):
+        warnings.append('레이더의 주차 근거 자료를 읽지 못했습니다. 일부 후보의 근거 상세는 미연결일 수 있습니다.')
     for row in rows:
         row.setdefault('data_source', 'json')
     prepared = []

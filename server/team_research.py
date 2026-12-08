@@ -40,6 +40,7 @@ def member_profiles():
 
 @router.get("/radar")
 def radar_candidates():
+    warnings = []
     try:
         data = json.loads(TAE_RADAR_SNAPSHOT.read_text(encoding="utf-8"))
         reentries = data.get("reentries", [])
@@ -48,6 +49,7 @@ def radar_candidates():
         log.warning("Tae radar snapshot is unavailable")
         reentries = []
         snapshot = None
+        warnings.append('보관 파일의 차트 후보를 읽지 못했습니다. DB에서 읽은 후보만 표시할 수 있습니다.')
     try:
         reviewed = read_records("""
         SELECT c.id, c.title, c.reason, c.status,
@@ -75,10 +77,13 @@ def radar_candidates():
           ON later.id = current_link.record_id AND later.kind = 'chart'
         ORDER BY later.body ->> 'week' DESC, c.title, c.id
         """)
+        database_state = 'connected'
     except HTTPException as error:
         if error.status_code != 503 or snapshot is None:
             raise
         reviewed = []
+        database_state = 'unavailable'
+        warnings.append('차트 후보 DB 조회를 확인하지 못해 보관 파일을 표시합니다. 최신 DB 반영과 검토 상태는 미확인입니다.')
 
     reviewed_ids = {record["id"] for record in reviewed}
     reviewed_pairs = {
@@ -97,11 +102,16 @@ def radar_candidates():
         reentry = reentries_by_id.get(record["id"], reentries_by_pair.get(pair))
         if reentry:
             record = {**record, **reentry, "id": record["id"], "status": record["status"]}
-        records.append(record)
+        records.append({**record, 'data_source': 'database'})
     records.extend(
-        record for record in (snapshot or [])
+        {**record, 'data_source': 'json'} for record in (snapshot or [])
         if record["id"] not in reviewed_ids
         and (record["previous"]["id"], record["current"]["id"]) not in reviewed_pairs
     )
     records.sort(key=lambda record: record["current"]["week"] or "", reverse=True)
-    return {"records": records}
+    counts = {source: sum(row['data_source'] == source for row in records)
+              for source in ('database', 'json')}
+    return {'records': records, 'database_state': database_state,
+            'data_source_counts': counts, 'warnings': warnings,
+            'human_review_required': True,
+            'note': '저장된 주차 비교로 찾은 조사 후보입니다. 사실 검증·사람 승인과 별개이며 실시간 순위를 뜻하지 않습니다.'}
