@@ -107,3 +107,8 @@
 .rg-page .rg-stage .rg-node:focus-visible .rg-star-core{stroke-width:.25}
 .rg-keyboard-ring{display:none;fill:none;stroke:#fff3ff;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none;filter:drop-shadow(0 0 4px #d280ff)}
 .rg-keyboard .rg-stage .rg-node:focus .rg-keyboard-ring{display:block}
+
+/* Suppress native mouse focus rectangles on relationship groups as well as stars. */
+.rg-page .rg-stage .rg-path-link,.rg-page .rg-stage .rg-path-link:focus,.rg-page .rg-stage .rg-path-link:focus-visible{outline:none!important;box-shadow:none!important}
+.rg-page:not(.rg-keyboard) .rg-stage .rg-path-link:focus-visible .rg-edge-visible{stroke:#e7baff;stroke-width:1.35}
+.rg-keyboard .rg-stage .rg-path-link:focus .rg-edge-visible{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 5px #d280ff)}
