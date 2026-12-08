@@ -3,6 +3,8 @@ import os
 import subprocess
 import sys
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from fastapi import HTTPException, Request
@@ -49,6 +51,19 @@ class HostedSummaryTests(unittest.TestCase):
         with patch('server.published_articles.PATH') as file:
             file.read_text.return_value = json.dumps(payload)
             self.assertEqual([row['id'] for row in articles()], ['approved'])
+
+    def test_docker_layout_reads_vite_packaged_articles_without_public_data(self):
+        source = Path(__file__).resolve().parents[1] / 'public/data/bts_approved_articles.json'
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            packaged = root / 'dist/data/bts_approved_articles.json'
+            packaged.parent.mkdir(parents=True)
+            packaged.write_bytes(source.read_bytes())
+            with patch('server.published_articles.PATH', root / 'public/data/bts_approved_articles.json'), \
+                    patch('server.published_articles.PACKAGED_PATH', packaged):
+                rows = articles()
+            self.assertEqual([row['id'] for row in rows], ['GRAMMY-20261208'])
+            self.assertEqual(len(rows[0]['paragraphs']), 3)
 
     def test_actual_preview_middleware_controls_remote_summary_and_cache(self):
         script = r'''
