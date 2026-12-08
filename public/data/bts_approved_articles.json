@@ -1,0 +1,23 @@
+{
+  "articles": [
+    {
+      "id": "GRAMMY-20261208",
+      "title": "BTS ‘Butter’·‘Yet To Come’·‘My Universe’, 그래미 후보 기록 확인",
+      "status": "approved",
+      "article_type": "과거 기록을 확인한 자료 기사",
+      "notice": "2022·2023년 기록을 설명합니다. 오늘 새로 후보가 발표됐다는 뜻이 아닙니다.",
+      "approval": {"approved_by": "흠", "approved_on": "2026-12-08", "basis": "explicit_user_chat"},
+      "source_review_method": "ChatGPT가 공식 원문 텍스트를 대조한 뒤 사용자가 대화로 게시 승인",
+      "paragraphs": [
+        {"text": "레코딩 아카데미의 공식 기록을 확인한 결과, BTS의 ‘Butter’는 2022년 제64회 그래미에서 둘 이상이 함께 한 팝 공연상(Best Pop Duo/Group Performance) 후보에 올랐다. 그해 해당 부문 수상작은 Doja Cat Featuring SZA의 ‘Kiss Me More’였다.", "evidence_ids": ["G-02"]},
+        {"text": "2023년 제65회 그래미에서 BTS의 ‘Yet To Come’은 뮤직비디오상(Best Music Video) 후보에 올랐다. 해당 부문 수상작은 Taylor Swift의 ‘All Too Well: The Short Film’이었다.", "evidence_ids": ["BTS-AWD-2023-01"]},
+        {"text": "Coldplay와 BTS가 함께한 ‘My Universe’는 같은 해 Best Pop Duo/Group Performance 후보로 기록돼 있다. 공식 곡별 기록에는 후보 1회, 수상 0회로 구분돼 있다.", "evidence_ids": ["BTS-AWD-2023-02"]}
+      ],
+      "sources": [
+        {"id": "G-02", "label": "Recording Academy · 2022년 해당 부문", "url": "https://www.grammy.com/awards/categories/best-pop-duo-group-performance/2022/"},
+        {"id": "BTS-AWD-2023-01", "label": "Recording Academy · 2023년 뮤직비디오 부문", "url": "https://www.grammy.com/awards/categories/best-music-video/2023/"},
+        {"id": "BTS-AWD-2023-02", "label": "Recording Academy · My Universe", "url": "https://www.grammy.com/songs/my-universe/"}
+      ]
+    }
+  ]
+}
