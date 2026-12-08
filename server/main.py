@@ -21,6 +21,7 @@ from .knowledge_api import router as knowledge_router
 from .knowledge_api import CollectedQuestion, answer_from_evidence
 from .search_catalog import SearchRecord, catalog, search_catalog
 from .tae_website_data import load_website_records
+from .team_research import router as team_research_router
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -138,6 +139,7 @@ def database_status():
 app.include_router(ai_router)
 app.include_router(research_router)
 app.include_router(knowledge_router)
+app.include_router(team_research_router)
 
 
 @app.get("/api/news")
