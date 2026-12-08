@@ -59,6 +59,7 @@ export default function NewsCard({ article: a, compact, illustrated = false }) {
       onClick={() => { place(); if (pinned) close(); else { setPinned(true); setDismissed(false); } }}>
       {pinned && open ? '미리보기 닫기' : '미리보기'}
     </button>
+    {!compact && <a className="news-card-original" href={safeLink(a.url)} target="_blank" rel="noopener noreferrer">외부 원문 이동 ↗</a>}
     {open && createPortal(<section ref={panel} id={id} className="news-preview news-preview-floating" style={position} onMouseLeave={leave} aria-label={`${a.title} 미리보기`}>
       <div className="news-preview-heading"><span>기사 미리보기 · 사람 검토 전</span><button type="button" onClick={close} aria-label="기사 미리보기 닫기">닫기</button></div>
       {image && !imageFailed ? <figure><img src={image} alt="출처에서 제공한 기사 미리보기 사진" loading="lazy" referrerPolicy="no-referrer" onError={() => setImageFailed(true)} /><figcaption>출처 제공 사진 · 이용 권한은 원문에서 확인하세요.</figcaption></figure> : <div className="news-preview-no-image">이 기사에 제공된 미리보기 사진이 없습니다.</div>}
