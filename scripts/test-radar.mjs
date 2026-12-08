@@ -80,3 +80,14 @@ test('click focus separates overlapping nearby targets and keeps the focus and d
  for(const a of ['a','b','c'])for(const b of ['a','b','c'])if(a!==b)assert.ok(Math.hypot(result.get(a).x-result.get(b).x,result.get(a).y-result.get(b).y)>12);
  assert.equal(input.get('b').x,500);assert.equal(separateNearbyStars(input,'missing'),input);
 });
+
+import {nearestRadarStar} from '../src/radar-graph.js';
+test('star selection uses closest center rather than overlapping labels or links',()=>{
+ const points=[{id:'left',x:100,y:100},{id:'right',x:112,y:100}];
+ assert.equal(nearestRadarStar(points,{x:110,y:101}), 'right');
+ assert.equal(nearestRadarStar(points,{x:100,y:100}), 'left');
+ assert.equal(nearestRadarStar(points,{x:100,y:121}), 'left');
+ assert.equal(nearestRadarStar(points,{x:100,y:123}), null);
+ assert.equal(nearestRadarStar(points,{x:100,y:111},10), null);
+ assert.equal(nearestRadarStar([],{x:100,y:100}),null);
+});

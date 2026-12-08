@@ -134,3 +134,11 @@ export function separateNearbyStars(positions,focusId){
  if(anchor){anchor.x=focus.x;anchor.y=focus.y;}
  const next=new Map(positions);for(const n of near)next.set(n.id,n);return next;
 }
+
+// Resolve overlapping star/link targets in CSS pixels, independent of zoom.
+export function nearestRadarStar(points, pointer, radius=22){
+ let nearest=null,distance=radius;
+ for(const point of points){const d=Math.hypot(point.x-pointer.x,point.y-pointer.y);
+  if(d<=distance){nearest=point.id;distance=d;}}
+ return nearest;
+}
