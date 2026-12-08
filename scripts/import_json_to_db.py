@@ -47,7 +47,32 @@ def reference():
         yield "EVIDENCE-" + item["id"], item["title"], "reference", item["source"], item["url"], item
 
 
-SOURCES = {"music": music, "news": news, "video": video, "reference": reference}
+def chart():
+    """Existing team summaries and source-linked weekly observations; no scraping."""
+    for item in _load("public/data/bts_song_catalog.json", "charts"):
+        yield item['id'], item['title'], 'chart', item.get('source') or item.get('chart') or 'Team chart record', item.get('source_url') or '', item
+    from scripts.build_bts_chart_radar import build_report
+    for series in build_report()['series']:
+        for observation in series['observations']:
+            body = {**observation, 'id': observation['evidence_id'], 'kind': 'chart',
+                    'title': series['title'], 'chart': series['chart'], 'market': series['market'],
+                    'review_status': 'pending', 'human_review': 'pending'}
+            yield body['id'], body['title'], 'chart', 'Billboard', body['source_url'], body
+
+
+def award():
+    """Team Grammy/award notes stay pending until a current-version review exists."""
+    for item in _load('public/data/bts_song_catalog.json', 'research_records'):
+        text = ' '.join(str(item.get(key) or '') for key in ('title', 'note', 'record_type', 'source')).casefold()
+        if not any(word in text for word in ('grammy', '그래미')):
+            continue
+        body = {**item, 'kind': 'grammy', 'human_review': 'pending', 'review_status': 'pending'}
+        yield item['id'], item['title'], 'reference', item.get('source') or 'Team award record', item.get('source_url') or '', body
+
+
+DEFAULT_SOURCES = ('music', 'news', 'video', 'reference')
+SOURCES = {"music": music, "news": news, "video": video, "reference": reference,
+           "chart": chart, "award": award}
 
 UPSERT = """
 INSERT INTO bts_trio.records (id, title, kind, source_name, source_url, body)
@@ -77,7 +102,7 @@ def collect(names):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--apply", action="store_true", help="실제로 DB에 저장")
-    parser.add_argument("--only", default=",".join(SOURCES), help="music,news,video,reference 중 고르기")
+    parser.add_argument("--only", default=",".join(DEFAULT_SOURCES), help="music,news,video,reference,chart,award 중 고르기. chart,award는 명시 선택")
     args = parser.parse_args(argv)
     names = [n.strip() for n in args.only.split(",") if n.strip()]
     unknown = [n for n in names if n not in SOURCES]

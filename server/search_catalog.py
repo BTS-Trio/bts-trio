@@ -10,6 +10,7 @@ from .evidence import local_records, load_evidence, project_url
 from .evidence_search import filter_records, named_in, normalize
 from .knowledge import ALIASES, metadata_documents
 from .news import ROOT, utc_now
+from .catalog_database import read_catalog
 
 
 class SearchRecord(BaseModel):
@@ -32,9 +33,12 @@ def day(value):
         return None
 
 
-def catalog():
-    # Repository records are canonical; a configured database can add other IDs.
+def catalog(*, db_result=None):
+    # DB chart/reference IDs win; unrelated repository records stay available.
     warnings = []
+    db_rows, db_state = read_catalog() if db_result is None else db_result
+    if db_rows is None and db_state != 'not_configured':
+        warnings.append('차트·근거 DB 조회 실패: 파일 자료로 대신 표시합니다. 최신 DB 반영 여부는 미확인입니다.')
     registered = {}
     if project_url:
         try:
@@ -43,7 +47,9 @@ def catalog():
             warnings.append('등록 자료 DB 연결 실패: 저장소에 포함된 자료를 사용합니다.')
     registered.update({row.id: row for row in local_records})
     rows = [row.model_dump(mode='json') | {'aliases': row.aliases, 'dataset': '등록 근거',
-             'review_status': 'source_checked'} for row in registered.values()]
+             'review_status': 'source_checked', 'human_review': 'pending',
+             'data_source': 'json' if any(local.id == row.id for local in local_records) else 'supabase'}
+            for row in registered.values()]
     team_path = ROOT/'public/data/bts_song_catalog.json'
     if not team_path.exists():
         team_path = ROOT/'dist/data/bts_song_catalog.json'
@@ -68,8 +74,22 @@ def catalog():
     for item in metadata_documents():
         rows.append({**item, 'category': {'music': '음악 자료', 'news': '기사 제목', 'video': '공식 영상 제목'}[item['kind']],
                      'event_date': day(item.get('date')), 'verified_on': None, 'dataset': '수집 자료'})
-    unique = {}
     for row in rows:
+        row.setdefault('data_source', 'json')
+    prepared = []
+    for item in db_rows or []:
+        when = item.get('event_date') or item.get('week') or item.get('date')
+        details = [item.get('record'), item.get('note'), item.get('verification_note')]
+        if item['kind'] == 'chart':
+            details.insert(0, f"{item.get('chart', '')} {item.get('country') or item.get('market', '')} "
+                              f"주간 순위 {item.get('rank', '미기록')} 최고 순위 {item.get('peak_position', '미기록')}")
+        prepared.append({**item, 'category': item.get('category') or ('차트 기록' if item['kind'] == 'chart' else '등록 근거'),
+                         'record': ' '.join(str(value) for value in [item['title'], *details] if value),
+                         'event_date': day(when), 'verified_on': day(item.get('verified_on')),
+                         'dataset': '공동 DB 자료',
+                         'topic_ids': item.get('topic_ids') or (['achievements'] if item['kind'] in ('chart', 'grammy') else [])})
+    unique = {}
+    for row in prepared + rows:
         if not row.get('id') or row.get('is_demo'):
             continue
         text = normalize(' '.join(str(row.get(k) or '') for k in ['title', 'record', 'source']))
@@ -82,6 +102,21 @@ def catalog():
     return list(unique.values()), warnings
 
 
+def catalog_status():
+    db_result = read_catalog()
+    rows, warnings = catalog(db_result=db_result)
+    counts = {}
+    for row in rows:
+        source = row.get('data_source', 'json')
+        counts[source] = counts.get(source, 0) + 1
+    return {'catalog_count': len(rows), 'data_source_counts': counts,
+            'database_state': db_result[1],
+            'database_scope': ['chart', 'reference'],
+            'warnings': warnings, 'checked_at': utc_now(),
+            'human_review_required': True,
+            'note': 'DB 조회와 원문 검증·사람 승인은 별개입니다. 파일 자료도 함께 포함합니다.'}
+
+
 def search_catalog(question):
     rows, warnings = catalog()
     found = filter_records(rows, question)
@@ -89,6 +124,6 @@ def search_catalog(question):
     for row in rows:
         counts[row['dataset']] = counts.get(row['dataset'], 0) + 1
     fingerprint = hashlib.sha256(json.dumps(rows, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-    index = {'method': 'repository catalog; normalized keyword and alias matching',
+    index = {'method': 'shared DB with repository fallback; normalized keyword and alias matching',
              'fingerprint': fingerprint, 'built_at': utc_now(), 'source_counts': counts}
     return found, index, {'catalog_count': len(rows), 'returned_count': len(found), 'warnings': warnings}
