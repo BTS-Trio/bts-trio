@@ -5,3 +5,68 @@
 .music-tracks .era-entry { padding: 5px 9px; font-size: 10px; }
 .music-card-heading > div { min-width: 0; }
 .music-filters > label { min-width: 0; }
+/* Album dashboard styles are scoped so archive and listening views keep their layout. */
+.music-dashboard {
+  --muted: #b8b1cc;
+  min-height: calc(100vh - 76px);
+  padding: 22px clamp(16px, 3vw, 44px) 36px;
+  color: #f3effa;
+  color-scheme: dark;
+  font: 14px/1.6 Pretendard, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  background: linear-gradient(#090b1be0, #090b1bf5), url('/home-nebula.webp') center top / cover fixed;
+}
+.music-dashboard :is(button, input, select) { font: inherit; }
+.music-page-heading { margin-bottom: 14px; }
+.music-page-heading > a { font-size: 12px; color: #b4a5c9; }
+.music-page-heading h1 { margin: 8px 0 4px; font-size: 28px; line-height: 1.3; letter-spacing: -.035em; }
+.music-page-heading h1 span { color: #b387f2; }
+.music-page-heading p { margin: 0; color: #c7bfd6; font-size: 13px; }
+.music-dashboard .music-library { margin: 0; }
+.music-dashboard .music-library > :is(h3, p:nth-of-type(1), p:nth-of-type(2)) { display: none; }
+.music-scope { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.music-scope button { border: 1px solid #635576; border-radius: 20px; padding: 5px 16px; color: #d8d0e8; background: #1c192e; cursor: pointer; font-size: 12px; }
+.music-scope button[aria-pressed='true'] { background: #654296; border-color: #b78ce8; color: white; }
+.music-dashboard .music-filters { display: grid; grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(100px, 1fr)); gap: 10px; margin: 0 0 12px; }
+.music-dashboard .music-filters label { font-size: 11px; gap: 4px; color: #bcb2cf; }
+.music-dashboard .music-filters :is(input, select) { min-width: 0; width: 100%; height: 38px; padding: 7px 10px; border: 1px solid #615474; border-radius: 7px; background: #19192d; font-size: 13px; }
+.music-dashboard .music-library > p { font-size: 11px; color: #b8b1ca; line-height: 1.6; margin: 5px 0; }
+.music-dashboard .music-library > p[role='status'] { padding: 7px 12px; border: 1px solid #62507d; border-radius: 7px; background: #29223d; color: #e7dff4; font-size: 12px; }
+.music-results-layout { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; align-items: start; }
+.music-results-layout > div { min-width: 0; }
+.music-dashboard .music-grid { margin: 0 0 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.music-dashboard .music-grid > li { min-width: 0; }
+.music-dashboard .music-grid article { padding: 14px; border: 1px solid #70598d; border-radius: 10px; background: #141427f5; box-shadow: 0 3px 14px #0002; }
+.music-dashboard .music-card-heading { gap: 10px; min-height: 88px; margin-bottom: 8px; }
+.music-dashboard .music-cover { width: 72px; height: 72px; border-radius: 6px; }
+.music-dashboard .music-card-heading h4 { font-size: 15px; font-weight: 650; margin: 3px 0; line-height: 1.4; letter-spacing: -.02em; }
+.music-dashboard .music-card-heading p { font-size: 11px; margin: 3px 0; color: #c1b7d0; }
+.music-dashboard .music-card-heading > div > span { font-size: 10px; color: #d2b7ef; }
+.music-dashboard .music-card-actions { font-size: 11px; gap: 6px; margin: 10px 0; }
+.music-dashboard .era-entry { font-family: inherit; padding: 5px 9px; border: 1px solid #9c75c7; border-radius: 6px; background: #664294; color: #fff; font-size: 11px; cursor: pointer; }
+.music-dashboard .era-entry:disabled { opacity: .45; cursor: default; }
+.music-dashboard .music-grid details { margin-top: 8px; }
+.music-dashboard .music-grid summary { padding: 6px 0; font-size: 12px; }
+.music-dashboard .music-grid details > p, .music-dashboard .music-grid details > a { font-size: 10px; color: #aaa1bc; }
+.music-dashboard .music-tracks { max-height: 195px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #716184 #151527; margin: 8px 0 0; padding-right: 5px !important; }
+.music-dashboard .music-tracks li { font-size: 12px; padding: 8px 0; gap: 7px; line-height: 1.45; }
+.music-dashboard .music-tracks li > span:first-child { min-width: 0; }
+.music-dashboard .music-tracks small { font-size: 10px; color: #a69bb8; margin-top: 3px; }
+.music-dashboard .music-tracks .era-entry { padding: 3px 6px; font-size: 10px; }
+.music-dashboard .music-track-action { font-size: 10px; gap: 4px; color: #c7bdd7; }
+.music-source-panel { padding: 18px; border: 1px solid #70598d; border-radius: 10px; background: #141427f5; }
+.music-source-panel h2 { font-size: 16px; margin: 0 0 12px; }
+.music-source-panel h2:not(:first-child) { border-top: 1px solid #4c3d62; padding-top: 18px; margin-top: 18px; }
+.music-source-panel ul { list-style: none; padding: 0; margin: 0; }
+.music-source-panel li { padding: 5px 0; font-size: 12px; }
+.music-source-panel p { font-size: 11px; margin: 10px 0; }
+.music-state { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; }
+.music-state.connected { background: #7fc49a; }
+.music-state.pending { background: #e2bf70; }
+.music-proof-link { display: block; border: 1px solid #a47cc8; border-radius: 6px; padding: 8px; margin-top: 18px; text-align: center; font-size: 12px; background: #302042; }
+.music-related { margin-top: 20px; padding: 14px 16px; border: 1px solid #4f405f; border-radius: 8px; background: #121224; }
+.music-related > summary { cursor: pointer; color: #cdb7e8; font-size: 12px; }
+.music-dashboard :is(a, button, input, select, summary):focus-visible { outline: 2px solid #d5b1ff; outline-offset: 3px; }
+@media (min-width: 1600px) { .music-results-layout { grid-template-columns: minmax(0, 1fr) 270px; } }
+@media (max-width: 1200px) { .music-dashboard .music-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .music-results-layout { grid-template-columns: minmax(0, 1fr) 215px; } }
+@media (max-width: 900px) { .music-results-layout { grid-template-columns: minmax(0, 1fr); } .music-dashboard .music-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .music-dashboard .music-filters label:first-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .music-dashboard .music-grid { grid-template-columns: minmax(0, 1fr); } .music-page-heading h1 { font-size: 24px; } .music-scope { gap: 5px; } .music-scope button { padding: 5px 11px; } }
