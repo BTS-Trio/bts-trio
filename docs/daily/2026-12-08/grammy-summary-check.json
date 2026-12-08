@@ -1,0 +1,25 @@
+{
+  "date_kst": "2026-12-08",
+  "scope": "actual existing project Python route on PC; repository G-02; not hosted Render AI",
+  "provider_call_attempted": true,
+  "human_review": "pending",
+  "status": "found",
+  "generated_by_llm": true,
+  "citation_ids_checked": true,
+  "answer": "‘Butter’는 제64회 그래미 어워즈 Best Pop Duo/Group Performance 부문 후보에 올랐으나 수상하지 않았습니다. [G-02]",
+  "evidence": [
+    {
+      "id": "G-02",
+      "url": "https://www.grammy.com/artists/bts/287749/"
+    }
+  ],
+  "history_saved": true,
+  "source_comparison": {
+    "performed_by": "ChatGPT, not a human approver",
+    "checked_claims": [
+      "Butter / 64th Grammy / Best Pop Duo Group Performance / nominee and not winner"
+    ],
+    "result": "matches official category page",
+    "source_url": "https://www.grammy.com/awards/categories/best-pop-duo-group-performance/2022/"
+  }
+}
