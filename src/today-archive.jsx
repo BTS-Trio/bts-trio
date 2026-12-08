@@ -5,6 +5,8 @@ import { recommendedContent } from './recommended-content.js';
 import { EraWindowButton } from './era-window.jsx';
 import { capsuleRecords } from './collected-calendar.js';
 import './collected-calendar.css';
+import { CapsuleDatePicker } from './capsule-date-picker.jsx';
+import './home-refresh.css';
 
 function useKoreanToday() {
   const [today, setToday] = useState(() => koreanDate());
@@ -100,8 +102,7 @@ export function TodayArchive({ result }) {
       <section className="panel time-capsule" aria-label="과거의 오늘">
         <header className="archive-card-heading"><div><span className="archive-symbol" aria-hidden="true">◷</span><h3>과거의 오늘</h3></div>
           <span className={`archive-data-badge ${showingDemo ? 'is-demo' : ''}`}>{showingDemo ? '예시 모드' : '등록·수집 자료 기준'}</span></header>
-        <div className="archive-reference"><label>기준 날짜 <input type="date" value={referenceDate} max={today} onChange={e=>{setReference(e.target.value);setDemo(false);}} /></label>
-          {referenceDate !== today && <button type="button" onClick={()=>setReference('')}>오늘로 돌아가기</button>}</div>
+        <div className="archive-reference"><CapsuleDatePicker value={referenceDate} today={today} onChange={date => { setReference(date); setDemo(false); }} /></div>
         <div className="archive-controls"><div className="archive-years" role="group" aria-label="타임캡슐 연도 필터">
           {['all', ...years].map(value => <button type="button" key={value} aria-pressed={activeYear === value}
             onClick={() => setYear(value)}>{value === 'all' ? '전체' : value}</button>)}

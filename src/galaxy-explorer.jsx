@@ -85,7 +85,7 @@ export function Galaxy({ motionPaused, toggleMotion, records, result, question, 
         {latest ? <><p className="node-preview-latest">{latest.title}</p><p className="node-preview-date">{latest.verified_on ? `최근 원문 확인 ${latest.verified_on}` : '원문 대조·검토 필요'}</p></>
           : <p className="node-preview-empty">{searching ? '이 검색어와 일치하는 자료가 없습니다.' : '자료 연결 대기 중입니다.'}</p>}
       </> : <Status status={result.status} />}
-      <a href={'#' + (previewTopic.id === 'content' ? 'archive' : previewTopic.id === 'press' ? 'reports' : previewTopic.id)} className="node-preview-link">이 주제 전체 보기 <span aria-hidden="true">↗</span></a>
+      <a href={'#' + (previewTopic.id === 'content' ? 'archive' : previewTopic.id === 'press' ? 'reports' : previewTopic.id)} className="node-preview-link">이 주제 전체보기</a>
     </aside>}
   </section>;
 }
@@ -133,7 +133,10 @@ export function GalaxyResults({ records, result, question, selectedTopic, onSele
         </ul> : <div className="galaxy-no-results"><span aria-hidden="true">✧</span>
           <p>{question ? '이 검색어와 일치하는 등록 자료가 없습니다.' : '아직 이 주제에 연결된 자료가 없습니다.'}</p>
           <p>다른 항목을 선택하거나 검색어를 바꿔 보세요.</p></div>}
-        {filtered.length > visibleCount && <button type="button" className="action results-more" onClick={() => setVisibleCount(count => count + 8)}>자료 더 보기</button>}
+        <div className="home-result-actions">
+          {filtered.length > visibleCount && <button type="button" className="action results-more" onClick={() => setVisibleCount(count => count + 8)}>자료 더보기</button>}
+          <a className="action" href={'#' + (selectedTopic === 'all' ? 'galaxy' : selectedTopic === 'content' ? 'archive' : selectedTopic === 'press' ? 'reports' : selectedTopic)} aria-label={`${topicLabel} 전체보기`}>전체보기</a>
+        </div>
       </>}
     </div>
   </section>;
