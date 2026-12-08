@@ -1,4 +1,6 @@
+import json
 import logging
+from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 from psycopg import Error
@@ -9,6 +11,7 @@ from . import database
 
 router = APIRouter(prefix="/api")
 log = logging.getLogger(__name__)
+TAE_RADAR_SNAPSHOT = Path(__file__).with_name("tae_chart_radar.json")
 
 
 def read_records(query):
@@ -37,7 +40,13 @@ def member_profiles():
 
 @router.get("/radar")
 def radar_candidates():
-    return {"records": read_records("""
+    try:
+        snapshot = json.loads(TAE_RADAR_SNAPSHOT.read_text(encoding="utf-8"))["records"]
+    except (OSError, ValueError, KeyError):
+        log.warning("Tae radar snapshot is unavailable")
+        snapshot = None
+    try:
+        reviewed = read_records("""
         SELECT c.id, c.title, c.reason, c.status,
                c.body ->> 'chart' AS chart, c.body ->> 'market' AS market,
                jsonb_build_object(
@@ -61,6 +70,22 @@ def radar_candidates():
          AND current_link.record_id = c.body #>> '{current,evidence_id}'
         JOIN bts_trio.records AS later
           ON later.id = current_link.record_id AND later.kind = 'chart'
-        WHERE c.status <> 'dismissed'
         ORDER BY later.body ->> 'week' DESC, c.title, c.id
-    """)}
+        """)
+    except HTTPException as error:
+        if error.status_code != 503 or snapshot is None:
+            raise
+        reviewed = []
+
+    reviewed_ids = {record["id"] for record in reviewed}
+    reviewed_pairs = {
+        (record["previous"]["id"], record["current"]["id"]) for record in reviewed
+    }
+    records = [record for record in reviewed if record["status"] != "dismissed"]
+    records.extend(
+        record for record in (snapshot or [])
+        if record["id"] not in reviewed_ids
+        and (record["previous"]["id"], record["current"]["id"]) not in reviewed_pairs
+    )
+    records.sort(key=lambda record: record["current"]["week"] or "", reverse=True)
+    return {"records": records}
