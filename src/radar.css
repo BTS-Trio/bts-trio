@@ -115,3 +115,15 @@
 .rg-evidence-check{margin:14px 0;padding:12px;border:1px solid #77688a;border-radius:10px;font-size:.85rem;line-height:1.6}
 .rg-evidence-check ul{padding-left:16px}.rg-evidence-check li{margin:12px 0;overflow-wrap:anywhere}
 .rg-evidence-check p{margin:6px 0}.rg-evidence-check a{display:block;margin-top:6px}
+
+/* The result list uses complete titles; short labels stay on galaxy stars. */
+.rg-overview .rg-layout{grid-template-columns:max-content minmax(0,1fr) 260px}
+.rg-overview .rg-sidebar{width:280px;min-width:220px;max-width:min(420px,34vw);resize:horizontal;overflow:hidden;box-sizing:border-box}
+.rg-overview .rg-results>button{align-items:start;display:grid;grid-template-columns:6px minmax(0,1fr);column-gap:9px;row-gap:4px;padding:11px 8px}
+.rg-overview .rg-results>button>.rg-dot{margin-top:5px}
+.rg-overview .rg-results>button>span:nth-child(2){white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;font-size:11px;line-height:1.65}
+.rg-overview .rg-results>button>small{grid-column:2;font-size:9px;line-height:1.4}
+.rg-resize-tip{display:block;font-size:9px;color:#ba9ed1;padding-top:8px}
+@media(max-width:1200px){.rg-overview .rg-layout{grid-template-columns:max-content minmax(0,1fr) 225px}.rg-overview .rg-sidebar{width:240px;min-width:180px;max-width:30vw}}
+@media(max-width:900px){.rg-overview .rg-layout{grid-template-columns:max-content minmax(0,1fr)}.rg-overview .rg-sidebar{width:220px;min-width:170px;max-width:35vw}}
+@media(max-width:560px){.rg-overview .rg-layout{grid-template-columns:minmax(0,1fr)}.rg-overview .rg-sidebar{width:auto;min-width:0;max-width:none;resize:none}.rg-overview .rg-results{display:block}.rg-overview .rg-results>button{width:100%;max-width:none}.rg-overview .rg-results small{display:block}.rg-resize-tip{display:none}}
