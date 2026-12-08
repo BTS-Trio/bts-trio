@@ -9,6 +9,7 @@ import { UnifiedSearch } from './unified-search.jsx';
 import { TeamCatalog } from './team-catalog.jsx';
 import { AchievementsPage } from './achievements.jsx';
 import { ImpactPage } from './impact.jsx';
+import { TimelinePage } from './timeline.jsx';
 import { Galaxy, GalaxyResults } from './galaxy-explorer.jsx';
 import { topicEvidence } from './topic-data.js';
 import { RadarCandidates } from './radar.jsx';
@@ -291,6 +292,7 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
 
   if (page === 'achievements') return <AchievementsPage />;
   if (page === 'impact') return <ImpactPage />;
+  if (page === 'timeline') return <TimelinePage />;
 
   return <main id="main" className={`research${['archive', 'reports'].includes(page) ? ` detail-portal detail-${page}` : ''}`}>
     <header className="research-hero">
