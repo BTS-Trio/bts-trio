@@ -286,7 +286,7 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
     about: '현재는 홈 화면, 주제별 탐색과 검색 기록을 이용할 수 있습니다.',
   };
 
-  return <main id="main" className="research">
+  return <main id="main" className={`research${['archive', 'reports'].includes(page) ? ` detail-portal detail-${page}` : ''}`}>
     <header className="research-hero">
       <nav aria-label="현재 위치"><a href="#home">홈</a><span aria-hidden="true"> / </span>{title}</nav>
       {page === 'timeline' ? <div className="timeline-heading">
@@ -296,6 +296,7 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
         <span className="preview-icon" aria-hidden="true"><TopicIcon id={page} /></span>
         <h1>{title}</h1>
       </>}
+      {['archive', 'reports'].includes(page) && <span className="detail-kicker">{page === 'archive' ? 'BTS ARCHIVE' : 'REPORT & ANALYSIS'}</span>}
       <p>{info.description}</p>
     </header>
     {page === 'search' && <>

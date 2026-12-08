@@ -10,7 +10,7 @@ function dateText(value) {
   const d = new Date(value);
   return value && Number.isFinite(d.valueOf()) ? d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '발행 기록 없음';
 }
-export default function NewsCard({ article: a, compact }) {
+export default function NewsCard({ article: a, compact, illustrated = false }) {
   const eraWindow = useEraWindow();
   const id = useId();
   const anchor = useRef(null), panel = useRef(null);
@@ -47,6 +47,9 @@ export default function NewsCard({ article: a, compact }) {
     onBlurCapture={leave}
     onKeyDown={e => { if (e.key === 'Escape') { close(); e.stopPropagation(); } }}>
     <a className="news-item" href={safeLink(a.url)} target="_blank" rel="noopener noreferrer">
+      {illustrated && <span className="news-list-visual" aria-hidden="true">{image && !imageFailed
+        ? <img src={image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setImageFailed(true)} />
+        : <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="10" y="6" width="28" height="36" rx="3" /><path d="M16 15h16m-16 7h16m-16 7h10m-10 7h14" /></svg>}</span>}
       <span className="news-badge">Google 뉴스 · {a.source_type === 'GOOGLE_KR_RSS' ? '한국어 검색' : '영문 검색'} · {a.publisher}</span>
       <strong>{a.title}</strong>
       {!compact && a.summary && <span className="news-summary">{a.summary}</span>}
