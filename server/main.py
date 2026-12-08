@@ -3,7 +3,7 @@ import secrets
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import PlainTextResponse
 from fastapi.security import HTTPBasic
 from fastapi.staticfiles import StaticFiles
@@ -20,6 +20,8 @@ from .music import served_music
 from .knowledge_api import router as knowledge_router
 from .knowledge_api import CollectedQuestion, answer_from_evidence
 from .search_catalog import SearchRecord, catalog, search_catalog
+from .tae_website_data import load_website_records
+from .team_research import router as team_research_router
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -137,6 +139,7 @@ def database_status():
 app.include_router(ai_router)
 app.include_router(research_router)
 app.include_router(knowledge_router)
+app.include_router(team_research_router)
 
 
 @app.get("/api/news")
@@ -160,6 +163,16 @@ def music_archive():
         return database.overlay(served_music(), "albums", "music", "first_release_date")
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="music_archive_unavailable") from None
+
+
+@app.get("/api/team-data")
+def team_data(response: Response):
+    try:
+        records = load_website_records()
+    except (ValueError, OSError):
+        raise HTTPException(status_code=503, detail="team_data_unavailable") from None
+    response.headers["Cache-Control"] = "no-store"
+    return {"records": records}
 
 
 if (ROOT / "dist").is_dir():

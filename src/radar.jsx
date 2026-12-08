@@ -1,42 +1,56 @@
 import React from 'react';
+import { useApi } from './research.jsx';
 
-const sample = {
-  id: 'butter-us',
-  title: 'Butter · 미국 · 차트 순위 상승',
-  period: '2026.11.16–11.22 → 2026.11.23–11.29',
-  previousRank: 20,
-  currentRank: 8,
-  relatedEvidenceId: 'G-02',
+const statusLabels = {
+  pending: '검토 대기',
+  investigating: '검토 중',
+  resolved: '검토 완료',
 };
 
-export function RadarCandidates({ candidateId }) {
-  const change = sample.previousRank - sample.currentRank;
+function rankChange({ previous, current }) {
+  if (!Number.isInteger(previous.rank) || !Number.isInteger(current.rank)) return '순위 비교 불가';
+  const change = previous.rank - current.rank;
+  const label = change === 0 ? '변동 없음'
+    : change > 0 ? `${change}계단 상승` : `${Math.abs(change)}계단 하락`;
+  return `${previous.rank}위 → ${current.rank}위 · ${label}`;
+}
 
+export function RadarCandidates({ candidateId }) {
+  const result = useApi('/api/radar');
+  if (result.status === 'loading') return <p className="muted" role="status">탐사 후보를 불러오는 중입니다.</p>;
+  if (result.status !== 'ready') return <p className="muted" role="status">탐사 후보를 불러오지 못했습니다.</p>;
+
+  const { records } = result.data;
   if (!candidateId) return <>
-    <p className="muted">샘플 데이터 · 비교 기간 {sample.period}</p>
-    <ul className="topic-list">
-      <li><a href={'#radar?' + new URLSearchParams({ q: sample.id })}>
-        <strong>{sample.title}</strong>
-        <span>{sample.previousRank}위 → {sample.currentRank}위 · {change}계단 상승</span>
-      </a></li>
-    </ul>
+    <p className="muted">탐사 후보 {records.length}건</p>
+    {records.length > 0 && <ul className="topic-list">
+      {records.map(candidate => <li key={candidate.id}>
+        <a href={'#radar?' + new URLSearchParams({ q: candidate.id })}>
+          <strong>{candidate.title}</strong>
+          <span>{rankChange(candidate)} · {statusLabels[candidate.status]}</span>
+        </a>
+      </li>)}
+    </ul>}
   </>;
 
+  const candidate = records.find(record => record.id === candidateId);
   return <>
     <a href="#radar" className="action">← 후보 목록</a>
-    {candidateId === sample.id ? <article className="radar-detail">
-      <p className="muted">샘플 데이터</p>
-      <h3>{sample.title}</h3>
+    {candidate ? <article className="radar-detail">
+      <p className="muted">{statusLabels[candidate.status]}</p>
+      <h3>{candidate.title}</h3>
       <dl>
-        <dt>비교 기간</dt><dd>{sample.period}</dd>
-        <dt>순위 변화</dt><dd>{sample.previousRank}위 → {sample.currentRank}위 · {change}계단 상승</dd>
-        <dt>표시 이유</dt><dd>이전 주보다 순위가 {change}계단 상승한 상황을 예시로 보여줍니다.</dd>
-        <dt>차트 순위 출처</dt><dd>샘플 · 원문 미연결</dd>
-        <dt>관련 자료</dt><dd>
-          <a href={'#proof?' + new URLSearchParams({ q: sample.relatedEvidenceId })} className="action">
-            {sample.relatedEvidenceId} · Butter 그래미 기록 →
+        <dt>차트</dt><dd>{[candidate.chart, candidate.market].filter(Boolean).join(' · ')}</dd>
+        <dt>비교 기간</dt><dd>{candidate.previous.week} → {candidate.current.week}</dd>
+        <dt>순위 변화</dt><dd>{rankChange(candidate)}</dd>
+        <dt>선정 이유</dt><dd>{candidate.reason}</dd>
+        <dt>차트 원문</dt>
+        {[candidate.previous, candidate.current].map(source => <dd key={source.id}>
+          <a href={source.source_url} target="_blank" rel="noreferrer">
+            {source.week} · {source.source_name} ↗
           </a>
-        </dd>
+          <br /><small>{source.id}</small>
+        </dd>)}
       </dl>
     </article> : <p className="muted">해당 탐사 후보를 찾을 수 없습니다.</p>}
   </>;

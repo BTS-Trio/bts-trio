@@ -10,12 +10,14 @@ import { TeamCatalog } from './team-catalog.jsx';
 import { Galaxy, GalaxyResults } from './galaxy-explorer.jsx';
 import { topicEvidence } from './topic-data.js';
 import { RadarCandidates } from './radar.jsx';
+import { MemberProfiles } from './members.jsx';
 import { RightRail } from './right-rail.jsx';
 import { HomeLeftRail, filterHomeEvidence } from './home-left-rail.jsx';
 import { TodayArchive } from './today-archive.jsx';
 import { HomeConstellation, SourceDirectory } from './home-lower.jsx';
 import { EraWindowProvider } from './era-window.jsx';
 import { MusicArchiveProvider } from './music-archive.jsx';
+import { TaeWebsiteData } from './tae-website-data.jsx';
 import { NewsProvider, LatestNews, NewsCollectionStatus } from './news.jsx';
 import './styles.css';
 import './right-rail.css';
@@ -285,7 +287,7 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
     about: '현재는 홈 화면, 주제별 탐색과 검색 기록을 이용할 수 있습니다.',
   };
 
-  return <main id="main" className="research">
+  return <main id="main" className={`research${['archive', 'reports'].includes(page) ? ` detail-portal detail-${page}` : ''}`}>
     <header className="research-hero">
       <nav aria-label="현재 위치"><a href="#home">홈</a><span aria-hidden="true"> / </span>{title}</nav>
       {page === 'timeline' ? <div className="timeline-heading">
@@ -295,13 +297,14 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
         <span className="preview-icon" aria-hidden="true"><TopicIcon id={page} /></span>
         <h1>{title}</h1>
       </>}
+      {['archive', 'reports'].includes(page) && <span className="detail-kicker">{page === 'archive' ? 'BTS ARCHIVE' : 'REPORT & ANALYSIS'}</span>}
       <p>{info.description}</p>
     </header>
     {page === 'search' && <>
       <p className="muted search-scope">{searchScope}</p>
       <SearchForm key={question} question={question} onSearch={onSearch} />
     </>}
-    {page === 'sources' ? <><SourceDirectory result={evidence} /><TeamCatalog section="sources" /></> : <div className={['archive', 'reports'].includes(page) ? 'research-grid archive-layout' : page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
+    {page === 'sources' ? <><SourceDirectory result={evidence} /><TeamCatalog section="sources" /><TaeWebsiteData /></> : <div className={['archive', 'reports'].includes(page) ? 'research-grid archive-layout' : page === 'timeline' ? 'research-grid timeline-layout' : 'research-grid'}>
       <section className="panel research-content">
         <h2>{page === 'search' ? '검색 결과' : page === 'radar' ? (question ? '후보 상세' : '탐사 후보') : page === 'settings' ? '검색 기록 관리' : page === 'history' ? '저장한 질문' : page === 'about' ? '현재 이용 범위' : '자료 탐색'}</h2>
         {page === 'content' && <OfficialVideos />}
@@ -313,6 +316,11 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
           : page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
           : page === 'search' && question ? <UnifiedSearch question={question} result={searchResult} />
           : page === 'radar' ? <RadarCandidates candidateId={question} />
+          : page === 'members' ? <>
+            <MemberProfiles />
+            {evidence.status === 'ready' && topicEvidence(evidence.data, page).length > 0
+              && <ActivityRecords key={page} page={page} result={evidence} />}
+          </>
           : page === 'music' && !(evidence.status === 'ready' && topicEvidence(evidence.data, 'music').length) ? null
           : hasRecords ? <ActivityRecords key={page} page={page} result={evidence} />
           : page === 'proof' && question ? <ProofRecord key={question} id={question} />

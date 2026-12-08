@@ -1,0 +1,26 @@
+{
+  "record": {
+    "id": "OFFICIAL-GOLDEN-TRACKLIST-20261204",
+    "title": "GOLDEN 수록곡 11개 - 공식 화면 대조",
+    "kind": "music",
+    "aliases": [
+      "GOLDEN",
+      "골든",
+      "정국"
+    ],
+    "source": "빅히트뮤직 공식 GOLDEN 페이지",
+    "url": "https://ibighit.com/ko/bts/discography/jung-kook/detail/golden",
+    "metric_scope": "reference",
+    "source_status": "사용자 제공 공식 캡처 대조; 사람 승인 전",
+    "source_verified": false,
+    "record": "정국의 GOLDEN에는 다음 11개 트랙이 실려 있다. 1. 3D (feat. Jack Harlow), 2. Closer to You (feat. Major Lazer), 3. Seven (feat. Latto) - Explicit Ver., 4. Standing Next to You, 5. Yes or No, 6. Please Don't Change (feat. DJ Snake), 7. Hate You, 8. Somebody, 9. Too Sad to Dance, 10. Shot Glass of Tears, 11. Seven (feat. Latto) - Clean Ver. 이 목록은 사용자가 제공한 공식 페이지 캡처와 대조했다. 발매 연도·날짜·매출·순위는 이 자료의 확인 범위에 포함하지 않는다."
+  },
+  "provenance": {
+    "type": "user_provided_official_screenshots",
+    "source_url": "https://ibighit.com/ko/bts/discography/jung-kook/detail/golden",
+    "observed_on": "2026-12-04",
+    "scope": "track_titles_order_and_count_only",
+    "human_approval": "pending",
+    "screenshots_saved_as_separate_files": false
+  }
+}

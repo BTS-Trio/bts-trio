@@ -131,3 +131,25 @@ class RealDatabaseReadTests(unittest.TestCase):
             self.assertEqual(len(evidence), 7)
             self.assertEqual(client.get("/api/evidence/G-01").json()["title"], "Dynamite")
         database.clear_cache()
+
+
+class DatabaseUrlTests(unittest.TestCase):
+    def test_paste_slips_are_cleaned(self):
+        clean = "postgresql://u:p@db.example:5432/bts_trio?sslmode=require"
+        for raw in (clean, f"'{clean}'", f'"{clean}"', f"DATABASE_URL='{clean}'", f"  DATABASE_URL={clean}\n"):
+            with patch.dict(os.environ, {"DATABASE_URL": raw}):
+                self.assertEqual(database.database_url(), clean, raw)
+
+    def test_causes_are_classified_without_secrets(self):
+        cases = {
+            "postgresql://u:Pw%1x@127.0.0.1:1/bts_trio": "invalid_url",
+            "postgresql://u:p@127.0.0.1:1/bts_trio?ssl_mode=require": "invalid_url",
+            "postgresql://u:p@127.0.0.1:1/bts_trio?sslmode=disable": "connection_failed",
+        }
+        for url, expected in cases.items():
+            database.clear_cache()
+            with patch.dict(os.environ, {"DATABASE_URL": url}), self.assertLogs("server.database", logging.WARNING) as logs:
+                result = database.status(timeout=2)
+            self.assertEqual(result["reason"], expected, url)
+            self.assertNotIn("Pw%1x", repr(result) + "".join(logs.output))
+            self.assertIn(database.HINTS[expected], result["hint"])

@@ -22,7 +22,45 @@ TABLES = (
 
 
 def database_url():
-    return os.environ.get("DATABASE_URL", "").strip()
+    """DATABASE_URL, forgiving common copy-paste slips from .env into a dashboard.
+
+    `DATABASE_URL='postgresql://...'` pasted whole into Render becomes a value with
+    the name and quotes still attached, which libpq rejects (ProgrammingError).
+    """
+    url = os.environ.get("DATABASE_URL", "").strip()
+    if url.upper().startswith("DATABASE_URL="):
+        url = url[len("DATABASE_URL="):].strip()
+    while len(url) >= 2 and url[0] == url[-1] and url[0] in "'\"":
+        url = url[1:-1].strip()
+    return url
+
+
+# Safe, secret-free explanations for the team (error text itself is never shown).
+HINTS = {
+    "invalid_url": "DATABASE_URL 형식 오류: 따옴표·공백 없이 postgresql://… 한 줄로 넣고, 비밀번호의 @ # / : % 는 %40 %23 %2F %3A %25로 바꾸세요.",
+    "connection_failed": "DB 서버에 닿지 못함: 이 서버(또는 PC)의 IP가 GCP 승인된 네트워크에 있는지, 비밀번호가 맞는지 확인하세요.",
+    "permission_denied": "접속은 됐지만 권한 없음: 이 계정에 bts_trio 스키마 GRANT가 필요합니다.",
+    "schema_missing": "bts_trio 표를 찾지 못함: 주소의 DB 이름이 bts_trio인지, 001 스키마를 실행했는지 확인하세요.",
+    "unknown": "알 수 없는 DB 오류: 오류 종류 이름을 팀에 공유하세요.",
+}
+
+
+def classify(error):
+    """Map an exception to a HINTS key without reading its message."""
+    try:
+        import psycopg
+        from psycopg import errors
+    except ImportError:  # pragma: no cover
+        return "unknown"
+    if isinstance(error, errors.InsufficientPrivilege):
+        return "permission_denied"
+    if isinstance(error, (errors.UndefinedTable, errors.InvalidSchemaName, errors.InvalidCatalogName)):
+        return "schema_missing"
+    if type(error) is psycopg.ProgrammingError:  # raised by libpq for a malformed conninfo
+        return "invalid_url"
+    if isinstance(error, psycopg.OperationalError):
+        return "connection_failed"
+    return "unknown"
 
 
 def is_configured():
@@ -55,8 +93,10 @@ def status(timeout=5):
                 (SCHEMA, list(TABLES)),
             ).fetchone()
     except Exception as error:  # report only the error type, never the URL
-        log.warning("Shared database check failed (%s)", type(error).__name__)
-        return {"configured": True, "connected": False, "error": type(error).__name__}
+        reason = classify(error)
+        log.warning("Shared database check failed (%s, %s): %s", type(error).__name__, reason, HINTS[reason])
+        return {"configured": True, "connected": False, "error": type(error).__name__,
+                "reason": reason, "hint": HINTS[reason]}
     return {
         "configured": True,
         "connected": True,
@@ -83,7 +123,9 @@ def load_bodies(kind, timeout=5):
             rows = [row[0] for row in conn.execute(
                 "SELECT body FROM bts_trio.records WHERE kind = %s", (kind,))]
     except Exception as error:  # fall back to JSON; never expose the URL
-        log.warning("Shared database read failed (%s); using JSON files", type(error).__name__)
+        reason = classify(error)
+        log.warning("Shared database read failed (%s, %s); using JSON files. %s",
+                    type(error).__name__, reason, HINTS[reason])
         rows = None
     _cache[kind] = (now, rows)
     return rows

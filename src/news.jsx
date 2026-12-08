@@ -29,7 +29,7 @@ export function NewsProvider({ children }) {
   }, []);
   return <NewsContext.Provider value={state}>{children}</NewsContext.Provider>;
 }
-export function LatestNews({ compact = false, updates = false }) {
+export function LatestNews({ compact = false, updates = false, illustrated = false }) {
   const { data, status } = useContext(NewsContext);
   const [query, setQuery] = useState('');
   const [language, setLanguage] = useState('all');
@@ -49,7 +49,7 @@ export function LatestNews({ compact = false, updates = false }) {
       <p className="news-note">Google 뉴스 RSS만 사용합니다. 한국어: {data.sources?.GOOGLE_KR_RSS?.status === 'ok' ? '수집 확인' : '연결 확인 필요'} / 영문: {data.sources?.GLOBAL_RSS?.status === 'ok' ? '수집 확인' : '연결 확인 필요'}. 검색 언어는 언론사의 국적이나 기사 내용 검증을 뜻하지 않습니다.</p>
     </>}
     <p className="news-note">기사에 마우스를 올리거나 ‘미리보기’를 누르세요. 키보드는 Tab으로 확인하고 Esc로 닫을 수 있습니다.</p>
-    {shown.length ? <ul aria-label={updates ? '최근 수집한 기사' : 'BTS 관련 기사 목록'}>{shown.map(a => <NewsCard key={a.id} article={a} compact={compact} />)}</ul> : <p className="news-message">{items.length ? '입력한 말과 일치하는 기사가 없습니다.' : '아직 저장한 기사가 없습니다. 수집이 완료되면 표시됩니다.'}</p>}
+    {shown.length ? <ul aria-label={updates ? '최근 수집한 기사' : 'BTS 관련 기사 목록'}>{shown.map(a => <NewsCard key={a.id} article={a} compact={compact} illustrated={illustrated} />)}</ul> : <p className="news-message">{items.length ? '입력한 말과 일치하는 기사가 없습니다.' : '아직 저장한 기사가 없습니다. 수집이 완료되면 표시됩니다.'}</p>}
     {compact && <a className="news-more" href="#press">보도·기사 전체 보기 →</a>}
   </div>;
 }
