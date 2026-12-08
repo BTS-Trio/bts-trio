@@ -88,7 +88,7 @@ function NavigationMenu({ label, children, className = '', accessibleLabel, acti
 
 const galaxyNavigation = [
   ['achievements', '주요성과'], ['impact', '글로벌영향력'], ['timeline', '활동타임라인'],
-  ['music', '음악활동'], ['members', '멤버정보'], ['content', '활동콘텐츠'],
+  ['music', '앨범·음악'], ['members', '멤버정보'], ['content', '활동콘텐츠'],
 ];
 
 function NavigationIcon({ id }) {
@@ -295,6 +295,8 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
     {evidence.status === 'ready' && topicEvidence(evidence.data, 'music').length > 0
       && <ActivityRecords key={page} page={page} result={evidence} />}
   </MusicPage>;
+  if (page === 'radar') return <RadarCandidates candidateId={question} />;
+    if (page === 'members') return <MemberProfiles />;
   if (page === 'achievements') return <AchievementsPage />;
   if (page === 'impact') return <ImpactPage />;
   if (page === 'timeline') return <TimelinePage />;
