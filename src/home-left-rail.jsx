@@ -1,4 +1,5 @@
 import React from 'react';
+import { HomeMiniRadar } from './home-mini-radar.jsx';
 import { recordTopics, uniqueEvidence } from './topic-data.js';
 
 const groups = [
@@ -46,5 +47,6 @@ export function HomeLeftRail({ result, scope, onScopeChange }) {
         </div>
       </div>
     </section>
+    <HomeMiniRadar />
   </aside>;
 }

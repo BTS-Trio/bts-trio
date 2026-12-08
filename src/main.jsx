@@ -295,7 +295,8 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
     {evidence.status === 'ready' && topicEvidence(evidence.data, 'music').length > 0
       && <ActivityRecords key={page} page={page} result={evidence} />}
   </MusicPage>;
-  if (page === 'members') return <MemberProfiles />;
+  if (page === 'radar') return <RadarCandidates candidateId={question} />;
+    if (page === 'members') return <MemberProfiles />;
   if (page === 'achievements') return <AchievementsPage />;
   if (page === 'impact') return <ImpactPage />;
   if (page === 'timeline') return <TimelinePage />;

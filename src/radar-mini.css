@@ -1,0 +1,28 @@
+.home-mini-radar { min-width: 0; overflow: hidden; padding: 16px; }
+.home-mini-radar header h2 { font-size: 16px; margin-top: 6px; }
+.home-mini-radar .rn-map { min-height: 0; margin: 6px -12px; border: 0; }
+.home-mini-radar .rn-map svg { display: block; width: 100%; height: 170px; min-height: 0; }
+.home-mini-radar .rn-node text, .home-mini-radar .rn-map-legend { display: none; }
+.home-mini-radar .rn-core { fill: #ead8ff; }
+.home-mini-radar .rn-node:focus-visible { outline: none; }
+.home-mini-radar .rn-node:focus-visible .rn-core { stroke: white; stroke-width: 4px; }
+.mini-radar-selection { font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
+.mini-radar-sync { font-size: 10px; line-height: 1.6; color: var(--muted); margin: 8px 0 12px; }
+.mini-radar-open { display: block; text-align: center; padding: 9px; font-size: 11px; border: 1px solid #a67ace80; border-radius: 10px; background: #69418b4d; }
+.mini-radar-open:hover { background: #69418b88; }
+.home-mini-radar .rg-page { padding: 0; background: transparent; min-height: 0; }
+.home-mini-radar .rg-title, .home-mini-radar .rg-sidebar, .home-mini-radar .rg-searchbar, .home-mini-radar .rg-footer { display: none; }
+.home-mini-radar .rg-layout { display: block; min-height: 0; height: auto; }
+.home-mini-radar > header { display: block; min-height: 0; padding: 0; margin: 0; }
+.home-mini-radar .rg-center { min-width: 0; }
+.home-mini-radar .rg-stage { height: 180px; min-height: 0; margin: 8px -10px; }
+.home-mini-radar .rg-stage > svg { width: 100%; height: 100%; min-height: 0; }
+.home-mini-radar .rg-node text, .home-mini-radar .rg-link text, .home-mini-radar .rg-controls, .home-mini-radar .rg-legend { display: none; }
+.home-mini-radar .rg-right { display: block; }
+.home-mini-radar .rg-inspector { padding: 0; border: 0; background: none; }
+.home-mini-radar .rg-inspector > :not(.rg-item-title) { display: none; }
+.home-mini-radar .rg-item-title { margin: 8px 0; }
+.home-mini-radar .rg-item-title h3 { font-size: 11px; line-height: 1.6; }
+.home-mini-radar .rg-item-title > span { display: none; }
+.home-mini-radar .rg-live { font-size: 10px; min-height: 0; line-height: 1.6; margin: 5px 0; }
+.home-mini-radar .rg-live small { display: block; font-size: 9px; }
