@@ -71,6 +71,7 @@ if preview_password:
                 headers={"WWW-Authenticate": 'Basic realm="BTS TRIO Preview"', "Cache-Control": "no-store"},
             )
 
+        request.state.preview_authenticated = True
         response = await call_next(request)
         response.headers["Cache-Control"] = "private, no-store"
         return response
@@ -139,6 +140,12 @@ def health() -> dict[str, str]:
 def database_status():
     # Behind the preview password on the hosted server; /api/health stays DB-free.
     return database.status()
+
+
+@app.get('/api/articles')
+def approved_articles():
+    from .published_articles import articles
+    return {'articles': articles()}
 
 
 app.include_router(ai_router)
