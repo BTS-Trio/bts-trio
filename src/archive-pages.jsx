@@ -45,30 +45,49 @@ export function ArchivePage({ section = 'all' }) {
 }
 
 export function ReportsPage({ section = 'press' }) {
-  const selected = ['analysis', 'approved'].includes(section) ? section : 'press';
+  const selected = ['registered', 'analysis', 'approved'].includes(section) ? section : 'press';
   const result = useApi('/api/search/catalog');
+  const approved = useApi('/api/articles');
   const news = useNewsArchive();
+  const approvedRows = Array.isArray(approved.data?.articles) ? approved.data.articles : [];
+  const reports = result.status === 'ready' ? result.data.filter(isAnalysisReport) : [];
+  const pressRecords = result.status === 'ready' ? result.data.filter(row => ['press', 'article'].includes(row.kind)) : [];
+  const count = value => value === null ? '확인 중' : `${value}건`;
   const reportCount = result.status === 'ready' ? result.data.filter(isAnalysisReport).length : null;
   const records = result.status === 'ready' ? result.data.filter(row => selected === 'analysis'
     ? isAnalysisReport(row) : ['press', 'article'].includes(row.kind)) : [];
   return <>
-    <SectionLinks page="reports" sections={[[ 'press', '보도·기사' ], [ 'analysis', '분석리포트' ], ['approved', '승인 기사']]} selected={selected} />
+    <div className="reports-summary" role="status">
+      <span>보관 기사 {count(news.data ? news.data.articles.length : null)} · 등록 보도자료 {count(result.status === 'ready' ? pressRecords.length : null)} · 분석리포트 {count(reportCount)} · 승인 기사 {count(approved.status === 'ready' ? approvedRows.length : null)}</span>
+      <a href="#sources">데이터·출처 이동 ↗</a>
+    </div>
+    <SectionLinks page="reports" sections={[[ 'press', '보도·기사' ], ['registered', '등록 보도자료'], [ 'analysis', '분석리포트' ], ['approved', '승인 기사']]} selected={selected} />
+    <p className="reports-notice">⚠ 수집된 외부 기사는 사실 검증 전 자료이며, 요약 확인 후 외부 원문으로 이동합니다. 오류나 오래된 데이터가 포함될 수 있습니다.</p>
     <div className="reports-columns"><div className="reports-main">
-    {selected === 'press' && <LatestNews illustrated />}
+    {selected === 'press' && <LatestNews />}
     {selected === 'approved' && <ApprovedArticles />}
     {selected === 'analysis' && <p className="muted">분석리포트로 분류된 저장 자료를 표시합니다. 기사나 조사 메모를 완성된 분석리포트로 표시하지 않습니다.</p>}
-    {selected !== 'approved' && (result.status !== 'ready' ? <Status status={result.status} />
-      : (selected === 'analysis' || records.length > 0) && <SourceRecords key={selected} records={records}
-        title={selected === 'analysis' ? '분석리포트 목록' : '등록 보도자료'} empty="현재 등록된 분석리포트가 없습니다." />)}
-    </div><aside className="report-overview" aria-label="보도·분석 자료 현황">
-      <span className="detail-kicker">RESEARCH DESK</span>
-      <h3>자료 한눈에 보기</h3>
-      <p>보도와 분석을 구분하고, 원문과 근거를 함께 살펴보세요.</p>
-      <dl><div><dt>보관 기사</dt><dd>{news.data ? `${news.data.articles.length}건` : '확인 중'}</dd></div>
-        <div><dt>등록 분석리포트</dt><dd>{reportCount === null ? '확인 중' : `${reportCount}건`}</dd></div></dl>
-      <a className="report-shortcut" href="#reports?tab=analysis">분석리포트 살펴보기 <span aria-hidden="true">↗</span></a>
-      {reportCount === 0 && <p className="report-empty-note">분석리포트가 등록되면 이곳에서 이어서 확인할 수 있어요.</p>}
-      <a className="report-source-link" href="#sources">데이터와 출처 확인 →</a>
+    {['registered', 'analysis'].includes(selected) && (result.status !== 'ready' ? <Status status={result.status} />
+      : <SourceRecords key={selected} records={records}
+        title={selected === 'analysis' ? '분석리포트 목록' : '등록 보도자료'} empty={selected === 'analysis' ? '현재 등록된 분석리포트가 없습니다.' : '현재 등록된 보도자료가 없습니다.'} />)}
+    </div><aside className="reports-sidebar" aria-label="보도·분석 자료 안내">
+      <section className="report-overview">
+        <div className="report-card-heading"><h3>승인 기사</h3>{approvedRows.length > 0 && <span className="report-approved-badge">✓ 게시 승인</span>}</div>
+        {approved.status !== 'ready' ? <Status status={approved.status} /> : approvedRows[0] ? <>
+          <p>승인자: {approvedRows[0].approval.approved_by} · {approvedRows[0].approval.approved_on}</p>
+          <h4>{approvedRows[0].title}</h4>
+          <p className="report-excerpt">{approvedRows[0].paragraphs[0]?.text}</p>
+        </> : <p>현재 게시된 승인 기사가 없습니다.</p>}
+        <a className="report-shortcut" href="#reports?tab=approved">기사 본문 읽기 →</a>
+      </section>
+      <section className="report-overview">
+        <div className="report-card-heading"><h3>분석리포트</h3><span className="report-count">{count(reportCount)}</span></div>
+        {result.status !== 'ready' ? <Status status={result.status} /> : reports[0] ? <>
+          <h4>{reports[0].title}</h4><p className="report-excerpt">{reports[0].record}</p>
+          <p>{reports[0].date || reports[0].event_date || '날짜 미등록'} · {reports[0].source}</p>
+        </> : <p>등록된 분석리포트가 없습니다. 자료가 연결되면 이곳에 표시됩니다.</p>}
+        <a className="report-shortcut" href="#reports?tab=analysis">분석리포트 보기 →</a>
+      </section>
     </aside></div>
   </>;
 }
