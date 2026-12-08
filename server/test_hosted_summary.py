@@ -67,13 +67,14 @@ class HostedSummaryTests(unittest.TestCase):
 
     def test_actual_preview_middleware_controls_remote_summary_and_cache(self):
         script = r'''
+import json
 from unittest.mock import patch
 from fastapi.testclient import TestClient
 from server.main import app
 from server import summary_access
 from experiments.heum_agent import lab
 client=TestClient(app,base_url='https://example.test',client=('203.0.113.10',1234))
-rows=[{'id':f'R-{i}','title':'test','kind':'reference','record':'saved source','source':'test','url':'https://example.org'} for i in range(13)]
+rows=[{'id':f'R-{i}','title':'test','kind':'reference','category':'64th Grammy / Best Pop Duo/Group Performance','event_date':'2022-04-03','human_review':'pending','record':'saved source','source':'test','url':'https://example.org','private_note':'never-send-this'} for i in range(13)]
 index={'method':'test','fingerprint':'stable','built_at':'test','source_counts':{'test':13}}
 metadata={'catalog_count':13,'returned_count':13}
 reply={'status':'completed','output':[{'type':'message','content':[{'type':'output_text','text':'summary [R-0]'}]}]}
@@ -87,6 +88,10 @@ with patch('server.main.search_catalog',return_value=(rows,index,metadata)),patc
     first=client.post('/api/search',json=payload,auth=auth,headers={'Origin':'https://example.test'})
     assert first.status_code==200,first.text
     assert first.json()['generated_by_llm'] and len(first.json()['summary_evidence_ids'])==12
+    sent=json.loads(provider.call_args.args[0]['input'][0]['content'].splitlines()[2])
+    assert len(sent)==12 and sent[0]['category']==rows[0]['category']
+    assert sent[0]['event_date']=='2022-04-03' and sent[0]['human_review']=='pending'
+    assert 'private_note' not in sent[0] and 'never-send-this' not in json.dumps(sent)
     again=client.post('/api/search',json=payload,auth=auth,headers={'Origin':'https://example.test'})
     assert again.json()['summary_cached'] and provider.call_count==1
     assert client.get('/api/collected-search/config',auth=auth).json()['available']
