@@ -42,9 +42,11 @@ def member_profiles():
 def radar_candidates():
     try:
         data = json.loads(TAE_RADAR_SNAPSHOT.read_text(encoding="utf-8"))
-        snapshot = data["records"] + data.get("reentries", [])
+        reentries = data.get("reentries", [])
+        snapshot = data["records"] + reentries
     except (OSError, ValueError, KeyError):
         log.warning("Tae radar snapshot is unavailable")
+        reentries = []
         snapshot = None
     try:
         reviewed = read_records("""
@@ -82,7 +84,20 @@ def radar_candidates():
     reviewed_pairs = {
         (record["previous"]["id"], record["current"]["id"]) for record in reviewed
     }
-    records = [record for record in reviewed if record["status"] != "dismissed"]
+    reentries_by_id = {record["id"]: record for record in reentries}
+    reentries_by_pair = {
+        (record["previous"]["id"], record["current"]["id"]): record
+        for record in reentries
+    }
+    records = []
+    for record in reviewed:
+        if record["status"] == "dismissed":
+            continue
+        pair = (record["previous"]["id"], record["current"]["id"])
+        reentry = reentries_by_id.get(record["id"], reentries_by_pair.get(pair))
+        if reentry:
+            record = {**record, **reentry, "id": record["id"], "status": record["status"]}
+        records.append(record)
     records.extend(
         record for record in (snapshot or [])
         if record["id"] not in reviewed_ids
