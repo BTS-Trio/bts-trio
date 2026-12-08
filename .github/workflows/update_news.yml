@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: bts-news-collection
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   update-data:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,7 +25,7 @@ jobs:
       - name: 기존 흠 브랜치에 최신 최종본 반영
         run: |
           git fetch origin main
-          git merge --ff-only origin/main
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' merge --no-edit origin/main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -44,8 +45,73 @@ jobs:
         timeout-minutes: 9
         run: python fetch_bts_music.py
       - name: 수집한 자료의 통합 검색 자료함 갱신
+        id: knowledge
         if: ${{ always() && steps.dependencies.outcome == 'success' }}
         run: python build_bts_knowledge.py
+      - name: DB 자동 저장 설정 확인
+        id: db_config
+        if: ${{ always() && steps.collect.outcome == 'success' && steps.videos.outcome == 'success' && steps.music.outcome == 'success' && steps.knowledge.outcome == 'success' && vars.BTS_TRIO_DB_AUTO_SYNC == '1' }}
+        env:
+          WIF_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          GCP_SERVICE_ACCOUNT: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          SQL_INSTANCE: ${{ vars.GCP_SQL_INSTANCE_CONNECTION_NAME }}
+          DATABASE_URL: ${{ secrets.BTS_TRIO_DATABASE_URL }}
+        run: |
+          if [ -z "$WIF_PROVIDER" ] || [ -z "$GCP_SERVICE_ACCOUNT" ] || [ -z "$SQL_INSTANCE" ] || [ -z "$DATABASE_URL" ]; then
+            echo 'DB 자동 저장 설정 부족. DB 저장을 실행하지 않았습니다.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: GCP 임시 인증
+        id: db_auth
+        if: ${{ steps.db_config.outcome == 'success' }}
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - name: GCP DB 전용 연결 시작
+        id: db_proxy
+        if: ${{ steps.db_auth.outcome == 'success' }}
+        env:
+          SQL_INSTANCE: ${{ vars.GCP_SQL_INSTANCE_CONNECTION_NAME }}
+        run: |
+          curl --fail --silent --show-error --location https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/v2.28.2/cloud-sql-proxy.linux.amd64 -o "$RUNNER_TEMP/cloud-sql-proxy"
+          chmod +x "$RUNNER_TEMP/cloud-sql-proxy"
+          "$RUNNER_TEMP/cloud-sql-proxy" --address 127.0.0.1 --port 15432 "$SQL_INSTANCE" > "$RUNNER_TEMP/cloudsql-proxy.log" 2>&1 &
+          echo "BTS_PROXY_PID=$!" >> "$GITHUB_ENV"
+          python - <<'PY'
+          import socket,time
+          for attempt in range(20):
+              try:
+                  with socket.create_connection(('127.0.0.1',15432),timeout=1):
+                      break
+              except OSError:
+                  time.sleep(1)
+          else:
+              raise SystemExit('Cloud SQL 연결 준비 실패. 비공개 연결 로그를 확인하세요.')
+          PY
+      - name: 수집 자료를 DB에 저장하고 다시 읽어 검사
+        id: db_sync
+        if: ${{ steps.db_proxy.outcome == 'success' }}
+        env:
+          DATABASE_URL: ${{ secrets.BTS_TRIO_DATABASE_URL }}
+        run: python scripts/sync_collected_to_db.py --apply --proxy-port 15432
+      - name: DB 자동 저장 결과 표시
+        if: ${{ always() }}
+        env:
+          AUTO_SYNC_ENABLED: ${{ vars.BTS_TRIO_DB_AUTO_SYNC }}
+          DB_SYNC_OUTCOME: ${{ steps.db_sync.outcome }}
+        run: |
+          if [ "$AUTO_SYNC_ENABLED" != '1' ]; then
+            echo 'DB 자동 저장: 비활성. 연결 권한 설정과 첫 실제 검사가 필요합니다.' >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$DB_SYNC_OUTCOME" = 'success' ]; then
+            echo 'DB 자동 저장·재조회 검사: 성공. 사람 원문 승인은 별도입니다.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'DB 자동 저장: 미완료. 수집·인증·DB 저장 단계 결과를 확인하세요.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: 임시 DB 연결 종료
+        if: ${{ always() }}
+        run: |
+          if [ -n "${BTS_PROXY_PID:-}" ]; then kill "$BTS_PROXY_PID" 2>/dev/null || true; fi
       - name: 수집 기록 파일 보관
         id: archives
         if: ${{ always() && (steps.collect.outcome == 'success' || steps.collect.outcome == 'failure' || steps.videos.outcome == 'success' || steps.videos.outcome == 'failure') }}
@@ -57,6 +123,7 @@ jobs:
             public/data/bts_videos.json
             public/data/bts_music.json
             public/data/bts_knowledge.json
+            var/db-sync-result.json
           if-no-files-found: warn
           retention-days: 7
       - name: 기존 흠 브랜치에만 갱신 내용 저장

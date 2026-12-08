@@ -19,7 +19,7 @@ from .videos import served_videos
 from .music import served_music
 from .knowledge_api import router as knowledge_router
 from .knowledge_api import CollectedQuestion, answer_from_evidence
-from .search_catalog import SearchRecord, catalog, search_catalog
+from .search_catalog import SearchRecord, catalog, search_catalog, catalog_status
 from .tae_website_data import load_website_records
 from .team_research import router as team_research_router
 
@@ -100,6 +100,11 @@ def search(payload: SearchRequest, request: Request) -> SearchResult:
 @app.get('/api/search/catalog', response_model=list[SearchRecord])
 def search_records():
     return catalog()[0]
+
+
+@app.get('/api/search/catalog/status')
+def search_catalog_status():
+    return catalog_status()
 
 
 @app.get('/api/search/evidence/{evidence_id}', response_model=SearchRecord)
