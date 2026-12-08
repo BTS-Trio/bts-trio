@@ -17,7 +17,7 @@ from .evidence_search import filter_records
 class Evidence(BaseModel):
     id: str
     title: str
-    kind: Literal["grammy", "popup", "tour"]
+    kind: Literal["grammy", "popup", "tour", "member", "impact"]
     category: str
     record: str
     source: str
@@ -31,10 +31,23 @@ columns = "id,title,kind,category,record,source,url,event_date,verified_on,alias
 log = logging.getLogger(__name__)
 project_url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
 secret_key = os.environ.get("SUPABASE_SECRET_KEY", "").strip()
+galaxy_records = [
+    Evidence.model_validate(row)
+    for row in json.loads(Path(__file__).with_name("galaxy_evidence.json").read_text(encoding="utf-8-sig"))
+]
 local_records = [
     Evidence.model_validate(row)
     for row in json.loads(Path(__file__).with_name("evidence.json").read_text(encoding="utf-8-sig"))
-]
+] + galaxy_records
+
+
+def merge_galaxy_records(rows: list[Evidence], filters: dict[str, str]) -> list[Evidence]:
+    stored_ids = {row.id for row in rows}
+    return rows + [
+        row for row in galaxy_records
+        if row.id not in stored_ids and all(getattr(row, key) == value[3:] for key, value in filters.items())
+    ]
+
 
 if project_url or secret_key:
     address = urlsplit(project_url)
@@ -61,15 +74,21 @@ def shared_records() -> list[Evidence]:
 
 
 def load_evidence(*, limit: int = 1000, **filters: str) -> list[Evidence]:
+    if "id" in filters:
+        bundled_record = merge_galaxy_records([], filters)
+        if bundled_record:
+            return bundled_record[:limit]
     if not project_url:
         rows = shared_records()
-        return [row for row in rows if all(getattr(row, key) == value[3:] for key, value in filters.items())][:limit]
+        filtered = [row for row in rows if all(getattr(row, key) == value[3:] for key, value in filters.items())]
+        return merge_galaxy_records(filtered, filters)[:limit]
 
     query = urlencode({"select": columns, "order": "event_date.asc.nullslast,id.asc", "limit": limit, **filters})
     request = Request(f"{project_url}/rest/v1/bts_evidence?{query}", headers={"apikey": secret_key})
     try:
         with urlopen(request, timeout=6) as response:
-            return [Evidence.model_validate(row) for row in json.load(response)]
+            rows = [Evidence.model_validate(row) for row in json.load(response)]
+            return merge_galaxy_records(rows, filters)[:limit]
     except (URLError, OSError, ValueError, ValidationError) as error:
         log.warning("Supabase evidence request failed (%s)", type(error).__name__)
         raise HTTPException(status_code=503, detail="근거 자료에 일시적으로 연결할 수 없습니다.") from None

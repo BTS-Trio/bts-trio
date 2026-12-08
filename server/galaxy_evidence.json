@@ -1,0 +1,162 @@
+[
+  {
+    "id": "MEM-01",
+    "title": "RM",
+    "kind": "member",
+    "category": "BTS 멤버 · 솔로 활동",
+    "record": "RM은 BTS의 리더입니다. 솔로 앨범으로 《Indigo》를 발매했습니다.",
+    "source": "Weverse BTS 공식 커뮤니티",
+    "url": "https://weverse.io/bts/highlight",
+    "event_date": null,
+    "aliases": [
+      "rm",
+      "알엠",
+      "김남준",
+      "indigo"
+    ],
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "MEM-02",
+    "title": "Jin",
+    "kind": "member",
+    "category": "BTS 멤버 · 솔로 활동",
+    "record": "Jin은 BTS의 멤버입니다. 솔로 싱글 〈The Astronaut〉를 발매했습니다.",
+    "source": "Weverse BTS 공식 커뮤니티",
+    "url": "https://weverse.io/bts/highlight",
+    "event_date": null,
+    "aliases": [
+      "jin",
+      "진",
+      "김석진",
+      "the astronaut"
+    ],
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "MEM-03",
+    "title": "SUGA",
+    "kind": "member",
+    "category": "BTS 멤버 · 솔로 활동",
+    "record": "SUGA는 BTS의 멤버입니다. 솔로 앨범 《D-DAY》를 발매하고 Agust D 이름으로 투어를 진행했습니다.",
+    "source": "Weverse BTS 공식 커뮤니티",
+    "url": "https://weverse.io/bts/highlight",
+    "event_date": null,
+    "aliases": [
+      "suga",
+      "슈가",
+      "민윤기",
+      "agust d",
+      "d-day"
+    ],
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "MEM-04",
+    "title": "j-hope",
+    "kind": "member",
+    "category": "BTS 멤버 · 솔로 활동",
+    "record": "j-hope는 BTS의 멤버입니다. 솔로 앨범 《Jack In The Box》를 발매했습니다.",
+    "source": "Weverse BTS 공식 커뮤니티",
+    "url": "https://weverse.io/bts/highlight",
+    "event_date": null,
+    "aliases": [
+      "j-hope",
+      "jhope",
+      "제이홉",
+      "정호석",
+      "jack in the box"
+    ],
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "MEM-05",
+    "title": "Jimin",
+    "kind": "member",
+    "category": "BTS 멤버 · 솔로 활동",
+    "record": "Jimin은 BTS의 멤버입니다. 솔로 앨범 《FACE》를 발매했습니다.",
+    "source": "Weverse BTS 공식 커뮤니티",
+    "url": "https://weverse.io/bts/highlight",
+    "event_date": null,
+    "aliases": [
+      "jimin",
+      "지민",
+      "박지민",
+      "face"
+    ],
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "MEM-06",
+    "title": "V",
+    "kind": "member",
+    "category": "BTS 멤버 · 솔로 활동",
+    "record": "V는 BTS의 멤버입니다. 위버스는 작사·작곡에 참여한 작품으로 〈Scenery〉와 〈Winter Bear〉 등을 소개합니다.",
+    "source": "Weverse BTS 공식 커뮤니티",
+    "url": "https://weverse.io/bts/highlight",
+    "event_date": null,
+    "aliases": [
+      "v",
+      "뷔",
+      "김태형",
+      "scenery",
+      "winter bear"
+    ],
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "MEM-07",
+    "title": "Jung Kook",
+    "kind": "member",
+    "category": "BTS 멤버 · 솔로 활동",
+    "record": "Jung Kook은 BTS의 멤버입니다. 디지털 싱글 〈Seven (feat. Latto)〉를 발매했습니다.",
+    "source": "Weverse BTS 공식 커뮤니티",
+    "url": "https://weverse.io/bts/highlight",
+    "event_date": null,
+    "aliases": [
+      "jung kook",
+      "jungkook",
+      "정국",
+      "전정국",
+      "seven"
+    ],
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "IMPACT-01",
+    "title": "UNICEF와 LOVE MYSELF 협력 갱신",
+    "kind": "impact",
+    "category": "아동·청소년 폭력 예방 · 2021년",
+    "record": "UNICEF 유럽·중앙아시아 사무소의 2021년 3월 5일 발표에 따르면, BTS와 Big Hit는 아동·청소년 대상 폭력과 방임을 줄이고 심리적 안녕을 돕는 LOVE MYSELF 협력을 갱신했습니다.",
+    "source": "UNICEF 유럽·중앙아시아 사무소",
+    "url": "https://www.unicef.org/eca/press-releases/bts-and-big-hit-renew-commitment-love-myself-campaign-support-unicef-ending-violence",
+    "event_date": null,
+    "aliases": [
+      "unicef",
+      "유니세프",
+      "love myself",
+      "러브마이셀프",
+      "2021"
+    ],
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "IMPACT-02",
+    "title": "UNICEF #OnMyMind 지원 협력 갱신",
+    "kind": "impact",
+    "category": "아동·청소년 정신건강 · 2024년",
+    "record": "UNICEF는 2024년 4월 22일 BTS 및 BIGHIT MUSIC과의 협력을 갱신해 아동·청소년과 가족의 정신건강을 지원하는 #OnMyMind 활동에 힘을 보탠다고 발표했습니다.",
+    "source": "UNICEF",
+    "url": "https://www.unicef.org/partnerships/bts-and-unicef-celebrate-love-myself-campaign-renewed-support-unicefs-onmymind",
+    "event_date": null,
+    "aliases": [
+      "unicef",
+      "유니세프",
+      "love myself",
+      "onmymind",
+      "정신건강",
+      "2024"
+    ],
+    "verified_on": "2026-12-07"
+  }
+]
