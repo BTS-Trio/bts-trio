@@ -7,6 +7,7 @@ import { OfficialVideos } from './videos.jsx';
 import { MusicLibrary, MusicPage } from './music.jsx';
 import { UnifiedSearch } from './unified-search.jsx';
 import { SavedSearchRecord } from './saved-search-record.jsx';
+import { BrowserSearchRecords } from './browser-search-records.jsx';
 import { TeamCatalog } from './team-catalog.jsx';
 import { AchievementsPage } from './achievements.jsx';
 import { ImpactPage } from './impact.jsx';
@@ -341,7 +342,7 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
           : page === 'galaxy' ? <ul className="topic-list">{topics.map(topic => <li key={topic.id}>
           <a href={route(topic.id)}><strong><TopicIcon id={topic.id} />　{topic.label}</strong><span>{topic.description}</span></a>
         </li>)}</ul>
-          : page === 'history' ? <><HistoryList history={history} onSearch={onSearch} /><SavedSearchRecord /></>
+          : page === 'history' ? <><HistoryList history={history} onSearch={onSearch} /><BrowserSearchRecords /><SavedSearchRecord /></>
           : page === 'settings' ? <div className="empty"><p>{history.length ? '저장된 질문 ' + history.length + '개' : '저장된 질문이 없습니다.'}</p>
             <button type="button" className="action" disabled={!history.length} onClick={clearHistory}>검색 기록 지우기</button></div>
           : <div className="empty">
