@@ -79,13 +79,24 @@ export function ProofRecord({ id }) {
   if (result.status !== 'ready') return <div className="empty"><Status status={result.status} /></div>;
   const item = result.data;
   const sourceURL = externalSourceURL(item.url);
-  return <article className="empty proof-record">
-    <p className="submitted">{item.id} · {item.title}</p>
-    <p>{item.category}</p>
-    <p>{item.record}</p>
-    <p className="muted">출처 · {item.source}</p>
-    <p className="muted">{item.verified_on ? `원문 확인일 · ${item.verified_on}` : '원문 대조·사람 검토 필요'}</p>
-    {sourceURL ? <a className="action" href={sourceURL} target="_blank" rel="noopener noreferrer">출처 원문 열기 ↗</a>
-      : <p role="status">원문 주소를 확인할 수 없습니다.</p>}
+  return <article className="proof-record">
+    <div className="proof-record-tags"><span className="proof-id">{item.id}</span>
+      {item.category && <span className="proof-category">{item.category}</span>}
+      <span className={`proof-review${item.verified_on ? ' dated' : ''}`}>{item.verified_on ? '원문 확인일 등록' : '원문 대조·사람 검토 필요'}</span></div>
+    <h2>{item.title || '제목 미등록'}</h2>
+    <div className="proof-metadata">
+      <dl><div><dt>출처</dt><dd>{item.source || '미등록'}</dd></div>
+        <div><dt>원문 확인일</dt><dd>{item.verified_on || '미등록'}</dd></div></dl>
+      {sourceURL ? <a className="proof-primary" href={sourceURL} target="_blank" rel="noopener noreferrer">출처 원문 열기 ↗</a>
+        : <span className="proof-no-source" role="status">원문 주소 미등록 또는 확인 불가</span>}
+    </div>
+    <section className="proof-body"><h3>근거 내용</h3><div>{item.record || '저장된 설명이 없습니다.'}</div></section>
+    {(item.event_date || item.dataset || item.record_type) && <dl className="proof-extra">
+      {item.record_type && <div><dt>자료 유형</dt><dd>{item.record_type}</dd></div>}
+      {item.event_date && <div><dt>기록 날짜</dt><dd>{item.event_date}</dd></div>}
+      {item.dataset && <div><dt>연결 자료</dt><dd>{item.dataset}</dd></div>}
+    </dl>}
+    <footer className="proof-review-note"><div><h3>검토 안내</h3><p>원문 확인일 등록은 사실 검증 완료를 의미하지 않습니다. 날짜·수치·표현은 원문과 대조해 주세요.</p></div>
+      <a className="proof-secondary" href="#sources">데이터 &amp; 출처 보기 →</a></footer>
   </article>;
 }
