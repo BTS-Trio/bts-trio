@@ -127,3 +127,7 @@
 @media(max-width:1200px){.rg-overview .rg-layout{grid-template-columns:max-content minmax(0,1fr) 225px}.rg-overview .rg-sidebar{width:240px;min-width:180px;max-width:30vw}}
 @media(max-width:900px){.rg-overview .rg-layout{grid-template-columns:max-content minmax(0,1fr)}.rg-overview .rg-sidebar{width:220px;min-width:170px;max-width:35vw}}
 @media(max-width:560px){.rg-overview .rg-layout{grid-template-columns:minmax(0,1fr)}.rg-overview .rg-sidebar{width:auto;min-width:0;max-width:none;resize:none}.rg-overview .rg-results{display:block}.rg-overview .rg-results>button{width:100%;max-width:none}.rg-overview .rg-results small{display:block}.rg-resize-tip{display:none}}
+
+/* Full titles remain readable in discovery/update cards at phone widths. */
+.rg-update-feed button,.rg-related button>span:nth-child(2){min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:560px){.rg-results>button,.rg-related>button,.rg-find,.rg-controls button{min-height:44px}}
