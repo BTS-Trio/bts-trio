@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { evidenceLink, externalSourceURL, Status } from './research.jsx';
 import './collected-search.css';
+import { saveBrowserRecord } from './browser-search-records.js';
 
 export function UnifiedSearch({ question, result, records = result.data?.evidence ?? [] }) {
   const [readiness, setReadiness] = useState({available:false});
@@ -8,13 +9,14 @@ export function UnifiedSearch({ question, result, records = result.data?.evidenc
   const [generated, setGenerated] = useState(null);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [saveMessage, setSaveMessage] = useState('');
   const [visible, setVisible] = useState(8);
   const active = useRef(null);
   const selection = records.map(row => row.id).join('|');
   const fingerprint = result.data?.index_fingerprint;
   const filtered = records.length !== result.data?.evidence.length;
   useEffect(() => {
-    setGenerated(null); setMessage(''); setVisible(8); setBusy(false);
+    setGenerated(null); setMessage(''); setSaveMessage(''); setVisible(8); setBusy(false);
     return () => active.current?.abort();
   }, [question, fingerprint, selection]);
   useEffect(() => {
@@ -50,8 +52,17 @@ export function UnifiedSearch({ question, result, records = result.data?.evidenc
     } finally { clearTimeout(timer); if (active.current === controller) { setBusy(false); active.current = null; } }
   }
 
+  function recordPayload() {
+    return {...result.data, ...(generated || {}), question, evidence:records, returned_count:records.length};
+  }
+  function saveAnswer() {
+    try {
+      const saved = saveBrowserRecord(window.localStorage, recordPayload());
+      setSaveMessage(saved.duplicate ? '같은 답변이 이미 저장돼 있습니다. 지난 검색 기록에서 열어 보세요.' : '이 브라우저에 답변을 저장했습니다. 지난 검색 기록에서 파일 없이 열 수 있습니다.');
+    } catch (error) { setSaveMessage(error.message?.startsWith('저장한 답변') || error.message?.startsWith('답변 저장 공간') ? error.message : '이 브라우저에 저장하지 못했습니다. 저장 허용 설정을 확인하거나 검색 기록을 파일로 내려받으세요. 기존 기록은 덮어쓰지 않았습니다.'); }
+  }
   function download() {
-    const payload = {...result.data, ...(generated || {}), evidence:records, returned_count:records.length};
+    const payload = recordPayload();
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
     const link = document.createElement('a'); link.href=url; link.download='BTS_검색기록_'+Date.now()+'.json';
     link.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
@@ -67,8 +78,11 @@ export function UnifiedSearch({ question, result, records = result.data?.evidenc
         <div className="collected-actions">
           <button className="action" type="button" onClick={summarize} disabled={busy || !readiness.available || filtered}>AI로 요약하기</button>
           <button className="action" type="button" onClick={download}>검색 기록 내려받기</button>
+          <button className="action" type="button" onClick={saveAnswer} disabled={busy}>이 브라우저에 답변 저장</button>
           <a className="action" href="#history">지난 검색 기록 보기</a>
         </div>
+        <p className="muted">답변 저장은 선택 사항입니다. 같은 기기·브라우저에만 보관하며 팀원에게 자동 공개하거나 DB에 올리지 않습니다.</p>
+        {saveMessage && <p role="status">{saveMessage}</p>}
         <p className="muted">{filtered ? '전체 검색 결과에서 AI 요약을 사용할 수 있습니다.' : readiness.available ? 'AI 요약을 실행하면 API 이용료가 발생할 수 있습니다.' : readiness.reason === 'local_only' ? '이 웹의 AI 요약은 현재 PC 실행에서만 사용할 수 있도록 설정돼 있습니다. 자료 검색과 근거 확인은 이용할 수 있습니다.' : readiness.reason === 'live_disabled' ? 'AI 요약 실행이 꺼져 있습니다. 담당자가 실행 설정을 확인해야 합니다.' : readiness.reason === 'configuration_required' ? 'AI 요약에 필요한 설정이 없습니다. 담당자가 연결 설정을 확인해야 합니다.' : 'AI 요약 연결을 확인하지 못했습니다. 자료 검색과 근거 확인은 이용할 수 있습니다.'}</p>
         {!readiness.available && <button type="button" className="action" onClick={() => setRevision(value => value + 1)}>AI 연결 다시 확인</button>}
         {message && <p role="status">{message}</p>}
