@@ -7,6 +7,7 @@ import { OfficialVideos } from './videos.jsx';
 import { MusicLibrary } from './music.jsx';
 import { UnifiedSearch } from './unified-search.jsx';
 import { TeamCatalog } from './team-catalog.jsx';
+import { AchievementsPage } from './achievements.jsx';
 import { Galaxy, GalaxyResults } from './galaxy-explorer.jsx';
 import { topicEvidence } from './topic-data.js';
 import { RadarCandidates } from './radar.jsx';
@@ -287,6 +288,8 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
     about: '현재는 홈 화면, 주제별 탐색과 검색 기록을 이용할 수 있습니다.',
   };
 
+  if (page === 'achievements') return <AchievementsPage />;
+
   return <main id="main" className={`research${['archive', 'reports'].includes(page) ? ` detail-portal detail-${page}` : ''}`}>
     <header className="research-hero">
       <nav aria-label="현재 위치"><a href="#home">홈</a><span aria-hidden="true"> / </span>{title}</nav>
@@ -310,7 +313,6 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
         {page === 'content' && <OfficialVideos />}
         {page === 'music' && <MusicLibrary />}
         {page === 'music' && <TeamCatalog section="music" />}
-        {page === 'achievements' && <TeamCatalog section="achievements" />}
         {page === 'archive' ? <ArchivePage section={section} />
           : page === 'reports' ? <ReportsPage section={section} />
           : page === 'press' || page === 'issues' ? <LatestNews updates={isUpdates} />
