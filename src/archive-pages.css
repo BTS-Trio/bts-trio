@@ -144,3 +144,7 @@
   .detail-portal .news-preview-toggle { margin-left: 84px; }
   .detail-portal .archive-sections a { min-width: 0; padding-inline: 12px; }
 }
+.approved-article { margin: 20px 0; padding: 22px; border: 1px solid #b8a2d5; border-radius: 14px; }
+.approved-article h4 { font-size: 1.35rem; line-height: 1.5; }
+.approved-article p { line-height: 1.9; }
+.approved-article a { overflow-wrap: anywhere; }

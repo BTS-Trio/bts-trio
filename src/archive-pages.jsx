@@ -5,6 +5,7 @@ import { MusicLibrary } from './music.jsx';
 import { LatestNews, useNewsArchive } from './news.jsx';
 import { archiveRecords, archiveSection, archiveSections, isAnalysisReport } from './archive-data.js';
 import './archive-pages.css';
+import { ApprovedArticles } from './approved-articles.jsx';
 
 function SectionLinks({ page, sections, selected }) {
   return <nav className="archive-sections" aria-label={page === 'archive' ? '아카이브 분류' : '보도·분석 리포트 분류'}>
@@ -59,20 +60,21 @@ export function ArchivePage({ section = 'all' }) {
 }
 
 export function ReportsPage({ section = 'press' }) {
-  const selected = section === 'analysis' ? 'analysis' : 'press';
+  const selected = ['analysis', 'approved'].includes(section) ? section : 'press';
   const result = useApi('/api/search/catalog');
   const news = useNewsArchive();
   const reportCount = result.status === 'ready' ? result.data.filter(isAnalysisReport).length : null;
   const records = result.status === 'ready' ? result.data.filter(row => selected === 'analysis'
     ? isAnalysisReport(row) : ['press', 'article'].includes(row.kind)) : [];
   return <>
-    <SectionLinks page="reports" sections={[[ 'press', '보도·기사' ], [ 'analysis', '분석리포트' ]]} selected={selected} />
+    <SectionLinks page="reports" sections={[[ 'press', '보도·기사' ], [ 'analysis', '분석리포트' ], ['approved', '승인 기사']]} selected={selected} />
     <div className="reports-columns"><div className="reports-main">
     {selected === 'press' && <LatestNews illustrated />}
+    {selected === 'approved' && <ApprovedArticles />}
     {selected === 'analysis' && <p className="muted">분석리포트로 분류된 저장 자료를 표시합니다. 기사나 조사 메모를 완성된 분석리포트로 표시하지 않습니다.</p>}
-    {result.status !== 'ready' ? <Status status={result.status} />
+    {selected !== 'approved' && (result.status !== 'ready' ? <Status status={result.status} />
       : (selected === 'analysis' || records.length > 0) && <SourceRecords key={selected} records={records}
-        title={selected === 'analysis' ? '분석리포트 목록' : '등록 보도자료'} empty="현재 등록된 분석리포트가 없습니다." />}
+        title={selected === 'analysis' ? '분석리포트 목록' : '등록 보도자료'} empty="현재 등록된 분석리포트가 없습니다." />)}
     </div><aside className="report-overview" aria-label="보도·분석 자료 현황">
       <span className="detail-kicker">RESEARCH DESK</span>
       <h3>자료 한눈에 보기</h3>

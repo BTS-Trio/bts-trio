@@ -36,14 +36,17 @@ export function UnifiedSearch({ question, result, records = result.data?.evidenc
       const response = await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({question,mode:'llm'}),signal:controller.signal});
       const data = await response.json();
-      if (!response.ok) throw Error();
+      if (!response.ok) {
+        const explanations = {ai_request_limit:'요약 이용 횟수에 도달했습니다. 잠시 후 다시 시도해 주세요.', run_in_progress:'다른 요약을 처리 중입니다. 잠시 후 다시 시도해 주세요.', ai_quota_or_rate_limit:'AI 제공사의 사용량 또는 요청 한도에 도달했습니다.', ai_authentication_failed:'AI 연결 인증을 확인해야 합니다.', configuration_required:'담당자가 AI 연결 설정을 확인해야 합니다.'};
+        throw Error(explanations[data.detail] || 'AI 요약에 연결하지 못했습니다. 검색한 자료와 근거는 그대로 확인할 수 있습니다.');
+      }
       if (data.question !== question || data.index_fingerprint !== fingerprint) {
         setMessage('자료가 갱신됐습니다. 다시 검색한 뒤 요약해 주세요.'); return;
       }
       setGenerated(data);
       setMessage(data.status === 'review_required' ? 'AI 답변의 근거 번호를 확인하지 못해 답변을 보류했습니다.' : 'AI 요약 완료. 원문과 내용이 일치하는지 확인해 주세요.');
-    } catch {
-      if (!controller.signal.aborted) setMessage('AI 요약에 연결하지 못했습니다. 검색한 자료와 근거는 그대로 확인할 수 있습니다.');
+    } catch (error) {
+      if (!controller.signal.aborted) setMessage(error.message || 'AI 요약에 연결하지 못했습니다.');
     } finally { clearTimeout(timer); if (active.current === controller) { setBusy(false); active.current = null; } }
   }
 
@@ -68,6 +71,7 @@ export function UnifiedSearch({ question, result, records = result.data?.evidenc
         <p className="muted">{filtered ? '전체 검색 결과에서 AI 요약을 사용할 수 있습니다.' : readiness.available ? 'AI 요약을 실행하면 API 이용료가 발생할 수 있습니다.' : readiness.reason === 'local_only' ? '이 웹의 AI 요약은 현재 PC 실행에서만 사용할 수 있도록 설정돼 있습니다. 자료 검색과 근거 확인은 이용할 수 있습니다.' : readiness.reason === 'live_disabled' ? 'AI 요약 실행이 꺼져 있습니다. 담당자가 실행 설정을 확인해야 합니다.' : readiness.reason === 'configuration_required' ? 'AI 요약에 필요한 설정이 없습니다. 담당자가 연결 설정을 확인해야 합니다.' : 'AI 요약 연결을 확인하지 못했습니다. 자료 검색과 근거 확인은 이용할 수 있습니다.'}</p>
         {!readiness.available && <button type="button" className="action" onClick={() => setRevision(value => value + 1)}>AI 연결 다시 확인</button>}
         {message && <p role="status">{message}</p>}
+        {generated?.summary_evidence_ids && <p className="muted">검색 결과 중 앞 {generated.summary_evidence_ids.length}개 근거로 요약했습니다. 전체 내용과 원문을 함께 확인하세요.{generated.summary_cached ? ' 같은 자료의 최근 요약을 다시 보여줍니다.' : ''}</p>}
         {generated?.generated_by_llm && <p className="collected-answer">{generated.answer.split(/(\[[A-Za-z0-9_-]{2,100}\])/g).map((part,index) => {
           const id = part.slice(1,-1);
           return part.startsWith('[') && records.some(row => row.id === id)
