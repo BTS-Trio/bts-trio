@@ -68,6 +68,22 @@ def read_catalog():
                            'peak_position', 'weeks_on_chart', 'verified_on', 'aliases',
                            'topic_ids', 'note', 'verification_note', 'record_type')
                 public = {key: body[key] for key in allowed if key in body}
+                year = body.get('award_year')
+                if type(year) in (str, int) and str(year).isdigit() and len(str(year)) == 4 and 1000 <= int(year) <= 9999:
+                    public['award_year'] = str(year)
+                award_result = body.get('award_result')
+                if isinstance(award_result, str) and award_result in ('nominee', 'nominated', 'winner', 'won'):
+                    public['award_result'] = award_result
+                for field in ('award_name', 'award_category'):
+                    value = body.get(field)
+                    if isinstance(value, str) and 0 < len(value.strip()) <= 500:
+                        public[field] = value.strip()
+                try:
+                    public['award_date'] = date.fromisoformat(body['award_date']).isoformat()
+                except (KeyError, TypeError, ValueError):
+                    pass
+                if body.get('date_precision') in ('연도', '월', '일자', 'year', 'month', 'day'):
+                    public['date_precision'] = body['date_precision']
                 history = public_chart_history(body.get('chart_history')) if kind == 'chart' else None
                 if history:
                     public.update(chart_history=history, chart_history_data_source='database')
@@ -90,3 +106,4 @@ def read_catalog():
         reason = database.classify(error)
         log.warning('Catalog DB read failed (%s); using repository fallback', reason)
         return None, reason
+
