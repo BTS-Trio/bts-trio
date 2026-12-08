@@ -112,3 +112,6 @@
 .rg-page .rg-stage .rg-path-link,.rg-page .rg-stage .rg-path-link:focus,.rg-page .rg-stage .rg-path-link:focus-visible{outline:none!important;box-shadow:none!important}
 .rg-page:not(.rg-keyboard) .rg-stage .rg-path-link:focus-visible .rg-edge-visible{stroke:#e7baff;stroke-width:1.35}
 .rg-keyboard .rg-stage .rg-path-link:focus .rg-edge-visible{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 5px #d280ff)}
+.rg-evidence-check{margin:14px 0;padding:12px;border:1px solid #77688a;border-radius:10px;font-size:.85rem;line-height:1.6}
+.rg-evidence-check ul{padding-left:16px}.rg-evidence-check li{margin:12px 0;overflow-wrap:anywhere}
+.rg-evidence-check p{margin:6px 0}.rg-evidence-check a{display:block;margin-top:6px}
