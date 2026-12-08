@@ -41,6 +41,44 @@ export function achievementDate(item) {
 }
 
 export const achievementYear = item => achievementDate(item).slice(0, 4);
+
+// Preserve explicit country metadata; global charts are regions, not countries.
+export function achievementRegion(item) {
+  if (/global.*excl/i.test(item.chart || '')) return '글로벌(미국 제외)';
+  if (/global/i.test(item.chart || '')) return '글로벌';
+  const country = String(item.country || item.market || '').trim();
+  const aliases = { US: '미국', USA: '미국', 'United States': '미국', KR: '한국', 'South Korea': '한국', JP: '일본', Japan: '일본', CA: '캐나다', Canada: '캐나다' };
+  return aliases[country] || country || '국가 미등록';
+}
+
+export function chartObservationDate(history, index) {
+  if (history.dates?.[index]) return history.dates[index];
+  const date = new Date(`${history.start_date}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + index * 7);
+  return date.toISOString().slice(0, 10);
+}
+
+export function filterAchievementCharts(charts, { region = '', from = '', to = '' } = {}) {
+  if (from && to && from > to) return [];
+  return charts.filter(item => !region || achievementRegion(item) === region).flatMap(item => {
+    if (!from && !to) return [item];
+    const history = item.chart_history;
+    // A summary date is not a substitute for missing weekly observations.
+    if (!history?.positions?.length) return [];
+    const indexes = history.positions.map((_, index) => index).filter(index => {
+      const date = chartObservationDate(history, index);
+      return (!from || date >= from) && (!to || date <= to);
+    });
+    if (!indexes.length) return [];
+    const dates = indexes.map(index => chartObservationDate(history, index));
+    return [{ ...item, event_date: dates.at(-1), latest_rank: history.positions[indexes.at(-1)],
+      latest_evidence_id: history.evidence_ids?.[indexes.at(-1)] || item.id,
+      chart_history: { ...history, dates,
+      positions: indexes.map(index => history.positions[index]),
+      evidence_ids: indexes.map(index => history.evidence_ids?.[index] || item.id),
+      start_date: dates[0], end_date: dates.at(-1) } }];
+  });
+}
 export function newestAchievement(a, b) {
   return achievementDate(b).localeCompare(achievementDate(a))
     || String(a.id).localeCompare(String(b.id), 'en', { numeric: true });
@@ -53,7 +91,7 @@ export function isAwardRecord(item) {
 export const awardLabel = item => ['winner', 'won'].includes(item.award_result) ? '수상' : '후보 지명';
 
 // Weekly import rows may omit song_id; match the shared song title and chart.
-const chartKey = item => `${normalizeTrackTitle(item.title) || item.song_id}|${item.chart || ''}`;
+const chartKey = item => `${normalizeTrackTitle(item.title) || item.song_id}|${item.chart || ''}|${achievementRegion(item)}`;
 
 // Keep song summaries separate from weekly observations; dates never use import timestamps.
 export function buildAchievementView(rows) {

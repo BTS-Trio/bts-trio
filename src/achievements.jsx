@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { evidenceLink, externalSourceURL } from './research.jsx';
 import { AlbumArtwork, useMusicArchive } from './music-archive.jsx';
-import { achievementAlbum, achievementDate, achievementYear, awardLabel, buildAchievementView } from './achievements-data.js';
+import { achievementAlbum, achievementDate, achievementYear, awardLabel, buildAchievementView, achievementRegion, chartObservationDate, filterAchievementCharts, newestAchievement } from './achievements-data.js';
 import { useAchievementCatalog } from './achievement-catalog.jsx';
 import './achievements.css';
 
@@ -21,14 +21,20 @@ export function AchievementsPage() {
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('');
   const [chartId, setChartId] = useState('');
+  const [chartFilters, setChartFilters] = useState({ region: '', from: '', to: '' });
+  const changeChartFilter = (name, value) => setChartFilters(old => ({ ...old, [name]: value }));
   const { charts, awards, records, evidenceCount, weeklyCount } = useMemo(() => buildAchievementView(catalog.data), [catalog.data]);
-  const featuredChart = charts.find(item => item.id === chartId) || charts[0];
+  const filteredCharts = useMemo(() => filterAchievementCharts(charts, chartFilters), [charts, chartFilters]);
+  const regions = [...new Set(charts.map(achievementRegion))].sort((a, b) => a.localeCompare(b, 'ko'));
+  const invalidPeriod = Boolean(chartFilters.from && chartFilters.to && chartFilters.from > chartFilters.to);
+  const hasChartFilters = Boolean(chartFilters.region || chartFilters.from || chartFilters.to);
+  const featuredChart = filteredCharts.find(item => item.id === chartId) || filteredCharts[0];
   const featuredAwards = awards.slice(0, 4);
-  const chartChoices = charts.slice(0, 6);
+  const chartChoices = filteredCharts.slice(0, 6);
   const databaseCount = catalog.data.filter(item => item.data_source === 'database').length;
   const databaseUpdatedAt = catalog.data.filter(item => item.data_source === 'database').map(item => item.updated_at).filter(Boolean).sort().at(-1);
   const years = [...new Set(records.map(recordYear).filter(Boolean))].sort().reverse();
-  const filtered = records.filter(item => (tab === 'all' || item.group === tab)
+  const filtered = [...filteredCharts, ...awards].sort(newestAchievement).filter(item => (tab === 'all' || item.group === tab)
     && (!year || (year === 'unknown' ? !recordYear(item) : recordYear(item) === year))
     && normalize([item.title, item.chart, item.category, item.record, item.id].join(' ')).includes(normalize(query.trim())));
   const loading = catalog.status === 'loading';
@@ -57,9 +63,18 @@ export function AchievementsPage() {
     <div className="achievement-insight">✦ <strong>최신 등록 기록</strong><span>{charts[0] ? `${charts[0].title} · ${charts[0].chart} · 기준일 ${achievementDate(charts[0]) || '미등록'}` : '자료를 확인하고 있습니다.'} · 확보된 자료의 최신순이며 오늘의 실시간 차트와 다를 수 있습니다.</span>{charts[0] && <a href={evidenceLink(charts[0].latest_evidence_id || charts[0].id)}>근거 확인 →</a>}</div>
     <section className="achievement-intro achievement-highlights" aria-label="대표 성과 기록">
       <article className="achievement-highlight"><header><span className="achievement-icon"><Icon type="chart" /></span><div><h2>차트 기록</h2><p>대표곡의 실제 주간 순위 추이</p></div></header>
+        <section className="achievement-chart-filters" aria-label="차트 국가·기간 필터">
+          <label>국가·지역<select aria-label="차트 국가·지역" value={chartFilters.region} onChange={event => changeChartFilter('region', event.target.value)}><option value="">전체 국가·지역</option>{regions.map(region => <option key={region} value={region}>{region}</option>)}</select></label>
+          <label>시작일<input type="date" aria-label="차트 시작일" value={chartFilters.from} onChange={event => changeChartFilter('from', event.target.value)} /></label>
+          <label>종료일<input type="date" aria-label="차트 종료일" value={chartFilters.to} onChange={event => changeChartFilter('to', event.target.value)} /></label>
+          <button type="button" onClick={() => setChartFilters({ region: '', from: '', to: '' })}>차트 필터 초기화</button>
+          <p className="achievement-chart-filter-note">국가·기간은 대표 그래프와 아래 차트 기록에 적용됩니다. 기간은 주간 관측일 기준이며 시작일·종료일을 포함합니다. 수상·후보와 전체 요약은 별도입니다.</p>
+          <p role="status">조건에 맞는 곡·차트 {filteredCharts.length}개 / 전체 {charts.length}개</p>
+          {invalidPeriod && <p className="achievement-warning" role="alert">종료일을 시작일 이후로 설정해 주세요.</p>}
+        </section>
         <div className="achievement-song-tabs" role="group" aria-label="대표 차트 곡 선택">{chartChoices.map(item => <button key={item.id} type="button" aria-pressed={featuredChart?.id === item.id} onClick={() => setChartId(item.id)}>{item.title} · {item.chart}</button>)}</div>
-        <select aria-label="전체 곡·차트 선택" value={featuredChart?.id || ''} onChange={event => setChartId(event.target.value)}><option value="" disabled>곡·차트 선택</option>{charts.map(item => <option key={item.id} value={item.id}>{item.title} · {item.chart} · {achievementDate(item) || '날짜 미등록'}</option>)}</select>
-        {featuredChart ? <><div className="achievement-feature-title"><RecordArtwork item={featuredChart} /><div><h3>{featuredChart.title}</h3><p>{featuredChart.chart} · 기준일 {achievementDate(featuredChart) || '미등록'}{featuredChart.latest_rank != null && ` · 최근 관측 ${featuredChart.latest_rank}위`}</p><p>등록 최고 {featuredChart.peak_position ?? '—'}위 · 누적 진입 {featuredChart.weeks_on_chart ?? '—'}주</p></div></div>{featuredChart.chart_history ? <ChartHistory key={featuredChart.id} item={featuredChart} expanded /> : <div className="achievement-history-pending"><p>이 곡의 주간 순위 추이는 아직 연결되지 않았습니다.</p><p>최고 순위·진입 주수는 등록 자료 기준이며 원문 대조가 필요합니다.</p><a className="achievement-source" href={evidenceLink(featuredChart.id)}>등록 기록·출처 확인 →</a></div>}</> : <p>{loading ? '차트 기록을 불러오는 중입니다.' : '주간 순위 자료가 등록되지 않았습니다.'}</p>}
+        <select aria-label="전체 곡·차트 선택" value={featuredChart?.id || ''} onChange={event => setChartId(event.target.value)}><option value="" disabled>곡·차트 선택</option>{filteredCharts.map(item => <option key={item.id} value={item.id}>{item.title} · {item.chart} · {achievementDate(item) || '날짜 미등록'}</option>)}</select>
+        {featuredChart ? <><div className="achievement-feature-title"><RecordArtwork item={featuredChart} /><div><h3>{featuredChart.title}</h3><p>{featuredChart.chart} · 기준일 {achievementDate(featuredChart) || '미등록'}{featuredChart.latest_rank != null && ` · 최근 관측 ${featuredChart.latest_rank}위`}</p><p>등록 최고 {featuredChart.peak_position ?? '—'}위 · 누적 진입 {featuredChart.weeks_on_chart ?? '—'}주</p></div></div>{featuredChart.chart_history ? <ChartHistory key={`${featuredChart.id}|${chartFilters.from}|${chartFilters.to}`} item={featuredChart} expanded /> : <div className="achievement-history-pending"><p>이 곡의 주간 순위 추이는 아직 연결되지 않았습니다.</p><p>최고 순위·진입 주수는 등록 자료 기준이며 원문 대조가 필요합니다.</p><a className="achievement-source" href={evidenceLink(featuredChart.id)}>등록 기록·출처 확인 →</a></div>}</> : <p>{loading ? '차트 기록을 불러오는 중입니다.' : (hasChartFilters ? '선택한 국가·기간에 맞는 차트 자료가 없습니다. 필터를 변경하거나 초기화해 주세요.' : '주간 순위 자료가 등록되지 않았습니다.')}</p>}
         <button className="achievement-button" type="button" onClick={() => showRecords('chart')}>차트 기록 전체 보기 →</button>
       </article>
       <article className="achievement-highlight award"><header><span className="achievement-icon"><Icon type="award" /></span><div><h2>수상·후보 이력</h2><p>실제 시상식 날짜·연도 최신순</p></div></header>
@@ -79,7 +94,7 @@ export function AchievementsPage() {
         <h2>성과 기록</h2>
         <p className="achievement-count" role="status">{loading ? '자료를 불러오는 중입니다.' : `곡·차트 요약 및 개별 수상·후보 ${records.length}건 · 표시 ${filtered.length}건 · 기록 날짜 최신순`}</p>
         {partial && <p className="achievement-warning" role="alert">일부 자료를 불러오지 못했습니다. 현재 표시된 목록은 전체가 아닐 수 있습니다. 새로고침 후 다시 확인해 주세요.</p>}
-        <ul className="achievement-list">{filtered.map(item => <AchievementCard key={item.id} item={item} />)}</ul>
+        <ul className="achievement-list">{filtered.map(item => <AchievementCard key={`${item.id}|${chartFilters.from}|${chartFilters.to}`} item={item} />)}</ul>
         {!loading && !filtered.length && <p className="achievement-empty">{records.length ? '조건에 맞는 성과 기록이 없습니다. 검색어 또는 필터를 변경해 주세요.' : '표시할 성과 자료가 없습니다.'}</p>}
         <p className="achievement-footnote">주간 관측은 곡·차트별 그래프에 모았습니다. ‘최근 관측 순위’와 ‘최고 순위·누적 진입 주수’는 서로 다른 지표입니다. 날짜 없는 기록은 뒤에 표시하며 연도 미등록 필터에서 확인할 수 있습니다.</p>
       </section>
@@ -117,12 +132,7 @@ function ChartHistory({ item, expanded = false }) {
   const positions = history.positions;
   useEffect(() => setSelected(index => Math.min(index, positions.length - 1)), [positions.length]);
   const upper = Math.ceil(Math.max(...positions) / 10) * 10;
-  const chartDate = index => {
-    if (history.dates?.[index]) return history.dates[index];
-    const date = new Date(`${history.start_date}T00:00:00Z`);
-    date.setUTCDate(date.getUTCDate() + index * 7);
-    return date.toISOString().slice(0, 10);
-  };
+  const chartDate = index => chartObservationDate(history, index);
   const stamp = index => Date.parse(chartDate(index));
   const x = index => 40 + (stamp(index) - stamp(0)) / (stamp(positions.length - 1) - stamp(0) || 1) * 440;
   const y = position => 20 + (position - 1) / (upper - 1 || 1) * 100;
@@ -141,7 +151,8 @@ function ChartHistory({ item, expanded = false }) {
       <text x="40" y="141" fill="#776287" fontSize="10">자료 시작</text><text x="440" y="141" fill="#776287" fontSize="10">{positions.length}개 관측</text>
     </svg>
     <label className="achievement-week-select">{chartDate(selected)} · {selected + 1}번째 관측 · <strong>{positions[selected]}위</strong><input type="range" aria-label={`${item.title} 주간 차트 주차 선택`} min="0" max={positions.length - 1} value={selected} onChange={event => setSelected(Number(event.target.value))} /></label>
-    <a className="achievement-source" href={externalSourceURL(history.source_url)} target="_blank" rel="noopener noreferrer">{history.source} · 순위 원문 ↗</a>
+    <a className="achievement-source achievement-selected-evidence" href={evidenceLink(history.evidence_ids?.[selected] || item.id)}>{chartDate(selected)} 선택 주차 근거 →</a>
+    <a className="achievement-source" href={externalSourceURL(history.source_url)} target="_blank" rel="noopener noreferrer">{history.source} · 차트 출처 ↗</a>
     <details className="achievement-week-table" open={expanded}><summary>주간 순위 전체 보기 ({positions.length}개 관측)</summary><div><table><caption>{item.title} · {item.chart}</caption><thead><tr><th scope="col">차트 기준일</th><th scope="col">관측</th><th scope="col">순위</th><th scope="col">전주 대비</th><th scope="col">근거</th></tr></thead><tbody>{positions.map((rank, index) => <tr key={index}><td>{chartDate(index)}</td><td>{index + 1}</td><td>{rank}위</td><td>{index === 0 ? '—' : stamp(index) - stamp(index - 1) !== 7 * 86400000 ? '주간 공백' : positions[index - 1] === rank ? '—' : `${positions[index - 1] > rank ? '▲' : '▼'} ${Math.abs(positions[index - 1] - rank)}`}</td><td><a href={evidenceLink(history.evidence_ids?.[index] || item.id)}>보기 →</a></td></tr>)}</tbody></table></div></details>
   </div>;
 }

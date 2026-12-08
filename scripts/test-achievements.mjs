@@ -1,6 +1,47 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { achievementDate, buildAchievementView, newestAchievement } from '../src/achievements-data.js';
+import { achievementDate, buildAchievementView, newestAchievement, achievementRegion, filterAchievementCharts } from '../src/achievements-data.js';
+
+test('country filters use explicit country/market metadata and keep global scopes separate', () => {
+  assert.equal(achievementRegion({ country: 'US' }), '미국');
+  assert.equal(achievementRegion({ market: '일본' }), '일본');
+  assert.equal(achievementRegion({ chart: 'Billboard Global Excl. U.S.', country: 'US' }), '글로벌(미국 제외)');
+  assert.equal(achievementRegion({ chart: 'Billboard Global 200' }), '글로벌');
+  assert.equal(achievementRegion({ chart: 'Unclassified' }), '국가 미등록');
+  const charts = [{ id: 'us', country: 'US' }, { id: 'jp', market: '일본' }];
+  assert.deepEqual(filterAchievementCharts(charts, { region: '미국' }).map(r => r.id), ['us']);
+});
+
+test('period bounds are inclusive and keep ranks, dates and evidence aligned without mutating source', () => {
+  const item = { id: 'S', country: 'US', chart_history: { start_date: '2026-04-04', end_date: '2026-05-02',
+    dates: ['2026-04-04', '2026-04-18', '2026-05-02'], positions: [1, 5, 22], evidence_ids: ['W1', 'W2', 'W3'] } };
+  const before = structuredClone(item);
+  const [result] = filterAchievementCharts([item], { region: '미국', from: '2026-04-18', to: '2026-05-02' });
+  assert.deepEqual(result.chart_history.dates, ['2026-04-18', '2026-05-02']);
+  assert.deepEqual(result.chart_history.positions, [5, 22]);
+  assert.deepEqual(result.chart_history.evidence_ids, ['W2', 'W3']);
+  assert.equal(result.latest_rank, 22);
+  assert.equal(result.latest_evidence_id, 'W3');
+  assert.deepEqual(item, before);
+  assert.equal(filterAchievementCharts([item], { from: '2026-04-18', to: '2026-04-18' })[0].chart_history.positions.length, 1);
+  assert.equal(filterAchievementCharts([item], { from: '2026-06-01' }).length, 0);
+  assert.equal(filterAchievementCharts([item], { from: '2026-05-02', to: '2026-04-04' }).length, 0);
+});
+
+test('legacy histories retain summary evidence and generate the correct sliced weekly dates', () => {
+  const item = { id: 'SUMMARY', chart_history: { start_date: '2020-09-05', positions: [1, 2, 3] } };
+  const [result] = filterAchievementCharts([item], { from: '2020-09-12', to: '2020-09-19' });
+  assert.deepEqual(result.chart_history.dates, ['2020-09-12', '2020-09-19']);
+  assert.deepEqual(result.chart_history.evidence_ids, ['SUMMARY', 'SUMMARY']);
+  assert.equal(filterAchievementCharts([{ id: 'NO_HISTORY', event_date: '2020-09-12' }], { from: '2020-09-01' }).length, 0);
+});
+
+test('identical chart names in different countries never merge observations', () => {
+  const rows = ['US', 'JP'].map((country, index) => ({ id: country, country, kind: 'chart', title: 'Song', chart: 'Weekly', week: '2026-04-04', rank: index + 1 }));
+  const view = buildAchievementView(rows);
+  assert.equal(view.charts.length, 2);
+  assert.equal(filterAchievementCharts(view.charts, { region: '일본' })[0].chart_history.positions[0], 2);
+});
 
 test('uses actual dates and partial years; ignores collection/update time', () => {
   const rows = [{ id: 'old', award_year: '2025', updated_at: '2029-01-01' },
