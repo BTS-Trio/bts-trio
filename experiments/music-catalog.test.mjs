@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { albumForVideo, buildWindowCatalog, windowAlbums } from '../src/era-window-data.js';
+import { albumForVideo, buildWindowCatalog, listeningAlbums, windowAlbums } from '../src/era-window-data.js';
 import { albumLandscapes } from '../src/era-window-landscapes.js';
 import { mergeRegisteredTracks, sortAlbums, sortTracks } from '../src/music-catalog.js';
 
@@ -101,4 +101,28 @@ test('adding a track list never marks unconnected songs as official videos', () 
     [{ id: 'local', title: 'Intro', number: '1' }, { id: 'another', title: 'Another', number: '2' }]);
   assert.equal(tracks.length, 2);
   assert.ok(tracks.every(track => !track.videoId && !track.mediaSource));
+});
+
+test('BE keeps eight tracks when the archive supplies Korean title aliases', () => {
+  const album = windowAlbums.find(item => item.id === 'be');
+  const nameByNumber = { 2: '내 방을 여행하는 법', 5: '잠시', 6: '병' };
+  const tracks = Object.entries(nameByNumber).map(([number, title]) => ({ id: 'known-' + number, title, disc: 1, number }));
+  const result = buildWindowCatalog({ albums: [{ id: album.musicBrainzId, title: 'BE', tracks }] })[0];
+  assert.equal(result.tracks.length, 8);
+  assert.deepEqual(result.tracks.map(track => Number(track.number)), [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(result.tracks.filter(track => track.id.startsWith('known-')).map(track => track.title), Object.values(nameByNumber));
+  assert.equal(result.tracks[7].videoId, 'gdZLi9oWNZg');
+});
+
+test('ERA WINDOW excludes remix and backing tracks and retains original and featuring tracks', () => {
+  const titles = ['Song', 'Song (Feat. Artist)', 'Song (Dance Mix)', 'Song (Lofi Remix)', 'Song (Instrumental)', 'Song (MR)', 'Song (반주)', 'Song (Karaoke)'];
+  const mixed = { title: 'Mixed album', tracks: titles.map(title => ({ title })) };
+  const [filtered, original] = listeningAlbums([mixed, { title: 'Song (Instrumental)', tracks: [] },
+    { title: 'Remix single', tracks: [{ title: 'Song (Remix)' }] }, { title: 'Uncollected album', tracks: [] }]);
+  assert.deepEqual(filtered.tracks.map(track => track.title), titles.slice(0, 2));
+  assert.equal(original.title, 'Uncollected album');
+  assert.equal(listeningAlbums([mixed]).length, 1);
+  assert.equal(mixed.tracks.length, titles.length);
+  const butter = listeningAlbums(buildWindowCatalog(null)).find(album => album.windowId === 'butter');
+  assert.deepEqual(butter.tracks.map(track => track.title), ['Butter']);
 });
