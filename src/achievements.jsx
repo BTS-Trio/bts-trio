@@ -14,6 +14,7 @@ function Icon({ type }) {
 
 const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase();
 const recordYear = item => awardYear(item) || (String(item.event_date || item.date || '').match(/^\d{4}/) || [])[0] || '';
+const currentRankLabel = rank => Number.isInteger(rank) && rank > 0 ? `${rank}위` : '미확인';
 
 export function AchievementsPage() {
   const catalog = useApi('/api/search/catalog');
@@ -52,8 +53,8 @@ export function AchievementsPage() {
     </header>
     <section className="achievement-summary" aria-label="등록 성과 요약">
       {[
-        ['Hot 100 1위 기록', `${charts.filter(item => item.peak_position === 1).length}곡`, '등록 자료 기준 · 원문 대조 필요'],
-        ['차트 기록', `${charts.length}건`, 'Billboard Hot 100 등록 자료'],
+        ['Hot 100 1위 기록', `${charts.filter(item => item.chart === 'Billboard Hot 100' && item.peak_position === 1).length}곡`, '등록 자료 기준 · 원문 대조 필요'],
+        ['차트 기록', `${charts.length}건`, '곡·차트별 등록 자료'],
         ['그래미 후보 이력', `${awards.length}건`, '등록된 후보 기록 · 최신순'],
         ['연결된 성과 근거', `${records.length}건`, '차트·후보별 근거 ID 연결'],
       ].map(([label, value, note]) => <article key={label}><span>{label}</span><strong>{loading ? '—' : value}</strong><small>{note}</small></article>)}
@@ -97,7 +98,11 @@ function AchievementCard({ item }) {
   return <li><article className="achievement-card">
     <RecordArtwork item={item} />
     <div className="achievement-card-title"><span className={`achievement-type ${isChart ? '' : 'award'}`}>{isChart ? '차트' : item.kind === 'grammy' ? '그래미 기록' : '수상·후보'}</span><h3>{item.title}</h3><p>{item.chart || item.category}</p>{recordYear(item) && <p className="muted">{recordYear(item)}년</p>}</div>
-    {isChart && <dl className="achievement-metrics"><div><dt>최고 순위</dt><dd>{item.peak_position == null ? '—' : `${item.peak_position}위`}</dd></div><div><dt>진입 기간</dt><dd>{item.weeks_on_chart == null ? '—' : `${item.weeks_on_chart}주`}</dd></div></dl>}
+    {isChart && <dl className="achievement-metrics">
+      <div><dt>최고 순위</dt><dd>{item.peak_position == null ? '—' : `${item.peak_position}위`}</dd></div>
+      <div><dt>진입 기간</dt><dd>{item.weeks_on_chart == null ? '—' : `${item.weeks_on_chart}주`}</dd></div>
+      <div><dt>현재 주간 순위</dt><dd>{currentRankLabel(item.current_week_rank)}</dd></div>
+    </dl>}
     <div className="achievement-card-actions"><span className={`achievement-status ${pending ? 'pending' : 'checked'}`}>{pending ? '검토 대기 · 원문 대조 필요' : `원문 확인일 ${item.verified_on}`}</span>{!isChart && <p>{item.record}</p>}
       <div className="achievement-actions"><a href={evidenceLink(item.id)} className="achievement-button secondary">근거 {item.id} →</a>{source && <a href={source} target="_blank" rel="noopener noreferrer" className="achievement-source">출처 확인 ↗</a>}</div>
     </div>
@@ -120,22 +125,36 @@ function ChartHistory({ item, expanded = false }) {
   const positions = history.positions;
   const upper = Math.ceil(Math.max(...positions) / 10) * 10;
   const chartDate = index => {
+    if (history.dates?.[index]) return history.dates[index];
     const date = new Date(`${history.start_date}T00:00:00Z`);
     date.setUTCDate(date.getUTCDate() + index * 7);
     return date.toISOString().slice(0, 10);
   };
-  const x = index => 40 + index / (positions.length - 1 || 1) * 440;
+  const times = positions.map((_, index) => Date.parse(chartDate(index)));
+  const week = 7 * 24 * 60 * 60 * 1000;
+  const span = times.at(-1) - times[0];
+  const x = index => 40 + (times[index] - times[0]) / (span || 1) * 440;
   const y = position => 20 + (position - 1) / (upper - 1 || 1) * 100;
+  const segments = [];
+  positions.forEach((rank, index) => {
+    if (index === 0 || times[index] - times[index - 1] !== week) segments.push([]);
+    segments.at(-1).push(`${x(index)},${y(rank)}`);
+  });
   return <div className="achievement-chart-history">
     <p className="achievement-chart-period">{history.start_date} ~ {history.end_date} · 주간 순위 · 1위가 위쪽</p>
-    <svg viewBox="0 0 500 145" role="img" aria-label={`${item.title} 실제 주간 순위 추이. 최고 ${Math.min(...positions)}위, ${positions.length}주. 아래 주차 선택으로 개별 순위를 확인할 수 있습니다.`}>
+    <svg viewBox="0 0 500 145" role="img" aria-label={`${item.title} 실제 주간 순위 추이. 최고 ${Math.min(...positions)}위, 관측 ${positions.length}개. 아래 주차 선택으로 개별 순위를 확인할 수 있습니다.`}>
       {[1, upper].map(rank => <g key={rank}><line x1="40" x2="480" y1={y(rank)} y2={y(rank)} stroke="#e3d9ed" /><text x="3" y={y(rank) + 4} fill="#776287" fontSize="11">{rank}위</text></g>)}
-      <polyline points={positions.map((rank, index) => `${x(index)},${y(rank)}`).join(' ')} fill="none" stroke="#8350ac" strokeWidth="3" strokeLinejoin="round" />
+      {segments.map(points => <polyline key={points[0]} points={points.join(' ')} fill="none" stroke="#8350ac" strokeWidth="3" strokeLinejoin="round" />)}
       {positions.map((rank, index) => <circle key={index} cx={x(index)} cy={y(rank)} r={index === selected ? 5 : 2} fill={index === selected ? '#15868b' : '#8350ac'}><title>{chartDate(index)}: {rank}위</title></circle>)}
-      <text x="40" y="141" fill="#776287" fontSize="10">첫 진입</text><text x="440" y="141" fill="#776287" fontSize="10">{positions.length}주차</text>
+      <text x="40" y="141" fill="#776287" fontSize="10">첫 관측</text><text x="440" y="141" fill="#776287" fontSize="10">{positions.length}개 관측</text>
     </svg>
-    <label className="achievement-week-select">{chartDate(selected)} · {selected + 1}주차 · <strong>{positions[selected]}위</strong><input type="range" aria-label={`${item.title} 주간 차트 주차 선택`} min="0" max={positions.length - 1} value={selected} onChange={event => setSelected(Number(event.target.value))} /></label>
+    <label className="achievement-week-select">{chartDate(selected)} · {selected + 1}번째 관측 · <strong>{positions[selected]}위</strong><input type="range" aria-label={`${item.title} 주간 차트 주차 선택`} min="0" max={positions.length - 1} value={selected} onChange={event => setSelected(Number(event.target.value))} /></label>
     <a className="achievement-source" href={externalSourceURL(history.source_url)} target="_blank" rel="noopener noreferrer">{history.source} · 순위 원문 ↗</a>
-    <details className="achievement-week-table" open={expanded}><summary>주간 순위 전체 보기 ({positions.length}주)</summary><div><table><caption>{item.title} · {item.chart}</caption><thead><tr><th scope="col">차트 기준일</th><th scope="col">주차</th><th scope="col">순위</th><th scope="col">변동</th></tr></thead><tbody>{positions.map((rank, index) => <tr key={index}><td>{chartDate(index)}</td><td>{index + 1}주</td><td>{rank}위</td><td>{index === 0 ? 'NEW' : positions[index - 1] === rank ? '—' : `${positions[index - 1] > rank ? '▲' : '▼'} ${Math.abs(positions[index - 1] - rank)}`}</td></tr>)}</tbody></table></div></details>
+    <details className="achievement-week-table" open={expanded}>
+      <summary>주간 순위 전체 보기 ({positions.length}개 관측)</summary>
+      <div><table><caption>{item.title} · {item.chart}</caption><thead><tr><th scope="col">차트 기준일</th><th scope="col">관측</th><th scope="col">순위</th><th scope="col">변동</th><th scope="col">근거</th></tr></thead>
+        <tbody>{positions.map((rank, index) => <tr key={chartDate(index)}><td>{chartDate(index)}</td><td>{index + 1}</td><td>{rank}위</td><td>{index === 0 ? '—' : times[index] - times[index - 1] !== week ? '주간 공백' : positions[index - 1] === rank ? '—' : `${positions[index - 1] > rank ? '▲' : '▼'} ${Math.abs(positions[index - 1] - rank)}`}</td><td><a href={evidenceLink(history.evidence_ids?.[index] || item.id)}>보기 →</a></td></tr>)}</tbody>
+      </table></div>
+    </details>
   </div>;
 }

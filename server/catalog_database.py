@@ -32,6 +32,8 @@ def read_catalog():
                 # Public metadata only: do not spread arbitrary DB body fields.
                 allowed = ('id', 'kind', 'category', 'record', 'event_date', 'date',
                            'week', 'rank', 'chart', 'country', 'market', 'song_id',
+                           'album_id', 'chart_code', 'period_start', 'period_end',
+                           'checked_on', 'current_week_rank',
                            'peak_position', 'weeks_on_chart', 'verified_on', 'aliases',
                            'topic_ids', 'note', 'verification_note', 'record_type')
                 public = {key: body[key] for key in allowed if key in body}
@@ -41,8 +43,16 @@ def read_catalog():
                 # Legacy evidence has a storage prefix but keeps its public ID.
                 public_id = body.get('id') if rid == 'EVIDENCE-' + str(body.get('id', '')) else rid
                 body_kind = body.get('kind')
+                if kind == 'chart':
+                    weekly = body_kind == 'chart_observation' or (
+                        body.get('chart_code') and (body.get('song_id') or body.get('album_id'))
+                        and 'rank' in body
+                    )
+                    public_kind = 'chart_observation' if weekly else 'chart'
+                else:
+                    public_kind = body_kind if isinstance(body_kind, str) else 'reference'
                 rows.append({**public, 'id': public_id, 'title': title,
-                             'kind': 'chart' if kind == 'chart' else (body_kind if isinstance(body_kind, str) else 'reference'),
+                             'kind': public_kind,
                              'source': source, 'url': url, 'source_url': url,
                              'db_record_id': rid, 'revision': revision,
                              'data_source': 'database',
