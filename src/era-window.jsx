@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { albumForVideo, listeningAlbums, otherAlbum } from './era-window-data.js';
 import { AlbumArtwork, useMusicArchive } from './music-archive.jsx';
@@ -30,7 +30,7 @@ function loadYouTube() {
   return youtubeLoading;
 }
 
-function OfficialPlayer({ track, volume, playerRef, onStatus, onReady }) {
+function OfficialPlayer({ track, volume, playerRef, startedRef, onStatus, onReady }) {
   const host = useRef(null);
   const initialVolume = useRef(volume);
   useEffect(() => {
@@ -46,8 +46,12 @@ function OfficialPlayer({ track, volume, playerRef, onStatus, onReady }) {
       if (document.hidden) player?.pauseVideo?.();
     };
     document.addEventListener('visibilitychange', pauseWhenHidden);
-    const visibility = new IntersectionObserver(entries => {
-      if (!entries[0]?.isIntersecting) player?.pauseVideo?.();
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting || !player) return;
+      // Recheck the current layout in case the window just changed modes.
+      const bounds = host.current?.getBoundingClientRect();
+      if (bounds && (bounds.bottom <= 0 || bounds.top >= window.innerHeight
+        || bounds.right <= 0 || bounds.left >= window.innerWidth)) player.pauseVideo();
     });
     visibility.observe(host.current);
     loadYouTube().then(YT => {
@@ -67,7 +71,9 @@ function OfficialPlayer({ track, volume, playerRef, onStatus, onReady }) {
             onReady(true); onStatus('재생 대기 · 재생 버튼을 눌러 주세요.');
           },
           onStateChange: event => {
-            if (!disposed && !failed) onStatus(({ '-1': '재생 대기', 0: '재생 완료', 1: '재생 중', 2: '일시정지', 3: '버퍼링 중', 5: '재생 대기' })[event.data] ?? '재생 상태 확인 중');
+            if (disposed || failed) return;
+            if (event.data === 1) startedRef.current = true;
+            onStatus(({ '-1': '재생 대기', 0: '재생 완료', 1: '재생 중', 2: '일시정지', 3: '버퍼링 중', 5: '재생 대기' })[event.data] ?? '재생 상태 확인 중');
           },
           onError: event => {
             if (disposed) return;
@@ -86,7 +92,7 @@ function OfficialPlayer({ track, volume, playerRef, onStatus, onReady }) {
       playerRef.current = null;
       player?.destroy?.();
     };
-  }, [track.videoId, track.title, onReady, onStatus, playerRef]);
+  }, [track.videoId, track.title, onReady, onStatus, playerRef, startedRef]);
   return <div className="era-official-player" ref={host} />;
 }
 
@@ -149,17 +155,21 @@ export function EraWindowProvider({ children }) {
   const albums = useMemo(() => listeningAlbums(archive.albums), [archive.albums]);
   const [selection, setSelection] = useState(null);
   const [closing, setClosing] = useState(false);
+  const [minimized, setMinimized] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
   const [volume, setVolume] = useState(50);
   const [ready, setReady] = useState(false);
   const [playerRevision, setPlayerRevision] = useState(0);
   const [usingAlternative, setUsingAlternative] = useState(false);
   const [status, setStatus] = useState('재생 대기');
   const player = useRef(null);
+  const started = useRef(false);
+  const reopenAtPlayer = useRef(false);
   const dialog = useRef(null);
   const returnFocus = useRef(null);
   const closeTimer = useRef(null);
   const playbackTimer = useRef(null);
-  const isOpen = Boolean(selection);
+  const isOpen = Boolean(selection) && !minimized;
   const album = selection ? albums.find(item => item.id === selection.albumId || item.windowId === selection.albumId) : null;
   const track = album?.tracks.find(item => item.id === selection?.trackId || item.catalogSongId === selection?.trackId) ?? album?.tracks[0];
   const reading = useEraReading(album, track);
@@ -171,16 +181,46 @@ export function EraWindowProvider({ children }) {
     const next = albums.find(item => item.id === albumId || item.windowId === albumId);
     if (!next) return;
     const nextTrack = next.tracks.find(item => trackOrVideoId && [item.id, item.videoId, item.catalogSongId].includes(trackOrVideoId)) ?? defaultListeningTrack(next.tracks, next.preferredTrackId);
+    if (minimized && next.id === album?.id && (!trackOrVideoId || nextTrack?.id === track?.id)) {
+      expand();
+      return;
+    }
     returnFocus.current = document.activeElement;
-    setClosing(false); setReady(false); setUsingAlternative(false); setStatus(nextTrack?.videoId ? '공식 플레이어 연결 중' : '공식 재생 영상 연결 대기');
-    setSelection({ albumId: next.id, trackId: nextTrack?.id });
+    setMinimized(false);
+    setClosing(false);
+    changeSelection(next.id, nextTrack);
+  }
+  function expand() {
+    returnFocus.current = document.activeElement;
+    reopenAtPlayer.current = true;
+    setMinimized(false);
+  }
+  function stop() {
+    clearTimeout(playbackTimer.current);
+    player.current?.stopVideo?.();
+    started.current = false;
+    setReady(false);
+    setMinimized(false);
+    setSelection(null);
   }
   function close() {
     if (closeTimer.current) return;
-    player.current?.stopVideo?.(); setClosing(true); setReady(false);
+    if (started.current && player.current) {
+      setElapsed(Math.floor(player.current.getCurrentTime() || 0));
+      setVolume(player.current.getVolume());
+      setMinimized(true);
+      return;
+    }
+    setClosing(true);
+    setReady(false);
     const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500;
-    closeTimer.current = setTimeout(() => { setSelection(null); setClosing(false); closeTimer.current = null; }, duration);
+    closeTimer.current = setTimeout(() => { stop(); setClosing(false); closeTimer.current = null; }, duration);
   }
+  useLayoutEffect(() => {
+    if (!isOpen || !reopenAtPlayer.current) return;
+    reopenAtPlayer.current = false;
+    player.current?.getIframe()?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }, [isOpen]);
   useEffect(() => {
     if (!isOpen) return;
     const scroll = { x: window.scrollX, y: window.scrollY };
@@ -188,14 +228,15 @@ export function EraWindowProvider({ children }) {
       width: document.body.style.width, overflow: document.body.style.overflow };
     Object.assign(document.body.style, { position: 'fixed', top: `-${scroll.y}px`, width: '100%', overflow: 'hidden' });
     document.body.classList.add('viewport-mode');
-    dialog.current?.querySelector('button')?.focus({ preventScroll: true });
+    dialog.current?.querySelector('.era-window-header button')?.focus({ preventScroll: true });
     const keys = event => {
       if (event.key === 'Escape') {
         if (event.target.closest?.('.era-album-popover')) return;
         event.preventDefault(); event.stopPropagation(); close();
       }
       if (event.key !== 'Tab') return;
-      const elements = [...dialog.current.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), iframe, [tabindex="0"]')];
+      const elements = [...dialog.current.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), iframe, [tabindex="0"]')]
+        .filter(element => element.getClientRects().length > 0);
       const first = elements[0], last = elements.at(-1);
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
@@ -207,10 +248,23 @@ export function EraWindowProvider({ children }) {
       document.removeEventListener('keydown', keys, true);
       Object.assign(document.body.style, saved); document.body.classList.remove('viewport-mode');
       window.scrollTo(scroll.x, scroll.y);
-      if (returnFocus.current?.isConnected) returnFocus.current.focus({ preventScroll: true });
+      const focusTarget = returnFocus.current?.isConnected
+        ? returnFocus.current : dialog.current?.querySelector('.era-mini-expand');
+      focusTarget?.focus({ preventScroll: true });
     };
   }, [isOpen]);
-  useEffect(() => { clearTimeout(playbackTimer.current); }, [track?.id]);
+  useEffect(() => {
+    if (!ready || !selection) return;
+    const updatePosition = () => {
+      if (!player.current) return;
+      setElapsed(Math.floor(player.current.getCurrentTime() || 0));
+      setVolume(player.current.getVolume());
+    };
+    updatePosition();
+    const interval = setInterval(updatePosition, 500);
+    return () => clearInterval(interval);
+  }, [ready, selection]);
+  useEffect(() => () => clearTimeout(playbackTimer.current), []);
   useEffect(() => {
     if (['재생 중', '일시정지', '재생 완료'].includes(status)) clearTimeout(playbackTimer.current);
   }, [status]);
@@ -221,19 +275,27 @@ export function EraWindowProvider({ children }) {
   }
   function selectTrack(nextTrack) {
     if (!nextTrack || nextTrack.id === track?.id) return;
-    setUsingAlternative(false);
-    player.current?.stopVideo?.(); setReady(false);
-    setStatus(nextTrack?.videoId ? '공식 플레이어 연결 중' : '공식 재생 영상 연결 대기');
-    setSelection(current => ({ ...current, trackId: nextTrack?.id }));
+    changeSelection(album.id, nextTrack);
   }
   function selectAlbum(nextId) {
     const next = albums.find(item => item.id === nextId);
     if (!next || next.id === album?.id) return;
-    const nextTrack = defaultListeningTrack(next.tracks, next.preferredTrackId);
+    changeSelection(next.id, defaultListeningTrack(next.tracks, next.preferredTrackId));
+  }
+  function changeSelection(albumId, nextTrack) {
+    clearTimeout(playbackTimer.current);
+    player.current?.stopVideo?.();
+    started.current = false;
+    setElapsed(0);
     setUsingAlternative(false);
-    player.current?.stopVideo?.(); setReady(false);
+    setReady(false);
     setStatus(nextTrack?.videoId ? '공식 플레이어 연결 중' : '공식 재생 영상 연결 대기');
-    setSelection({ albumId: next.id, trackId: nextTrack?.id });
+    setSelection({ albumId, trackId: nextTrack?.id });
+  }
+  function changeVolume(event) {
+    const value = Number(event.target.value);
+    setVolume(value);
+    player.current?.setVolume(value);
   }
   function randomAlbum() {
     const next = otherAlbum(album.id, Math.random, albums);
@@ -251,11 +313,15 @@ export function EraWindowProvider({ children }) {
       }, 8000);
     }
   }
+  const elapsedLabel = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, '0')}`;
   return <WindowContext.Provider value={{ open, isOpen, albums, archiveStatus: archive.status }}>
-    <div className={`exploration-layer${isOpen ? ' viewport-hidden' : ''}`} inert={isOpen} aria-hidden={isOpen || undefined}>{children}</div>
-    {album && createPortal(<section ref={dialog} className={`era-window${closing ? ' is-closing' : ''}`}
+    <div className={`exploration-layer${isOpen ? ' viewport-hidden' : minimized ? ' has-era-mini' : ''}`} inert={isOpen} aria-hidden={isOpen || undefined}>{children}</div>
+    {album && createPortal(<section ref={dialog} className={`era-window${closing ? ' is-closing' : ''}${minimized ? ' era-window-mini' : ''}`}
       style={{ '--era-accent': album.accent, '--era-glow': album.glow }} data-theme={album.background.theme}
-      role="dialog" aria-modal="true" aria-labelledby="era-window-title" aria-describedby="era-media-note">
+      role={minimized ? 'region' : 'dialog'} aria-modal={isOpen || undefined}
+      aria-label={minimized ? 'ERA WINDOW 미니 플레이어' : undefined}
+      aria-labelledby={isOpen ? 'era-window-title' : undefined}
+      aria-describedby={isOpen ? 'era-media-note' : undefined}>
       <header className="era-window-header"><span>ERA WINDOW <small>시간 너머의 음악</small></span>
         <button type="button" onClick={close} aria-label="ERA WINDOW 닫기">닫기 ×</button></header>
       <div className="era-frame">
@@ -279,7 +345,7 @@ export function EraWindowProvider({ children }) {
           <button type="button" className="era-play" disabled={!ready || closing} onClick={togglePlay} aria-label={status === '재생 중' ? '일시정지' : '재생'}><span aria-hidden="true">{status === '재생 중' ? 'Ⅱ' : '▶'}</span></button>
           <button type="button" disabled={closing || album.tracks.length < 2} onClick={() => changeTrack(1)} aria-label="다음 곡"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button>
           <label className="era-volume"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg><input aria-label="음량" type="range" min="0" max="100" value={volume} disabled={!ready || closing}
-            onChange={event => { const value = Number(event.target.value); setVolume(value); player.current?.setVolume(value); }} /></label>
+            onChange={changeVolume} /></label>
         </div>
           <button type="button" className="era-random" onClick={randomAlbum} disabled={closing || playable.filter(item => item.id !== album.id).length === 0} title="공식 재생 영상이 연결된 다른 앨범으로 이동">✦ 다른 시간의 창문 열기 <span aria-hidden="true">→</span></button>
         </div>
@@ -315,8 +381,18 @@ export function EraWindowProvider({ children }) {
         </div>
         <EraSummary track={track} reading={reading} />
         </div><EraLyrics track={track} reading={reading} /></div>
+        {minimized && <div className="era-mini-controls">
+          <div className="era-mini-title"><strong>{track.title}</strong><span>{album.title}</span></div>
+          <div className="era-mini-status"><span role="status">{status}</span><time aria-label="현재 재생 위치">{elapsedLabel}</time></div>
+          <div className="era-mini-buttons">
+            <button type="button" onClick={togglePlay} disabled={!ready}>{status === '재생 중' ? '일시정지' : '재생'}</button>
+            <button type="button" className="era-mini-expand" onClick={expand}>창 열기</button>
+            <button type="button" onClick={stop}>재생 종료</button>
+          </div>
+          <label className="era-mini-volume">음량 <input aria-label="음량" type="range" min="0" max="100" value={volume} onChange={changeVolume} disabled={!ready} /></label>
+        </div>}
         <div className="era-player-area">{!closing && track?.videoId
-          ? <OfficialPlayer key={`${album.id}:${mediaTrack.videoId}:${playerRevision}`} track={mediaTrack} volume={volume} playerRef={player} onStatus={setStatus} onReady={setReady} />
+          ? <OfficialPlayer key={`${album.id}:${track.id}:${mediaTrack.videoId}:${playerRevision}`} track={mediaTrack} volume={volume} playerRef={player} startedRef={started} onStatus={setStatus} onReady={setReady} />
           : <div className="era-media-pending"><span aria-hidden="true">♫</span><p>{track ? '이 곡의 공식 재생 영상은 아직 연결되지 않았습니다.' : '이 앨범의 수록곡을 아직 수집하지 못했습니다.'}</p><small>자료실 정보와 재생 영상의 연결 상태는 다를 수 있습니다.</small></div>}
         </div>
       </div>
