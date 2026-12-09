@@ -73,6 +73,19 @@ test('weekly observations form one chart series and preserve exact dates and evi
   assert.deepEqual(result.charts[0].chart_history.evidence_ids, ['W1', 'W2']);
 });
 
+test('weekly evidence can fill a graph gap without changing its latest date', () => {
+  const summary = { id: 'SUMMARY', title: 'Song', chart: 'Weekly', kind: 'chart',
+    chart_history: { dates: ['2026-04-04', '2026-04-18'], end_date: '2026-04-18', positions: [8, 3] } };
+  const dates = ['2026-04-04', '2026-04-11', '2026-04-18'];
+  const weekly = [8, 5, 3].map((rank, index) => ({ id: `W${index}`, title: 'Song', chart: 'Weekly',
+    kind: 'chart_observation', week: dates[index], rank, data_source: index === 1 ? 'json' : 'database' }));
+  const [card] = buildAchievementView([summary, ...weekly]).charts;
+  assert.deepEqual(card.chart_history.dates, dates);
+  assert.deepEqual(card.chart_history.positions, [8, 5, 3]);
+  assert.deepEqual(card.chart_history.evidence_ids, ['W0', 'W1', 'W2']);
+  assert.equal(card.chart_history_data_source, 'mixed');
+});
+
 test('latest chart data wins by date rather than song name or import time', () => {
   const older = { id: 'OLD', kind: 'chart', title: 'Dynamite', chart: 'Hot 100', chart_history: { start_date: '2020-09-05', end_date: '2021-04-10', positions: [1] }, updated_at: '2028-01-01' };
   const newer = { id: 'NEW', kind: 'chart', title: 'SWIM', chart: 'Hot 100', week: '2026-04-18', rank: 5 };
