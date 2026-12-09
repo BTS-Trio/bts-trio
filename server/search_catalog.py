@@ -72,7 +72,7 @@ def catalog(*, db_result=None):
                          'url': item.get('source_url') or item.get('url') or '',
                          'event_date': day(when), 'verified_on': None,
                          'review_status': 'pending', 'dataset': '팀 정리 자료', 'topic_ids': topics})
-    for item in metadata_documents():
+    for item in metadata_documents(include_database=True):
         rows.append({**item, 'category': {'music': '음악 자료', 'news': '기사 제목', 'video': '공식 영상 제목'}[item['kind']],
                      'event_date': day(item.get('date')), 'verified_on': None, 'dataset': '수집 자료'})
     try:
@@ -130,7 +130,7 @@ def catalog_status():
         counts[source] = counts.get(source, 0) + 1
     return {'catalog_count': len(rows), 'data_source_counts': counts,
             'database_state': db_result[1],
-            'database_scope': ['chart', 'reference'],
+            'database_scope': ['chart', 'reference', 'news', 'video', 'music'],
             'warnings': warnings, 'checked_at': utc_now(),
             'human_review_required': True,
             'note': 'DB 조회와 원문 검증·사람 승인은 별개입니다. 파일 자료도 함께 포함합니다.'}

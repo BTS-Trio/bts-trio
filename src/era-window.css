@@ -225,3 +225,35 @@
   .era-window, .era-landscape { animation: none; }
   .era-window.is-closing, .exploration-layer { transition: none; }
 }
+
+.era-window.era-window-mini {
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 24px);
+  box-sizing: border-box; padding: 12px; border: 1px solid #86739466;
+  border-radius: 16px; background: #272235; box-shadow: 0 10px 38px #0c091bb0;
+  animation: none;
+}
+.era-window-mini > :is(.era-window-header, .era-frame, .era-scene-note, .era-listening, .era-window-footer),
+.era-window-mini .era-context-column { display: none; }
+.era-window-mini .era-window-bottom {
+  grid-template-columns: minmax(224px, 1fr) minmax(0, 1fr); gap: 12px; margin: 0; align-items: center;
+}
+.era-window-mini .era-player-area { grid-column: 1; grid-row: 1; width: 100%; }
+.era-mini-controls { grid-column: 2; grid-row: 1; display: grid; gap: 8px; min-width: 0; font-size: 12px; }
+.era-mini-title { display: grid; gap: 3px; }
+.era-mini-title strong, .era-mini-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.era-mini-title span, .era-mini-status, .era-mini-volume { color: #d1c3df; }
+.era-mini-status, .era-mini-volume { display: flex; gap: 8px; align-items: center; }
+.era-mini-volume input { flex: 1; min-width: 0; accent-color: var(--era-accent); }
+.era-mini-status time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.era-mini-buttons { display: flex; flex-wrap: wrap; gap: 5px; }
+.era-window-mini .era-mini-buttons button { padding: 6px 8px; }
+.exploration-layer.has-era-mini { padding-bottom: 240px; }
+
+@media (max-width: 540px) {
+  .era-window-mini .era-window-bottom { grid-template-columns: minmax(0, 1fr); }
+  .era-mini-controls { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .era-mini-buttons { grid-column: 1 / -1; }
+  .era-mini-volume { grid-column: 1 / -1; }
+  .exploration-layer.has-era-mini { padding-bottom: 355px; }
+}
