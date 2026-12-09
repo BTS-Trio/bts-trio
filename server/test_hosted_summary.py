@@ -54,6 +54,7 @@ class HostedSummaryTests(unittest.TestCase):
 
     def test_docker_layout_reads_vite_packaged_articles_without_public_data(self):
         source = Path(__file__).resolve().parents[1] / 'public/data/bts_approved_articles.json'
+        expected = articles()
         with TemporaryDirectory() as directory:
             root = Path(directory)
             packaged = root / 'dist/data/bts_approved_articles.json'
@@ -62,8 +63,8 @@ class HostedSummaryTests(unittest.TestCase):
             with patch('server.published_articles.PATH', root / 'public/data/bts_approved_articles.json'), \
                     patch('server.published_articles.PACKAGED_PATH', packaged):
                 rows = articles()
-            self.assertEqual([row['id'] for row in rows], ['GRAMMY-20261208'])
-            self.assertEqual(len(rows[0]['paragraphs']), 3)
+            self.assertTrue(expected)
+            self.assertEqual(rows, expected)
 
     def test_actual_preview_middleware_controls_remote_summary_and_cache(self):
         script = r'''
