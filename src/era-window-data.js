@@ -32,6 +32,7 @@ export const windowAlbums = [
     sourceUrl: official + 'map_of_the_soul-7' },
   // Keep the two existing daily recommendations usable without changing their behavior.
   { id: 'be', title: 'BE', releaseDate: '2020-11-20', eraId: 'proof', era: 'BE/Proof',
+    preferredTrackId: 'BTS-154',
     musicBrainzId: '7917fe48-906d-464f-9909-0e4d18d59192',
     cover: '/era-window/covers/be.jpg',
     palette: ['#fafafa', '#c5c5c5', '#242424'], accent: '#dedee4', glow: '#71717e',
@@ -55,6 +56,19 @@ export function otherAlbum(currentId, random = Math.random, albums = playableAlb
   return others[Math.floor(random() * others.length)];
 }
 
+// Each match is scoped to a reviewed release group and its exact track title.
+const officialVideos = {
+  '7917fe48-906d-464f-9909-0e4d18d59192': { 'Life Goes On': '-5q5mZbe3V8' },
+  '21159e3f-172e-43f6-aa7d-8e06a81fea49': { 'SWIM': 'b4iVv91Z6lY', '2.0': '_gyultVTesk' },
+  'b07a485f-cde7-4160-8b69-72ff3bf277ce': {
+    '불타오르네 (FIRE)': '4ujQOR2DMFM', '피 땀 눈물': 'hmE9f-TEutc', '봄날': 'xEeFrLSkMm8',
+    'FAKE LOVE': '7C2z4GqqS5E', 'IDOL': 'pBuZEGYXA6E', '작은 것들을 위한 시 (Boy With Luv)': 'XsX3ATc3FbA',
+    'Life Goes On': '-5q5mZbe3V8', 'Yet to Come (The Most Beautiful Moment)': 'kXpOEzNZ8hQ',
+  },
+  'e51c54ea-71d2-413a-9fbe-1be9389b0fa6': { '3D': 'mHNCM-YALSA', 'Standing Next to You': 'UNo0TG9LwwI' },
+  '62f46692-ce41-4474-b34e-946516fa55dd': { 'Don’t Say You Love Me': 'o7BcyAd6rqg' },
+};
+
 const excludedVersion = /\b(?:remix(?:es|ed)?|mix(?:es)?|instrumental(?:s)?|karaoke|mr)\b|(?:리믹스|인스트루멘털|반주(?:곡)?)/iu;
 
 export function listeningAlbums(albums) {
@@ -72,7 +86,11 @@ export function buildWindowCatalog(archive) {
   return sortAlbums(withAlbumLandscapes(collected.map(item => {
     // Join by a reviewed release-group ID; title-only joins would mix remixes and editions.
     const registered = reviewedWindowAlbums.find(album => album.musicBrainzId === item.id);
-    const tracks = mergeRegisteredTracks(Array.isArray(item.tracks) ? item.tracks : [], registered?.tracks);
+    const videos = officialVideos[item.id];
+    const tracks = mergeRegisteredTracks(Array.isArray(item.tracks) ? item.tracks : [], registered?.tracks).map(track => {
+      const videoId = videos && Object.hasOwn(videos, track.title) ? videos[track.title] : undefined;
+      return videoId && !track.videoId ? { ...track, videoId, channel: 'HYBE LABELS', mediaSource: 'registered-official-video' } : track;
+    });
     return { ...item, windowId: registered?.id, releaseDate: registered?.releaseDate ?? item.first_release_date,
       archiveReleaseDate: item.first_release_date, dateDiscrepancy: Boolean(registered && item.first_release_date && registered.releaseDate !== item.first_release_date),
       era: registered?.era ?? item.artist_name, eraId: registered?.eraId,

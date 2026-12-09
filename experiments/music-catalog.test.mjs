@@ -26,7 +26,9 @@ test('the entire shared archive is exposed once without altering collection data
 test('official media are attached only to reviewed release-group IDs', () => {
   const albums = buildWindowCatalog(archive);
   const videos = albums.flatMap(album => album.tracks.filter(track => track.videoId));
-  assert.equal(videos.length, windowAlbums.flatMap(album => album.tracks).filter(track => track.videoId).length);
+  for (const track of windowAlbums.flatMap(album => album.tracks).filter(track => track.videoId)) {
+    assert.ok(videos.some(video => video.videoId === track.videoId));
+  }
   for (const album of albums.filter(item => item.windowId)) assert.ok(album.hasCustomBackground);
   for (const scene of albumLandscapes) {
     const matches = albums.filter(album => album.background.image === scene.background.image);
@@ -39,7 +41,12 @@ test('official media are attached only to reviewed release-group IDs', () => {
   assert.ok(remix);
   assert.equal(remix.officialSource, false);
   assert.equal(remix.tracks.some(track => track.videoId), false);
-  for (const album of albums.filter(item => !item.windowId)) assert.equal(album.tracks.some(track => track.videoId), false);
+  const golden = albums.find(album => album.title === 'GOLDEN');
+  assert.equal(golden.tracks.find(track => track.title === 'Standing Next to You').videoId, 'UNo0TG9LwwI');
+  const live = albums.find(album => album.title === 'PERMISSION TO DANCE ON STAGE - LIVE');
+  assert.ok(live.tracks.every(track => !track.videoId));
+  const japanese = albums.find(album => album.title === 'BTS, THE BEST');
+  assert.ok(japanese.tracks.every(track => !track.videoId));
 });
 
 test('official display dates retain the original archive date and flag disagreement', () => {

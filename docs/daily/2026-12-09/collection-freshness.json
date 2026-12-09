@@ -1,0 +1,25 @@
+{
+  "checked_at_kst": "2026-12-09T11:03:12.831869+09:00",
+  "expected_slot_kst": "2026-12-09T09:00:00+09:00",
+  "grace_minutes": 120,
+  "sources": [
+    {
+      "source": "news",
+      "last_success_kst": "2026-12-09T10:22:01+09:00",
+      "state": "fresh"
+    },
+    {
+      "source": "videos",
+      "last_success_kst": "2026-12-09T10:22:01+09:00",
+      "state": "fresh"
+    },
+    {
+      "source": "music",
+      "last_success_kst": "2026-12-09T10:22:33+09:00",
+      "state": "fresh"
+    }
+  ],
+  "status": "ok",
+  "scheduled_event_confirmed": false,
+  "note": "Fresh data may come from a manual run. Check GitHub schedule events separately. No job was triggered."
+}
