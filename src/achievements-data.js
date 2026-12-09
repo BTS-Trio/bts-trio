@@ -118,15 +118,20 @@ export function buildAchievementView(rows) {
     const latest = dated.at(-1);
     const index = charts.findIndex(row => chartKey(row) === id);
     const summary = index >= 0 ? charts[index] : { ...latest, group: 'chart', peak_position: null, weeks_on_chart: null };
-    const useWeekly = !summary.chart_history || summary.chart_history.end_date < achievementDate(latest);
+    const summaryHistory = summary.chart_history;
+    const fillsMissingDates = summaryHistory?.dates
+      && dated.length > summaryHistory.dates.length
+      && summaryHistory.dates.every(date => byDate.has(date));
+    const useWeekly = !summaryHistory || summaryHistory.end_date < achievementDate(latest) || fillsMissingDates;
     const history = useWeekly ? {
       start_date: achievementDate(dated[0]), end_date: achievementDate(latest),
       positions: dated.map(row => row.rank), dates: dated.map(achievementDate),
       evidence_ids: dated.map(row => row.id), source: latest.source || '등록 차트 출처', source_url: latest.url || latest.source_url,
-    } : summary.chart_history;
+    } : summaryHistory;
+    const sources = new Set(dated.map(row => row.data_source || 'json'));
     const item = { ...summary, event_date: achievementDate(latest), latest_rank: latest.rank,
       latest_evidence_id: latest.id, weekly_count: dated.length, chart_history: history,
-      chart_history_data_source: useWeekly ? latest.data_source : summary.chart_history_data_source };
+      chart_history_data_source: useWeekly ? (sources.size > 1 ? 'mixed' : sources.values().next().value) : summary.chart_history_data_source };
     if (index >= 0) charts[index] = item; else charts.push(item);
   }
   const awards = unique.filter(isAwardRecord).map(row => ({ ...row, group: 'award' })).sort(newestAchievement);
