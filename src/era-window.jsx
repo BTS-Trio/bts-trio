@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { albumForVideo, otherAlbum } from './era-window-data.js';
+import { albumForVideo, listeningAlbums, otherAlbum } from './era-window-data.js';
 import { AlbumArtwork, useMusicArchive } from './music-archive.jsx';
 import { EraLyrics, EraSummary, useEraReading } from './era-window-reading.jsx';
 import { defaultListeningTrack, playbackError } from './era-window-playback.js';
@@ -146,7 +146,7 @@ function AlbumSearchPicker({ albums, album, disabled, onSelect }) {
 
 export function EraWindowProvider({ children }) {
   const archive = useMusicArchive();
-  const albums = archive.albums;
+  const albums = useMemo(() => listeningAlbums(archive.albums), [archive.albums]);
   const [selection, setSelection] = useState(null);
   const [closing, setClosing] = useState(false);
   const [volume, setVolume] = useState(50);
@@ -335,8 +335,9 @@ export function EraWindowProvider({ children }) {
 export function EraWindowButton({ albumId, videoId, trackId, label = 'ERA WINDOW', ...props }) {
   const { open, albums } = useEraWindow();
   const album = albumId ? albums.find(item => item.id === albumId || item.windowId === albumId) : albumForVideo(videoId, albums);
-  return <button type="button" className="era-entry" {...props} disabled={!album}
-    title={album ? '앨범과 수록곡을 ERA WINDOW에서 열기' : '자료실 연결 예정'}
+  const canOpen = Boolean(album && (!trackId || album.tracks.some(track => track.id === trackId || track.catalogSongId === trackId)));
+  return <button type="button" className="era-entry" {...props} disabled={!canOpen}
+    title={canOpen ? '앨범과 수록곡을 ERA WINDOW에서 열기' : 'ERA WINDOW 감상 목록에 없음'}
     onClick={() => album && open(album.id, trackId ?? videoId)}>{label}</button>;
 }
 
