@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "health",
+      "result": "passed"
+    },
+    {
+      "name": "evidence_detail",
+      "result": "passed"
+    },
+    {
+      "name": "radar_file_fallback",
+      "result": "passed"
+    },
+    {
+      "name": "saved_snapshot_sync",
+      "result": "passed"
+    },
+    {
+      "name": "evidence_id_search",
+      "result": "passed"
+    },
+    {
+      "name": "structured_claim_comparison",
+      "result": "passed"
+    },
+    {
+      "name": "draft_generation",
+      "result": "passed"
+    },
+    {
+      "name": "draft_review_packet",
+      "result": "passed"
+    },
+    {
+      "name": "unapproved_export_blocked",
+      "result": "passed",
+      "expected_error": 422
+    },
+    {
+      "name": "missing_source_quote_blocks_approval",
+      "result": "passed",
+      "expected_error": 422
+    },
+    {
+      "name": "cross_origin_rejected",
+      "result": "passed",
+      "expected_error": 403
+    },
+    {
+      "name": "audit_read",
+      "result": "passed"
+    }
+  ],
+  "check_count": 12,
+  "scope": "direct handler calls and isolated SQLite; no HTTP transport, deployment or production authorization audit"
+}

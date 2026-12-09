@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { BROWSER_RECORD_KEY, readBrowserRecords, saveBrowserRecord, deleteBrowserRecord } from '../src/browser-search-records.js';
+const actual = JSON.parse(fs.readFileSync(new URL('../docs/daily/2026-12-08/render-summary-check.json', import.meta.url),'utf8'));
+const payload = {question:actual.question,answer:actual.answer,answered_at:actual.answered_at,generated_by_llm:true,
+  human_review:'approved',private_note:'omit',evidence:[{id:'G-02',title:'Butter',record:'후보',source:'Recording Academy',url:'https://www.grammy.com/artists/bts/287749/',private_note:'omit'}]};
+const values = new Map([['bts-trio:search-history','["Butter"]']]);
+const storage = {getItem:key => values.get(key) ?? null, setItem:(key,value) => values.set(key,value)};
+const now = new Date('2026-12-08T08:00:00Z');
+assert.deepEqual(readBrowserRecords(storage), []);
+saveBrowserRecord(storage,payload,now,'test1');
+const stored = readBrowserRecords(storage);
+assert.equal(stored[0].payload.answer,actual.answer);
+assert.equal(Date.parse(stored[0].payload.answered_at), Date.parse(actual.answered_at));
+assert.equal(stored[0].savedAt,now.toISOString());
+assert.equal(stored[0].payload.human_review,undefined);
+assert.equal(stored[0].payload.evidence[0].private_note,undefined);
+assert.equal(saveBrowserRecord(storage,payload,now,'test2').duplicate,true);
+assert.equal(readBrowserRecords(storage).length,1);
+assert.equal(values.get('bts-trio:search-history'),'["Butter"]');
+// A new reader after a reload sees the same snapshot; no search or AI function is involved.
+assert.equal(readBrowserRecords(storage)[0].payload.answer,actual.answer);
+const before=values.get(BROWSER_RECORD_KEY);
+assert.throws(() => saveBrowserRecord(storage,{...payload,answer:'sk-proj-'+'x'.repeat(40)},now,'secret'));
+assert.equal(values.get(BROWSER_RECORD_KEY),before);
+for(let i=2;i<=20;i++) saveBrowserRecord(storage,{...payload,question:'질문 '+i},now,'test'+i);
+const full=values.get(BROWSER_RECORD_KEY);
+assert.throws(() => saveBrowserRecord(storage,{...payload,question:'21번째'},now,'test21'),/20개/);
+assert.equal(values.get(BROWSER_RECORD_KEY),full);
+deleteBrowserRecord(storage,'test1');
+assert.equal(readBrowserRecords(storage).length,19);
+assert.equal(values.get('bts-trio:search-history'),'["Butter"]');
+values.set(BROWSER_RECORD_KEY,'broken');
+assert.throws(() => saveBrowserRecord(storage,payload,now,'test22'));
+assert.equal(values.get(BROWSER_RECORD_KEY),'broken');
+assert.throws(() => readBrowserRecords({getItem:() => {throw Error('blocked')}}));
+assert.throws(() => saveBrowserRecord({getItem:() => null,setItem:() => {throw Error('quota')}},payload,now,'quota'));
+console.log('Browser answer snapshots: actual answer/date parity, reload, deduplication, public fields, 20-record cap, no silent eviction, deletion isolation, corrupt/blocked/quota storage passed');

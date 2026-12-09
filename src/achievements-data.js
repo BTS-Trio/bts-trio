@@ -24,8 +24,113 @@ export function achievementAlbum(item, albums = []) {
 }
 
 export function awardYear(item) {
-  if (item.award_year) return String(item.award_year);
+  if (/^[12]\d{3}$/.test(String(item.award_year ?? ''))) return String(item.award_year);
   // Existing registered Grammy records have no event date; use their edition.
   const edition = String(item.category || '').match(/제(\d+)회 그래미/);
   return edition ? String(Number(edition[1]) + 1958) : '';
+}
+
+export function achievementDate(item) {
+  for (const value of [item.event_date, item.award_date, item.week, item.date, awardYear(item)]) {
+    if (typeof value !== 'string' || !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value)) continue;
+    const parts = value.split('-').map(Number);
+    const date = new Date(Date.UTC(parts[0], (parts[1] || 1) - 1, parts[2] || 1));
+    if (date.getUTCFullYear() === parts[0] && date.getUTCMonth() === (parts[1] || 1) - 1 && date.getUTCDate() === (parts[2] || 1)) return value;
+  }
+  return '';
+}
+
+export const achievementYear = item => achievementDate(item).slice(0, 4);
+
+// Preserve explicit country metadata; global charts are regions, not countries.
+export function achievementRegion(item) {
+  if (/global.*excl/i.test(item.chart || '')) return '글로벌(미국 제외)';
+  if (/global/i.test(item.chart || '')) return '글로벌';
+  const country = String(item.country || item.market || '').trim();
+  const aliases = { US: '미국', USA: '미국', 'United States': '미국', KR: '한국', 'South Korea': '한국', JP: '일본', Japan: '일본', CA: '캐나다', Canada: '캐나다' };
+  return aliases[country] || country || '국가 미등록';
+}
+
+export function chartObservationDate(history, index) {
+  if (history.dates?.[index]) return history.dates[index];
+  const date = new Date(`${history.start_date}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + index * 7);
+  return date.toISOString().slice(0, 10);
+}
+
+export function filterAchievementCharts(charts, { region = '', from = '', to = '' } = {}) {
+  if (from && to && from > to) return [];
+  return charts.filter(item => !region || achievementRegion(item) === region).flatMap(item => {
+    if (!from && !to) return [item];
+    const history = item.chart_history;
+    // A summary date is not a substitute for missing weekly observations.
+    if (!history?.positions?.length) return [];
+    const indexes = history.positions.map((_, index) => index).filter(index => {
+      const date = chartObservationDate(history, index);
+      return (!from || date >= from) && (!to || date <= to);
+    });
+    if (!indexes.length) return [];
+    const dates = indexes.map(index => chartObservationDate(history, index));
+    return [{ ...item, event_date: dates.at(-1), latest_rank: history.positions[indexes.at(-1)],
+      latest_evidence_id: history.evidence_ids?.[indexes.at(-1)] || item.id,
+      chart_history: { ...history, dates,
+      positions: indexes.map(index => history.positions[index]),
+      evidence_ids: indexes.map(index => history.evidence_ids?.[index] || item.id),
+      start_date: dates[0], end_date: dates.at(-1) } }];
+  });
+}
+export function newestAchievement(a, b) {
+  return achievementDate(b).localeCompare(achievementDate(a))
+    || String(a.id).localeCompare(String(b.id), 'en', { numeric: true });
+}
+
+export function isAwardRecord(item) {
+  return ['nominee', 'nominated', 'winner', 'won'].includes(item.award_result)
+    || (item.kind === 'grammy' && /제\d+회 그래미/.test(item.category || ''));
+}
+export const awardLabel = item => ['winner', 'won'].includes(item.award_result) ? '수상' : '후보 지명';
+
+// Weekly import rows may omit song_id; match the shared song title and chart.
+const chartKey = item => `${normalizeTrackTitle(item.title) || item.song_id}|${item.chart || ''}|${achievementRegion(item)}`;
+
+// Keep song summaries separate from weekly observations; dates never use import timestamps.
+export function buildAchievementView(rows) {
+  const unique = [...new Map(rows.filter(row => row?.id && !row.is_demo).map(row => [row.id, row])).values()];
+  const chartRows = unique.filter(row => ['chart', 'chart_observation'].includes(row.kind));
+  const weekly = chartRows.filter(row => Number.isInteger(row.rank) && row.rank > 0 && row.rank <= 200 && /^\d{4}-\d{2}-\d{2}$/.test(achievementDate(row)));
+  const weeklyIds = new Set(weekly.map(row => row.id));
+  const summaries = chartRows.filter(row => row.kind === 'chart' && !weeklyIds.has(row.id) && row.rank == null);
+  const groups = new Map();
+  for (const row of weekly) {
+    const id = chartKey(row);
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(row);
+  }
+  const charts = summaries.map(row => ({ ...row, group: 'chart', event_date: row.event_date || row.chart_history?.end_date || row.date || null }));
+  for (const [id, observations] of groups) {
+    const byDate = new Map();
+    for (const row of observations.sort(newestAchievement)) {
+      const date = achievementDate(row);
+      const previous = byDate.get(date);
+      if (!previous || (row.data_source === 'database' && previous.data_source !== 'database')) byDate.set(date, row);
+    }
+    const dated = [...byDate.values()].sort((a, b) => achievementDate(a).localeCompare(achievementDate(b)));
+    const latest = dated.at(-1);
+    const index = charts.findIndex(row => chartKey(row) === id);
+    const summary = index >= 0 ? charts[index] : { ...latest, group: 'chart', peak_position: null, weeks_on_chart: null };
+    const useWeekly = !summary.chart_history || summary.chart_history.end_date < achievementDate(latest);
+    const history = useWeekly ? {
+      start_date: achievementDate(dated[0]), end_date: achievementDate(latest),
+      positions: dated.map(row => row.rank), dates: dated.map(achievementDate),
+      evidence_ids: dated.map(row => row.id), source: latest.source || '등록 차트 출처', source_url: latest.url || latest.source_url,
+    } : summary.chart_history;
+    const item = { ...summary, event_date: achievementDate(latest), latest_rank: latest.rank,
+      latest_evidence_id: latest.id, weekly_count: dated.length, chart_history: history,
+      chart_history_data_source: useWeekly ? latest.data_source : summary.chart_history_data_source };
+    if (index >= 0) charts[index] = item; else charts.push(item);
+  }
+  const awards = unique.filter(isAwardRecord).map(row => ({ ...row, group: 'award' })).sort(newestAchievement);
+  charts.sort(newestAchievement);
+  const records = [...charts, ...awards].sort(newestAchievement);
+  return { charts, awards, records, evidenceCount: chartRows.length + awards.length, weeklyCount: weekly.length };
 }

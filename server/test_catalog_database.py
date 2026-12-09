@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from server.catalog_database import read_catalog
+from server.catalog_database import read_catalog, public_chart_history
 from server.chart_observations import load_weekly_observations
 from server.search_catalog import catalog, catalog_status
 from scripts.import_json_to_db import collect, DEFAULT_SOURCES
@@ -22,7 +22,11 @@ class CatalogDatabaseTests(unittest.TestCase):
                 captured.append(sql)
                 return [('BTS-CHT-038', 'Butter', 'chart', 'Official', 'https://example.org/chart',
                          {'chart': 'Chart', 'rank': 7, 'week': '2026-01-03',
-                          'human_review': 'approved', 'private_note': 'DO-NOT-EXPOSE'},
+                          'human_review': 'approved', 'private_note': 'DO-NOT-EXPOSE',
+                          'chart_history': {'start_date': '2026-01-03', 'end_date': '2026-01-10',
+                                            'positions': [7, 9], 'source': 'Official',
+                                            'source_url': 'https://example.org/chart',
+                                            'private_note': 'DO-NOT-EXPOSE'}},
                          2, datetime(2026, 1, 4, tzinfo=timezone.utc), None)]
 
         @contextmanager
@@ -39,6 +43,35 @@ class CatalogDatabaseTests(unittest.TestCase):
         self.assertEqual(rows[0]['human_review'], 'pending')
         self.assertNotIn('DO-NOT-EXPOSE', repr(rows))
         self.assertEqual(rows[0]['revision'], 2)
+        self.assertEqual(rows[0]['chart_history']['positions'], [7, 9])
+        self.assertEqual(rows[0]['chart_history_data_source'], 'database')
+
+    def test_weekly_history_rejects_bad_ranges_and_unsafe_source_urls(self):
+        valid = {'start_date': '2026-01-03', 'end_date': '2026-01-10',
+                 'positions': [7, 9], 'source': 'Official', 'source_url': 'https://example.org/chart'}
+        for changes in ({'positions': []}, {'positions': [True, 9]}, {'positions': [7, 201]},
+                        {'end_date': '2026-01-11'}, {'source_url': 'javascript:alert(1)'},
+                        {'source_url': 'https://user:password@example.org/chart'}):
+            self.assertIsNone(public_chart_history(valid | changes))
+
+    def test_missing_db_history_uses_matching_bundled_series_without_changing_db_review(self):
+        row = {'id': 'BTS-CHT-025', 'title': 'Dynamite', 'kind': 'chart',
+               'chart': 'Billboard Hot 100', 'peak_position': 1, 'weeks_on_chart': 32,
+               'source': 'DB summary', 'url': 'https://example.org/summary',
+               'data_source': 'database', 'revision': 5, 'review_status': 'pending', 'human_review': 'pending'}
+        records, warnings = catalog(db_result=([row], 'connected'))
+        selected = next(record for record in records if record['id'] == row['id'])
+        self.assertEqual(len(selected['chart_history']['positions']), 32)
+        self.assertEqual(selected['chart_history_data_source'], 'json')
+        self.assertEqual((selected['source'], selected['revision'], selected['human_review']),
+                         ('DB summary', 5, 'pending'))
+        history = {'start_date': '2026-01-03', 'end_date': '2026-01-10', 'positions': [1, 2],
+                   'source': 'New DB series', 'source_url': 'https://example.org/series'}
+        records, _ = catalog(db_result=([row | {'chart_history': history,
+                                              'chart_history_data_source': 'database'}], 'connected'))
+        self.assertEqual(next(r for r in records if r['id'] == row['id'])['chart_history'], history)
+        records, _ = catalog(db_result=([row | {'peak_position': 2}], 'connected'))
+        self.assertNotIn('chart_history', next(r for r in records if r['id'] == row['id']))
 
     def test_database_row_wins_and_search_proof_lookup_keeps_the_same_id(self):
         row = {'id': 'BTS-CHT-038', 'title': 'Butter', 'kind': 'chart',

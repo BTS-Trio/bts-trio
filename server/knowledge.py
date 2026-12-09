@@ -9,6 +9,7 @@ from collections import Counter
 from contextlib import closing
 from pathlib import Path
 
+from . import database
 from .news import ROOT, atomic_json, read_json, utc_now
 
 INDEX = ROOT / 'public/data/bts_knowledge.json'
@@ -40,14 +41,19 @@ def query_text(question):
     return re.sub(r'(?<=[가-힣])(?:인가요|은|는|을|를|의)(?=\s|[?？.!]|$)', '', value).strip(' ?？.!')
 
 
-def metadata_documents():
+def metadata_documents(*, include_database=False):
     documents = []
     for source, filename, key in [('news', 'bts_news.json', 'articles'), ('video', 'bts_videos.json', 'videos'), ('music', 'bts_music.json', 'albums')]:
         path = ROOT / 'public/data' / filename
         if not path.exists():
             path = ROOT / 'dist/data' / filename
         payload = read_json(path)
-        for item in payload.get(key, []):
+        file_items = payload.get(key, [])
+        db_items = (database.load_bodies(source) or []) if include_database else []
+        # Keep file-only records and use the database version for matching IDs.
+        items = [(item, 'json') for item in file_items]
+        items.extend((item, 'database') for item in sorted(db_items, key=lambda row: row['id']))
+        for item, provenance in items:
             if source == 'news':
                 row = {'id': item['id'], 'title': item['title'], 'source': item.get('publisher', 'Google News RSS'),
                        'url': item['url'], 'date': item.get('published_at'),
@@ -66,7 +72,12 @@ def metadata_documents():
                          ' 공동 편집 자료이므로 공식 확인이 필요합니다.',
                        'track_status': item.get('track_status'), 'track_titles': track_list,
                        'artist': item['artist_name']}
-            row.update(kind=source, collected_at=item.get('collected_at') or payload.get('last_successful_fetch_at'), review_status='pending')
+            collected_at = item.get('collected_at')
+            if provenance == 'json':
+                collected_at = collected_at or payload.get('last_successful_fetch_at')
+            row.update(kind=source, collected_at=collected_at, review_status='pending')
+            if include_database:
+                row['data_source'] = provenance
             documents.append(row)
     return sorted({d['id']:d for d in documents}.values(), key=lambda d:d['id'])
 

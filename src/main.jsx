@@ -1,11 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { pages, suggestions, topics } from './content.js';
-import { ProofRecord, useApi } from './research.jsx';
+import { useApi } from './research.jsx';
+import { ProofPage } from './proof-page.jsx';
 import { ActivityRecords, hasTopicEvidence } from './activities.jsx';
 import { OfficialVideos } from './videos.jsx';
 import { MusicLibrary, MusicPage } from './music.jsx';
 import { UnifiedSearch } from './unified-search.jsx';
+import { SavedSearchRecord } from './saved-search-record.jsx';
+import { BrowserSearchRecords } from './browser-search-records.jsx';
 import { TeamCatalog } from './team-catalog.jsx';
 import { AchievementsPage } from './achievements.jsx';
 import { ImpactPage } from './impact.jsx';
@@ -129,7 +132,7 @@ function TopNavigation({ page, onHome }) {
         {navigationLink('reports', '보도·분석 리포트')}
       </div>
       <NavigationMenu label={<span aria-hidden="true">☰</span>} accessibleLabel="프로젝트 메뉴">
-        {['about', 'sources', 'settings'].map(id => navigationLink(id))}
+        {['about', 'proof', 'sources', 'settings'].map(id => navigationLink(id))}
       </NavigationMenu>
     </nav>
   </header>;
@@ -300,6 +303,7 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
   if (page === 'achievements') return <AchievementsPage />;
   if (page === 'impact') return <ImpactPage />;
   if (page === 'timeline') return <TimelinePage />;
+  if (page === 'proof') return <ProofPage id={question} />;
 
   return <main id="main" className={`research${['archive', 'reports'].includes(page) ? ` detail-portal detail-${page}` : ''}`}>
     <header className="research-hero">
@@ -336,11 +340,10 @@ function Research({ page, question, section, history, onSearch, clearHistory }) 
           </>
           : page === 'music' && !(evidence.status === 'ready' && topicEvidence(evidence.data, 'music').length) ? null
           : hasRecords ? <ActivityRecords key={page} page={page} result={evidence} />
-          : page === 'proof' && question ? <ProofRecord key={question} id={question} />
           : page === 'galaxy' ? <ul className="topic-list">{topics.map(topic => <li key={topic.id}>
           <a href={route(topic.id)}><strong><TopicIcon id={topic.id} />　{topic.label}</strong><span>{topic.description}</span></a>
         </li>)}</ul>
-          : page === 'history' ? <HistoryList history={history} onSearch={onSearch} />
+          : page === 'history' ? <><HistoryList history={history} onSearch={onSearch} /><BrowserSearchRecords /><SavedSearchRecord /></>
           : page === 'settings' ? <div className="empty"><p>{history.length ? '저장된 질문 ' + history.length + '개' : '저장된 질문이 없습니다.'}</p>
             <button type="button" className="action" disabled={!history.length} onClick={clearHistory}>검색 기록 지우기</button></div>
           : <div className="empty">

@@ -19,11 +19,22 @@ export function sortTracks(tracks) {
 export function mergeRegisteredTracks(collected, registered = []) {
   const remaining = new Set(registered);
   const tracks = collected.map(track => {
-    const match = registered.find(item => normalizeTrackTitle(item.title) === normalizeTrackTitle(track.title));
+    const title = normalizeTrackTitle(track.title);
+    const match = registered.find(item => normalizeTrackTitle(item.title) === title
+      || (item.titleAlias && (item.disc ?? 1) === (track.disc ?? 1)
+        && String(item.number) === String(track.number) && normalizeTrackTitle(item.titleAlias) === title));
     if (!match) return { ...track };
     remaining.delete(match);
     return { ...track, videoId: match.videoId, channel: match.channel, alternateVideoId: match.alternateVideoId, alternateChannel: match.alternateChannel, catalogSongId: match.id, mediaSource: match.videoId ? 'registered-official-video' : undefined };
   });
   for (const track of remaining) tracks.push({ ...track, mediaSource: track.videoId ? 'registered-official-video' : undefined });
-  return sortTracks(tracks);
+  const recordings = new Set();
+  return sortTracks(tracks).filter(track => {
+    // Keep separate disc positions and distinct recordings across editions.
+    const key = JSON.stringify([Number(track.disc ?? 1), String(track.number ?? ''),
+      track.recording_id || normalizeTrackTitle(track.title)]);
+    if (recordings.has(key)) return false;
+    recordings.add(key);
+    return true;
+  });
 }

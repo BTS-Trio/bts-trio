@@ -1,0 +1,163 @@
+{
+  "checked_on_kst": "2026-12-09",
+  "scope": "흠·공동협업만 갱신",
+  "worksheet": "https://docs.google.com/spreadsheets/d/1M_GtSkM-WDmHbs3mv07Nk8E-tOfap5lv/edit",
+  "status_readback_verified": true,
+  "heum_completed_formula_value": 7,
+  "joint_completed_formula_value": 3,
+  "rows": [
+    {
+      "id": "H-01",
+      "status": "완료",
+      "evidence": "시스템 흐름 문서와 기존 구현",
+      "remaining": "없음"
+    },
+    {
+      "id": "H-02",
+      "status": "완료",
+      "evidence": "PostgreSQL 10개 표·PK/FK·근거 ID·버전 관계 명세 작성",
+      "remaining": "업무분담표의 초기 Supabase 명칭은 유지; 운영은 GCP"
+    },
+    {
+      "id": "H-03",
+      "status": "검수 중",
+      "evidence": "OpenAPI 32개 경로 및 요청·응답·오류 명세 준비",
+      "remaining": "윤·태와 공통 API 규격 최종 합의"
+    },
+    {
+      "id": "H-04",
+      "status": "검수 중",
+      "evidence": "실제 수집 #11·#12·#13 및 재시도 검사, 신선도 점검 도구",
+      "remaining": "다음 예약 실행 확인; 오전9시 누락 원인 미확정"
+    },
+    {
+      "id": "H-05",
+      "status": "완료",
+      "evidence": "실제 DB 저장·재조회 반복 성공, 중복·버전·갱신 검사",
+      "remaining": "DB 전체 권한 감사 및 모든 자료 이전 완료를 뜻하지 않음"
+    },
+    {
+      "id": "H-06",
+      "status": "완료",
+      "evidence": "질문·ID 검색·AI 근거 연결 및 검색 회귀 검사",
+      "remaining": "사람의 사실 검증과 구분"
+    },
+    {
+      "id": "H-07",
+      "status": "진행 중",
+      "evidence": "모델 준비 검사·평가 도구·미검토 템플릿·검사6개 준비",
+      "remaining": "뉴스용 모델·사람이 검토한 정답·분리된 평가 자료 필요"
+    },
+    {
+      "id": "H-08",
+      "status": "검수 중",
+      "evidence": "일치10·불일치10·근거 부족10, 30개 합성 입력 대조 검사",
+      "remaining": "공식 원문과 사람의 최종 대조는 별도"
+    },
+    {
+      "id": "H-09",
+      "status": "완료",
+      "evidence": "운영 근거 연결 기록과 보관 후보24개·근거36개 누락0 확인",
+      "remaining": "저장 자료 연결 완료이며 모든 근거의 진위 검증은 아님"
+    },
+    {
+      "id": "H-10",
+      "status": "완료",
+      "evidence": "레이더·근거 상세 처리 함수·오류/출처 구분 검사",
+      "remaining": "운영 배포 버전은 팀원 계정에서 별도 확인"
+    },
+    {
+      "id": "H-11",
+      "status": "검수 중",
+      "evidence": "승인 차단·반려·정정·이력 유지 검사, 기존 승인 기사 확인",
+      "remaining": "실제 사용자별 권한과 운영 감사 체계 최종 검수"
+    },
+    {
+      "id": "H-12",
+      "status": "완료",
+      "evidence": "사용자 확인: 태님 Render 배포 및 운영 기능·DB 확인 완료, 이상 없음. PR84 main 병합 및 CI 통과.",
+      "remaining": "없음; 사용자 확인에 근거하며 이번 차례에 태님 계정을 직접 조회하지 않음"
+    },
+    {
+      "id": "C-01",
+      "status": "검수 중",
+      "evidence": "탐사 질문·공익성·프2 범위 제안 문서 작성",
+      "remaining": "윤·태·흠 최종 합의 확인"
+    },
+    {
+      "id": "C-02",
+      "status": "검수 중",
+      "evidence": "DB 관계·API 계약·샘플·오류 기준 작성",
+      "remaining": "각 담당자와 최종 규격 확인"
+    },
+    {
+      "id": "C-03",
+      "status": "완료",
+      "evidence": "기존 완료 상태와 레이더 근거 연결 검수 유지",
+      "remaining": "사람 원문 확인은 별도"
+    },
+    {
+      "id": "C-04",
+      "status": "진행 중",
+      "evidence": "30개 대조 사례·BERT 평가 도구·외부 후보 모델 조사 착수",
+      "remaining": "모델 선정·실제 추론·정답 대조·오판 평가 미완료"
+    },
+    {
+      "id": "C-05",
+      "status": "완료",
+      "evidence": "기존 완료 유지; PR82 main 병합·자동 검사 통과",
+      "remaining": "새 로컬 도구 변경은 별도 반영 전"
+    },
+    {
+      "id": "C-06",
+      "status": "검수 중",
+      "evidence": "근거→초안→검토 차단→기존 승인 기사 흐름 확인",
+      "remaining": "프2 필수 요구 충족의 팀 최종 검수"
+    },
+    {
+      "id": "C-07",
+      "status": "완료",
+      "evidence": "2026-12-09 흠 기사 검수 승인 및 사용자 전달 팀원 전원 출처 대조·상호 팩트체크 확인. 승인본 PDF 준비 완료.",
+      "remaining": "없음; 운영 웹 게시는 별도이며 개별 팀원에게 직접 확인한 것으로 기록하지 않음"
+    },
+    {
+      "id": "C-08",
+      "status": "검수 중",
+      "evidence": "10분 발표 순서·시연 링크·오프라인 대안 작성",
+      "remaining": "발표 일정·팀 역할·최종 리허설 확인"
+    },
+    {
+      "id": "C-09",
+      "status": "검수 중",
+      "evidence": "과거 시점·자료 버전·당시 승인 조회와 데이터 확보 범위 설계",
+      "remaining": "프3 요구·자료 확보 범위의 팀 검토; 화면·API 구현은 아직"
+    }
+  ],
+  "deployment_confirmation": {
+    "source": "user_report",
+    "date_kst": "2026-12-09",
+    "statement": "전부 확인 완료.배포 되었음. 이상없음.",
+    "independently_observed_this_turn": false
+  },
+  "article_approval": {
+    "article_id": "HEUM-ARTICLE-20261209-01",
+    "title": "BTS 성과 읽기, 차트 1위와 그래미 후보는 서로 다른 기록",
+    "body": "BTS의 ‘Butter’는 2021년 6월 5일자 미국 Billboard Hot 100에서 1위를 기록했다. Weverse Magazine의 당시 활동 정리에도 해당 차트 날짜와 1위 기록이 기재돼 있다. 다만 이 과거 기록으로 현재 주간 순위까지 설명할 수는 없다.\n\n프로젝트의 저장 자료 BTS-CHT-038은 Butter의 최고 순위를 1위로 보관한다. 이 항목에는 현재 주간 순위를 나타내는 값이 없다. 따라서 이 자료만으로 ‘이번 주에도 1위’라고 표현하거나, 값이 없다는 이유로 ‘현재 차트 밖’이라고 판단해서는 안 된다. 원래 저장 자료는 보조 집계이며 공식 주간표 대조가 필요한 상태다.\n\n그래미 기록도 구분해야 한다. Recording Academy 공식 기록에서 Butter는 2022년 제64회 그래미 어워즈 Best Pop Duo/Group Performance 후보에 올랐다. 해당 부문 수상곡은 Doja Cat Featuring SZA의 ‘Kiss Me More’다. 그러므로 ‘Butter가 이 부문을 수상했다’는 표현은 공식 기록과 맞지 않는다.\n\n편집 의견: 차트 최고 순위와 특정 주의 순위, 수상 후보와 실제 수상을 나눠 설명해야 자료의 의미를 정확하게 전달할 수 있다.",
+    "body_sha256": "4d0c15a1dd9b5ecfe48541210ebf5f45de1eb648caa0a29966aeb0b352194e94",
+    "approved_by": "박찬흠(흠)",
+    "approval_date_kst": "2026-12-09",
+    "approval_statement": "다 대조했어. 이 기사 검수 승인! 다음 고고",
+    "scope": "직전 채팅에 제시한 기사 본문과 3개 출처에 대한 사용자 검수 승인",
+    "status": "user_review_approved",
+    "publication_status": "not_published",
+    "team_peer_review": "confirmed_by_user_report",
+    "team_confirmation_statement": "팀원 전부 확인, 결과 반영해줘.",
+    "worksheet_task_id": "C-07",
+    "worksheet_status": "완료",
+    "source_urls": [
+      "https://magazine.weverse.io/article/view/297?lang=en",
+      "https://www.grammy.com/artists/bts/287749/",
+      "https://www.grammy.com/awards/categories/best-pop-duo-group-performance/2022/"
+    ]
+  }
+}

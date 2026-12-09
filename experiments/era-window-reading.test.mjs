@@ -12,7 +12,9 @@ test('all eight listening tracks have song-specific meaning summaries in both ca
   for (const albums of [buildWindowCatalog(archive), buildWindowCatalog(null)]) {
     for (const curated of windowAlbums) {
       const album = albums.find(item => item.windowId === curated.id);
-      for (const track of album.tracks.filter(item => item.videoId)) {
+      for (const original of curated.tracks.filter(item => item.videoId)) {
+        const track = album.tracks.find(item => item.videoId === original.videoId);
+        assert.ok(track, original.title);
         const summary = resolveEraReading(data, album, track).summary;
         assert.equal(summary.scope, 'track');
         assert.equal(summary.summary_kind, 'lyrics-meaning');
