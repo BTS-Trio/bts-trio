@@ -1,0 +1,141 @@
+{
+  "search_request": {
+    "question": "G-02",
+    "mode": "extract"
+  },
+  "search_response": {
+    "answer": "저장한 자료를 그대로 정리한 결과입니다. 원문 확인이 필요합니다.\n\n‘Butter’는 해당 부문 후보에 올랐으며 수상하지 않았습니다. [G-02]",
+    "evidence": [
+      {
+        "id": "G-02",
+        "title": "Butter",
+        "kind": "grammy",
+        "category": "제64회 그래미 · Best Pop Duo/Group Performance",
+        "record": "‘Butter’는 해당 부문 후보에 올랐으며 수상하지 않았습니다.",
+        "source": "Recording Academy",
+        "url": "https://www.grammy.com/artists/bts/287749/",
+        "event_date": null,
+        "verified_on": "2026-11-18",
+        "aliases": [
+          "butter",
+          "버터"
+        ],
+        "dataset": "등록 근거",
+        "review_status": "source_checked",
+        "human_review": "pending",
+        "data_source": "json"
+      }
+    ],
+    "question": "G-02",
+    "mode": "extract",
+    "method": "shared DB with repository fallback; normalized keyword and alias matching",
+    "index_fingerprint": "ef915975300d4ec8fe784018546a5c727651cbdb68e96438315b746811d68b04",
+    "index_built_at": "2026-12-09T03:31:57+00:00",
+    "source_counts": {
+      "등록 근거": 16,
+      "팀 정리 자료": 319,
+      "수집 자료": 370,
+      "레이더 연결 보관 자료": 36
+    },
+    "human_review": "pending",
+    "status": "found",
+    "generated_by_llm": false,
+    "answered_at": "2026-12-09T03:31:57+00:00",
+    "catalog_count": 741,
+    "returned_count": 1,
+    "warnings": []
+  },
+  "saved_chart_response": {
+    "id": "BTS-CHT-038",
+    "title": "Butter",
+    "kind": "chart",
+    "category": "차트 기록",
+    "record": "Butter Billboard Hot 100 · US · 최고 순위 1 · 차트 진입 20주 보조 집계 · Billboard 주간표 대조 필요.",
+    "source": "Hitstory · BTS Hot 100 요약 (보조)",
+    "url": "https://hitstory.app/artist/bts",
+    "event_date": null,
+    "verified_on": null,
+    "song_id": "BTS-164",
+    "chart": "Billboard Hot 100",
+    "country": "US",
+    "peak_position": 1,
+    "weeks_on_chart": 20,
+    "source_url": "https://hitstory.app/artist/bts",
+    "review_status": "pending",
+    "source_status": "확인 대기",
+    "verification_note": "보조 집계 · Billboard 주간표 대조 필요.",
+    "dataset": "팀 정리 자료",
+    "topic_ids": [
+      "achievements"
+    ],
+    "data_source": "json",
+    "aliases": [
+      "bts",
+      "butter",
+      "방탄소년단",
+      "버터"
+    ]
+  },
+  "radar_response": {
+    "database_state": "unavailable",
+    "data_source_counts": {
+      "database": 0,
+      "json": 24
+    },
+    "human_review_required": true,
+    "warnings": [
+      "차트 후보 DB 조회를 확인하지 못해 보관 파일을 표시합니다. 최신 DB 반영과 검토 상태는 미확인입니다."
+    ]
+  },
+  "radar_record_example": {
+    "id": "CHART-BTS-ALBUM-ARIRANG-oricon-combined-album-2026-12-07",
+    "title": "ARIRANG, 오리콘 주간 합산 앨범 13계단 하락",
+    "reason": "같은 차트의 연속 두 주를 비교했습니다. 37위에서 50위로 13계단 하락했습니다.",
+    "status": "pending",
+    "chart": "오리콘 주간 합산 앨범",
+    "market": "일본",
+    "previous": {
+      "id": "CHART-BTS-ALBUM-ARIRANG-oricon-combined-album-2026-11-30",
+      "week": "2026-11-30",
+      "date_type": "차트 표기일",
+      "rank": 37,
+      "source_name": "ORICON",
+      "source_url": "https://www.oricon.co.jp/music/rankinglab/coa/2026-11-30/"
+    },
+    "current": {
+      "id": "CHART-BTS-ALBUM-ARIRANG-oricon-combined-album-2026-12-07",
+      "week": "2026-12-07",
+      "date_type": "차트 표기일",
+      "rank": 50,
+      "source_name": "ORICON",
+      "source_url": "https://www.oricon.co.jp/music/rankinglab/coa/2026-12-07/"
+    },
+    "data_source": "json"
+  },
+  "local_draft_response": {
+    "id": "DRAFT-b3753a4722c5",
+    "title": "BTS 자료 조사 기사 초안",
+    "text": "저장 자료에는 Butter에 관해 다음 내용이 기록돼 있다: ‘Butter’는 해당 부문 후보에 올랐으며 수상하지 않았습니다. [G-02]\n\n이 초안은 미검증 저장 자료를 요약한 것으로 원문 대조와 편집자 검토가 필요하다.",
+    "evidence_ids": [
+      "G-02"
+    ],
+    "evidence_hashes": {
+      "G-02": "419b8d9eb3789d397a94b5195463b8450273b2190a0bfe8bec7ea407611a014a"
+    },
+    "status": "pending",
+    "generator": "rule_template_not_llm",
+    "created_at": "2026-12-09T12:31:57+09:00"
+  },
+  "database_schema_tables": [
+    "team_members",
+    "records",
+    "record_versions",
+    "drafts",
+    "draft_sources",
+    "reviews",
+    "candidates",
+    "candidate_sources",
+    "jobs",
+    "audit_log"
+  ]
+}

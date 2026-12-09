@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "checked_on_kst": "2026-12-09",
+  "check_count": 31,
+  "checks": [
+    {
+      "name": "SQL_and_database_adapter_use_same_ten_tables",
+      "result": "passed"
+    },
+    {
+      "name": "source_versions_referenced_by_composite_key",
+      "result": "passed"
+    },
+    {
+      "name": "POST /api/search declared",
+      "result": "passed"
+    },
+    {
+      "name": "GET /api/search/evidence/{evidence_id} declared",
+      "result": "passed"
+    },
+    {
+      "name": "GET /api/radar declared",
+      "result": "passed"
+    },
+    {
+      "name": "GET /api/articles declared",
+      "result": "passed"
+    },
+    {
+      "name": "GET /api/db/status declared",
+      "result": "passed"
+    },
+    {
+      "name": "POST /api/research/verify declared",
+      "result": "passed"
+    },
+    {
+      "name": "POST /api/research/drafts declared",
+      "result": "passed"
+    },
+    {
+      "name": "POST /api/research/reviews declared",
+      "result": "passed"
+    },
+    {
+      "name": "GET /api/research/drafts/{draft_id}/export declared",
+      "result": "passed"
+    },
+    {
+      "name": "search_defaults_to_saved_evidence_extraction",
+      "result": "passed"
+    },
+    {
+      "name": "missing_question",
+      "result": "passed"
+    },
+    {
+      "name": "empty_question",
+      "result": "passed"
+    },
+    {
+      "name": "question_over_300",
+      "result": "passed"
+    },
+    {
+      "name": "unknown_mode",
+      "result": "passed"
+    },
+    {
+      "name": "question_300_and_explicit_llm_mode_schema_valid",
+      "result": "passed"
+    },
+    {
+      "name": "whitespace_question_rejected_by_handler",
+      "result": "passed"
+    },
+    {
+      "name": "catalog_ids_are_unique",
+      "result": "passed"
+    },
+    {
+      "name": "all_saved_catalog_records_match_public_response_model",
+      "result": "passed"
+    },
+    {
+      "name": "G-02_evidence_id_resolves",
+      "result": "passed"
+    },
+    {
+      "name": "BTS-CHT-038_evidence_id_resolves",
+      "result": "passed"
+    },
+    {
+      "name": "peak_one_preserved_and_missing_weekly_rank_not_filled_with_zero",
+      "result": "passed"
+    },
+    {
+      "name": "search_returns_same_catalog_ids_without_AI_or_automatic_approval",
+      "result": "passed"
+    },
+    {
+      "name": "unknown_evidence_returns_404",
+      "result": "passed"
+    },
+    {
+      "name": "radar_uses_record_list_and_explicit_source_counts",
+      "result": "passed"
+    },
+    {
+      "name": "radar_comparison_values_are_inside_each_record",
+      "result": "passed"
+    },
+    {
+      "name": "published_articles_have_explicit_approval_and_preserve_multiple_items",
+      "result": "passed"
+    },
+    {
+      "name": "local_draft_returns_flat_object_with_explicit_generator_and_review",
+      "result": "passed"
+    },
+    {
+      "name": "unapproved_draft_export_returns_422",
+      "result": "passed"
+    },
+    {
+      "name": "remote_research_search_returns_403",
+      "result": "passed"
+    }
+  ],
+  "path_count": 32,
+  "catalog_record_count": 741,
+  "scope": "OpenAPI, SQL text, direct handlers, saved data and temporary SQLite; no production DB writes or paid AI",
+  "live_HTTP_transport_checked": false,
+  "live_database_checked": false,
+  "team_contract_agreed": false,
+  "notes": [
+    "PostgreSQL tables checked by SQL text, not a live migration or permissions audit",
+    "Examples use saved JSON fallback; they are not current production DB snapshots"
+  ]
+}
