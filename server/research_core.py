@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .evidence_search import search_records
+from .chart_observations import load_weekly_observations, weekly_observation_text
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT = ROOT / "data/team/tae_standard_20261203.json"
@@ -144,6 +145,14 @@ class ResearchStore:
                    "sheet": snapshot["source_sheet"], "retrieved_on": snapshot["retrieved_on"], "hash": digest(snapshot)})
         legacy = json.loads((ROOT / "server/evidence.json").read_text(encoding="utf-8-sig"))
         self.import_records(legacy, {"type": "legacy_repository_snapshot", "hash": digest(legacy)})
+        weekly = [
+            {**row, "kind": "chart_observation", "metric_scope": "chart_observation",
+             "event_date": row["date"], "url": row["source_url"],
+             "record": weekly_observation_text(row)}
+            for row in load_weekly_observations(ROOT)
+        ]
+        if weekly:
+            self.import_records(weekly, {"type": "weekly_chart_snapshot"})
         return summary
 
     def get(self, entity_type, identifier):
@@ -190,8 +199,10 @@ class ResearchStore:
     def verify(self, record_id, field, expected):
         row = self.get("record", record_id)
         allowed = {"title", "peak_position", "weeks_on_chart", "country", "chart"}
+        if row.get("metric_scope") == "chart_observation":
+            allowed.update({"event_date", "period_start", "period_end", "rank"})
         actual = row.get(field) if field in allowed else None
-        numeric = field in {"peak_position", "weeks_on_chart"}
+        numeric = field in {"peak_position", "weeks_on_chart", "rank"}
         if actual is None:
             verdict = "insufficient"
         elif numeric and (isinstance(expected, bool) or not isinstance(expected, (int, float))):
@@ -301,7 +312,8 @@ class ResearchStore:
         with self.connect() as db:
             counts = {t: db.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ["versions", "reviews", "audit", "jobs"]}
         return {"records": len(records), "team_records": sum(r.get("provenance", {}).get("type") == "team_sheet_snapshot" for r in records),
-                "chart_summary_records": len(charts), "weekly_observations": 0,
+                "chart_summary_records": len(charts),
+                "weekly_observations": sum(r.get("metric_scope") == "chart_observation" for r in records),
                 "peak_non_null": sum(r.get("peak_position") is not None for r in charts),
                 "weeks_non_null": sum(r.get("weeks_on_chart") is not None for r in charts),
                 "candidates": len(self.list("candidate")), "drafts": len(self.list("draft")),
