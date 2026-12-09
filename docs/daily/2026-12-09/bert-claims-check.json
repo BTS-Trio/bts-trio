@@ -1,0 +1,42 @@
+{
+  "checked_on_kst": "2026-12-09",
+  "bert_status": {
+    "configured": false,
+    "runtime_ready": false,
+    "evaluated": false,
+    "reason": "model_not_configured",
+    "note": "Local fine-tuned model, label definitions and held-out evaluation are required. No model downloaded."
+  },
+  "model_inference_performed": false,
+  "python_3_10_syntax": "passed; actual Python 3.10.10 execution not performed",
+  "comparisons": [
+    {
+      "record_id": "BTS-CHT-038",
+      "field": "peak_position",
+      "expected": 1,
+      "actual": 1,
+      "verdict": "match",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "human_review": "pending"
+    },
+    {
+      "record_id": "BTS-CHT-038",
+      "field": "peak_position",
+      "expected": 2,
+      "actual": 1,
+      "verdict": "mismatch",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "human_review": "pending"
+    },
+    {
+      "record_id": "BTS-CHT-038",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "human_review": "pending"
+    }
+  ],
+  "scope": "temporary local SQLite; compares saved records, not newly retrieved official source text"
+}
