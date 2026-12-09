@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "check_count": 28,
+  "checks": [
+    {
+      "name": "health_does_not_require_preview_login",
+      "result": "passed"
+    },
+    {
+      "name": "missing_credentials_rejected_before_handler",
+      "result": "passed"
+    },
+    {
+      "name": "malformed_credentials_rejected_before_handler",
+      "result": "passed"
+    },
+    {
+      "name": "wrong_credentials_rejected_before_handler",
+      "result": "passed"
+    },
+    {
+      "name": "valid_shared_login_marks_request_and_disables_shared_cache",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_status",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_sync",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_search",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_record",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_candidates",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_verify",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_draft",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_saved_news",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_news_draft",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_draft_review",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_export",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_review",
+      "result": "passed"
+    },
+    {
+      "name": "remote_shared_login_blocked_audit",
+      "result": "passed"
+    },
+    {
+      "name": "forwarded_ip_does_not_grant_local_review_access",
+      "result": "passed"
+    },
+    {
+      "name": "local_cross_origin_review_rejected",
+      "result": "passed"
+    },
+    {
+      "name": "unapproved_draft_cannot_export",
+      "result": "passed"
+    },
+    {
+      "name": "approved_draft_with_unapproved_source_cannot_export",
+      "result": "passed"
+    },
+    {
+      "name": "both_synthetic_approvals_allow_export",
+      "result": "passed"
+    },
+    {
+      "name": "rejected_draft_cannot_export",
+      "result": "passed"
+    },
+    {
+      "name": "correction_requested_cannot_export",
+      "result": "passed"
+    },
+    {
+      "name": "changed_source_invalidates_previous_export_approval",
+      "result": "passed"
+    },
+    {
+      "name": "all_five_review_events_retained_after_rejection_and_correction",
+      "result": "passed"
+    },
+    {
+      "name": "old_source_approval_marked_stale_after_source_change",
+      "result": "passed"
+    }
+  ],
+  "scope": "direct middleware and handler calls, isolated SQLite; no HTTP transport or production writes",
+  "approval_fixture": "synthetic test approvals only; not real article or source approval",
+  "identity_model": "shared preview account; reviewer name in local review is self-reported",
+  "individual_identity_or_role_separation_verified": false,
+  "team_scope_decision": "pending",
+  "production_article_approval_changed": false
+}
