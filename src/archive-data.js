@@ -19,6 +19,8 @@ const kinds = {
 };
 export function archiveSection(record) {
   if (isAnalysisReport(record)) return null;
+  if (record.collection_provider === 'official_youtube_feed'
+      && ['performance', 'popup', 'content'].includes(record.activity_section)) return record.activity_section;
   if (['news', 'article', 'press', 'report', 'analysis', 'analysis_report'].includes(record.kind)) return null;
   const teamId = /^BTS-N(\d+)$/.exec(record.id)?.[1];
   if (teamId) {

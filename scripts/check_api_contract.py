@@ -79,7 +79,8 @@ def check(output):
         passed('radar_comparison_values_are_inside_each_record')
         articles=main.approved_articles()
         assert isinstance(articles['articles'],list) and len(articles['articles'])>=2
-        assert all(row['status']=='approved' and row['approval']['basis']=='explicit_user_chat' for row in articles['articles'])
+        assert all(row['status']=='approved' and row['approval'].get('approved_on')
+                   and set(row['approval']) == {'approved_on'} for row in articles['articles'])
         passed('published_articles_have_explicit_approval_and_preserve_multiple_items')
         with tempfile.TemporaryDirectory() as directory,patch.dict(os.environ,{'BTS_TRIO_RESEARCH_DB':str(Path(directory)/'contract.sqlite3')}):
             api.sync(request)

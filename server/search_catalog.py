@@ -12,6 +12,7 @@ from .knowledge import ALIASES, metadata_documents
 from .news import ROOT, utc_now
 from .catalog_database import read_catalog, public_chart_history
 from .radar_evidence import load_radar_evidence
+from .activities import served_activities
 from .chart_observations import load_weekly_observations, weekly_observation_text
 
 
@@ -132,6 +133,8 @@ def catalog(*, db_result=None):
     for item in metadata_documents(include_database=True):
         rows.append({**item, 'category': {'music': '음악 자료', 'news': '기사 제목', 'video': '공식 영상 제목'}[item['kind']],
                      'event_date': day(item.get('date')), 'verified_on': None, 'dataset': '수집 자료'})
+    for item in served_activities()['records']:
+        rows.append({**item, 'dataset': '공식 영상 기반 활동 자료'})
     try:
         known_ids = {row['id'] for row in rows}
         rows.extend(row for row in load_radar_evidence() if row['id'] not in known_ids)
@@ -155,7 +158,8 @@ def catalog(*, db_result=None):
         category = {'chart': '차트 기록', 'chart_observation': '차트 주간 기록'}.get(kind, '등록 근거')
         prepared_row = {**item, 'category': item.get('category') or category,
                          'record': ' '.join(str(value) for value in [item['title'], *details] if value),
-                         'event_date': day(when), 'verified_on': day(item.get('verified_on')),
+                          'event_date': None if item.get('date_basis') == 'video_publication_not_event_date' else day(when),
+                          'verified_on': day(item.get('verified_on')),
                          'dataset': '공동 DB 자료',
                          'topic_ids': item.get('topic_ids') or (['achievements'] if kind in ('chart', 'chart_observation', 'grammy') else [])}
         # A DB summary can predate a checked-in weekly series. Preserve DB fields,

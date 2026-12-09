@@ -50,21 +50,30 @@ class HostedSummaryTests(unittest.TestCase):
              'paragraphs': [{'text': 'test'}], 'sources': [{'id': 'test'}]}]}
         with patch('server.published_articles.PATH') as file:
             file.read_text.return_value = json.dumps(payload)
-            self.assertEqual([row['id'] for row in articles()], ['approved'])
+            rows = articles()
+            self.assertEqual([row['id'] for row in rows], ['approved'])
+            self.assertEqual(rows[0]['approval'], {'approved_on': '2026-12-08'})
 
-    def test_docker_layout_reads_vite_packaged_articles_without_public_data(self):
-        source = Path(__file__).resolve().parents[1] / 'public/data/bts_approved_articles.json'
+    def test_docker_layout_reads_backend_packaged_articles_without_public_data(self):
+        source = Path(__file__).with_name('bts_approved_articles.json')
         expected = articles()
         with TemporaryDirectory() as directory:
-            root = Path(directory)
-            packaged = root / 'dist/data/bts_approved_articles.json'
+            packaged = Path(directory) / 'server/bts_approved_articles.json'
             packaged.parent.mkdir(parents=True)
             packaged.write_bytes(source.read_bytes())
-            with patch('server.published_articles.PATH', root / 'public/data/bts_approved_articles.json'), \
-                    patch('server.published_articles.PACKAGED_PATH', packaged):
+            with patch('server.published_articles.PATH', packaged):
                 rows = articles()
             self.assertTrue(expected)
             self.assertEqual(rows, expected)
+
+    def test_packaged_articles_keep_approval_details_out_of_public_data(self):
+        public_path = Path(__file__).resolve().parents[1] / 'public/data/bts_approved_articles.json'
+        self.assertFalse(public_path.exists())
+        rows = articles()
+        self.assertEqual({row['id'] for row in rows}, {'HEUM-ARTICLE-20261209-01', 'GRAMMY-20261208'})
+        self.assertEqual({row['id']: len(row['paragraphs']) for row in rows},
+                         {'HEUM-ARTICLE-20261209-01': 4, 'GRAMMY-20261208': 3})
+        self.assertTrue(all(set(row['approval']) == {'approved_on'} for row in rows))
 
     def test_actual_preview_middleware_controls_remote_summary_and_cache(self):
         script = r'''

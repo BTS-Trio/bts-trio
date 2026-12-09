@@ -54,6 +54,12 @@ def radar_candidates():
         reviewed = read_records("""
         SELECT c.id, c.title, c.reason, c.status,
                c.body ->> 'chart' AS chart, c.body ->> 'market' AS market,
+               c.body ->> 'type' AS type,
+               (SELECT jsonb_build_object('id', e.id, 'week', e.body ->> 'week',
+                    'rank', e.body -> 'rank', 'source_name', e.source_name, 'source_url', e.source_url)
+                FROM bts_trio.records e JOIN bts_trio.candidate_sources s ON s.record_id=e.id
+                WHERE s.candidate_id=c.id AND e.id=c.body #>> '{last_ranked,evidence_id}'
+                  AND e.kind='chart') AS last_ranked,
                jsonb_build_object(
                    'id', earlier.id, 'week', earlier.body ->> 'week',
                    'rank', earlier.body -> 'rank',

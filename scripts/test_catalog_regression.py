@@ -59,6 +59,8 @@ class CatalogRegressionTests(unittest.TestCase):
         row = next(row for row in rows if row['id'] == 'BTS-CHT-025')
         row['chart_history']['positions'].append(31)
         row['chart_history']['end_date'] = '2021-04-17'
+        if 'dates' in row['chart_history']:
+            row['chart_history']['dates'].append('2021-04-17')
         rows.append({'id':'TEST-NEW','title':'가정한 검사 자료','kind':'chart','url':'https://example.org/'})
         self.assertEqual(compare(self.before, snapshot(rows))['status'], 'passed')
 
@@ -68,6 +70,19 @@ class CatalogRegressionTests(unittest.TestCase):
                       [{'id':'TEST-SECRET','url':'https://user:password@example.org/'}]):
             with self.assertRaises(ValueError):
                 snapshot(value)
+
+    def test_explicit_dates_preserve_missing_weeks_without_inventing_observations(self):
+        row = {'id': 'TEST-GAPS', 'chart_history': {
+            'start_date': '2021-06-05', 'end_date': '2021-06-19',
+            'dates': ['2021-06-05', '2021-06-19'], 'positions': [1, 5]}}
+        self.assertEqual(snapshot([row])['records']['TEST-GAPS']['weekly'],
+                         {'2021-06-05': 1, '2021-06-19': 5})
+        for dates in (['2021-06-05'], ['2021-06-05', '2021-06-05'],
+                      ['2021-06-19', '2021-06-05'], ['2021-06-05', '2021-06-18']):
+            bad = copy.deepcopy(row)
+            bad['chart_history']['dates'] = dates
+            with self.assertRaises(ValueError):
+                snapshot([bad])
 
     def test_snapshot_does_not_copy_article_text_private_notes_or_secret_values(self):
         row = {'id':'TEST-SAFE','title':'공개 제목','kind':'news','record':'원문 본문 복사 금지',

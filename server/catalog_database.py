@@ -65,10 +65,12 @@ def read_catalog():
                 # Public metadata only: do not spread arbitrary DB body fields.
                 allowed = ('id', 'kind', 'category', 'record', 'event_date', 'date',
                            'week', 'rank', 'chart', 'country', 'market', 'song_id',
-                           'album_id', 'chart_code', 'period_start', 'period_end',
+                           'chart_status', 'date_type', 'album_id', 'chart_code', 'period_start', 'period_end',
                            'checked_on', 'current_week_rank',
                            'peak_position', 'weeks_on_chart', 'verified_on', 'aliases',
-                           'topic_ids', 'note', 'verification_note', 'record_type')
+                           'topic_ids', 'note', 'verification_note', 'record_type',
+                           'published_at', 'collected_at', 'source_updated_at', 'date_basis',
+                           'activity_section', 'activity_type', 'video_id', 'collection_provider')
                 public = {key: body[key] for key in allowed if key in body}
                 year = body.get('award_year')
                 if type(year) in (str, int) and str(year).isdigit() and len(str(year)) == 4 and 1000 <= int(year) <= 9999:
@@ -104,7 +106,7 @@ def read_catalog():
                 else:
                     public_kind = body_kind if isinstance(body_kind, str) else 'reference'
                 rows.append({**public, 'id': public_id, 'title': title,
-                             'kind': public_kind,
+                             'kind': 'chart_exit' if body_kind == 'chart_exit' else public_kind,
                              'source': source, 'url': url, 'source_url': url,
                              'db_record_id': rid, 'revision': revision,
                              'data_source': 'database',
