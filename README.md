@@ -4,6 +4,11 @@ BTS의 활동, 차트·수상 기록, 앨범·음악, 보도 자료를 탐색하
 
 [팀 미리보기](https://bts-trio-preview.onrender.com/) · [화면설계서](#화면설계서) · [기능·요구사항정의서](#기능요구사항정의서) · [Windows에서 실행하기](#windows에서-실행하기)
 
+<!-- home-screen -->
+<a id="home-screen"></a>
+
+[![S01 홈 실제 배포 화면](docs/screenshots/01-home.jpg)](https://bts-trio-preview.onrender.com/#home)
+
 ## 주요 기능
 
 | 기능 | 할 수 있는 일 |
@@ -61,6 +66,94 @@ React/Vite로 화면을 빌드하고 FastAPI에서 화면과 API를 함께 제�
 | S13 [데이터 & 출처](https://bts-trio-preview.onrender.com/#sources) | 자료의 출처와 데이터 안내 | 프로젝트 메뉴 또는 홈의 출처별 현황에서 진입. |
 | S14 [설정](https://bts-trio-preview.onrender.com/#settings) | 브라우저 검색 기록 관리, 근거 검증 안내 | 기록 확인 또는 삭제. Proof Lab 링크로 S03 이동. |
 
+### 실제 배포 자료화면
+
+2026년 12월 9일에 Render에서 직접 캡처했습니다. 제목 또는 이미지를 누르면 해당 서비스 화면으로 이동합니다.
+
+#### [S01 홈](https://bts-trio-preview.onrender.com/#home)
+
+[README 상단 홈 자료화면](#home-screen)
+
+중앙 검색창과 데이터 노드, 좌우의 데이터 현황·Proof Lab·업데이트 피드를 볼 수 있습니다.
+
+#### [S02 AI 검색](https://bts-trio-preview.onrender.com/#search?q=Butter)
+
+[![S02 AI 검색 실제 배포 화면](docs/screenshots/02-search.jpg)](https://bts-trio-preview.onrender.com/#search?q=Butter)
+
+Butter 검색 결과와 오른쪽 근거 패널을 함께 표시합니다.
+
+#### [S03 근거 검증](https://bts-trio-preview.onrender.com/#proof?q=G-02)
+
+[![S03 근거 검증 실제 배포 화면](docs/screenshots/03-proof.jpg)](https://bts-trio-preview.onrender.com/#proof?q=G-02)
+
+왼쪽에서 근거를 찾고, 오른쪽에서 G-02의 내용과 출처 원문 열기 버튼을 확인합니다.
+
+#### [S04 AI 탐사 레이더](https://bts-trio-preview.onrender.com/#radar)
+
+[![S04 AI 탐사 레이더 실제 배포 화면](docs/screenshots/04-radar.jpg)](https://bts-trio-preview.onrender.com/#radar)
+
+검색·분류, 자료 관계망, 선택한 자료의 상세 패널을 한 화면에 배치했습니다.
+
+#### [S05 주요 성과](https://bts-trio-preview.onrender.com/#achievements)
+
+[![S05 주요 성과 실제 배포 화면](docs/screenshots/05-achievements.jpg)](https://bts-trio-preview.onrender.com/#achievements)
+
+상단에서 기록 현황을 보고, 차트 조건과 수상·후보 기록을 나누어 탐색합니다.
+
+#### [S06 글로벌 영향력](https://bts-trio-preview.onrender.com/#impact)
+
+[![S06 글로벌 영향력 실제 배포 화면](docs/screenshots/06-impact.jpg)](https://bts-trio-preview.onrender.com/#impact)
+
+분야·연도·출처로 좁히고 관련 근거를 확인합니다.
+
+#### [S07 활동 타임라인](https://bts-trio-preview.onrender.com/#timeline)
+
+[![S07 활동 타임라인 실제 배포 화면](docs/screenshots/07-timeline.jpg)](https://bts-trio-preview.onrender.com/#timeline)
+
+시대와 활동 유형·날짜를 선택하고 시간축과 활동 카드를 확인합니다.
+
+#### [S08 앨범·음악](https://bts-trio-preview.onrender.com/#music)
+
+[![S08 앨범·음악 실제 배포 화면](docs/screenshots/08-music.jpg)](https://bts-trio-preview.onrender.com/#music)
+
+앨범과 수록곡을 제목·멤버·연도로 찾아 ERA WINDOW를 엽니다.
+
+#### [S09 멤버 정보](https://bts-trio-preview.onrender.com/#members)
+
+[![S09 멤버 정보 실제 배포 화면](docs/screenshots/09-members.jpg)](https://bts-trio-preview.onrender.com/#members)
+
+멤버별 소개, 디스코그래피와 관련 자료를 확인합니다.
+
+#### [S10 아카이브](https://bts-trio-preview.onrender.com/#archive)
+
+[![S10 아카이브 실제 배포 화면](docs/screenshots/10-archive.jpg)](https://bts-trio-preview.onrender.com/#archive)
+
+공연·투어, 팝업·전시, 영상·콘텐츠와 음악을 분류별로 탐색합니다.
+
+#### [S11 보도·분석 리포트](https://bts-trio-preview.onrender.com/#reports)
+
+[![S11 보도·분석 리포트 실제 배포 화면](docs/screenshots/11-reports.jpg)](https://bts-trio-preview.onrender.com/#reports)
+
+수집 보도, 등록 보도자료, 분석리포트와 승인 기사 탭을 확인합니다.
+
+#### [S12 프로젝트 소개](https://bts-trio-preview.onrender.com/#about)
+
+[![S12 프로젝트 소개 실제 배포 화면](docs/screenshots/12-about.jpg)](https://bts-trio-preview.onrender.com/#about)
+
+서비스의 이용 범위와 Proof Lab 안내를 확인합니다.
+
+#### [S13 데이터 & 출처](https://bts-trio-preview.onrender.com/#sources)
+
+[![S13 데이터 & 출처 실제 배포 화면](docs/screenshots/13-sources.jpg)](https://bts-trio-preview.onrender.com/#sources)
+
+출처별 등록 자료와 연결 현황을 확인합니다.
+
+#### [S14 설정](https://bts-trio-preview.onrender.com/#settings)
+
+[![S14 설정 실제 배포 화면](docs/screenshots/14-settings.jpg)](https://bts-trio-preview.onrender.com/#settings)
+
+이 브라우저의 검색 기록을 확인하거나 지우고 Proof Lab으로 이동합니다.
+
 ### ERA WINDOW와 미니 플레이어
 
 실제 화면을 재현하려면 S08에서 `Dynamite`를 검색하고 **BE → ERA WINDOW · 앨범 열기**를 선택합니다. BE의 수록곡은 8곡입니다.
@@ -71,10 +164,16 @@ React/Vite로 화면을 빌드하고 FastAPI에서 화면과 API를 함께 제�
 | 재생 후 닫기 | 사이트 화면 오른쪽 아래에 공식 영상, 곡명·재생 위치, 재생·일시정지, 음량, 창 열기와 재생 종료를 표시합니다. |
 | 다시 열기 | 같은 영상 재생 위치와 음량을 유지한 채 전체 창을 엽니다. 같은 사이트 탭의 내부 메뉴 이동을 지원합니다. |
 
+[![BE 앨범의 ERA WINDOW 실제 배포 화면](docs/screenshots/08a-era-window.jpg)](https://bts-trio-preview.onrender.com/#music)
+
+[![사이트 화면 하단 미니 플레이어 실제 배포 화면](docs/screenshots/08b-mini-player.jpg)](https://bts-trio-preview.onrender.com/#music)
+
 ### 모바일과 키보드
 
 - 320px와 390px의 최종 Render 검수에서 AI 검색 버튼, 데이터 갤럭시·프로젝트 하위 메뉴가 화면 안에 표시됐습니다. 실제 휴대폰의 터치·재생 환경은 브라우저 화면 폭 검수와 별도입니다.
 - 하위 메뉴는 항목 선택, 바깥 클릭, Esc로 닫습니다. ERA WINDOW에서 Esc 또는 닫기 버튼을 사용해 사이트 탐색으로 돌아갑니다.
+
+<a href="https://bts-trio-preview.onrender.com/#archive"><img src="docs/screenshots/15-mobile-navigation.jpg" alt="390px에서 데이터 갤럭시 하위 메뉴를 연 실제 화면" width="390"></a>
 
 ## 기능·요구사항정의서
 
