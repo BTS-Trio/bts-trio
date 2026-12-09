@@ -44,13 +44,21 @@ jobs:
         if: ${{ always() && steps.dependencies.outcome == 'success' }}
         timeout-minutes: 9
         run: python fetch_bts_music.py
+      - name: 공식 영상에서 공연·활동·콘텐츠 메타정보 수집
+        id: activities
+        if: ${{ always() && steps.dependencies.outcome == 'success' }}
+        run: python fetch_bts_activities.py
+      - name: 저장된 차트 주차 자료에서 탐사 후보 재계산
+        id: radar_candidates
+        if: ${{ always() && steps.dependencies.outcome == 'success' }}
+        run: python scripts/build_tae_chart_evidence.py
       - name: 수집한 자료의 통합 검색 자료함 갱신
         id: knowledge
         if: ${{ always() && steps.dependencies.outcome == 'success' }}
         run: python build_bts_knowledge.py
       - name: DB 자동 저장 설정 확인
         id: db_config
-        if: ${{ always() && steps.collect.outcome == 'success' && steps.videos.outcome == 'success' && steps.music.outcome == 'success' && steps.knowledge.outcome == 'success' && vars.BTS_TRIO_DB_AUTO_SYNC == '1' }}
+        if: ${{ always() && steps.collect.outcome == 'success' && steps.videos.outcome == 'success' && steps.music.outcome == 'success' && steps.activities.outcome == 'success' && steps.radar_candidates.outcome == 'success' && steps.knowledge.outcome == 'success' && vars.BTS_TRIO_DB_AUTO_SYNC == '1' }}
         env:
           WIF_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           GCP_SERVICE_ACCOUNT: ${{ vars.GCP_SERVICE_ACCOUNT }}
@@ -94,7 +102,7 @@ jobs:
         if: ${{ steps.db_proxy.outcome == 'success' }}
         env:
           DATABASE_URL: ${{ secrets.BTS_TRIO_DATABASE_URL }}
-        run: python scripts/sync_collected_to_db.py --apply --proxy-port 15432
+        run: python scripts/sync_collected_to_db.py --apply --radar-candidates --proxy-port 15432
       - name: DB 자동 저장 결과 표시
         if: ${{ always() }}
         env:
@@ -122,6 +130,8 @@ jobs:
             public/data/bts_news.json
             public/data/bts_videos.json
             public/data/bts_music.json
+            public/data/bts_activities.json
+            server/tae_chart_radar.json
             public/data/bts_knowledge.json
             var/db-sync-result.json
           if-no-files-found: warn
@@ -135,6 +145,7 @@ jobs:
           git add public/data/bts_news.json
           if test -f public/data/bts_videos.json; then git add public/data/bts_videos.json; fi
           if test -f public/data/bts_music.json; then git add public/data/bts_music.json; fi
+          if test -f public/data/bts_activities.json; then git add public/data/bts_activities.json; fi
           if test -f public/data/bts_knowledge.json; then git add public/data/bts_knowledge.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "자료: BTS 뉴스·영상·음악 수집 기록 갱신"

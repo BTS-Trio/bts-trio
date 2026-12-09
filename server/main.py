@@ -17,6 +17,7 @@ from .research_api import router as research_router
 from .news import served_archive
 from .videos import served_videos
 from .music import served_music
+from .activities import served_activities
 from .knowledge_api import router as knowledge_router
 from .knowledge_api import CollectedQuestion, answer_from_evidence
 from .search_catalog import SearchRecord, catalog, search_catalog, catalog_status
@@ -175,6 +176,14 @@ def music_archive():
         return database.overlay(served_music(), "albums", "music", "first_release_date")
     except (ValueError, OSError):
         raise HTTPException(status_code=503, detail="music_archive_unavailable") from None
+
+
+@app.get('/api/activities')
+def activity_archive():
+    try:
+        return served_activities()
+    except (ValueError, OSError):
+        raise HTTPException(status_code=503, detail='activity_archive_unavailable') from None
 
 
 @app.get("/api/team-data")

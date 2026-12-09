@@ -1,22 +1,117 @@
 {
   "articles": [
     {
+      "id": "HEUM-ARTICLE-20261209-01",
+      "title": "BTS 성과 읽기, 차트 1위와 그래미 후보는 서로 다른 기록",
+      "status": "approved",
+      "article_type": "과거 기록·자료 해석을 검수한 분석 기사",
+      "notice": "과거 차트·그래미 기록을 설명합니다. 최고 순위는 현재 주간 순위가 아니며, 후보 지명은 수상을 뜻하지 않습니다.",
+      "approval": {
+        "approved_by": "흠",
+        "approved_on": "2026-12-09",
+        "basis": "explicit_user_chat",
+        "review_statement": "다 대조했어. 이 기사 검수 승인! 다음 고고",
+        "peer_review_basis": "user_report_all_team_members_confirmed",
+        "peer_review_statement": "팀원 전부 확인, 결과 반영해줘.",
+        "publication_authorization": "검수 완료 후 운영 웹 게시가 별도임을 안내받은 사용자의 후속 진행 지시"
+      },
+      "source_review_method": "AI 원문 대조 후 사용자가 본문과 출처를 직접 대조해 승인. 팀원 전원 확인은 사용자 전달에 근거함.",
+      "approved_body_sha256": "4d0c15a1dd9b5ecfe48541210ebf5f45de1eb648caa0a29966aeb0b352194e94",
+      "paragraphs": [
+        {
+          "text": "BTS의 ‘Butter’는 2021년 6월 5일자 미국 Billboard Hot 100에서 1위를 기록했다. Weverse Magazine의 당시 활동 정리에도 해당 차트 날짜와 1위 기록이 기재돼 있다. 다만 이 과거 기록으로 현재 주간 순위까지 설명할 수는 없다.",
+          "evidence_ids": [
+            "BTS-CHT-038"
+          ]
+        },
+        {
+          "text": "프로젝트의 저장 자료 BTS-CHT-038은 Butter의 최고 순위를 1위로 보관한다. 이 항목에는 현재 주간 순위를 나타내는 값이 없다. 따라서 이 자료만으로 ‘이번 주에도 1위’라고 표현하거나, 값이 없다는 이유로 ‘현재 차트 밖’이라고 판단해서는 안 된다. 원래 저장 자료는 보조 집계이며 공식 주간표 대조가 필요한 상태다.",
+          "evidence_ids": [
+            "BTS-CHT-038"
+          ]
+        },
+        {
+          "text": "그래미 기록도 구분해야 한다. Recording Academy 공식 기록에서 Butter는 2022년 제64회 그래미 어워즈 Best Pop Duo/Group Performance 후보에 올랐다. 해당 부문 수상곡은 Doja Cat Featuring SZA의 ‘Kiss Me More’다. 그러므로 ‘Butter가 이 부문을 수상했다’는 표현은 공식 기록과 맞지 않는다.",
+          "evidence_ids": [
+            "G-02"
+          ]
+        },
+        {
+          "text": "편집 의견: 차트 최고 순위와 특정 주의 순위, 수상 후보와 실제 수상을 나눠 설명해야 자료의 의미를 정확하게 전달할 수 있다.",
+          "evidence_ids": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "WEVERSE-BTS-2021-06",
+          "label": "Weverse Magazine · BTS 2021: June (과거 차트 날짜 확인)",
+          "url": "https://magazine.weverse.io/article/view/297?lang=en"
+        },
+        {
+          "id": "GRAMMY-BTS-HISTORY",
+          "label": "Recording Academy · BTS 후보 기록",
+          "url": "https://www.grammy.com/artists/bts/287749/"
+        },
+        {
+          "id": "G-02",
+          "label": "Recording Academy · 2022년 해당 부문 수상·후보",
+          "url": "https://www.grammy.com/awards/categories/best-pop-duo-group-performance/2022/"
+        },
+        {
+          "id": "BTS-CHT-038",
+          "label": "프로젝트 저장 자료 · Butter 최고 순위 (보조 집계·공식 주간표 대조 필요)",
+          "url": "https://bts-trio-preview.onrender.com/api/search/evidence/BTS-CHT-038"
+        }
+      ]
+    },
+    {
       "id": "GRAMMY-20261208",
       "title": "BTS ‘Butter’·‘Yet To Come’·‘My Universe’, 그래미 후보 기록 확인",
       "status": "approved",
       "article_type": "과거 기록을 확인한 자료 기사",
       "notice": "2022·2023년 기록을 설명합니다. 오늘 새로 후보가 발표됐다는 뜻이 아닙니다.",
-      "approval": {"approved_by": "흠", "approved_on": "2026-12-08", "basis": "explicit_user_chat"},
+      "approval": {
+        "approved_by": "흠",
+        "approved_on": "2026-12-08",
+        "basis": "explicit_user_chat"
+      },
       "source_review_method": "ChatGPT가 공식 원문 텍스트를 대조한 뒤 사용자가 대화로 게시 승인",
       "paragraphs": [
-        {"text": "레코딩 아카데미의 공식 기록을 확인한 결과, BTS의 ‘Butter’는 2022년 제64회 그래미에서 둘 이상이 함께 한 팝 공연상(Best Pop Duo/Group Performance) 후보에 올랐다. 그해 해당 부문 수상작은 Doja Cat Featuring SZA의 ‘Kiss Me More’였다.", "evidence_ids": ["G-02"]},
-        {"text": "2023년 제65회 그래미에서 BTS의 ‘Yet To Come’은 뮤직비디오상(Best Music Video) 후보에 올랐다. 해당 부문 수상작은 Taylor Swift의 ‘All Too Well: The Short Film’이었다.", "evidence_ids": ["BTS-AWD-2023-01"]},
-        {"text": "Coldplay와 BTS가 함께한 ‘My Universe’는 같은 해 Best Pop Duo/Group Performance 후보로 기록돼 있다. 공식 곡별 기록에는 후보 1회, 수상 0회로 구분돼 있다.", "evidence_ids": ["BTS-AWD-2023-02"]}
+        {
+          "text": "레코딩 아카데미의 공식 기록을 확인한 결과, BTS의 ‘Butter’는 2022년 제64회 그래미에서 둘 이상이 함께 한 팝 공연상(Best Pop Duo/Group Performance) 후보에 올랐다. 그해 해당 부문 수상작은 Doja Cat Featuring SZA의 ‘Kiss Me More’였다.",
+          "evidence_ids": [
+            "G-02"
+          ]
+        },
+        {
+          "text": "2023년 제65회 그래미에서 BTS의 ‘Yet To Come’은 뮤직비디오상(Best Music Video) 후보에 올랐다. 해당 부문 수상작은 Taylor Swift의 ‘All Too Well: The Short Film’이었다.",
+          "evidence_ids": [
+            "BTS-AWD-2023-01"
+          ]
+        },
+        {
+          "text": "Coldplay와 BTS가 함께한 ‘My Universe’는 같은 해 Best Pop Duo/Group Performance 후보로 기록돼 있다. 공식 곡별 기록에는 후보 1회, 수상 0회로 구분돼 있다.",
+          "evidence_ids": [
+            "BTS-AWD-2023-02"
+          ]
+        }
       ],
       "sources": [
-        {"id": "G-02", "label": "Recording Academy · 2022년 해당 부문", "url": "https://www.grammy.com/awards/categories/best-pop-duo-group-performance/2022/"},
-        {"id": "BTS-AWD-2023-01", "label": "Recording Academy · 2023년 뮤직비디오 부문", "url": "https://www.grammy.com/awards/categories/best-music-video/2023/"},
-        {"id": "BTS-AWD-2023-02", "label": "Recording Academy · My Universe", "url": "https://www.grammy.com/songs/my-universe/"}
+        {
+          "id": "G-02",
+          "label": "Recording Academy · 2022년 해당 부문",
+          "url": "https://www.grammy.com/awards/categories/best-pop-duo-group-performance/2022/"
+        },
+        {
+          "id": "BTS-AWD-2023-01",
+          "label": "Recording Academy · 2023년 뮤직비디오 부문",
+          "url": "https://www.grammy.com/awards/categories/best-music-video/2023/"
+        },
+        {
+          "id": "BTS-AWD-2023-02",
+          "label": "Recording Academy · My Universe",
+          "url": "https://www.grammy.com/songs/my-universe/"
+        }
       ]
     }
   ]

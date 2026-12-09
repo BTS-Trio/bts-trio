@@ -13,6 +13,10 @@ export function youtubeId(value) {
   } catch { return ''; }
 }
 export function contentType(row) {
+  if (row.collection_provider === 'official_youtube_feed'
+      && ['performance', 'popup', 'content'].includes(row.activity_section)) {
+    return { section: row.activity_section, subtype: row.activity_type || '공식 영상·콘텐츠' };
+  }
   const text = [row.title, row.record_type, row.subcategory].filter(Boolean).join(' ');
   const section = archiveSection(row);
   if (section === 'popup' || /팝업|전시|pop.?up|exhibition/i.test(text)) return { section: 'popup', subtype: /전시|exhibition/i.test(text) ? '전시' : /팝업|pop.?up/i.test(text) ? '팝업스토어' : '체험·오프라인 행사' };
@@ -37,7 +41,8 @@ export function buildContent(catalog = [], videos = []) {
     const videoId = youtubeId(row.url);
     const key = videoId ? `video:${videoId}` : row.id;
     const previous = items.get(key);
-    items.set(key, { ...row, key, videoId, ...contentType(row), evidence: [...(previous?.evidence || []), row] });
+    const selected = previous?.collection_provider === 'official_youtube_feed' && row.kind === 'video' ? previous : row;
+    items.set(key, { ...selected, key, videoId, ...contentType(selected), evidence: [...(previous?.evidence || []), row] });
   }
   for (const video of videos) {
     if (!/^[\w-]{11}$/.test(video.id || '') || video.is_demo) continue;

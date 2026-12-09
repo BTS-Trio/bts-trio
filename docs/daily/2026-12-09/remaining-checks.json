@@ -1,0 +1,411 @@
+{
+  "checked_on_kst": "2026-12-09",
+  "status": "passed",
+  "scope": "offline snapshot and temporary SQLite; not live deployment or external fact verification",
+  "model_inference_performed": false,
+  "bert": {
+    "configured": false,
+    "runtime_ready": false,
+    "evaluated": false,
+    "reason": "model_not_configured",
+    "note": "Local fine-tuned model, label definitions and held-out evaluation are required. No model downloaded."
+  },
+  "research": {
+    "first_import": {
+      "inserted": 317,
+      "updated": 0,
+      "unchanged": 0
+    },
+    "repeat_import": {
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 317
+    },
+    "draft_export_blocked": true,
+    "draft_generator": "rule_template_not_llm",
+    "review_events_retained": true,
+    "job_status": "completed"
+  },
+  "comparison_cases": [
+    {
+      "record_id": "BTS-CHT-002",
+      "field": "peak_position",
+      "expected": 67,
+      "actual": 67,
+      "verdict": "match",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-002",
+      "field": "peak_position",
+      "expected": 68,
+      "actual": 67,
+      "verdict": "mismatch",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-002",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-004",
+      "field": "peak_position",
+      "expected": 28,
+      "actual": 28,
+      "verdict": "match",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-004",
+      "field": "peak_position",
+      "expected": 29,
+      "actual": 28,
+      "verdict": "mismatch",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-004",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-006",
+      "field": "peak_position",
+      "expected": 10,
+      "actual": 10,
+      "verdict": "match",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-006",
+      "field": "peak_position",
+      "expected": 11,
+      "actual": 10,
+      "verdict": "mismatch",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-006",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-008",
+      "field": "peak_position",
+      "expected": 11,
+      "actual": 11,
+      "verdict": "match",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-008",
+      "field": "peak_position",
+      "expected": 12,
+      "actual": 11,
+      "verdict": "mismatch",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-008",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-010",
+      "field": "peak_position",
+      "expected": 89,
+      "actual": 89,
+      "verdict": "match",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://kcharted.com/en/kpop/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-010",
+      "field": "peak_position",
+      "expected": 90,
+      "actual": 89,
+      "verdict": "mismatch",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://kcharted.com/en/kpop/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-010",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://kcharted.com/en/kpop/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-014",
+      "field": "peak_position",
+      "expected": 8,
+      "actual": 8,
+      "verdict": "match",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-014",
+      "field": "peak_position",
+      "expected": 9,
+      "actual": 8,
+      "verdict": "mismatch",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-014",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-015",
+      "field": "peak_position",
+      "expected": 76,
+      "actual": 76,
+      "verdict": "match",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-015",
+      "field": "peak_position",
+      "expected": 77,
+      "actual": 76,
+      "verdict": "mismatch",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-015",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-018",
+      "field": "peak_position",
+      "expected": 57,
+      "actual": 57,
+      "verdict": "match",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-018",
+      "field": "peak_position",
+      "expected": 58,
+      "actual": 57,
+      "verdict": "mismatch",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-018",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-021",
+      "field": "peak_position",
+      "expected": 4,
+      "actual": 4,
+      "verdict": "match",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-021",
+      "field": "peak_position",
+      "expected": 5,
+      "actual": 4,
+      "verdict": "mismatch",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-021",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-022",
+      "field": "peak_position",
+      "expected": 84,
+      "actual": 84,
+      "verdict": "match",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-022",
+      "field": "peak_position",
+      "expected": 85,
+      "actual": 84,
+      "verdict": "mismatch",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    },
+    {
+      "record_id": "BTS-CHT-022",
+      "field": "current_week_rank",
+      "expected": 1,
+      "actual": null,
+      "verdict": "insufficient",
+      "human_review": "pending",
+      "scope": "comparison_with_imported_record_not_external_fact_verification",
+      "source_url": "https://hitstory.app/artist/bts",
+      "case_type": "synthetic_input_against_saved_record"
+    }
+  ],
+  "verdict_counts": {
+    "match": 10,
+    "mismatch": 10,
+    "insufficient": 10
+  },
+  "radar": {
+    "candidate_count": 24,
+    "required_evidence_ids": 36,
+    "missing_evidence_ids": [],
+    "saved_catalog_count": 741,
+    "warnings": []
+  },
+  "api": {
+    "path_count": 32,
+    "paths": [
+      "/api/ai/config",
+      "/api/ai/run",
+      "/api/articles",
+      "/api/collected-search",
+      "/api/collected-search/config",
+      "/api/db/status",
+      "/api/evidence",
+      "/api/evidence/{evidence_id}",
+      "/api/health",
+      "/api/members",
+      "/api/music",
+      "/api/news",
+      "/api/radar",
+      "/api/research/audit",
+      "/api/research/candidates",
+      "/api/research/drafts",
+      "/api/research/drafts/{draft_id}/export",
+      "/api/research/drafts/{draft_id}/review",
+      "/api/research/news",
+      "/api/research/news/{news_id}/draft",
+      "/api/research/records/{record_id}",
+      "/api/research/reviews",
+      "/api/research/search",
+      "/api/research/status",
+      "/api/research/sync",
+      "/api/research/verify",
+      "/api/search",
+      "/api/search/catalog",
+      "/api/search/catalog/status",
+      "/api/search/evidence/{evidence_id}",
+      "/api/team-data",
+      "/api/videos"
+    ]
+  },
+  "human_final_review": "pending"
+}

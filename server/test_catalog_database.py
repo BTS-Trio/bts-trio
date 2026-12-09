@@ -2,11 +2,13 @@ import os
 import unittest
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from server.catalog_database import read_catalog, public_chart_history
+from server.chart_observations import load_weekly_observations
 from server.search_catalog import catalog, catalog_status
 from scripts.import_json_to_db import collect, DEFAULT_SOURCES
 
@@ -91,6 +93,38 @@ class CatalogDatabaseTests(unittest.TestCase):
             status = client.get('/api/search/catalog/status').json()
             self.assertEqual(status['database_state'], 'connected')
             self.assertEqual(status['data_source_counts']['database'], 1)
+
+    def test_weekly_database_records_preserve_the_file_evidence_and_graph(self):
+        observations = load_weekly_observations(Path(__file__).resolve().parents[1])
+
+        class Connection:
+            def execute(self, sql):
+                return [
+                    (row['id'], row['title'], 'chart', row['source'], row['source_url'],
+                     row, 1, None, None)
+                    for row in observations
+                ]
+
+        @contextmanager
+        def connection(**kwargs):
+            yield Connection()
+
+        with patch('server.catalog_database.database.is_configured', return_value=True), \
+             patch('server.catalog_database.database.connect', connection):
+            db_result = read_catalog()
+        from_db = {row['id']: row for row in catalog(db_result=db_result)[0]}
+        from_file = {row['id']: row for row in catalog(db_result=(None, 'not_configured'))[0]}
+        for original in observations:
+            record_id = original['id']
+            row = from_db[record_id]
+            self.assertEqual(row['data_source'], 'database')
+            self.assertEqual(row['kind'], 'chart_observation')
+            for field in ('event_date', 'rank', 'source_url', 'period_start', 'period_end'):
+                self.assertEqual(row[field], from_file[record_id][field], f'{record_id}: {field}')
+        butter_history = from_db['BTS-CHT-038']['chart_history']
+        self.assertEqual(butter_history, from_file['BTS-CHT-038']['chart_history'])
+        self.assertIn('CHART-BTS-164-hot-100-2021-06-05', butter_history['evidence_ids'])
+        self.assertEqual(len(butter_history['positions']), 20)
 
     def test_failure_is_explicit_and_keeps_json_available(self):
         with patch('server.search_catalog.read_catalog', return_value=(None, 'connection_failed')):

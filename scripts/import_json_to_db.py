@@ -42,6 +42,13 @@ def video():
         yield "VIDEO-" + item["id"], item["title"], "video", item.get("channel_name") or "YouTube", item["url"], item
 
 
+def activity():
+    from server.activities import served_activities
+    for item in served_activities(include_database=False)['records']:
+        body = {k: v for k, v in item.items() if k != 'data_source'}
+        yield item['id'], item['title'], 'reference', item['source'], item['url'], body
+
+
 def reference():
     for item in _load("server/evidence.json"):
         yield "EVIDENCE-" + item["id"], item["title"], "reference", item["source"], item["url"], item
@@ -49,7 +56,9 @@ def reference():
 
 def chart():
     """Existing team summaries and source-linked weekly observations; no scraping."""
+    seen = set()
     for item in _load("public/data/bts_song_catalog.json", "charts"):
+        seen.add(item['id'])
         yield item['id'], item['title'], 'chart', item.get('source') or item.get('chart') or 'Team chart record', item.get('source_url') or '', item
     from scripts.build_bts_chart_radar import build_report
     for series in build_report()['series']:
@@ -58,6 +67,13 @@ def chart():
                     'title': series['title'], 'chart': series['chart'], 'market': series['market'],
                     'review_status': 'pending', 'human_review': 'pending'}
             yield body['id'], body['title'], 'chart', 'Billboard', body['source_url'], body
+            seen.add(body['id'])
+    from server.radar_evidence import load_radar_evidence
+    for item in load_radar_evidence():
+        if item['id'] in seen:
+            continue
+        body = {k: v for k, v in item.items() if k != 'data_source'}
+        yield item['id'], item['title'], 'chart', item['source'], item['url'], body
 
 
 def award():
@@ -71,7 +87,7 @@ def award():
 
 
 DEFAULT_SOURCES = ('music', 'news', 'video', 'reference')
-SOURCES = {"music": music, "news": news, "video": video, "reference": reference,
+SOURCES = {"music": music, "news": news, "video": video, "reference": reference, "activity": activity,
            "chart": chart, "award": award}
 
 UPSERT = """
@@ -102,7 +118,7 @@ def collect(names):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--apply", action="store_true", help="실제로 DB에 저장")
-    parser.add_argument("--only", default=",".join(DEFAULT_SOURCES), help="music,news,video,reference,chart,award 중 고르기. chart,award는 명시 선택")
+    parser.add_argument("--only", default=",".join(DEFAULT_SOURCES), help="music,news,video,reference,activity,chart,award 중 고르기. chart,award는 명시 선택")
     args = parser.parse_args(argv)
     names = [n.strip() for n in args.only.split(",") if n.strip()]
     unknown = [n for n in names if n not in SOURCES]

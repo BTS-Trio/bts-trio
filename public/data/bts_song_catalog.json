@@ -2327,11 +2327,11 @@
       "country": "US",
       "peak_position": 69,
       "weeks_on_chart": 1,
-      "source_url": "https://darkmode.wppool.dev/www.billboard.com/charts/billboard-global-excl-us/2026-07-18/",
-      "source": "Billboard · Come Over 곡별 차트 기록",
+      "source_url": "https://www.billboard-japan.com/charts/detail?a=uhot100&year=2026&month=06&day=27",
+      "source": "Billboard Japan · 미국 Hot 100",
       "review_status": "pending",
-      "source_status": "확인 대기",
-      "verification_note": "Billboard 검색 결과에서 곡별 기록 확인."
+      "source_status": "공식 주간표 확인",
+      "verification_note": "2026-06-27 미국 Hot 100 공식 주간표에서 69위 첫 진입을 확인."
     }
   ],
   "chart_count": 41,
