@@ -55,7 +55,14 @@ def catalog(*, db_result=None):
     if not team_path.exists():
         team_path = ROOT/'dist/data/bts_song_catalog.json'
     team = json.loads(team_path.read_text(encoding='utf-8-sig'))
+    analysis_path = team_path.with_name('bts_t08_analysis.json')
+    if analysis_path.is_file():
+        analysis = json.loads(analysis_path.read_text(encoding='utf-8'))
+        for section in ('chart_observations', 'analysis_reports'):
+            team[section] = analysis.get(section, [])
     for section, kind, category in [('songs', 'track', '곡 발매 기록'), ('charts', 'chart', '차트 기록'),
+                                     ('chart_observations', 'chart', '차트 주간 기록'),
+                                     ('analysis_reports', 'analysis_report', '분석리포트'),
                                      ('research_records', 'content', '조사·활동 기록'),
                                      ('source_registry', 'source', '출처 목록')]:
         for item in team.get(section, []):
@@ -65,12 +72,15 @@ def catalog(*, db_result=None):
                 details.insert(0, f"곡 ID {item.get('song_id', '')} · 발매일 {when or '미등록'} ({item.get('date_precision', '정밀도 미등록')})")
             if section == 'charts':
                 details.insert(0, f"{item.get('chart', '')} · {item.get('country', '')} · 최고 순위 {item.get('peak_position', '미기록')} · 차트 진입 {item.get('weeks_on_chart', '미기록')}주")
+            elif section == 'chart_observations':
+                details.insert(0, f"{item['chart']} · {item['period_start']}~{item['period_end']} 집계 · {item['rank']}위")
             text = ' '.join(str(value) for value in [item['title'], item.get('record_type'), *details] if value)
             topics = ['achievements'] if kind == 'chart' or any(t in text.casefold() for t in ['그래미', 'grammy']) else []
             rows.append({**item, 'kind': kind, 'category': category, 'record': text,
                          'source': item.get('source') or '팀 정리 자료 · 등록 출처',
                          'url': item.get('source_url') or item.get('url') or '',
-                         'event_date': day(when), 'verified_on': None,
+                         'event_date': day(when),
+                         'verified_on': day(item.get('checked_on')) if section == 'chart_observations' else None,
                          'review_status': 'pending', 'dataset': '팀 정리 자료', 'topic_ids': topics})
     for item in metadata_documents(include_database=True):
         rows.append({**item, 'category': {'music': '음악 자료', 'news': '기사 제목', 'video': '공식 영상 제목'}[item['kind']],

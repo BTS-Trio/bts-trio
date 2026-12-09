@@ -41,6 +41,22 @@ class AchievementMetadataTests(unittest.TestCase):
         for field in ('award_year', 'award_result', 'award_date', 'award_category'):
             self.assertNotIn(field, row)
 
+    def test_t08_report_and_chart_observations_reach_public_catalog(self):
+        rows, _ = catalog(db_result=(None, 'not_configured'))
+        records = {row['id']: row for row in rows}
+        report = records['BTS-T08-20261209']
+        self.assertEqual(report['kind'], 'analysis_report')
+        self.assertEqual(report['human_review'], 'pending')
+        self.assertIsNone(report['verified_on'])
+
+        before = records['CHART-BTS-180-japan-hot-100-2026-04-01']
+        after = records['CHART-BTS-180-japan-hot-100-2026-04-08']
+        self.assertEqual((before['rank'], after['rank']), (47, 19))
+        self.assertEqual(after['event_date'], '2026-04-08')
+        self.assertEqual((after['period_start'], after['period_end']), ('2026-03-30', '2026-04-05'))
+        self.assertEqual(after['verified_on'], '2026-12-09')
+        self.assertEqual(records['CHART-BTS-181-japan-hot-100-2026-04-01']['rank'], 3)
+
 
 if __name__ == '__main__':
     unittest.main()
