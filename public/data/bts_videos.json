@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T05:20:23+00:00",
-  "last_successful_fetch_at": "2026-12-09T05:20:23+00:00",
+  "last_attempt_at": "2026-12-09T10:41:01+00:00",
+  "last_successful_fetch_at": "2026-12-09T10:41:01+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -21,13 +21,13 @@
       "id": "D5g0EWyv4LY",
       "title": "POV: 30 seconds before stepping on stage🔥 Day 1 in Bangkok!",
       "published_at": "2026-12-05T11:00:37+00:00",
-      "source_updated_at": "2026-12-05T11:00:41+00:00",
+      "source_updated_at": "2026-12-09T08:37:46+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=D5g0EWyv4LY",
       "thumbnail_url": "https://i.ytimg.com/vi/D5g0EWyv4LY/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-09T05:20:23+00:00",
+      "collected_at": "2026-12-09T10:41:01+00:00",
       "review_status": "unreviewed"
     },
     {
@@ -125,13 +125,13 @@
       "id": "cS6F7PMKCO4",
       "title": "[PREVIEW] BTS WORLD TOUR ‘ARIRANG’ IN LONDON SPOT",
       "published_at": "2026-11-07T12:59:59+00:00",
-      "source_updated_at": "2026-11-10T22:43:23+00:00",
+      "source_updated_at": "2026-12-09T10:35:56+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=cS6F7PMKCO4",
       "thumbnail_url": "https://i.ytimg.com/vi/cS6F7PMKCO4/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-09T05:20:23+00:00",
+      "collected_at": "2026-12-09T10:41:01+00:00",
       "review_status": "unreviewed"
     },
     {

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "status": "ok",
+  "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-09T05:20:56+00:00",
-  "last_successful_fetch_at": "2026-12-09T05:20:56+00:00",
+  "last_attempt_at": "2026-12-09T10:43:49+00:00",
+  "last_successful_fetch_at": "2026-12-09T10:43:49+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
@@ -23,8 +23,8 @@
     "09720eec-3871-49d5-932d-eb7542768cd3": {
       "name": "Jin",
       "member": "진",
-      "status": "ok",
-      "listed": 15,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "b629da42-c668-49d2-be67-498605ee2a13": {
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 351,
-  "detailed_album_count": 60,
+  "track_count": 376,
+  "detailed_album_count": 66,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -731,10 +731,26 @@
       "url": "https://musicbrainz.org/release-group/360e819d-1e5a-4c2d-b010-e71b04180134",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/360e819d-1e5a-4c2d-b010-e71b04180134/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "38e2c293-613a-404a-a909-5ca8b097b328",
+          "recording_id": "32fb788f-3bf6-4d37-a6c0-e84b8bdcbebd",
+          "disc": 1,
+          "number": "1",
+          "title": "SPAGHETTI (English ver.)",
+          "length_ms": 172040
+        }
+      ],
+      "selected_release": {
+        "id": "2153c0a1-5f4c-40b7-ac7d-944bf81c377b",
+        "title": "SPAGHETTI (English ver.)",
+        "date": "2025-10-24",
+        "country": null,
+        "url": "https://musicbrainz.org/release/2153c0a1-5f4c-40b7-ac7d-944bf81c377b"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/360e819d-1e5a-4c2d-b010-e71b04180134/front-250",
+      "tracks_collected_at": "2026-12-09T10:43:07+00:00"
     },
     {
       "id": "026c4502-ae2b-4bec-9399-5218ec3c6936",
@@ -2391,10 +2407,50 @@
       "url": "https://musicbrainz.org/release-group/47a1da5a-515c-436d-a4e5-bb1be7b8fd2c",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/47a1da5a-515c-436d-a4e5-bb1be7b8fd2c/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "0859a9c9-e713-4c77-a6bb-625130a5d1a2",
+          "recording_id": "54b1c31a-e936-4a1c-8254-bd4f1a6ab6ae",
+          "disc": 1,
+          "number": "1",
+          "title": "FRI(END)S",
+          "length_ms": 148082
+        },
+        {
+          "id": "a6895eef-bccd-42ca-8cb2-c21250160372",
+          "recording_id": "b2b612f3-06a2-4c7a-a987-0d921817d816",
+          "disc": 1,
+          "number": "2",
+          "title": "FRI(END)S (instrumental)",
+          "length_ms": 148436
+        },
+        {
+          "id": "5f092a1a-0a46-4a5b-b8ac-f7807e74c1cc",
+          "recording_id": "ce866bad-3f4c-4b8d-b67e-3dc8862b0e88",
+          "disc": 1,
+          "number": "3",
+          "title": "FRI(END)S (sped up)",
+          "length_ms": 123000
+        },
+        {
+          "id": "ea13c1bd-b29b-4053-bb89-5f7e6dff0151",
+          "recording_id": "a9eebaca-da44-488a-9ca0-7811af56ce04",
+          "disc": 1,
+          "number": "4",
+          "title": "FRI(END)S (slowed down)",
+          "length_ms": 162000
+        }
+      ],
+      "selected_release": {
+        "id": "04c867a3-b885-42ab-b1d5-ac51cfce1e87",
+        "title": "FRI(END)S",
+        "date": "2024-03-15",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/04c867a3-b885-42ab-b1d5-ac51cfce1e87"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/47a1da5a-515c-436d-a4e5-bb1be7b8fd2c/front-250",
+      "tracks_collected_at": "2026-12-09T10:43:35+00:00"
     },
     {
       "id": "2e7d0229-f285-4643-967f-90c570de45ab",
@@ -2410,10 +2466,26 @@
       "url": "https://musicbrainz.org/release-group/2e7d0229-f285-4643-967f-90c570de45ab",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/2e7d0229-f285-4643-967f-90c570de45ab/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "6371b4cc-0f1a-457c-894d-461b60036545",
+          "recording_id": "c73941d9-7ac1-486d-bd88-3d3f8e944a7d",
+          "disc": 1,
+          "number": "1",
+          "title": "LOST!",
+          "length_ms": null
+        }
+      ],
+      "selected_release": {
+        "id": "143c13ee-c083-4c84-87ce-22dd3462af9c",
+        "title": "Lost!",
+        "date": "2024",
+        "country": "US",
+        "url": "https://musicbrainz.org/release/143c13ee-c083-4c84-87ce-22dd3462af9c"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/2e7d0229-f285-4643-967f-90c570de45ab/front-250",
+      "tracks_collected_at": "2026-12-09T10:42:42+00:00"
     },
     {
       "id": "95c1384d-73c2-451e-8dc8-ad45842ac31e",
@@ -2837,10 +2909,74 @@
       "url": "https://musicbrainz.org/release-group/dbf6ba2f-b35b-4e77-9fbf-3d2f572a1aba",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/dbf6ba2f-b35b-4e77-9fbf-3d2f572a1aba/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "9aea4db5-e147-48f9-b656-79fdb4012fd9",
+          "recording_id": "92a2bfc3-a633-4d7f-b496-f81b0fe0071d",
+          "disc": 1,
+          "number": "1",
+          "title": "3D",
+          "length_ms": 201812
+        },
+        {
+          "id": "ccd26e57-d821-422d-bf63-7b58dbd4e5a5",
+          "recording_id": "d068f2b5-1d1a-4329-a1a5-96d6575e3d34",
+          "disc": 1,
+          "number": "2",
+          "title": "3D (instrumental)",
+          "length_ms": 199550
+        },
+        {
+          "id": "0b9816a3-86f4-46fe-8785-bc0130673e0b",
+          "recording_id": "8bbfec5c-2808-4102-908c-42ca8a00fcdd",
+          "disc": 1,
+          "number": "3",
+          "title": "3D (alternate ver.)",
+          "length_ms": 162545
+        },
+        {
+          "id": "ee98ffc8-2ecb-4600-a8f9-e01aab386f53",
+          "recording_id": "a84816b1-cd5f-40f6-a10f-f199f2bd9b2b",
+          "disc": 1,
+          "number": "4",
+          "title": "3D (A. G. Cook remix)",
+          "length_ms": 188795
+        },
+        {
+          "id": "2c5dfcc2-428b-425a-a61c-009c0918dada",
+          "recording_id": "0c640a05-98c5-48a4-ab62-bc255dd08cb9",
+          "disc": 1,
+          "number": "5",
+          "title": "3D (clean ver.)",
+          "length_ms": 202045
+        },
+        {
+          "id": "6ac1f773-615f-4b7a-8e86-0e751ff5ec08",
+          "recording_id": "0329c7cf-c41b-4a86-86db-20814b1658f9",
+          "disc": 1,
+          "number": "6",
+          "title": "3D (sped up)",
+          "length_ms": 168888
+        },
+        {
+          "id": "ae24c55a-d0a0-4980-9635-fdb155ccab79",
+          "recording_id": "1b6ae268-11bf-42ec-8f05-d2660ecac624",
+          "disc": 1,
+          "number": "7",
+          "title": "3D (slowed down)",
+          "length_ms": 236666
+        }
+      ],
+      "selected_release": {
+        "id": "23299a83-59f9-4ba0-9306-e6525482f8d3",
+        "title": "3D : The Remixes",
+        "date": "2023-10-02",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/23299a83-59f9-4ba0-9306-e6525482f8d3"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/dbf6ba2f-b35b-4e77-9fbf-3d2f572a1aba/front-250",
+      "tracks_collected_at": "2026-12-09T10:43:49+00:00"
     },
     {
       "id": "3c3b4aa0-2ce7-44ed-b73e-46b7f888aa02",
@@ -3112,10 +3248,26 @@
       "url": "https://musicbrainz.org/release-group/3ec9300c-dd5f-4bab-a228-4aca2487fbb5",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/3ec9300c-dd5f-4bab-a228-4aca2487fbb5/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "d58a8a15-cc82-4ebe-8814-a2b73e3f2418",
+          "recording_id": "448f5011-eed7-418a-9b92-fb4706529f05",
+          "disc": 1,
+          "number": "1",
+          "title": "Angel Pt. 2",
+          "length_ms": 176454
+        }
+      ],
+      "selected_release": {
+        "id": "22837877-c80b-4a74-9096-caa0fc9db865",
+        "title": "Angel Pt. 2",
+        "date": "2023-06-15",
+        "country": null,
+        "url": "https://musicbrainz.org/release/22837877-c80b-4a74-9096-caa0fc9db865"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/3ec9300c-dd5f-4bab-a228-4aca2487fbb5/front-250",
+      "tracks_collected_at": "2026-12-09T10:43:19+00:00"
     },
     {
       "id": "0150fd41-0851-4f95-9430-97cfe8d2e6c5",
@@ -6025,10 +6177,106 @@
       "url": "https://musicbrainz.org/release-group/f26a2441-41a4-401f-940b-50de9261f8b3",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/f26a2441-41a4-401f-940b-50de9261f8b3/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "8874ef5e-869f-418c-893a-2701c8c60d96",
+          "recording_id": "9e97ee85-b431-4a24-a54b-31ef70afa904",
+          "disc": 1,
+          "number": "1",
+          "title": "Heartbeat",
+          "length_ms": 255173
+        },
+        {
+          "id": "09fbd0da-0b6b-4cac-be0c-c8c7d7c1fa33",
+          "recording_id": "feef6f81-5b80-4622-af72-192249e87710",
+          "disc": 1,
+          "number": "2",
+          "title": "Dream Glow",
+          "length_ms": 187453
+        },
+        {
+          "id": "1bb44927-ac6c-46e9-8f6b-99db1abcf830",
+          "recording_id": "0ba51e80-b418-4402-9ab3-0cdd4a024873",
+          "disc": 1,
+          "number": "3",
+          "title": "A Brand New Day",
+          "length_ms": 206706
+        },
+        {
+          "id": "9a2d954c-1e13-4264-8247-76c45cd2f72b",
+          "recording_id": "e6a5f9ea-9186-40b3-87e3-7e41820240c6",
+          "disc": 1,
+          "number": "4",
+          "title": "All Night",
+          "length_ms": 218760
+        },
+        {
+          "id": "b6810b5b-d30e-44c7-802a-6b1e738a2ae0",
+          "recording_id": "f2a4d992-cf44-4390-8293-7f23593ec991",
+          "disc": 1,
+          "number": "5",
+          "title": "Captain (Namjoon Theme)",
+          "length_ms": 201533
+        },
+        {
+          "id": "2da93bb6-21e2-4561-a4ea-275ae9f2ef2e",
+          "recording_id": "5a1d097d-6f54-4489-a419-5a4cc8be51bc",
+          "disc": 1,
+          "number": "6",
+          "title": "Cake Waltz (Jimin Theme)",
+          "length_ms": 226466
+        },
+        {
+          "id": "4ae40069-8cae-410b-a1b3-5efed5760a7c",
+          "recording_id": "58ad7db2-5464-4acb-9d12-8ed566738aa2",
+          "disc": 1,
+          "number": "7",
+          "title": "Shine (Yoongi Theme)",
+          "length_ms": 234440
+        },
+        {
+          "id": "c06639e8-1539-4961-b37d-e401e40b527e",
+          "recording_id": "24bb1c56-0754-442e-b38c-01915aaa036c",
+          "disc": 1,
+          "number": "8",
+          "title": "Not Alone (Jeongguk Theme)",
+          "length_ms": 227480
+        },
+        {
+          "id": "099a12fd-e082-404c-adf8-d1519653db77",
+          "recording_id": "fe806a70-0c60-4538-a60e-a412b32d9bf1",
+          "disc": 1,
+          "number": "9",
+          "title": "Friends (Hoseok Theme)",
+          "length_ms": 212240
+        },
+        {
+          "id": "c2876abd-128c-4aa7-867a-5cdc78c713ec",
+          "recording_id": "851143d2-dec5-4599-aa88-bddcced038ea",
+          "disc": 1,
+          "number": "10",
+          "title": "Wish (Seokjin Theme)",
+          "length_ms": 239573
+        },
+        {
+          "id": "0f505ee1-26e9-457c-a791-2a13bbcf16d5",
+          "recording_id": "7789783d-cd5a-44c0-8706-bf225f5250e9",
+          "disc": 1,
+          "number": "11",
+          "title": "Flying (Taehyung Theme)",
+          "length_ms": 215226
+        }
+      ],
+      "selected_release": {
+        "id": "077d2be7-6d75-4979-9e13-2be7a6ac251e",
+        "title": "BTS WORLD",
+        "date": "2019-06",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/077d2be7-6d75-4979-9e13-2be7a6ac251e"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/f26a2441-41a4-401f-940b-50de9261f8b3/front-250",
+      "tracks_collected_at": "2026-12-09T10:42:30+00:00"
     },
     {
       "id": "aae1d5f3-11c3-4598-b60b-9d6894e7c21e",
