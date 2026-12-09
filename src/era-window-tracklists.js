@@ -19,6 +19,7 @@ const reviewed = {
   be: {
     source: 'https://ibighit.com/legacy/bts/be-en.html',
     note: '공개 트랙 8곡 기준',
+    aliases: { 2: '내 방을 여행하는 법', 5: '잠시', 6: '병' },
     titles: ['Life Goes On', 'Fly To My Room', 'Blue & Grey', 'Skit', 'Telepathy', 'Dis-ease', 'Stay', 'Dynamite'],
   },
   butter: {
@@ -35,7 +36,7 @@ export function withReviewedTracklist(album) {
     tracks: list.titles.map((title, index) => {
       const number = String(index + 1);
       const registered = album.tracks.find(track => Number(track.disc ?? 1) === 1 && String(track.number) === number);
-      return { id: `era:${album.musicBrainzId}:1:${number}`, title, disc: 1, number, ...registered };
+      return { id: `era:${album.musicBrainzId}:1:${number}`, title, disc: 1, number, titleAlias: list.aliases?.[number], ...registered };
     }),
   };
 }

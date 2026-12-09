@@ -55,6 +55,17 @@ export function otherAlbum(currentId, random = Math.random, albums = playableAlb
   return others[Math.floor(random() * others.length)];
 }
 
+const excludedVersion = /\b(?:remix(?:es|ed)?|mix(?:es)?|instrumental(?:s)?|karaoke|mr)\b|(?:리믹스|인스트루멘털|반주(?:곡)?)/iu;
+
+export function listeningAlbums(albums) {
+  return albums.flatMap(album => {
+    const tracks = album.tracks.filter(track => !excludedVersion.test(track.title.normalize('NFKC')));
+    if (!tracks.length && (album.tracks.length || excludedVersion.test(album.title.normalize('NFKC'))
+      || album.secondary_types?.includes('Remix'))) return [];
+    return [{ ...album, tracks }];
+  });
+}
+
 export function buildWindowCatalog(archive) {
   const collected = (archive?.albums ?? []).filter(album => validAlbumId(album?.id));
   if (!collected.length) return sortAlbums(reviewedWindowAlbums.map(album => ({ ...album, windowId: album.id, artist_name: 'BTS', member: 'BTS', officialSource: true, hasCustomBackground: true, tracks: sortTracks(album.tracks), archiveTrackCount: 0 })));
