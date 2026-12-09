@@ -46,11 +46,19 @@ def snapshot(rows):
                 raise ValueError('주간 순위 형식을 확인하세요.')
             start = date.fromisoformat(history['start_date'])
             ranks = history['positions']
+            dates = history.get('dates')
+            if dates is None:
+                dates = [(start + timedelta(weeks=i)).isoformat() for i in range(len(ranks))]
             if not isinstance(ranks, list) or not 1 <= len(ranks) <= 600 or any(
                 type(rank) is not int or not 1 <= rank <= 200 for rank in ranks
-            ) or date.fromisoformat(history['end_date']) != start + timedelta(weeks=len(ranks)-1):
+            ) or not isinstance(dates, list) or len(dates) != len(ranks):
                 raise ValueError('주간 순위·날짜 범위를 확인하세요.')
-            points = {(start+timedelta(weeks=i)).isoformat(): rank for i, rank in enumerate(ranks)}
+            parsed = [date.fromisoformat(value) for value in dates]
+            if (parsed != sorted(set(parsed)) or parsed[0] != start
+                    or parsed[-1] != date.fromisoformat(history['end_date'])
+                    or any((value-start).days % 7 for value in parsed)):
+                raise ValueError('주간 순위·날짜 범위를 확인하세요.')
+            points = dict(zip(dates, ranks))
             history_source = source_digest(history.get('source_url'))
         records[key] = {'fields': fields, 'source': source_digest(row.get('url') or row.get('source_url')),
                         'weekly': points, 'weekly_source': history_source,
