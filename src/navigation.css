@@ -57,7 +57,7 @@
 .primary-navigation .galaxy-menu .project-links {
   top: calc(100% + 8px);
   inset-inline-end: 0;
-  width: max(100%, 810px);
+  width: min(max(100%, 810px), calc(100vw - 96px));
   min-width: 0;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0;
@@ -114,12 +114,51 @@
   .primary-navigation .galaxy-menu .project-links a { font-size: 12px; }
 }
 @media (max-width: 540px) {
+  body { min-width: 0; }
   .top-bar nav { gap: 4px; }
+  .primary-navigation {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-width: 0;
+  }
   .primary-navigation > a,
-  .primary-navigation .galaxy-menu > summary { flex-direction: column; justify-content: center; height: 52px; padding-inline: 5px; gap: 4px; font-size: 10px; }
+  .primary-navigation .galaxy-menu > summary {
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    height: 52px;
+    padding-inline: 2px;
+    gap: 4px;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .primary-navigation > a > .navigation-label {
+    max-width: 100%;
+    text-align: center;
+  }
   .primary-navigation .navigation-icon { width: 16px; height: 16px; }
   .navigation-chevron { display: none; }
-  .primary-navigation .galaxy-menu[open]::after { margin-left: 24px; }
-  .primary-navigation .galaxy-menu .project-links a { gap: 5px; padding-inline: 4px; }
-  .top-bar nav > .project-menu > summary { min-width: 30px; }
+  .primary-navigation .galaxy-menu[open]::after {
+    inset-inline-start: 50%;
+    margin-left: 0;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .primary-navigation .galaxy-menu .project-links {
+    box-sizing: border-box;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .primary-navigation .galaxy-menu .project-links a {
+    min-height: 40px;
+    gap: 5px;
+    padding-inline: 4px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .primary-navigation .galaxy-menu .project-links a:nth-child(odd)::before { content: none; }
+  .top-bar nav > .project-menu > summary { min-width: 34px; min-height: 44px; }
 }
