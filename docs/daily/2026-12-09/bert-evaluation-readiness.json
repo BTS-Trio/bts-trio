@@ -1,0 +1,16 @@
+{
+  "status": "blocked",
+  "model": {
+    "configured": false,
+    "runtime_ready": false,
+    "evaluated": false,
+    "reason": "model_not_configured",
+    "note": "Local fine-tuned model, label definitions and held-out evaluation are required. No model downloaded."
+  },
+  "record_count": 1,
+  "scope": "local classification evaluation, not external fact verification",
+  "accuracy": null,
+  "macro_f1": null,
+  "model_inference_performed": false,
+  "reason": "human_review_and_held_out_confirmation_required"
+}

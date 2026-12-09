@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AlbumArtwork, useMusicArchive } from './music-archive.jsx';
 import { sortAlbums } from './music-catalog.js';
+import { listeningAlbums } from './era-window-data.js';
 import { EraWindowButton } from './era-window.jsx';
 import './music.css';
 
@@ -19,7 +20,7 @@ export function MusicLibrary({ searchQuery = '', dashboard = false }) {
   const [order, setOrder] = useState('oldest');
   const [limit, setLimit] = useState(24);
   useEffect(() => setLimit(24), [query, searchQuery, member, kind, year, order, scope]);
-  const albums = data ? archive.albums : [];
+  const albums = data ? listeningAlbums(archive.albums) : [];
   const sources = data?.sources || {};
   const members = [...new Set(Object.values(sources).map(s => s.member))].filter(Boolean);
   const years = [...new Set(albums.map(a => a.releaseDate?.slice(0, 4)).filter(Boolean))].sort().reverse();
@@ -35,7 +36,7 @@ export function MusicLibrary({ searchQuery = '', dashboard = false }) {
     {dashboard && <nav className="music-scope" aria-label="음악 분류">{[['all', '전체'], ['group', '단체 앨범'], ['solo', '솔로 활동'], ['single', '싱글·기타']].map(([id, label]) => <button key={id} type="button" aria-pressed={scope === id} onClick={() => setScope(id)}>{label}</button>)}</nav>}
     <h3>앨범과 수록곡 자료실</h3>
     <p>앨범과 수록곡을 발매순으로 살펴보고, 선택한 앨범이나 곡을 ERA WINDOW에서 이어서 열어 보세요.</p>
-    <p className="muted">MusicBrainz 수집 자료와 기존 공식 영상 연결을 함께 표시합니다. 수집 자료는 공식 대조가 필요하며, 수록곡 정보가 있어도 재생 영상은 아직 연결되지 않았을 수 있습니다.</p>
+    <p className="muted">MusicBrainz 수집 자료에서 리믹스·MR·반주 버전을 제외한 감상 목록입니다. 공식 영상이 확인된 곡은 ERA WINDOW에서 열 수 있습니다.</p>
     <div className="music-filters">
       <label>앨범·수록곡 제목 검색<input value={query} onChange={e => setQuery(e.target.value)} placeholder="예: Proof, Butter" /></label>
       <label>단체·멤버<select value={member} onChange={e => setMember(e.target.value)}><option value="">전체</option>{members.map(m => <option key={m}>{m}</option>)}</select></label>

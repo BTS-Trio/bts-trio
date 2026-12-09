@@ -1,0 +1,13 @@
+{
+  "purpose": "template_only_not_a_labelled_news_dataset",
+  "human_review": "pending",
+  "held_out_confirmed": false,
+  "training_record_ids": [],
+  "label_definitions": {
+    "MODEL_LABEL_A": "Replace with the selected model's documented label meaning",
+    "MODEL_LABEL_B": "Replace with the selected model's documented label meaning"
+  },
+  "records": [
+    {"id": "REPLACE-001", "text": "Replace with independently reviewed evaluation text.", "expected_label": "MODEL_LABEL_A"}
+  ]
+}
