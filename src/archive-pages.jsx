@@ -74,7 +74,7 @@ export function ReportsPage({ section = 'press' }) {
       <section className="report-overview">
         <div className="report-card-heading"><h3>승인 기사</h3>{approvedRows.length > 0 && <span className="report-approved-badge">✓ 게시 승인</span>}</div>
         {approved.status !== 'ready' ? <Status status={approved.status} /> : approvedRows[0] ? <>
-          <p>승인자: {approvedRows[0].approval.approved_by} · {approvedRows[0].approval.approved_on}</p>
+          <p>게시 승인 {approvedRows[0].approval.approved_on}</p>
           <h4>{approvedRows[0].title}</h4>
           <p className="report-excerpt">{approvedRows[0].paragraphs[0]?.text}</p>
         </> : <p>현재 게시된 승인 기사가 없습니다.</p>}

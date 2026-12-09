@@ -55,14 +55,11 @@ def catalog(*, db_result=None):
     if not team_path.exists():
         team_path = ROOT/'dist/data/bts_song_catalog.json'
     team = json.loads(team_path.read_text(encoding='utf-8-sig'))
-    analysis_path = team_path.with_name('bts_t08_analysis.json')
-    if analysis_path.is_file():
-        analysis = json.loads(analysis_path.read_text(encoding='utf-8'))
-        for section in ('chart_observations', 'analysis_reports'):
-            team[section] = analysis.get(section, [])
+    observations_path = team_path.with_name('bts_chart_observations.json')
+    if observations_path.is_file():
+        team['chart_observations'] = json.loads(observations_path.read_text(encoding='utf-8'))
     for section, kind, category in [('songs', 'track', '곡 발매 기록'), ('charts', 'chart', '차트 기록'),
                                      ('chart_observations', 'chart', '차트 주간 기록'),
-                                     ('analysis_reports', 'analysis_report', '분석리포트'),
                                      ('research_records', 'content', '조사·활동 기록'),
                                      ('source_registry', 'source', '출처 목록')]:
         for item in team.get(section, []):
@@ -81,7 +78,9 @@ def catalog(*, db_result=None):
                          'url': item.get('source_url') or item.get('url') or '',
                          'event_date': day(when),
                          'verified_on': day(item.get('checked_on')) if section == 'chart_observations' else None,
-                         'review_status': 'pending', 'dataset': '팀 정리 자료', 'topic_ids': topics})
+                         'review_status': 'pending',
+                         'dataset': '공식 주간 차트' if section == 'chart_observations' else '팀 정리 자료',
+                         'topic_ids': topics})
     for item in metadata_documents(include_database=True):
         rows.append({**item, 'category': {'music': '음악 자료', 'news': '기사 제목', 'video': '공식 영상 제목'}[item['kind']],
                      'event_date': day(item.get('date')), 'verified_on': None, 'dataset': '수집 자료'})
