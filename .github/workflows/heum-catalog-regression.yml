@@ -10,6 +10,7 @@ on:
       - 'scripts/check_heum*.py'
       - 'scripts/evaluate_bert.py'
       - 'scripts/test_bert_evaluation.py'
+      - 'scripts/check_review_security.py'
       - 'public/data/**'
       - 'data/**'
       - 'requirements.txt'
@@ -39,6 +40,10 @@ jobs:
         run: python -m unittest server.test_bert_adapter scripts.test_bert_evaluation -v
       - name: Check isolated offline delivery
         run: python -m scripts.check_heum_delivery --output "$RUNNER_TEMP/heum-delivery"
+      - name: Check hosted authentication and isolated review audit
+        run: |
+          python -m unittest server.test_hosted_summary -v
+          python -m scripts.check_review_security --output "$RUNNER_TEMP/review-security.json"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
