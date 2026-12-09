@@ -49,13 +49,13 @@ erDiagram
 
 | 요청 | 입력 | 응답·오류 | 범위 |
 |---|---|---|---|
-| POST /api/search | question, mode | answer, evidence, status | 통합 검색. AI는 설정·접근 조건 필요 |
+| POST /api/search | question(1~300자), mode(extract/llm, 기본 extract) | answer, evidence, status, generated_by_llm, human_review | 통합 검색. status=found는 사실 검증 완료가 아님 |
 | GET /api/search/evidence/{evidence_id} | 근거 ID | 근거·출처·검토 상태, 없으면404 | 저장 자료 상세 |
-| GET /api/radar | 없음 | records, previous/current, data_source, warnings | DB·보관 파일 구분 |
+| GET /api/radar | 없음 | records(각 후보 안 previous/current), database_state, data_source_counts, warnings | DB/파일 출처는 후보별 data_source 및 집계로 구분 |
 | GET /api/db/status | 없음 | connected, schema_ready | 운영 인증 필요 가능 |
 | POST /api/research/sync | 없음 | import, candidates, status | 로컬 검토 작업실 |
 | POST /api/research/verify | record_id, field, expected | match/mismatch/insufficient | 저장 자료 값 비교 |
-| POST /api/research/drafts | evidence_ids | draft, pending, generator | 정해진 형식의 초안 |
+| POST /api/research/drafts | evidence_ids(서로 다른 ID 1~8개) | id, text, evidence_ids, evidence_hashes, status=pending, generator | draft로 감싼 객체가 아닌 평면 응답. 템플릿 초안은 rule_template_not_llm |
 | POST /api/research/reviews | entity_type/id, decision, reviewer, note, 원문 | review 또는422 | 실제 사람 승인만 기록 |
 | GET /api/research/drafts/{id}/export | 초안 ID | 승인된 결과 또는422 | 자료·초안의 유효한 승인 모두 필요 |
 

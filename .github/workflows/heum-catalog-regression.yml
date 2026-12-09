@@ -11,6 +11,7 @@ on:
       - 'scripts/evaluate_bert.py'
       - 'scripts/test_bert_evaluation.py'
       - 'scripts/check_review_security.py'
+      - 'scripts/check_api_contract.py'
       - 'public/data/**'
       - 'data/**'
       - 'requirements.txt'
@@ -44,6 +45,8 @@ jobs:
         run: |
           python -m unittest server.test_hosted_summary -v
           python -m scripts.check_review_security --output "$RUNNER_TEMP/review-security.json"
+      - name: Check shared DB and API contract examples
+        run: python -m scripts.check_api_contract --output "$RUNNER_TEMP/api-contract"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
