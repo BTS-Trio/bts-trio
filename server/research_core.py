@@ -71,6 +71,44 @@ def normalize_team(raw):
     }
 
 
+def apply_chart_summary_updates(rows):
+    """Overlay dated official summaries while preserving the original team sheet."""
+    patch = json.loads((ROOT / "data/team/chart_summary_updates_20261210.json").read_text(encoding="utf-8"))
+    checked_on = date.fromisoformat(patch["checked_on"]).isoformat()
+    source_url = safe_url(patch["source_url"])
+    indexed = {row["id"]: row for row in rows}
+    seen = set()
+    result = [dict(row) for row in rows]
+    positions = {row["id"]: i for i, row in enumerate(result)}
+    for update in patch["records"]:
+        identifier = update["id"]
+        if identifier in seen or identifier not in indexed:
+            raise ValueError("Invalid summary update ID")
+        seen.add(identifier)
+        original = indexed[identifier]
+        if (original.get("metric_scope") != "chart_summary"
+                or original.get("song_id") != update["song_id"]
+                or original.get("chart") != patch["chart"]
+                or original.get("country") != patch["country"]):
+            raise ValueError("Summary update scope mismatch")
+        peak = optional_int(update["peak_position"], 100)
+        weeks = optional_int(update["weeks_on_chart"])
+        if peak is None or weeks is None:
+            raise ValueError("Summary update requires verified values")
+        peak_date = date.fromisoformat(update["peak_date"]).isoformat()
+        if peak_date > checked_on:
+            raise ValueError("Summary peak date is after verification date")
+        row = result[positions[identifier]]
+        row.update(peak_position=peak, weeks_on_chart=weeks,
+                   source=patch["source_name"], url=source_url,
+                   source_status="공식 원문 대조 · " + checked_on,
+                   summary_as_of=checked_on, peak_date=peak_date)
+        row["record"] = (f'{row["title"]} / {patch["chart"]} / 최고 순위 {peak}위 / 누적 진입 {weeks}주'
+                         f' / 공식 이력 확인일 {checked_on} / 첫 진입일 {row.get("original_date")}'
+                         ' / 특정 주의 순위나 연속 진입 기간을 뜻하지 않음')
+    return result
+
+
 def atomic(method):
     @wraps(method)
     def wrapped(self, *args, **kwargs):
@@ -172,7 +210,7 @@ class ResearchStore:
 
     def bootstrap(self):
         snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-        rows = [normalize_team(r) for r in snapshot["records"]]
+        rows = apply_chart_summary_updates([normalize_team(r) for r in snapshot["records"]])
         summary = self.import_records(rows, {"type": "team_sheet_snapshot", "sheet_id": snapshot["source_spreadsheet_id"],
                    "sheet": snapshot["source_sheet"], "retrieved_on": snapshot["retrieved_on"], "hash": digest(snapshot)})
         legacy = json.loads((ROOT / "server/evidence.json").read_text(encoding="utf-8-sig"))
@@ -259,7 +297,13 @@ class ResearchStore:
             if row.get("metric_scope") == "chart_summary":
                 peak = str(row["peak_position"])+"위" if row.get("peak_position") is not None else "확인 보류"
                 weeks = str(row["weeks_on_chart"])+"주" if row.get("weeks_on_chart") is not None else "확인 보류"
-                lines.append(f"팀 조사표에는 {row['title']}의 {row.get('chart')} 최고 순위가 {peak}, 누적 진입 기간이 {weeks}로 기록돼 있다. [{row['id']}]")
+                if row.get("summary_as_of"):
+                    lines.append(f"{row['source']}의 {row['summary_as_of']} 확인 기준 이력에는 "
+                                 f"{row['title']}의 {row.get('chart')} 최고 순위가 {peak}, "
+                                 f"누적 진입 기간이 {weeks}로 기록돼 있다. "
+                                 f"첫 진입일 {row.get('original_date')} 당시의 누적 수치나 현재 주간 순위를 뜻하지 않는다. [{row['id']}]")
+                else:
+                    lines.append(f"팀 조사표에는 {row['title']}의 {row.get('chart')} 최고 순위가 {peak}, 누적 진입 기간이 {weeks}로 기록돼 있다. [{row['id']}]")
             elif row.get("metric_scope") == "news_metadata":
                 lines.append(f"{row['source']}의 보도 목록에 ‘{row['title']}’라는 제목이 등록돼 있다. "
                              f"표시된 게시일은 {row['published_at']}이다. [{row['id']}]\n"
