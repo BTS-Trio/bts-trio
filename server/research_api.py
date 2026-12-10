@@ -4,7 +4,10 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, StrictStr, StrictInt, StrictFloat
-from .research_core import ROOT, ResearchStore
+from .research_core import ROOT, ResearchStore, digest
+from .research_access import review_request
+import os
+import logging
 from .news import served_archive
 from .news_review import news_record
 
@@ -47,11 +50,22 @@ class ReviewInput(BaseModel):
     note: str = Field(min_length=1, max_length=2000)
     source_url: str = Field(default="", max_length=2000)
     source_quote: str = Field(default="", max_length=4000)
+    expected_hash: str | None = Field(default=None, min_length=64, max_length=64)
+
+
+def store_instance():
+    try:
+        return ResearchStore()
+    except Exception as error:
+        logging.getLogger(__name__).warning('Review storage unavailable (%s)', type(error).__name__)
+        raise HTTPException(503, detail='review_storage_unavailable') from None
 
 
 def respond(action):
     try:
         return action()
+    except RuntimeError:
+        raise HTTPException(503, detail='review_storage_unavailable') from None
     except KeyError:
         raise HTTPException(404, detail="record_not_found") from None
     except ValueError as error:
@@ -60,14 +74,14 @@ def respond(action):
 
 @router.get("/api/research/status")
 def status(request: Request):
-    local_request(request)
-    return ResearchStore().status()
+    review_request(request, local_request)
+    return store_instance().status()
 
 
 @router.post("/api/research/sync")
 def sync(request: Request):
-    local_request(request)
-    store = ResearchStore()
+    review_request(request, local_request)
+    store = store_instance()
     imported = respond(store.bootstrap)
     candidates = store.detect()
     return {"import": imported, "candidates": candidates, "status": store.status()}
@@ -75,40 +89,43 @@ def sync(request: Request):
 
 @router.post("/api/research/search")
 def search(payload: Question, request: Request):
-    local_request(request)
+    review_request(request, local_request)
     if not payload.question.strip():
         raise HTTPException(422, detail="question_required")
-    return {"records": ResearchStore().search(payload.question), "method": "BM25_and_entity_filter", "source_scope": "saved_snapshot"}
+    rows = store_instance().search(payload.question)
+    return {"records": rows, "record_hashes": {row['id']: digest(row) for row in rows},
+            "method": "BM25_and_entity_filter", "source_scope": "saved_snapshot"}
 
 
 @router.get("/api/research/records/{record_id}")
 def record(record_id: str, request: Request):
-    local_request(request)
-    store = ResearchStore()
-    return {"record": respond(lambda: store.get("record", record_id)), "review": store.latest_review("record", record_id)}
+    review_request(request, local_request)
+    store = store_instance()
+    row = respond(lambda: store.get("record", record_id))
+    return {"record": row, "entity_hash": digest(row), "review": store.latest_review("record", record_id)}
 
 
 @router.get("/api/research/candidates")
 def candidates(request: Request):
-    local_request(request)
-    return {"candidates": ResearchStore().list("candidate")}
+    review_request(request, local_request)
+    return {"candidates": store_instance().list("candidate")}
 
 
 @router.post("/api/research/verify")
 def verify(payload: Claim, request: Request):
-    local_request(request)
-    return respond(lambda: ResearchStore().verify(payload.record_id, payload.field, payload.expected))
+    review_request(request, local_request)
+    return respond(lambda: store_instance().verify(payload.record_id, payload.field, payload.expected))
 
 
 @router.post("/api/research/drafts")
 def draft(payload: DraftInput, request: Request):
-    local_request(request)
-    return respond(lambda: ResearchStore().make_draft(payload.evidence_ids))
+    review_request(request, local_request)
+    return respond(lambda: store_instance().make_draft(payload.evidence_ids))
 
 
 @router.get("/api/research/news")
 def saved_news(request: Request):
-    local_request(request)
+    review_request(request, local_request)
     try:
         archive = served_archive()
         rows = [news_record(row) for row in archive.get("articles", [])]
@@ -120,7 +137,7 @@ def saved_news(request: Request):
 
 @router.post("/api/research/news/{news_id}/draft")
 def news_draft(news_id: str, request: Request):
-    local_request(request)
+    review_request(request, local_request)
     try:
         archive = served_archive()
         article = next((r for r in archive.get("articles", []) if r.get("id") == news_id), None)
@@ -129,7 +146,7 @@ def news_draft(news_id: str, request: Request):
         record = news_record(article)
     except (ValueError, OSError, TypeError):
         raise HTTPException(503, detail="저장된 기사 자료를 확인하지 못했습니다.") from None
-    store = ResearchStore()
+    store = store_instance()
     store.import_records([record], {"type": "selected_news_metadata", "provider": "google_news_rss"})
     draft = store.make_draft([record["id"]])
     return store.draft_review_packet(draft["id"])
@@ -137,24 +154,52 @@ def news_draft(news_id: str, request: Request):
 
 @router.get("/api/research/drafts/{draft_id}/review")
 def draft_review(draft_id: str, request: Request):
-    local_request(request)
-    return respond(lambda: ResearchStore().draft_review_packet(draft_id))
+    review_request(request, local_request)
+    return respond(lambda: store_instance().draft_review_packet(draft_id))
 
 
 @router.get("/api/research/drafts/{draft_id}/export")
 def export(draft_id: str, request: Request):
-    local_request(request)
-    return respond(lambda: ResearchStore().export_draft(draft_id))
+    review_request(request, local_request)
+    return respond(lambda: store_instance().export_draft(draft_id))
 
 
 @router.post("/api/research/reviews")
 def review(payload: ReviewInput, request: Request):
-    local_request(request)
-    return respond(lambda: ResearchStore().review(payload.entity_type, payload.entity_id, payload.decision,
-                    payload.reviewer, payload.note, payload.source_url, payload.source_quote))
+    review_request(request, local_request)
+    if os.environ.get('BTS_TRIO_ENABLE_HOSTED_RESEARCH') == '1' and payload.expected_hash is None:
+        raise HTTPException(422, detail='reload_entity_before_review')
+    return respond(lambda: store_instance().review(payload.entity_type, payload.entity_id, payload.decision,
+                    payload.reviewer, payload.note, payload.source_url, payload.source_quote, payload.expected_hash))
 
 
 @router.get("/api/research/audit")
 def audit(request: Request):
-    local_request(request)
-    return {"events": ResearchStore().audit_log()}
+    review_request(request, local_request)
+    return {"events": store_instance().audit_log()}
+
+
+class DraftEdit(BaseModel):
+    title: str = Field(min_length=1, max_length=300)
+    text: str = Field(min_length=1, max_length=20000)
+    editor: str = Field(min_length=1, max_length=80)
+    note: str = Field(min_length=1, max_length=2000)
+    expected_hash: str = Field(min_length=64, max_length=64)
+
+
+@router.post('/api/research/drafts/{draft_id}/edit')
+def edit_draft(draft_id: str, payload: DraftEdit, request: Request):
+    review_request(request, local_request)
+    return respond(lambda: store_instance().edit_draft(draft_id, payload.title, payload.text,
+                    payload.editor, payload.note, payload.expected_hash))
+
+
+@router.get('/api/research-published')
+def published():
+    return respond(lambda: {'articles': store_instance().public_approved(),
+        'notice': '원문과 초안 모두 사람이 승인한 최신본만 표시합니다. 자동 사실 인증이 아닙니다.'})
+
+
+@router.get('/approved-research', include_in_schema=False)
+def published_page():
+    return FileResponse(ROOT / 'public/research-published.html', headers={'Cache-Control': 'no-store'})

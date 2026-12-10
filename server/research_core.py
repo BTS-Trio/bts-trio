@@ -6,6 +6,7 @@ import os
 import sqlite3
 import uuid
 from contextlib import contextmanager
+from functools import wraps
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -70,8 +71,28 @@ def normalize_team(raw):
     }
 
 
+def atomic(method):
+    @wraps(method)
+    def wrapped(self, *args, **kwargs):
+        if getattr(self, '_active_db', None) is not None:
+            return method(self, *args, **kwargs)
+        with self.connect() as db:
+            self._active_db = db
+            try:
+                return method(self, *args, **kwargs)
+            finally:
+                self._active_db = None
+    return wrapped
+
+
 class ResearchStore:
     def __init__(self, path=None):
+        self.backend = 'postgres' if path is None and os.environ.get('BTS_TRIO_RESEARCH_BACKEND') == 'postgres' else 'sqlite'
+        if self.backend == 'postgres':
+            # Validate configuration/migration; never fall back on hosted writes.
+            with self.connect():
+                pass
+            return
         self.path = Path(path or os.environ.get("BTS_TRIO_RESEARCH_DB", ROOT / "var/research.sqlite3"))
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
@@ -88,10 +109,20 @@ class ResearchStore:
             CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT,
                 event TEXT NOT NULL, body TEXT NOT NULL, created_at TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, body TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS draft_versions(id INTEGER PRIMARY KEY AUTOINCREMENT,
+                draft_id TEXT NOT NULL REFERENCES drafts(id), body TEXT NOT NULL, created_at TEXT NOT NULL);
             """)
 
     @contextmanager
     def connect(self):
+        if getattr(self, '_active_db', None) is not None:
+            yield self._active_db
+            return
+        if self.backend == 'postgres':
+            from .research_postgres import connect
+            with connect() as db:
+                yield db
+            return
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
@@ -106,6 +137,7 @@ class ResearchStore:
         db.execute("INSERT INTO audit(event,body,created_at) VALUES(?,?,?)",
                    (event, json.dumps(body, ensure_ascii=False), now()))
 
+    @atomic
     def import_records(self, rows, provenance):
         identifiers = [r["id"] for r in rows]
         if len(identifiers) != len(set(identifiers)):
@@ -217,6 +249,7 @@ class ResearchStore:
             self.audit(db, "claim_compared", result)
         return result
 
+    @atomic
     def make_draft(self, record_ids):
         if not record_ids or len(record_ids) > 8 or len(set(record_ids)) != len(record_ids):
             raise ValueError("Select one to eight distinct records")
@@ -243,8 +276,11 @@ class ResearchStore:
             self.audit(db, "draft_created", {"id": draft["id"], "evidence_ids": record_ids})
         return draft
 
-    def review(self, entity_type, identifier, decision, reviewer, note, source_url="", source_quote=""):
+    @atomic
+    def review(self, entity_type, identifier, decision, reviewer, note, source_url="", source_quote="", expected_hash=None):
         entity = self.get(entity_type, identifier)
+        if expected_hash is not None and expected_hash != digest(entity):
+            raise ValueError('Entity changed; reload before reviewing')
         if entity_type not in {"record", "draft"} or decision not in {"approved", "rejected", "correction_requested"}:
             raise ValueError("Invalid review")
         if not reviewer.strip() or not note.strip():
@@ -258,7 +294,7 @@ class ResearchStore:
                  "source_url": source_url, "source_quote": source_quote,
                  "entity_hash": digest(entity), "at": now(), "kind": "human_submitted_review"}
         with self.connect() as db:
-            db.execute("INSERT INTO reviews VALUES(?,?,?,?,?)", (event["id"], entity_type, identifier, json.dumps(event, ensure_ascii=False), now()))
+            db.execute("INSERT INTO reviews(id,entity_type,entity_id,body,created_at) VALUES(?,?,?,?,?)", (event["id"], entity_type, identifier, json.dumps(event, ensure_ascii=False), now()))
             self.audit(db, "human_review_submitted", event)
         return event
 
@@ -272,6 +308,7 @@ class ResearchStore:
             return {"decision": "stale_review"}
         return review
 
+    @atomic
     def draft_review_packet(self, identifier):
         draft = self.get("draft", identifier)
         sources, blockers = [], []
@@ -287,11 +324,12 @@ class ResearchStore:
             if source_review["decision"] != "approved":
                 blockers.append(f"{rid}: 원문을 사람이 확인하고 승인해야 합니다.")
             sources.append({"record": record, "review": source_review,
-                            "matches_draft": unchanged})
-        return {"draft": draft, "review": review, "sources": sources,
+                            "matches_draft": unchanged, "entity_hash": digest(record)})
+        return {"draft": draft, "entity_hash": digest(draft), "review": review, "sources": sources,
                 "ready_to_export": not blockers, "blockers": blockers,
                 "notice": "이 상태는 사람이 입력한 검토 기록입니다. 자동 사실 인증이 아닙니다."}
 
+    @atomic
     def export_draft(self, identifier):
         draft = self.get("draft", identifier)
         if self.latest_review("draft", identifier)["decision"] != "approved":
@@ -306,6 +344,43 @@ class ResearchStore:
         return {**draft, "status": "approved", "human_review": "human_submitted_approval",
                 "notice": "사람이 입력한 원문·초안 승인을 확인한 내보내기입니다. 자동 사실 인증이 아닙니다."}
 
+    @atomic
+    def edit_draft(self, identifier, title, text, editor, note, expected_hash):
+        old = self.get('draft', identifier)
+        if digest(old) != expected_hash:
+            raise ValueError('Draft changed; reload before editing')
+        if not all(value.strip() for value in (title, text, editor, note)):
+            raise ValueError('Title, text, editor and reason required')
+        # Editing does not silently replace changed evidence with a new approval.
+        for rid in old['evidence_ids']:
+            if digest(self.get('record', rid)) != old['evidence_hashes'][rid]:
+                raise ValueError('Evidence changed; create a new draft')
+        updated = {**old, 'title': title.strip(), 'text': text.strip(),
+                   'revision': old.get('revision', 1)+1, 'status': 'pending',
+                   'edited_at': now()}
+        with self.connect() as db:
+            for version in (old, updated):
+                db.execute('INSERT INTO draft_versions(draft_id,body,created_at) VALUES(?,?,?)',
+                           (identifier, json.dumps(version, ensure_ascii=False), now()))
+            db.execute('UPDATE drafts SET body=? WHERE id=?',
+                       (json.dumps(updated, ensure_ascii=False), identifier))
+            self.audit(db, 'draft_corrected', {'id': identifier, 'editor': editor.strip(),
+                       'note': note.strip(), 'before_hash': digest(old), 'after_hash': digest(updated)})
+        return self.draft_review_packet(identifier)
+
+    @atomic
+    def public_approved(self):
+        articles = []
+        for draft in self.list('draft'):
+            packet = self.draft_review_packet(draft['id'])
+            if not packet['ready_to_export']:
+                continue
+            articles.append({'id': draft['id'], 'title': draft['title'], 'text': draft['text'],
+                'review_status': 'human_approved',
+                'sources': [{'id': row['record']['id'], 'title': row['record']['title'],
+                             'url': row['record']['url']} for row in packet['sources']]})
+        return articles
+
     def status(self):
         records = self.list("record")
         charts = [r for r in records if r.get("metric_scope") == "chart_summary"]
@@ -318,7 +393,7 @@ class ResearchStore:
                 "weeks_non_null": sum(r.get("weeks_on_chart") is not None for r in charts),
                 "candidates": len(self.list("candidate")), "drafts": len(self.list("draft")),
                 "counts": counts, "source_scope": "saved_team_snapshot_not_independently_verified",
-                "storage": "local_sqlite", "supabase_applied": False}
+                "storage": "shared_postgres" if self.backend == "postgres" else "local_sqlite", "supabase_applied": False}
 
     def audit_log(self):
         with self.connect() as db:

@@ -21,12 +21,16 @@
     if (!draft) return;
     try {
       const packet = await api('drafts/' + encodeURIComponent(draft.id) + '/review');
+      draft = packet.draft; draftHash = packet.entity_hash;
+      $('draftText').textContent = draft.text;
+      if ($('editTitle')) { $('editTitle').value = draft.title; $('editText').value = draft.text; $('saveCorrection').disabled = false; }
       const box = $('draftChecklist');
       box.replaceChildren();
       const summary = document.createElement('p');
       summary.textContent = '초안 검토: ' + (labels[packet.review.decision] || '확인 필요');
       box.append(summary);
       for (const source of packet.sources) {
+        recordHashes[source.record.id] = source.entity_hash;
         const row = document.createElement('div');
         row.className = 'record';
         const info = document.createElement('p');
@@ -87,10 +91,37 @@
     try {
       const result = await api('reviews', {entity_type:$('reviewType').value,entity_id:$('reviewId').value,
         decision:$('decision').value,reviewer:$('reviewer').value,note:$('note').value,
-        source_url:$('sourceUrl').value,source_quote:$('sourceQuote').value});
+        source_url:$('sourceUrl').value,source_quote:$('sourceQuote').value,
+        expected_hash:$('reviewType').value==='draft'?draftHash:recordHashes[$('reviewId').value]});
       $('reviewState').textContent = '검토 기록 저장: ' + labels[result.decision] + ' / ' + result.at;
       await refreshPacket(); await refresh();
     } catch (error) { $('reviewState').textContent = '검토 저장 또는 상태 확인 실패: ' + error.message; }
+  };
+  const edit = document.createElement('form');
+  edit.id = 'draftEdit';
+  edit.innerHTML = `<h3>기사 문장 정정</h3>
+    <p class="small">정정하면 기존 초안 승인이 해제됩니다. 원문과 문장을 다시 확인하고 승인하세요.</p>
+    <label>기사 제목<input id="editTitle" maxlength="300" required></label>
+    <label>기사 본문<textarea id="editText" maxlength="20000" required></textarea></label>
+    <label>정정한 사람<input id="editEditor" maxlength="80" required></label>
+    <label>정정 이유<textarea id="editReason" maxlength="2000" required></textarea></label>
+    <button id="saveCorrection" disabled>정정본 저장 · 재검토 필요</button><p id="editState" role="status"></p>`;
+  $('draftText').closest('section').append(edit);
+  edit.onsubmit = async event => {
+    event.preventDefault();
+    if (!draft) return;
+    $('saveCorrection').disabled = true; $('export').disabled = true;
+    try {
+      const packet = await api('drafts/' + encodeURIComponent(draft.id) + '/edit', {
+        title:$('editTitle').value,text:$('editText').value,editor:$('editEditor').value,
+        note:$('editReason').value,expected_hash:draftHash});
+      draft = packet.draft;
+      await refreshPacket();
+      $('editState').textContent = '정정본을 저장했습니다. 이전 승인은 유효하지 않으며 다시 검토해야 합니다.';
+    } catch (error) {
+      $('editState').textContent = '정정 실패: ' + error.message;
+      $('saveCorrection').disabled = false;
+    }
   };
   $('refreshDraftReview').onclick = () => refreshPacket().catch(error => state(error.message, true));
 })();

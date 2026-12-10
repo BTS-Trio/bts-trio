@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTS TRIO · 승인 완료본</title>
+<style>body{max-width:900px;margin:32px auto;padding:0 20px;font:16px/1.8 system-ui;color:#19263c;background:#f4f6fb}article{padding:24px;margin:24px 0;background:white;border:1px solid #ddd;border-radius:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:#633bab}h2{overflow-wrap:anywhere}</style>
+<h1>BTS TRIO 승인 완료본</h1><p>자료 원문과 기사 초안 모두 사람이 승인한 최신본입니다. 자동 사실 인증은 아닙니다.</p>
+<p><a href="/">서비스 홈</a> · <a href="/research-workbench">팀 로그인 · 승인 및 정정</a></p>
+<p id="state" role="status">승인 완료본을 확인하고 있습니다.</p><main id="articles"></main>
+<script>
+(async()=>{try{const response=await fetch('/api/research-published',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();
+document.getElementById('state').textContent=data.articles.length?data.articles.length+'건의 승인 완료본':'아직 공개할 승인 완료본이 없습니다.';
+for(const item of data.articles){const article=document.createElement('article'),title=document.createElement('h2'),text=document.createElement('pre');title.textContent=item.title;text.textContent=item.text;article.append(title,text);
+for(const source of item.sources){const url=new URL(source.url);if(!['https:','http:'].includes(url.protocol))continue;const line=document.createElement('p'),link=document.createElement('a');link.href=url.href;link.textContent=source.id+' · '+source.title+' 원문';link.target='_blank';link.rel='noopener noreferrer';line.append(link);article.append(line);}document.getElementById('articles').append(article);}
+}catch{document.getElementById('state').textContent='승인 완료본을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';}})();
+</script></html>
