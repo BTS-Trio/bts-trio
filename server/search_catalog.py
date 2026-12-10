@@ -8,6 +8,7 @@ from fastapi import HTTPException
 
 from .evidence import local_records, load_evidence, project_url
 from .evidence_search import filter_records, named_in, normalize
+from .impact_metadata import bundled_impact_metadata, supplement_impact_metadata
 from .knowledge import ALIASES, metadata_documents
 from .news import ROOT, utc_now
 from .catalog_database import read_catalog, public_chart_history
@@ -102,6 +103,8 @@ def catalog(*, db_result=None):
              'review_status': 'source_checked', 'human_review': 'pending',
              'data_source': 'json' if any(local.id == row.id for local in local_records) else 'supabase'}
             for row in registered.values()]
+    impact_metadata = bundled_impact_metadata()
+    rows = [supplement_impact_metadata(row, impact_metadata.get(row['id'], {})) for row in rows]
     team_path = ROOT/'public/data/bts_song_catalog.json'
     if not team_path.exists():
         team_path = ROOT/'dist/data/bts_song_catalog.json'
@@ -173,7 +176,7 @@ def catalog(*, db_result=None):
             history = public_chart_history(original.get('chart_history'))
             if history:
                 prepared_row.update(chart_history=history, chart_history_data_source='json')
-        prepared.append(prepared_row)
+        prepared.append(supplement_impact_metadata(prepared_row, original))
     unique = {}
     for row in prepared + rows:
         if not row.get('id') or row.get('is_demo'):
