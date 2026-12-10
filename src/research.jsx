@@ -94,6 +94,7 @@ export function ProofRecord({ id }) {
     {(item.event_date || item.dataset || item.record_type) && <dl className="proof-extra">
       {item.record_type && <div><dt>자료 유형</dt><dd>{item.record_type}</dd></div>}
       {item.event_date && <div><dt>기록 날짜</dt><dd>{item.event_date}</dd></div>}
+      {item.date_basis === 'video_publication_not_event_date' && item.published_at && <div><dt>영상 공개일</dt><dd>{new Date(item.published_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', hour12: false })} · 행사 개최일과 다름</dd></div>}
       {item.dataset && <div><dt>연결 자료</dt><dd>{item.dataset}</dd></div>}
     </dl>}
     <footer className="proof-review-note"><div><h3>검토 안내</h3><p>원문 확인일 등록은 사실 검증 완료를 의미하지 않습니다. 날짜·수치·표현은 원문과 대조해 주세요.</p></div>

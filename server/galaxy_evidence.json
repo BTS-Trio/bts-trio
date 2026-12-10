@@ -138,7 +138,13 @@
       "러브마이셀프",
       "2021"
     ],
-    "verified_on": "2026-12-07"
+    "verified_on": "2026-12-10",
+    "reference_year": "2021",
+    "source_type": "official",
+    "research_institution": "UNICEF 유럽·중앙아시아 사무소",
+    "methodology": "UNICEF 공식 협력 발표의 본문·발표일 대조; 영향 규모를 산출한 통계조사 아님",
+    "metric_type": "공식 발표 기록(정량 지표 아님)",
+    "publication_date": "2021-03-05"
   },
   {
     "id": "IMPACT-02",
@@ -157,6 +163,12 @@
       "정신건강",
       "2024"
     ],
-    "verified_on": "2026-12-07"
+    "verified_on": "2026-12-10",
+    "reference_year": "2024",
+    "source_type": "official",
+    "research_institution": "UNICEF",
+    "methodology": "UNICEF 공식 협력 발표의 본문·발표일 대조; 영향 규모를 산출한 통계조사 아님",
+    "metric_type": "공식 발표 기록(정량 지표 아님)",
+    "publication_date": "2024-04-22"
   }
 ]

@@ -33,6 +33,7 @@ def fetch_channel(channel_id, requester=request_bytes):
         if name == 'HYBE LABELS' and not RELATED.search(title):
             continue
         rows.append({'id': video_id, 'title': title, 'published_at': date,
+                     'source_updated_at': published_time(entry.findtext('a:updated', '', NS)),
                      'channel_id': channel_id, 'channel_name': name,
                      'url': 'https://www.youtube.com/watch?v=' + video_id,
                      'thumbnail_url': 'https://i.ytimg.com/vi/' + video_id + '/hqdefault.jpg',
@@ -50,7 +51,11 @@ def build_archive(path=ARCHIVE, requester=request_bytes):
     for channel_id, name in CHANNELS.items():
         try:
             rows = fetch_channel(channel_id, requester)
-            records.update({v['id']: v for v in rows})
+            for video in rows:
+                old = records.get(video['id'])
+                if old and all(old.get(k) == video.get(k) for k in video if k != 'collected_at'):
+                    video['collected_at'] = old['collected_at']
+                records[video['id']] = video
             states[channel_id] = {'name': name, 'status': 'ok', 'fetched_count': len(rows)}
         except (RuntimeError, ValueError, OSError, ET.ParseError):
             states[channel_id] = {'name': name, 'status': 'error', 'fetched_count': 0}

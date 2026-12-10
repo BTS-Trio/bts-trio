@@ -43,6 +43,10 @@ export function buildRadarGraph(albums=[],videos=[],candidates=[],activities=[])
  for(const v of videos){if(v.is_demo)continue;add({id:'video:'+v.id,title:v.title,type:'video',subtype:'수집 영상',description:[v.channel_name,v.published_at?.slice(0,10)].filter(Boolean).join(' · '),url:v.url||'https://www.youtube.com/watch?v='+v.id,source:v.channel_name||'YouTube',destination:'#archive?section=content'});}
  for(const c of candidates){const subject=candidateSubjectTitle(c);const cid=add({id:'candidate:'+c.id,title:(c.type==='reentry'?c.title:subject+' · '+(c.chart||'차트'))+(c.current?.week?' · '+c.current.week:''),type:'achievement',subtype:c.type==='reentry'?'재진입':'순위 변화',description:c.reason||'두 주차 차트 기록 비교',candidate:c,url:c.current?.source_url,source:c.current?.source_name||'차트 원문',destination:'#achievements'});for(const tid of titles.get(normalize(subject))||[])link(tid,cid,'차트 기록');}
  for(const row of activities){if(!['performance','popup','content'].includes(row.section))continue;const isVideo=row.section==='content';const id=add({id:isVideo&&row.videoId?'video:'+row.videoId:'activity:'+row.id,title:row.title,type:isVideo?'video':'activity',subtype:row.subtype||'활동 기록',description:row.record||row.description||'등록된 활동 자료',url:row.url,source:row.source||'등록 자료',destination:'#archive'});
+  if(row.collection_provider==='official_youtube_feed'){
+   nodes.set(id,{...nodes.get(id),evidenceId:row.id,subtype:row.subtype,description:row.record,source:row.source,url:row.url});
+   if(row.videoId&&nodes.has('video:'+row.videoId))link(id,'video:'+row.videoId,'공식 관련 영상');
+  }
   const title=normalize(row.title);for(const [key,ids] of titles){if(key.length>=5&&title.includes(key))for(const tid of ids)link(tid,id,'자료 제목 언급');}
  }
  return {nodes:[...nodes.values()],edges:[...edges.values()]};
