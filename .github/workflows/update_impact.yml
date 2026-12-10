@@ -1,0 +1,121 @@
+name: BTS 글로벌 영향력 수집 검증
+
+# Schedule and writes are disabled until the repository switch is explicitly enabled.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview: 복원 / collect: 수집만 / apply: 수집 및 저장'
+        type: choice
+        options:
+          - preview
+          - collect
+          - apply
+        default: preview
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: bts-impact-collection
+  cancel-in-progress: false
+
+jobs:
+  verify-impact:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.BTS_IMPACT_AUTO_SYNC == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 필수 패키지 설치
+        run: python -m pip install -r requirements.txt
+      - name: 저장 권한 확인
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'apply' || inputs.mode }}
+          BTS_IMPACT_WRITE_ENABLED: ${{ vars.BTS_IMPACT_AUTO_SYNC }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ "$MODE" = apply ] && { [ "$BTS_IMPACT_WRITE_ENABLED" != 1 ] || [ "$GITHUB_REF_NAME" != "$DEFAULT_BRANCH" ]; }; then
+            echo "Write mode not authorized"; exit 1
+          fi
+        # Only the default branch may write from Actions.
+      - name: 인증 설정 확인
+        env:
+          WIF_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          GCP_SERVICE_ACCOUNT: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          SQL_INSTANCE: ${{ vars.GCP_SQL_INSTANCE_CONNECTION_NAME }}
+          DATABASE_URL: ${{ secrets.BTS_TRIO_DATABASE_URL }}
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+          KSIF_API_KEY: ${{ secrets.KSIF_API_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+          KOSIS_REQUEST_URL: ${{ vars.KOSIS_REQUEST_URL }}
+          KOSIS_CULTURE_REQUEST_URL: ${{ vars.KOSIS_CULTURE_REQUEST_URL }}
+        run: |
+          python - <<'PY'
+          import os
+          keys = ('WIF_PROVIDER','GCP_SERVICE_ACCOUNT','SQL_INSTANCE','DATABASE_URL',
+                  'KOSIS_API_KEY','KSIF_API_KEY','TOUR_API_KEY',
+                  'KOSIS_REQUEST_URL','KOSIS_CULTURE_REQUEST_URL')
+          missing = [k for k in keys if not os.environ.get(k, '').strip()]
+          if missing:
+              raise SystemExit('Missing configuration: ' + ', '.join(missing))
+          from urllib.parse import urlsplit, parse_qsl
+          for name in ('KOSIS_REQUEST_URL','KOSIS_CULTURE_REQUEST_URL'):
+              u = urlsplit(os.environ[name])
+              if u.username or u.password or any(k.lower() in ('apikey','servicekey','token','key','password') and v.strip() for k,v in parse_qsl(u.query,keep_blank_values=True)):
+                  raise SystemExit('Remove credential from repository variable: ' + name)
+          print('CONFIG READY')
+          PY
+      - name: GCP 임시 인증
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - name: Cloud SQL Proxy 연결
+        env:
+          SQL_INSTANCE: ${{ vars.GCP_SQL_INSTANCE_CONNECTION_NAME }}
+        run: |
+          curl --fail --silent --show-error --location https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/v2.28.2/cloud-sql-proxy.linux.amd64 -o "$RUNNER_TEMP/cloud-sql-proxy"
+          chmod +x "$RUNNER_TEMP/cloud-sql-proxy"
+          "$RUNNER_TEMP/cloud-sql-proxy" --address 127.0.0.1 --port 15432 "$SQL_INSTANCE" > "$RUNNER_TEMP/impact-proxy.log" 2>&1 &
+          echo "IMPACT_PROXY_PID=$!" >> "$GITHUB_ENV"
+          python - <<'PY'
+          import socket, time
+          for _ in range(20):
+              try:
+                  with socket.create_connection(('127.0.0.1',15432), timeout=1):
+                      break
+              except OSError:
+                  time.sleep(1)
+          else:
+              raise SystemExit('Cloud SQL Proxy not ready')
+          PY
+      - name: 글로벌 영향력 수집 및 승인된 저장
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'apply' || inputs.mode }}
+          BTS_IMPACT_WRITE_ENABLED: ${{ vars.BTS_IMPACT_AUTO_SYNC }}
+          DATABASE_URL: ${{ secrets.BTS_TRIO_DATABASE_URL }}
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+          KSIF_API_KEY: ${{ secrets.KSIF_API_KEY }}
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+          KOSIS_REQUEST_URL: ${{ vars.KOSIS_REQUEST_URL }}
+          KOSIS_CULTURE_REQUEST_URL: ${{ vars.KOSIS_CULTURE_REQUEST_URL }}
+        run: |
+          case "$MODE" in
+            preview) python run_impact_auto_v2.py --proxy-port 15432 ;;
+            collect) python run_impact_auto_v2.py --proxy-port 15432 --collect ;;
+            apply) python run_impact_auto_v2.py --proxy-port 15432 --collect --apply ;;
+            *) exit 1 ;;
+          esac
+      - name: 임시 연결 종료
+        if: ${{ always() }}
+        run: |
+          if [ -n "${IMPACT_PROXY_PID:-}" ]; then kill "$IMPACT_PROXY_PID" 2>/dev/null || true; fi
