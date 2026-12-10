@@ -56,8 +56,8 @@ class ImpactMetadataTests(unittest.TestCase):
         from .search_catalog import catalog
         for db_rows in (None, [{**self.original, 'reference_year':None,
                                'methodology':'DB checked method', 'human_review':'approved'}]):
-            with patch('server.search_catalog.metadata_documents',return_value=[]), \\
-                 patch('server.search_catalog.served_activities',return_value={'records':[]}), \\
+            with patch('server.search_catalog.metadata_documents',return_value=[]), \
+                 patch('server.search_catalog.served_activities',return_value={'records':[]}), \
                  patch('server.search_catalog.load_radar_evidence',return_value=[]):
                 rows,_=catalog(db_result=(db_rows,'not_configured' if db_rows is None else 'connected'))
             result=next(row for row in rows if row['id']=='IMPACT-01')
