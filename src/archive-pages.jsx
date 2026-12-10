@@ -8,6 +8,7 @@ import './archive-pages.css';
 import { ArchiveExplorer } from './archive-explorer.jsx';
 import { ApprovedArticles } from './approved-articles.jsx';
 import { BackToTop } from './back-to-top.jsx';
+import { ImpactOverview } from './impact-overview.jsx';
 
 function SectionLinks({ page, sections, selected }) {
   return <nav className="archive-sections" aria-label={page === 'archive' ? '아카이브 분류' : '보도·분석 리포트 분류'}>
@@ -50,7 +51,7 @@ function SourceRecords({ records, title, empty }) {
 }
 
 export function ArchivePage({ section = 'all' }) {
-  return <ArchiveExplorer section={section} />;
+  return <><ArchiveExplorer section={section} />{section === 'all' && <ImpactOverview />}</>;
 }
 
 export function ReportsPage({ section = 'press' }) {
