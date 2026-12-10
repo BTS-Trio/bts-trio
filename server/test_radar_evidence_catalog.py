@@ -21,14 +21,18 @@ class RadarEvidenceCatalogTests(unittest.TestCase):
 
     def test_every_file_candidate_observation_has_working_detail_and_original_url(self):
         with patch('server.search_catalog.read_catalog',return_value=(None,'not_configured')):
+            with patch('server.search_catalog.load_radar_evidence',return_value=[]):
+                primary={row['id']:row for row in catalog()[0]}
             client=TestClient(app)
             for record in load_radar_evidence():
                 response=client.get('/api/search/evidence/'+record['id'])
                 self.assertEqual(response.status_code,200,record['id'])
                 data=response.json()
-                self.assertEqual(data['url'],record['url'])
+                expected=primary.get(record['id'],record)
+                self.assertEqual(data['url'],expected['url'])
+                self.assertEqual(data['source'],expected['source'])
                 self.assertEqual(data['rank'],record['rank'])
-                self.assertEqual(data['week'],record['week'])
+                self.assertEqual(data['event_date'],record['week'])
                 self.assertEqual(data['human_review'],'pending')
         self.assertEqual({r['id'] for r in load_radar_evidence()},self.required)
 

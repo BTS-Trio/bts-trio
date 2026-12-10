@@ -14,6 +14,7 @@ function Icon({ type }) {
 
 const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase();
 const recordYear = achievementYear;
+const currentRankLabel = rank => Number.isInteger(rank) && rank > 0 ? `${rank}위` : '미확인';
 
 export function AchievementsPage() {
   const catalog = useAchievementCatalog();
@@ -109,7 +110,11 @@ function AchievementCard({ item }) {
   return <li><article className="achievement-card">
     <RecordArtwork item={item} />
     <div className="achievement-card-title"><span className={`achievement-type ${isChart ? '' : 'award'}`}>{isChart ? '차트' : awardLabel(item)}</span><h3>{item.title}</h3><p>{item.chart || item.award_category || item.record_type || item.category}</p><p className="muted">기록 기준: {achievementDate(item) || '날짜 미등록'}{item.latest_rank != null && ` · 최근 관측 ${item.latest_rank}위`}</p></div>
-    {isChart && <dl className="achievement-metrics"><div><dt>최고 순위</dt><dd>{item.peak_position == null ? '—' : `${item.peak_position}위`}</dd></div><div><dt>진입 기간</dt><dd>{item.weeks_on_chart == null ? '—' : `${item.weeks_on_chart}주`}</dd></div></dl>}
+    {isChart && <dl className="achievement-metrics">
+      <div><dt>최고 순위</dt><dd>{item.peak_position == null ? '—' : `${item.peak_position}위`}</dd></div>
+      <div><dt>진입 기간</dt><dd>{item.weeks_on_chart == null ? '—' : `${item.weeks_on_chart}주`}</dd></div>
+      <div><dt>현재 주간 순위</dt><dd>{currentRankLabel(item.current_week_rank)}</dd></div>
+    </dl>}
     <div className="achievement-card-actions"><span className={`achievement-status ${pending ? 'pending' : 'checked'}`}>{pending ? '검토 대기 · 원문 대조 필요' : `원문 확인일 ${item.verified_on}`}</span>{!isChart && <p>{item.record}</p>}
       <div className="achievement-actions"><a href={evidenceLink(item.id)} className="achievement-button secondary">근거 {item.id} →</a>{source && <a href={source} target="_blank" rel="noopener noreferrer" className="achievement-source">출처 확인 ↗</a>}</div>
     </div>
@@ -142,9 +147,9 @@ function ChartHistory({ item, expanded = false }) {
     return groups;
   }, []);
   return <div className="achievement-chart-history">
-    <p className="achievement-chart-period">주간 순위 출처: {item.chart_history_data_source === 'database' ? '공동 DB 자료' : '등록 파일 자료'} · 원문 대조 필요</p>
+    <p className="achievement-chart-period">주간 순위 출처: {item.chart_history_data_source === 'database' ? '공동 DB 자료' : item.chart_history_data_source === 'mixed' ? '공동 DB·등록 파일 자료' : '등록 파일 자료'} · 원문 대조 필요</p>
     <p className="achievement-chart-period">{history.start_date} ~ {history.end_date} · 확보한 주간 관측 {positions.length}개 · 1위가 위쪽{segments.length > 1 ? ' · 누락 주차는 선을 연결하지 않습니다' : ''}</p>
-    <svg viewBox="0 0 500 145" role="img" aria-label={`${item.title} 실제 주간 순위 추이. 최고 ${Math.min(...positions)}위, ${positions.length}주. 아래 주차 선택으로 개별 순위를 확인할 수 있습니다.`}>
+    <svg viewBox="0 0 500 145" role="img" aria-label={`${item.title} 실제 주간 순위 추이. 최고 ${Math.min(...positions)}위, 관측 ${positions.length}개. 아래 주차 선택으로 개별 순위를 확인할 수 있습니다.`}>
       {[1, upper].map(rank => <g key={rank}><line x1="40" x2="480" y1={y(rank)} y2={y(rank)} stroke="#e3d9ed" /><text x="3" y={y(rank) + 4} fill="#776287" fontSize="11">{rank}위</text></g>)}
       {segments.map((points, index) => <polyline key={index} points={points.join(' ')} fill="none" stroke="#8350ac" strokeWidth="3" strokeLinejoin="round" />)}
       {positions.map((rank, index) => <circle key={index} cx={x(index)} cy={y(rank)} r={index === selected ? 5 : 2} fill={index === selected ? '#15868b' : '#8350ac'}><title>{chartDate(index)}: {rank}위</title></circle>)}

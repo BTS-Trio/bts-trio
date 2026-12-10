@@ -1,7 +1,7 @@
 """One searchable view of repository records; original datasets stay intact."""
 import hashlib
 import json
-from datetime import date
+from datetime import date, timedelta
 
 from pydantic import BaseModel, ConfigDict
 from fastapi import HTTPException
@@ -12,6 +12,8 @@ from .knowledge import ALIASES, metadata_documents
 from .news import ROOT, utc_now
 from .catalog_database import read_catalog, public_chart_history
 from .radar_evidence import load_radar_evidence
+from .activities import served_activities
+from .chart_observations import load_weekly_observations, weekly_observation_text
 
 
 class SearchRecord(BaseModel):
@@ -32,6 +34,55 @@ def day(value):
         return date.fromisoformat(str(value)[:10]).isoformat()
     except ValueError:
         return None
+
+
+def connect_weekly_charts(records):
+    countries = {'미국': 'US', '일본': 'JP', '한국': 'KR', '캐나다': 'CA'}
+
+    def chart_key(row):
+        country = row.get('country') or row.get('market')
+        return normalize(row['title']), row.get('chart'), countries.get(country, country)
+
+    summaries = {}
+    weeks = {}
+    for row in records.values():
+        if row['kind'] == 'chart' and row.get('rank') is None:
+            summaries.setdefault(chart_key(row), row)
+        elif row['kind'] == 'chart_observation':
+            rank = row.get('rank')
+            if row.get('event_date') and type(rank) is int and rank > 0:
+                weeks.setdefault(chart_key(row), {})[row['event_date']] = row
+
+    for key, observations in weeks.items():
+        dates = sorted(observations)
+        latest = observations[dates[-1]]
+        summary = summaries.get(key)
+        if summary is None:
+            entity_id = latest.get('song_id') or latest.get('album_id')
+            chart_code = latest.get('chart_code')
+            if not entity_id or not chart_code:
+                continue
+            summary_id = f"SERIES-{entity_id}-{chart_code}"
+            summary = {**latest, 'id': summary_id, 'kind': 'chart', 'rank': None}
+            records[summary_id] = summary
+        existing = summary.get('chart_history')
+        if existing:
+            existing_dates = existing.get('dates')
+            if not existing_dates:
+                start = date.fromisoformat(existing['start_date'])
+                existing_dates = [(start + timedelta(weeks=index)).isoformat()
+                                  for index in range(len(existing['positions']))]
+            if not observations.keys() >= set(existing_dates):
+                continue
+        summary['chart_history'] = {
+            'start_date': dates[0], 'end_date': dates[-1], 'dates': dates,
+            'positions': [observations[week]['rank'] for week in dates],
+            'evidence_ids': [observations[week]['id'] for week in dates],
+            'source': latest['source'], 'source_url': latest['url'],
+        }
+        sources = {row.get('data_source', 'json') for row in observations.values()}
+        summary['chart_history_data_source'] = next(iter(sources)) if len(sources) == 1 else 'mixed'
+        summary['event_date'] = summary.get('event_date') or dates[-1]
 
 
 def catalog(*, db_result=None):
@@ -55,7 +106,9 @@ def catalog(*, db_result=None):
     if not team_path.exists():
         team_path = ROOT/'dist/data/bts_song_catalog.json'
     team = json.loads(team_path.read_text(encoding='utf-8-sig'))
+    team['chart_observations'] = load_weekly_observations(ROOT)
     for section, kind, category in [('songs', 'track', '곡 발매 기록'), ('charts', 'chart', '차트 기록'),
+                                     ('chart_observations', 'chart_observation', '차트 주간 기록'),
                                      ('research_records', 'content', '조사·활동 기록'),
                                      ('source_registry', 'source', '출처 목록')]:
         for item in team.get(section, []):
@@ -65,16 +118,23 @@ def catalog(*, db_result=None):
                 details.insert(0, f"곡 ID {item.get('song_id', '')} · 발매일 {when or '미등록'} ({item.get('date_precision', '정밀도 미등록')})")
             if section == 'charts':
                 details.insert(0, f"{item.get('chart', '')} · {item.get('country', '')} · 최고 순위 {item.get('peak_position', '미기록')} · 차트 진입 {item.get('weeks_on_chart', '미기록')}주")
+            elif section == 'chart_observations':
+                details.insert(0, weekly_observation_text(item))
             text = ' '.join(str(value) for value in [item['title'], item.get('record_type'), *details] if value)
-            topics = ['achievements'] if kind == 'chart' or any(t in text.casefold() for t in ['그래미', 'grammy']) else []
+            topics = ['achievements'] if kind in ('chart', 'chart_observation') or any(t in text.casefold() for t in ['그래미', 'grammy']) else []
             rows.append({**item, 'kind': kind, 'category': category, 'record': text,
                          'source': item.get('source') or '팀 정리 자료 · 등록 출처',
                          'url': item.get('source_url') or item.get('url') or '',
-                         'event_date': day(when), 'verified_on': None,
-                         'review_status': 'pending', 'dataset': '팀 정리 자료', 'topic_ids': topics})
+                         'event_date': day(when),
+                         'verified_on': None,
+                         'review_status': 'pending',
+                         'dataset': '공식 주간 차트' if kind == 'chart_observation' else '팀 정리 자료',
+                         'topic_ids': topics})
     for item in metadata_documents(include_database=True):
         rows.append({**item, 'category': {'music': '음악 자료', 'news': '기사 제목', 'video': '공식 영상 제목'}[item['kind']],
                      'event_date': day(item.get('date')), 'verified_on': None, 'dataset': '수집 자료'})
+    for item in served_activities()['records']:
+        rows.append({**item, 'dataset': '공식 영상 기반 활동 자료'})
     try:
         known_ids = {row['id'] for row in rows}
         rows.extend(row for row in load_radar_evidence() if row['id'] not in known_ids)
@@ -85,16 +145,23 @@ def catalog(*, db_result=None):
     prepared = []
     bundled = {row['id']: row for row in rows if row.get('id')}
     for item in db_rows or []:
-        when = item.get('event_date') or item.get('award_date') or item.get('week') or item.get('date')
         details = [item.get('record'), item.get('note'), item.get('verification_note')]
-        if item['kind'] == 'chart':
+        kind = item['kind']
+        when = item.get('event_date') or item.get('award_date') or item.get('date') or item.get('week')
+        if kind == 'chart_observation':
+            details.insert(0, weekly_observation_text(item))
+        elif kind == 'chart':
+            if item.get('rank') is not None:
+                details.insert(0, f"기록 순위 {item['rank']}")
             details.insert(0, f"{item.get('chart', '')} {item.get('country') or item.get('market', '')} "
-                              f"주간 순위 {item.get('rank', '미기록')} 최고 순위 {item.get('peak_position', '미기록')}")
-        prepared_row = {**item, 'category': item.get('category') or ('차트 기록' if item['kind'] == 'chart' else '등록 근거'),
+                              f"최고 순위 {item.get('peak_position') or '미기록'}")
+        category = {'chart': '차트 기록', 'chart_observation': '차트 주간 기록'}.get(kind, '등록 근거')
+        prepared_row = {**item, 'category': item.get('category') or category,
                          'record': ' '.join(str(value) for value in [item['title'], *details] if value),
-                         'event_date': day(when), 'verified_on': day(item.get('verified_on')),
+                          'event_date': None if item.get('date_basis') == 'video_publication_not_event_date' else day(when),
+                          'verified_on': day(item.get('verified_on')),
                          'dataset': '공동 DB 자료',
-                         'topic_ids': item.get('topic_ids') or (['achievements'] if item['kind'] in ('chart', 'grammy') else [])}
+                         'topic_ids': item.get('topic_ids') or (['achievements'] if kind in ('chart', 'chart_observation', 'grammy') else [])}
         # A DB summary can predate a checked-in weekly series. Preserve DB fields,
         # and supplement only the matching record's missing series with explicit provenance.
         original = bundled.get(item['id'], {})
@@ -118,6 +185,7 @@ def catalog(*, db_result=None):
                 aliases.extend([korean, english])
         row['aliases'] = sorted(set(aliases))
         unique.setdefault(row['id'], row)
+    connect_weekly_charts(unique)
     return list(unique.values()), warnings
 
 

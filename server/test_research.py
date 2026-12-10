@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from server.main import app
+from server.chart_observations import load_weekly_observations
 from server.research_core import ResearchStore, normalize_team
 from server.evidence_search import search_records
 from server.bert_adapter import classify
@@ -27,7 +28,8 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(s["chart_summary_records"], 41)
         self.assertEqual(s["peak_non_null"], 40)
         self.assertEqual(s["weeks_non_null"], 36)
-        self.assertEqual(s["weekly_observations"], 0)
+        weekly = load_weekly_observations(Path(__file__).resolve().parents[1])
+        self.assertEqual(s["weekly_observations"], len(weekly))
         self.assertEqual(len(self.store.detect()), 5)
 
     def test_import_idempotence_versioning_and_transaction_rollback(self):
@@ -66,6 +68,18 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(self.store.verify(rid, "current_week_rank", 1)["verdict"], "insufficient")
         missing = self.store.detect()[0]["evidence_ids"][0]
         self.assertEqual(self.store.verify(missing, "weeks_on_chart", 0)["verdict"], "insufficient")
+
+    def test_weekly_record_keeps_its_evidence_id_in_search_and_draft(self):
+        rid = "CHART-BTS-164-hot-100-2021-06-05"
+        row = self.store.get("record", rid)
+        self.assertEqual((row["event_date"], row["rank"]), ("2021-06-05", 1))
+        self.assertEqual([r["id"] for r in self.store.search(rid)], [rid])
+        self.assertEqual(self.store.verify(rid, "rank", 1)["verdict"], "match")
+        self.assertEqual(self.store.verify(rid, "current_week_rank", 1)["verdict"], "insufficient")
+        draft = self.store.make_draft([rid])
+        self.assertEqual(draft["evidence_ids"], [rid])
+        self.assertIn("기준일 2021-06-05", draft["text"])
+        self.assertEqual(draft["status"], "pending")
 
     def test_review_requires_real_source_quote_and_preserves_prior_events(self):
         with self.assertRaises(ValueError):

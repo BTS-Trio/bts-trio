@@ -21,6 +21,7 @@ class Connection:
         self.writes = 0
         self.reads = 0
         self.corrupt_readback = corrupt_readback
+        self.statements = []
 
     @contextmanager
     def transaction(self):
@@ -32,6 +33,9 @@ class Connection:
             raise
 
     def execute(self, sql, params=None):
+        self.statements.append(sql)
+        if sql == 'SET TRANSACTION READ ONLY':
+            return Result()
         if sql.startswith('SET LOCAL'):
             return Result()
         if 'pg_try_advisory_xact_lock' in sql:
@@ -57,6 +61,8 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(conn.writes, 0)
         self.assertEqual(result['new_count'], 1)
         self.assertFalse(result['readback_verified'])
+        self.assertEqual(conn.statements[0], 'SET TRANSACTION READ ONLY')
+        self.assertEqual(result['new_ids'], ['CHART-TEST'])
 
     def test_new_and_changed_rows_are_verified_and_second_run_is_unchanged(self):
         conn = Connection()
@@ -115,6 +121,43 @@ class SyncTests(unittest.TestCase):
             result = json.loads(target.read_text())
         self.assertEqual(result['attempts'], 2)
         self.assertEqual(result['collection_status']['news'], 'partial')
+
+    def test_activity_only_preview_never_collects_or_changes_other_sources(self):
+        from scripts import import_json_to_db
+        unrelated = self.row
+        activity = ('ACTIVITY-YOUTUBE-abcdefghijk', 'Official upload', 'reference',
+                    'BANGTANTV', 'https://www.youtube.com/watch?v=abcdefghijk',
+                    {'collection_provider': 'official_youtube_feed', 'human_review': 'pending'})
+        conn = Connection([unrelated])
+
+        @contextmanager
+        def connect(**kwargs):
+            yield conn
+
+        def forbidden():
+            raise AssertionError('unselected collector must not run')
+
+        with TemporaryDirectory() as directory, \
+             patch.dict(import_json_to_db.SOURCES, {'activity': lambda: iter([activity]), 'news': forbidden, 'chart': forbidden}), \
+             patch.object(sync, 'source_states', return_value={'activity': 'ok'}), \
+             patch.object(sync.database, 'is_configured', return_value=True), \
+             patch.object(sync.database, 'connect', connect), redirect_stdout(io.StringIO()):
+            target = Path(directory) / 'report.json'
+            self.assertEqual(sync.main(['--only', 'activity', '--report', str(target)]), 0)
+            report = json.loads(target.read_text())
+        self.assertEqual(report['requested_sources'], ['activity'])
+        self.assertEqual(report['new_ids'], [activity[0]])
+        self.assertEqual(conn.rows, {unrelated[0]: tuple(unrelated[1:])})
+        self.assertEqual(conn.writes, 0)
+
+    def test_activity_only_does_not_read_failed_news_archive(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'public/data').mkdir(parents=True)
+            (root / 'public/data/bts_activities.json').write_text('{"status":"ok"}')
+            (root / 'public/data/bts_news.json').write_text('{"status":"error"}')
+            with patch.object(sync, 'ROOT', root):
+                self.assertEqual(sync.source_states(['activity']), {'activity': 'ok'})
 
 
 if __name__ == '__main__':

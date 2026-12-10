@@ -12,7 +12,7 @@ export function ApprovedArticles() {
     {rows.length === 0 && <p>현재 게시된 승인 기사가 없습니다.</p>}
     {rows.map(row => <article key={row.id} className="approved-article">
       <h4>{row.title}</h4>
-      <p className="muted">{row.article_type} · 승인 {row.approval.approved_on} · 승인자 {row.approval.approved_by}</p>
+      <p className="muted">{row.article_type} · 게시 승인 {row.approval.approved_on}</p>
       <p>{row.notice}</p>
       {row.paragraphs.map((paragraph, index) => <p key={index}>{paragraph.text}{' '}
         {paragraph.evidence_ids.map(id => <a key={id} href={evidenceLink(id)}>[{id}] </a>)}
