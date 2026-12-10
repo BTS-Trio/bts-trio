@@ -67,6 +67,8 @@ def connect_weekly_charts(records):
             summary = {**latest, 'id': summary_id, 'kind': 'chart', 'rank': None}
             records[summary_id] = summary
         existing = summary.get('chart_history') or {}
+        if existing and summary.get('chart_history_data_source') == 'database':
+            continue
         merged = {}
         existing_dates = existing.get('dates')
         if existing and not existing_dates:
@@ -193,35 +195,10 @@ def catalog(*, db_result=None):
             if history:
                 database_history = public_chart_history(item.get('chart_history'))
                 if database_history:
-                    merged = {}
-                    for source_history, source_name in ((history, 'json'), (database_history, 'database')):
-                        source_dates = source_history.get('dates') or []
-                        for index, week in enumerate(source_dates):
-                            merged[week] = {
-                                'rank': source_history['positions'][index],
-                                'evidence_id': (source_history.get('evidence_ids') or [item['id']] * len(source_dates))[index],
-                                'source': source_history.get('source') or item.get('source'),
-                                'source_url': source_history.get('source_url') or item.get('url'),
-                                'data_source': source_name,
-                            }
-                    dates = sorted(merged)
-                    latest = merged[dates[-1]]
-                    prepared_row.update(
-                        chart_history={
-                            'start_date': dates[0], 'end_date': dates[-1], 'dates': dates,
-                            'positions': [merged[week]['rank'] for week in dates],
-                            'evidence_ids': [merged[week]['evidence_id'] for week in dates],
-                            'source': latest['source'], 'source_url': latest['source_url'],
-                        },
-                        chart_history_data_source=(
-                            'database' if all(merged[week]['data_source'] == 'database' for week in dates)
-                            else 'json' if all(merged[week]['data_source'] == 'json' for week in dates)
-                            else 'mixed'
-                        ),
-                    )
+                    prepared_row.update(chart_history=database_history,
+                                        chart_history_data_source='database')
                 else:
                     prepared_row.update(chart_history=history, chart_history_data_source='json')
-        prepared.append(prepared_row)
         prepared.append(supplement_impact_metadata(prepared_row, original))
     unique = {}
     for row in prepared + rows:
@@ -234,14 +211,6 @@ def catalog(*, db_result=None):
                 aliases.extend([korean, english])
         row['aliases'] = sorted(set(aliases))
         unique.setdefault(row['id'], row)
-    # The achievements dataset intentionally exposes Circle Album only.
-    # Older radar evidence can still contain Circle Digital observations;
-    # omit those (and any other non-album Circle entries) from this catalog.
-    unique = {
-        record_id: row for record_id, row in unique.items()
-        if not (str(row.get('chart_code') or '').startswith('circle-')
-                and row.get('chart_code') != 'circle-album')
-    }
     connect_weekly_charts(unique)
     return list(unique.values()), warnings
 
