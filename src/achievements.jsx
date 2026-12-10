@@ -4,6 +4,7 @@ import { AlbumArtwork, useMusicArchive } from './music-archive.jsx';
 import { achievementAlbum, achievementDate, achievementYear, awardLabel, buildAchievementView, achievementRegion, chartObservationDate, filterAchievementCharts, newestAchievement } from './achievements-data.js';
 import { useAchievementCatalog } from './achievement-catalog.jsx';
 import './achievements.css';
+import { BackToTop } from './back-to-top.jsx';
 
 function Icon({ type }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">{type === 'chart'
@@ -23,6 +24,8 @@ export function AchievementsPage() {
   const [year, setYear] = useState('');
   const [chartId, setChartId] = useState('');
   const [chartFilters, setChartFilters] = useState({ region: '', from: '', to: '' });
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 10;
   const changeChartFilter = (name, value) => setChartFilters(old => ({ ...old, [name]: value }));
   const { charts, awards, records, evidenceCount, weeklyCount } = useMemo(() => buildAchievementView(catalog.data), [catalog.data]);
   const filteredCharts = useMemo(() => filterAchievementCharts(charts, chartFilters), [charts, chartFilters]);
@@ -38,6 +41,10 @@ export function AchievementsPage() {
   const filtered = [...filteredCharts, ...awards].sort(newestAchievement).filter(item => (tab === 'all' || item.group === tab)
     && (!year || (year === 'unknown' ? !recordYear(item) : recordYear(item) === year))
     && normalize([item.title, item.chart, item.category, item.record, item.id].join(' ')).includes(normalize(query.trim())));
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const visibleRecords = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  useEffect(() => setCurrentPage(1), [tab, query, year, chartFilters]);
+  useEffect(() => { if (currentPage > pageCount) setCurrentPage(pageCount); }, [currentPage, pageCount]);
   const loading = catalog.status === 'loading';
   const partial = !['ready', 'loading'].includes(catalog.status);
   const showRecords = type => {
@@ -46,6 +53,7 @@ export function AchievementsPage() {
   };
 
   return <main id="main" className="research detail-portal detail-achievements">
+    <BackToTop />
     <header className="achievement-hero">
       <nav aria-label="현재 위치"><a href="#home">홈</a> / <a href="#galaxy">데이터 갤럭시</a> / 주요 성과</nav>
       <h1>주요 성과</h1>
@@ -95,8 +103,13 @@ export function AchievementsPage() {
         <h2>성과 기록</h2>
         <p className="achievement-count" role="status">{loading ? '자료를 불러오는 중입니다.' : `곡·차트 요약 및 개별 수상·후보 ${records.length}건 · 표시 ${filtered.length}건 · 기록 날짜 최신순`}</p>
         {partial && <p className="achievement-warning" role="alert">일부 자료를 불러오지 못했습니다. 현재 표시된 목록은 전체가 아닐 수 있습니다. 새로고침 후 다시 확인해 주세요.</p>}
-        <ul className="achievement-list">{filtered.map(item => <AchievementCard key={`${item.id}|${chartFilters.from}|${chartFilters.to}`} item={item} />)}</ul>
+        <ul className="achievement-list">{visibleRecords.map(item => <AchievementCard key={`${item.id}|${chartFilters.from}|${chartFilters.to}`} item={item} />)}</ul>
         {!loading && !filtered.length && <p className="achievement-empty">{records.length ? '조건에 맞는 성과 기록이 없습니다. 검색어 또는 필터를 변경해 주세요.' : '표시할 성과 자료가 없습니다.'}</p>}
+        {filtered.length > pageSize && <nav className="achievement-pagination" aria-label="성과 기록 페이지">
+          <button type="button" disabled={currentPage === 1} onClick={() => { setCurrentPage(page => page - 1); document.getElementById('achievement-records')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }}>‹ 이전</button>
+          <span aria-live="polite">{currentPage} / {pageCount} 페이지 · {filtered.length}건</span>
+          <button type="button" disabled={currentPage === pageCount} onClick={() => { setCurrentPage(page => page + 1); document.getElementById('achievement-records')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }}>다음 ›</button>
+        </nav>}
         <p className="achievement-footnote">주간 관측은 곡·차트별 그래프에 모았습니다. ‘최근 관측 순위’와 ‘최고 순위·누적 진입 주수’는 서로 다른 지표입니다. 날짜 없는 기록은 뒤에 표시하며 연도 미등록 필터에서 확인할 수 있습니다.</p>
       </section>
     </div>
