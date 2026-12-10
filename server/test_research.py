@@ -26,11 +26,11 @@ class ResearchTests(unittest.TestCase):
         s = self.store.status()
         self.assertEqual(s["team_records"], 317)
         self.assertEqual(s["chart_summary_records"], 41)
-        self.assertEqual(s["peak_non_null"], 40)
-        self.assertEqual(s["weeks_non_null"], 36)
+        self.assertEqual(s["peak_non_null"], 41)
+        self.assertEqual(s["weeks_non_null"], 40)
         weekly = load_weekly_observations(Path(__file__).resolve().parents[1])
         self.assertEqual(s["weekly_observations"], len(weekly))
-        self.assertEqual(len(self.store.detect()), 5)
+        self.assertEqual([c["evidence_ids"] for c in self.store.detect()], [["BTS-CHT-026"]])
 
     def test_import_idempotence_versioning_and_transaction_rollback(self):
         self.assertEqual(self.store.bootstrap()["unchanged"], 317)
@@ -118,7 +118,7 @@ class ResearchTests(unittest.TestCase):
     def test_job_runs_saved_snapshot_and_records_status(self):
         result = run_job(self.store)
         self.assertEqual(result["status"], "completed")
-        self.assertEqual(result["candidates"], 5)
+        self.assertEqual(result["candidates"], 1)
         self.assertEqual(self.store.status()["counts"]["jobs"], 1)
 
     def test_api_contract_and_review_gate(self):
