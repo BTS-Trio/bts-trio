@@ -236,13 +236,10 @@ function Home({ question = '', history, onSearch, onRemoveHistory }) {
   return <main className="home" id="main" data-motion-paused={motionPaused} data-exploring={exploring}>
     <div className="center">
       <header className="hero">
-        <div className="art hero-art" aria-hidden="true" />
+        <div className="hero-art" aria-hidden="true" />
         <div className="nebula hero-nebula" aria-hidden="true"><i /><i /></div>
         <div className="stars hero-stars" aria-hidden="true"><i /><i /><i /><i /><i /><i /><b className="meteor" /></div>
-        <div className="hero-heading">
-          <h1>BTS Data Galaxy</h1>
-          <p>RAG 기반 BTS 지식 탐색 플랫폼</p>
-        </div>
+        <h1 className="sr-only">BTS Data Galaxy · RAG 기반 BTS 지식 탐색 플랫폼</h1>
       </header>
       <div className="home-search">
         <SearchForm key={searchResetVersion} question={question} onSearch={searchHome} history={history} onRemoveHistory={onRemoveHistory} />
