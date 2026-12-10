@@ -1,0 +1,37 @@
+{
+  "checked_on": "2026-12-10",
+  "source_name": "Billboard · BTS Hot 100 Chart History",
+  "source_url": "https://www.billboard.com/artist/bts/chart-history/hsi/",
+  "chart": "Billboard Hot 100",
+  "country": "US",
+  "records": [
+    {
+      "id": "BTS-CHT-054",
+      "song_id": "BTS-181",
+      "peak_position": 1,
+      "weeks_on_chart": 20,
+      "peak_date": "2026-04-04"
+    },
+    {
+      "id": "BTS-CHT-055",
+      "song_id": "BTS-176",
+      "peak_position": 25,
+      "weeks_on_chart": 5,
+      "peak_date": "2026-04-04"
+    },
+    {
+      "id": "BTS-CHT-056",
+      "song_id": "BTS-183",
+      "peak_position": 33,
+      "weeks_on_chart": 5,
+      "peak_date": "2026-08-01"
+    },
+    {
+      "id": "BTS-CHT-063",
+      "song_id": "BTS-185",
+      "peak_position": 56,
+      "weeks_on_chart": 2,
+      "peak_date": "2026-04-04"
+    }
+  ]
+}
