@@ -2,7 +2,9 @@ name: BTS 뉴스·영상·음악 자료 갱신
 
 on:
   schedule:
-    - cron: '0 0,9 * * *'
+    # UTC 00:07 / 09:07 = Asia/Seoul 09:07 / 18:07.
+    # Avoid start-of-hour load; GitHub scheduled runs can still be delayed.
+    - cron: '7 0,9 * * *'
   workflow_dispatch:
 
 permissions:
