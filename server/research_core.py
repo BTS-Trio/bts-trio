@@ -297,7 +297,13 @@ class ResearchStore:
             if row.get("metric_scope") == "chart_summary":
                 peak = str(row["peak_position"])+"위" if row.get("peak_position") is not None else "확인 보류"
                 weeks = str(row["weeks_on_chart"])+"주" if row.get("weeks_on_chart") is not None else "확인 보류"
-                lines.append(f"팀 조사표에는 {row['title']}의 {row.get('chart')} 최고 순위가 {peak}, 누적 진입 기간이 {weeks}로 기록돼 있다. [{row['id']}]")
+                if row.get("summary_as_of"):
+                    lines.append(f"{row['source']}의 {row['summary_as_of']} 확인 기준 이력에는 "
+                                 f"{row['title']}의 {row.get('chart')} 최고 순위가 {peak}, "
+                                 f"누적 진입 기간이 {weeks}로 기록돼 있다. "
+                                 f"첫 진입일 {row.get('original_date')} 당시의 누적 수치나 현재 주간 순위를 뜻하지 않는다. [{row['id']}]")
+                else:
+                    lines.append(f"팀 조사표에는 {row['title']}의 {row.get('chart')} 최고 순위가 {peak}, 누적 진입 기간이 {weeks}로 기록돼 있다. [{row['id']}]")
             elif row.get("metric_scope") == "news_metadata":
                 lines.append(f"{row['source']}의 보도 목록에 ‘{row['title']}’라는 제목이 등록돼 있다. "
                              f"표시된 게시일은 {row['published_at']}이다. [{row['id']}]\n"

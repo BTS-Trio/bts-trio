@@ -46,6 +46,10 @@ class ChartSummaryUpdatesTest(unittest.TestCase):
             self.assertEqual(store.latest_review("record","BTS-CHT-054")["decision"],"stale_review")
             self.assertEqual(store.import_records(updated,self.provenance),
                              {"inserted":0,"updated":0,"unchanged":len(self.rows)})
+            draft = store.make_draft(["BTS-CHT-054"])
+            self.assertIn("2026-12-10 확인 기준",draft["text"])
+            self.assertIn("첫 진입일 2026-04-04 당시의 누적 수치",draft["text"])
+            self.assertNotIn("팀 조사표에는",draft["text"])
             remaining = store.detect()
             self.assertEqual([row["evidence_ids"] for row in remaining],[["BTS-CHT-026"]])
 
