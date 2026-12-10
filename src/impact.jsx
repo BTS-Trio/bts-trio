@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { evidenceLink, externalSourceURL, Status, useApi } from './research.jsx';
 import { impactGroups, impactRecords, impactYear, sourceTypes } from './impact-data.js';
 import './impact.css';
+import { ImpactOverview } from './impact-overview.jsx';
 
 export function ImpactPage() {
   const result = useApi('/api/search/catalog');
@@ -61,6 +62,7 @@ export function ImpactPage() {
         </> : <div className="impact-empty"><p>자료를 선택하면 출처와 조사 기준을 확인할 수 있습니다.</p><p>연결되지 않은 항목은 임의의 수치로 채우지 않습니다.</p></div>}
       </aside>
     </div>
+    <ImpactOverview />
     <footer className="impact-footer">영향 수치는 조사기관·기준일·산정 방식을 함께 확인합니다.</footer>
   </main>;
 }
