@@ -64,22 +64,38 @@ def connect_weekly_charts(records):
             summary_id = f"SERIES-{entity_id}-{chart_code}"
             summary = {**latest, 'id': summary_id, 'kind': 'chart', 'rank': None}
             records[summary_id] = summary
-        existing = summary.get('chart_history')
-        if existing:
-            existing_dates = existing.get('dates')
-            if not existing_dates:
-                start = date.fromisoformat(existing['start_date'])
-                existing_dates = [(start + timedelta(weeks=index)).isoformat()
-                                  for index in range(len(existing['positions']))]
-            if not observations.keys() >= set(existing_dates):
-                continue
+        existing = summary.get('chart_history') or {}
+        merged = {}
+        existing_dates = existing.get('dates')
+        if existing and not existing_dates:
+            start = date.fromisoformat(existing['start_date'])
+            existing_dates = [(start + timedelta(weeks=index)).isoformat()
+                              for index in range(len(existing.get('positions', [])))]
+        for index, week in enumerate(existing_dates or []):
+            if index >= len(existing.get('positions', [])):
+                break
+            merged[week] = {
+                'rank': existing['positions'][index],
+                'id': (existing.get('evidence_ids') or [summary['id']] * len(existing_dates))[index],
+                'source': existing.get('source') or summary.get('source'),
+                'url': existing.get('source_url') or summary.get('url'),
+                'data_source': summary.get('chart_history_data_source', 'database'),
+            }
+        for week, row in observations.items():
+            previous = merged.get(week)
+            if (previous is None or (row.get('data_source') == 'database'
+                                     and previous.get('data_source') != 'database')):
+                merged[week] = row
+        dates = sorted(merged)
+        latest = merged[dates[-1]]
         summary['chart_history'] = {
             'start_date': dates[0], 'end_date': dates[-1], 'dates': dates,
-            'positions': [observations[week]['rank'] for week in dates],
-            'evidence_ids': [observations[week]['id'] for week in dates],
-            'source': latest['source'], 'source_url': latest['url'],
+            'positions': [merged[week]['rank'] for week in dates],
+            'evidence_ids': [merged[week]['id'] for week in dates],
+            'source': latest.get('source') or summary.get('source') or '등록 차트 출처',
+            'source_url': latest.get('url') or summary.get('url') or '',
         }
-        sources = {row.get('data_source', 'json') for row in observations.values()}
+        sources = {entry.get('data_source', 'json') for entry in merged.values()}
         summary['chart_history_data_source'] = next(iter(sources)) if len(sources) == 1 else 'mixed'
         summary['event_date'] = summary.get('event_date') or dates[-1]
 
@@ -161,14 +177,43 @@ def catalog(*, db_result=None):
         # A DB summary can predate a checked-in weekly series. Preserve DB fields,
         # and supplement only the matching record's missing series with explicit provenance.
         original = bundled.get(item['id'], {})
-        if (item['kind'] == 'chart' and not item.get('chart_history')
+        if (item['kind'] == 'chart'
                 and original.get('title') == item.get('title')
                 and original.get('chart') == item.get('chart')
                 and all(item.get(key) is None or original.get(key) == item[key]
                         for key in ('peak_position', 'weeks_on_chart'))):
             history = public_chart_history(original.get('chart_history'))
             if history:
-                prepared_row.update(chart_history=history, chart_history_data_source='json')
+                database_history = public_chart_history(item.get('chart_history'))
+                if database_history:
+                    merged = {}
+                    for source_history, source_name in ((history, 'json'), (database_history, 'database')):
+                        source_dates = source_history.get('dates') or []
+                        for index, week in enumerate(source_dates):
+                            merged[week] = {
+                                'rank': source_history['positions'][index],
+                                'evidence_id': (source_history.get('evidence_ids') or [item['id']] * len(source_dates))[index],
+                                'source': source_history.get('source') or item.get('source'),
+                                'source_url': source_history.get('source_url') or item.get('url'),
+                                'data_source': source_name,
+                            }
+                    dates = sorted(merged)
+                    latest = merged[dates[-1]]
+                    prepared_row.update(
+                        chart_history={
+                            'start_date': dates[0], 'end_date': dates[-1], 'dates': dates,
+                            'positions': [merged[week]['rank'] for week in dates],
+                            'evidence_ids': [merged[week]['evidence_id'] for week in dates],
+                            'source': latest['source'], 'source_url': latest['source_url'],
+                        },
+                        chart_history_data_source=(
+                            'database' if all(merged[week]['data_source'] == 'database' for week in dates)
+                            else 'json' if all(merged[week]['data_source'] == 'json' for week in dates)
+                            else 'mixed'
+                        ),
+                    )
+                else:
+                    prepared_row.update(chart_history=history, chart_history_data_source='json')
         prepared.append(prepared_row)
     unique = {}
     for row in prepared + rows:
@@ -181,6 +226,14 @@ def catalog(*, db_result=None):
                 aliases.extend([korean, english])
         row['aliases'] = sorted(set(aliases))
         unique.setdefault(row['id'], row)
+    # The achievements dataset intentionally exposes Circle Album only.
+    # Older radar evidence can still contain Circle Digital observations;
+    # omit those (and any other non-album Circle entries) from this catalog.
+    unique = {
+        record_id: row for record_id, row in unique.items()
+        if not (str(row.get('chart_code') or '').startswith('circle-')
+                and row.get('chart_code') != 'circle-album')
+    }
     connect_weekly_charts(unique)
     return list(unique.values()), warnings
 

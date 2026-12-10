@@ -95,7 +95,10 @@ const chartKey = item => `${normalizeTrackTitle(item.title) || item.song_id}|${i
 
 // Keep song summaries separate from weekly observations; dates never use import timestamps.
 export function buildAchievementView(rows) {
-  const unique = [...new Map(rows.filter(row => row?.id && !row.is_demo).map(row => [row.id, row])).values()];
+  const unique = [...new Map(rows.filter(row => row?.id && !row.is_demo
+    && !(String(row.chart_code || '').startsWith('circle-') && row.chart_code !== 'circle-album')
+    && !(String(row.chart || '').includes('써클') && !String(row.chart || '').includes('앨범')))
+    .map(row => [row.id, row])).values()];
   const chartRows = unique.filter(row => ['chart', 'chart_observation'].includes(row.kind));
   const weekly = chartRows.filter(row => Number.isInteger(row.rank) && row.rank > 0 && row.rank <= 200 && /^\d{4}-\d{2}-\d{2}$/.test(achievementDate(row)));
   const weeklyIds = new Set(weekly.map(row => row.id));
@@ -119,19 +122,42 @@ export function buildAchievementView(rows) {
     const index = charts.findIndex(row => chartKey(row) === id);
     const summary = index >= 0 ? charts[index] : { ...latest, group: 'chart', peak_position: null, weeks_on_chart: null };
     const summaryHistory = summary.chart_history;
-    const fillsMissingDates = summaryHistory?.dates
-      && dated.length > summaryHistory.dates.length
-      && summaryHistory.dates.every(date => byDate.has(date));
-    const useWeekly = !summaryHistory || summaryHistory.end_date < achievementDate(latest) || fillsMissingDates;
-    const history = useWeekly ? {
-      start_date: achievementDate(dated[0]), end_date: achievementDate(latest),
-      positions: dated.map(row => row.rank), dates: dated.map(achievementDate),
-      evidence_ids: dated.map(row => row.id), source: latest.source || '등록 차트 출처', source_url: latest.url || latest.source_url,
+    const combined = new Map();
+    if (summaryHistory?.positions?.length) {
+      summaryHistory.positions.forEach((rank, position) => {
+        const date = chartObservationDate(summaryHistory, position);
+        const evidenceIndex = summaryHistory.dates?.indexOf(date) ?? -1;
+        const weeklyRow = byDate.get(date);
+        combined.set(date, {
+          rank: weeklyRow?.rank ?? rank,
+          id: weeklyRow?.id || summaryHistory.evidence_ids?.[evidenceIndex >= 0 ? evidenceIndex : position] || summary.id,
+          source: weeklyRow?.source || summaryHistory.source,
+          url: weeklyRow?.url || weeklyRow?.source_url || summaryHistory.source_url,
+          data_source: weeklyRow?.data_source || summary.chart_history_data_source || summary.data_source || 'database',
+        });
+      });
+    }
+    for (const row of dated) {
+      const date = achievementDate(row);
+      const previous = combined.get(date);
+      if (!previous || (row.data_source === 'database' && previous.data_source !== 'database')) {
+        combined.set(date, { rank: row.rank, id: row.id, source: row.source, url: row.url || row.source_url,
+          data_source: row.data_source || 'json' });
+      }
+    }
+    const dates = [...combined.keys()].sort();
+    const historyRows = dates.map(date => combined.get(date));
+    const historySources = new Set(historyRows.map(row => row.data_source));
+    const history = dates.length ? {
+      start_date: dates[0], end_date: dates.at(-1), dates,
+      positions: historyRows.map(row => row.rank), evidence_ids: historyRows.map(row => row.id),
+      source: historyRows.at(-1).source || summaryHistory?.source || '등록 차트 출처',
+      source_url: historyRows.at(-1).url || summaryHistory?.source_url,
     } : summaryHistory;
     const sources = new Set(dated.map(row => row.data_source || 'json'));
     const item = { ...summary, event_date: achievementDate(latest), latest_rank: latest.rank,
       latest_evidence_id: latest.id, weekly_count: dated.length, chart_history: history,
-      chart_history_data_source: useWeekly ? (sources.size > 1 ? 'mixed' : sources.values().next().value) : summary.chart_history_data_source };
+      chart_history_data_source: historySources.size > 1 ? 'mixed' : (historySources.values().next().value || summary.chart_history_data_source) };
     if (index >= 0) charts[index] = item; else charts.push(item);
   }
   const awards = unique.filter(isAwardRecord).map(row => ({ ...row, group: 'award' })).sort(newestAchievement);
