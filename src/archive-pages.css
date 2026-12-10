@@ -208,6 +208,9 @@
 .detail-reports .archive-card-cover { display: none; }
 .detail-reports .archive-card-body { padding: 14px; }
 .detail-reports .archive-actions { color: #d9b9ff; }
+.detail-reports .archive-pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; color: #c8b9df; font-size: 12px; }
+.detail-reports .archive-pagination .action { width: auto; min-width: 96px; }
+.detail-reports .archive-pagination .action:disabled { opacity: .45; cursor: default; }
 .detail-reports .action { width: 100%; color: #ded3e8; background: #302b3d; border-color: #9686a455; }
 .detail-reports .action:hover { background: #503570; }
 .detail-reports :is(a, button, input, select):focus-visible { outline: 2px solid #d5a7ff; outline-offset: 3px; }

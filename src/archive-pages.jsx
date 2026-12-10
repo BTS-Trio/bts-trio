@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { evidenceLink, externalSourceURL, Status, useApi } from './research.jsx';
 import { OfficialVideos } from './videos.jsx';
 import { MusicLibrary } from './music.jsx';
@@ -7,6 +7,7 @@ import { archiveRecords, archiveSection, archiveSections, isAnalysisReport } fro
 import './archive-pages.css';
 import { ArchiveExplorer } from './archive-explorer.jsx';
 import { ApprovedArticles } from './approved-articles.jsx';
+import { BackToTop } from './back-to-top.jsx';
 
 function SectionLinks({ page, sections, selected }) {
   return <nav className="archive-sections" aria-label={page === 'archive' ? '아카이브 분류' : '보도·분석 리포트 분류'}>
@@ -15,11 +16,15 @@ function SectionLinks({ page, sections, selected }) {
 }
 
 function SourceRecords({ records, title, empty }) {
-  const [limit, setLimit] = useState(24);
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 24;
+  const pageCount = Math.max(1, Math.ceil(records.length / pageSize));
+  const visibleRecords = records.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  useEffect(() => { if (currentPage > pageCount) setCurrentPage(pageCount); }, [currentPage, pageCount]);
   return <section className="archive-records" aria-label={title}>
     <h3>{title}</h3>
     <p className="muted" role="status">연결 기록 {records.length}건 · 출처와 검토 상태를 함께 확인하세요.</p>
-    {records.length ? <ul className="topic-list">{records.slice(0, limit).map(row => <li key={row.id}>
+    {records.length ? <ul className="topic-list">{visibleRecords.map(row => <li key={row.id}>
       <article>
         <a className="archive-card-cover" data-category={archiveSection(row) || 'content'} href={evidenceLink(row.id)} tabIndex={-1} aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 14h12l4 5h16v21H8zM8 14V9h12l4 5" /><path d="M19 25h13m-13 6h9" /></svg>
@@ -36,7 +41,11 @@ function SourceRecords({ records, title, empty }) {
         </div>
       </article>
     </li>)}</ul> : <p className="muted">{empty || '현재 조건에 맞는 저장 기록이 없습니다.'}</p>}
-    {records.length > limit && <button type="button" className="action" onClick={() => setLimit(n => n + 24)}>기록 24개 더 보기</button>}
+    {records.length > 0 && <nav className="archive-pagination" aria-label={`${title} 페이지`}>
+      <button type="button" className="action" disabled={currentPage === 1} onClick={() => { setCurrentPage(page => page - 1); document.querySelector('.archive-records')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }}>‹ 이전</button>
+      <span aria-live="polite">{currentPage} / {pageCount} 페이지 · 전체 {records.length}건</span>
+      <button type="button" className="action" disabled={currentPage === pageCount} onClick={() => { setCurrentPage(page => page + 1); document.querySelector('.archive-records')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }}>다음 ›</button>
+    </nav>}
   </section>;
 }
 
@@ -57,6 +66,7 @@ export function ReportsPage({ section = 'press' }) {
   const records = result.status === 'ready' ? result.data.filter(row => selected === 'analysis'
     ? isAnalysisReport(row) : ['press', 'article'].includes(row.kind)) : [];
   return <>
+    <BackToTop />
     <div className="reports-summary" role="status">
       <span>보관 기사 {count(news.data ? news.data.articles.length : null)} · 등록 보도자료 {count(result.status === 'ready' ? pressRecords.length : null)} · 분석리포트 {count(reportCount)} · 승인 기사 {count(approved.status === 'ready' ? approvedRows.length : null)}</span>
       <a href="#sources">데이터·출처 이동 ↗</a>

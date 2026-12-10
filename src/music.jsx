@@ -4,6 +4,7 @@ import { sortAlbums } from './music-catalog.js';
 import { listeningAlbums } from './era-window-data.js';
 import { EraWindowButton } from './era-window.jsx';
 import './music.css';
+import { BackToTop } from './back-to-top.jsx';
 
 const typeLabels = { Album: '앨범', EP: '미니앨범', Single: '싱글' };
 const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase();
@@ -18,8 +19,9 @@ export function MusicLibrary({ searchQuery = '', dashboard = false }) {
   const [kind, setKind] = useState('');
   const [year, setYear] = useState('');
   const [order, setOrder] = useState('oldest');
-  const [limit, setLimit] = useState(24);
-  useEffect(() => setLimit(24), [query, searchQuery, member, kind, year, order, scope]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 24;
+  useEffect(() => setCurrentPage(1), [query, searchQuery, member, kind, year, order, scope]);
   const albums = data ? listeningAlbums(archive.albums) : [];
   const sources = data?.sources || {};
   const members = [...new Set(Object.values(sources).map(s => s.member))].filter(Boolean);
@@ -30,6 +32,9 @@ export function MusicLibrary({ searchQuery = '', dashboard = false }) {
     && (scope !== 'single' || a.primary_type === 'Single')
     && (!kind || a.primary_type === kind) && (!year || a.releaseDate?.startsWith(year))
     && [query, searchQuery].every(term => normalize([a.title, a.artist_name, ...(a.tracks || []).map(t => t.title)].join(' ')).includes(normalize(term.trim())))), order);
+  const pageCount = Math.max(1, Math.ceil(shown.length / pageSize));
+  const visibleAlbums = shown.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  useEffect(() => { if (currentPage > pageCount) setCurrentPage(pageCount); }, [currentPage, pageCount]);
   const trackCount = albums.reduce((sum, album) => sum + album.tracks.length, 0);
   const mediaCount = albums.reduce((sum, album) => sum + album.tracks.filter(track => track.videoId).length, 0);
   return <section className="music-library" aria-label="앨범과 수록곡 자료실">
@@ -50,7 +55,7 @@ export function MusicLibrary({ searchQuery = '', dashboard = false }) {
       <p className="muted">최근 수집: {(data.data_last_collected_at || data.last_successful_fetch_at) ? new Date((data.data_last_collected_at || data.last_successful_fetch_at)).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) : '기록 없음'}. 날짜는 출처에 기록된 정밀도 그대로 표시합니다.</p>
       {data.status !== 'ok' && <p className="music-warning" role="status">일부 수집을 완료하지 못했습니다. 이전에 저장한 자료가 포함될 수 있습니다.</p>}
     </>}
-    <div className={dashboard ? "music-results-layout" : undefined}><div><ul className="music-grid">{shown.slice(0, limit).map(a => <li key={a.id}><article>
+    <div className={dashboard ? "music-results-layout" : undefined}><div><ul className="music-grid">{visibleAlbums.map(a => <li key={a.id}><article>
       <div className="music-card-heading"><AlbumArtwork album={a} className="music-cover" size={90} loading="lazy" /><div><span>{typeLabels[a.primary_type]}{a.secondary_types?.length ? ` (${a.secondary_types.join(', ')})` : ''}</span><h4>{a.title}</h4><p>{a.artist_name}</p><p>{a.officialSource ? '공식 발매일' : '자료실 최초 발매일'}: {a.releaseDate || '미등록'}</p></div></div>
       <div className="music-card-actions"><a href={`https://musicbrainz.org/release-group/${a.id}`} target="_blank" rel="noopener noreferrer">자료실 출처 ↗</a>
         <EraWindowButton albumId={a.id} label="ERA WINDOW · 앨범 열기" /></div>
@@ -64,7 +69,11 @@ export function MusicLibrary({ searchQuery = '', dashboard = false }) {
           <span className="music-track-action">{duration(t.length_ms)}<EraWindowButton albumId={a.id} trackId={t.id} label={t.videoId ? '이 곡 감상' : '곡 정보 보기'} /></span></li>)}</ol>
       </details> : <p className="muted">{a.track_status === 'no_official_edition' ? '자료실에서 공식 발매판 정보를 찾지 못했습니다.' : '수록곡은 순차 수집 대기 중입니다.'}</p>}
     </article></li>)}</ul>
-    {shown.length > limit && <button className="action" type="button" onClick={() => setLimit(n => n + 24)}>앨범 24개 더 보기</button>}
+    {data && <nav className="music-pagination" aria-label="앨범·음악 페이지">
+      <button type="button" disabled={currentPage === 1} onClick={() => { setCurrentPage(page => page - 1); document.querySelector('.music-library')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }}>‹ 이전</button>
+      <span aria-live="polite">{currentPage} / {pageCount} 페이지 · 전체 {shown.length}개</span>
+      <button type="button" disabled={currentPage === pageCount} onClick={() => { setCurrentPage(page => page + 1); document.querySelector('.music-library')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }}>다음 ›</button>
+    </nav>}
     {data && !shown.length && <p>조건에 맞는 자료가 없습니다. 아직 수집하지 않은 수록곡은 제목 검색에 나타나지 않습니다.</p>}
     </div>{dashboard && <aside className="music-source-panel" aria-label="자료와 출처">
       <h2>자료·출처</h2>
@@ -81,6 +90,7 @@ export function MusicLibrary({ searchQuery = '', dashboard = false }) {
 
 export function MusicPage({ children }) {
   return <main id="main" className="music-dashboard">
+    <BackToTop />
     <header className="music-page-heading"><a href="#home">홈 / 데이터 갤럭시</a><h1><span aria-hidden="true">♫</span> 앨범·음악</h1><p>BTS 단체·솔로 앨범과 수록곡을 찾아보고 연결된 음악을 감상합니다.</p></header>
     <MusicLibrary dashboard />
     <details className="music-related"><summary>관련 자료·팀 자료 더 보기</summary>{children}</details>

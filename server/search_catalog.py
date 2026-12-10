@@ -66,22 +66,40 @@ def connect_weekly_charts(records):
             summary_id = f"SERIES-{entity_id}-{chart_code}"
             summary = {**latest, 'id': summary_id, 'kind': 'chart', 'rank': None}
             records[summary_id] = summary
-        existing = summary.get('chart_history')
-        if existing:
-            existing_dates = existing.get('dates')
-            if not existing_dates:
-                start = date.fromisoformat(existing['start_date'])
-                existing_dates = [(start + timedelta(weeks=index)).isoformat()
-                                  for index in range(len(existing['positions']))]
-            if not observations.keys() >= set(existing_dates):
-                continue
+        existing = summary.get('chart_history') or {}
+        if existing and summary.get('chart_history_data_source') == 'database':
+            continue
+        merged = {}
+        existing_dates = existing.get('dates')
+        if existing and not existing_dates:
+            start = date.fromisoformat(existing['start_date'])
+            existing_dates = [(start + timedelta(weeks=index)).isoformat()
+                              for index in range(len(existing.get('positions', [])))]
+        for index, week in enumerate(existing_dates or []):
+            if index >= len(existing.get('positions', [])):
+                break
+            merged[week] = {
+                'rank': existing['positions'][index],
+                'id': (existing.get('evidence_ids') or [summary['id']] * len(existing_dates))[index],
+                'source': existing.get('source') or summary.get('source'),
+                'url': existing.get('source_url') or summary.get('url'),
+                'data_source': summary.get('chart_history_data_source', 'database'),
+            }
+        for week, row in observations.items():
+            previous = merged.get(week)
+            if (previous is None or (row.get('data_source') == 'database'
+                                     and previous.get('data_source') != 'database')):
+                merged[week] = row
+        dates = sorted(merged)
+        latest = merged[dates[-1]]
         summary['chart_history'] = {
             'start_date': dates[0], 'end_date': dates[-1], 'dates': dates,
-            'positions': [observations[week]['rank'] for week in dates],
-            'evidence_ids': [observations[week]['id'] for week in dates],
-            'source': latest['source'], 'source_url': latest['url'],
+            'positions': [merged[week]['rank'] for week in dates],
+            'evidence_ids': [merged[week]['id'] for week in dates],
+            'source': latest.get('source') or summary.get('source') or '등록 차트 출처',
+            'source_url': latest.get('url') or summary.get('url') or '',
         }
-        sources = {row.get('data_source', 'json') for row in observations.values()}
+        sources = {entry.get('data_source', 'json') for entry in merged.values()}
         summary['chart_history_data_source'] = next(iter(sources)) if len(sources) == 1 else 'mixed'
         summary['event_date'] = summary.get('event_date') or dates[-1]
 
@@ -168,14 +186,19 @@ def catalog(*, db_result=None):
         # A DB summary can predate a checked-in weekly series. Preserve DB fields,
         # and supplement only the matching record's missing series with explicit provenance.
         original = bundled.get(item['id'], {})
-        if (item['kind'] == 'chart' and not item.get('chart_history')
+        if (item['kind'] == 'chart'
                 and original.get('title') == item.get('title')
                 and original.get('chart') == item.get('chart')
                 and all(item.get(key) is None or original.get(key) == item[key]
                         for key in ('peak_position', 'weeks_on_chart'))):
             history = public_chart_history(original.get('chart_history'))
             if history:
-                prepared_row.update(chart_history=history, chart_history_data_source='json')
+                database_history = public_chart_history(item.get('chart_history'))
+                if database_history:
+                    prepared_row.update(chart_history=database_history,
+                                        chart_history_data_source='database')
+                else:
+                    prepared_row.update(chart_history=history, chart_history_data_source='json')
         prepared.append(supplement_impact_metadata(prepared_row, original))
     unique = {}
     for row in prepared + rows:

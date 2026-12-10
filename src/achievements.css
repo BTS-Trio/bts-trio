@@ -108,6 +108,9 @@
 .achievement-card-history { max-width: 620px; width: 100%; }
 .achievement-warning { padding: 10px; border: 1px solid #7c633e; border-radius: 6px; background: #51402055; color: #eed49c; font-size: 12px; line-height: 1.7; }
 .achievement-empty { padding: 22px 10px; text-align: center; color: #beaad0; }
+.achievement-pagination { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0; color: #c8b9df; font-size: 12px; }
+.achievement-pagination button { min-height: 36px; padding: 7px 14px; border: 1px solid #997bb9; border-radius: 8px; color: #eadff9; background: #332244; font: inherit; cursor: pointer; }
+.achievement-pagination button:disabled { opacity: .4; cursor: default; }
 #achievement-records { scroll-margin-top: 16px; }
 .detail-achievements :is(button, summary, a, input, select):focus-visible { outline: 2px solid #d1adff; outline-offset: 3px; }
 @media (max-width: 1050px) {

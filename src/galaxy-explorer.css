@@ -28,9 +28,7 @@
 .galaxy-search-status button { padding: 4px 0; border: 0; border-bottom: 1px solid transparent; background: transparent; color: #c6a3ed; font-size: 11px; }
 .galaxy-search-status button:hover { color: white; border-bottom-color: #c6a3ed; }
 .home[data-exploring='true'] .hero-art { display: none; }
-.home[data-exploring='true'] .hero-heading { padding: 22px 12px 13px; }
-.home[data-exploring='true'] .hero-heading h1 { font-size: clamp(27px, 3.4vw, 42px); }
-.home[data-exploring='true'] .hero-heading p { margin-top: 5px; font-size: 12px; }
+.home[data-exploring='true'] .hero { min-height: 24px; }
 .home[data-exploring='true'] .home-search { padding-bottom: 8px; }
 .home[data-exploring='true'] .galaxy { left: 0; width: min(100%, calc((100svh - 305px) * 2.15)); min-width: min(100%, 360px); margin: 6px auto 0; }
 .home[data-exploring='true'] .live-rail { padding-top: 24px; }
@@ -65,7 +63,6 @@
 }
 @media (max-width: 620px) {
   .node-preview { position: relative; left: auto; top: auto; width: calc(100% - 24px); max-width: 340px; margin: 14px auto 0; }
-  .home[data-exploring='true'] .hero-heading { padding-top: 18px; }
   .home[data-exploring='true'] .galaxy { width: 100%; min-width: 0; }
   .galaxy-results { width: calc(100% - 24px); }
   .galaxy-result-list { grid-template-columns: minmax(0, 1fr); }
