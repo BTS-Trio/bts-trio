@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "ok",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-09T10:43:49+00:00",
-  "last_successful_fetch_at": "2026-12-09T10:43:49+00:00",
+  "last_attempt_at": "2026-12-10T00:50:30+00:00",
+  "last_successful_fetch_at": "2026-12-10T00:50:30+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
@@ -23,8 +23,8 @@
     "09720eec-3871-49d5-932d-eb7542768cd3": {
       "name": "Jin",
       "member": "진",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 15,
       "details_failed": 0
     },
     "b629da42-c668-49d2-be67-498605ee2a13": {
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 376,
-  "detailed_album_count": 66,
+  "track_count": 391,
+  "detailed_album_count": 73,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -971,10 +971,34 @@
       "url": "https://musicbrainz.org/release-group/19d04731-313c-4193-be07-2bba7729d769",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/19d04731-313c-4193-be07-2bba7729d769/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "edf01d04-62e1-42b6-99c3-af600074649f",
+          "recording_id": "e4ea9c7a-9936-400b-a7cd-d01163ec5e17",
+          "disc": 1,
+          "number": "1",
+          "title": "Killin’ It Girl",
+          "length_ms": 148714
+        },
+        {
+          "id": "0006c432-366e-4768-97ea-69fe4bda40f7",
+          "recording_id": "6f117449-b642-42f9-8dfe-89bd2e57b682",
+          "disc": 1,
+          "number": "2",
+          "title": "Killin’ It Girl (solo version)",
+          "length_ms": 138827
+        }
+      ],
+      "selected_release": {
+        "id": "543c8424-aae0-4e3f-ad2a-65590520aa38",
+        "title": "Killin’ It Girl",
+        "date": "2025-06-13",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/543c8424-aae0-4e3f-ad2a-65590520aa38"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/19d04731-313c-4193-be07-2bba7729d769/front-250",
+      "tracks_collected_at": "2026-12-10T00:50:21+00:00"
     },
     {
       "id": "9a47f00f-726a-4526-b8ab-9e6803236dac",
@@ -1820,10 +1844,26 @@
       "url": "https://musicbrainz.org/release-group/d1474351-eeb0-4a97-ac52-f9cf987cc172",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/d1474351-eeb0-4a97-ac52-f9cf987cc172/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "0b434532-fc25-4d91-b76c-782ab0e04ed6",
+          "recording_id": "512db76e-1103-4825-92f7-5f4fa57bff31",
+          "disc": 1,
+          "number": "1",
+          "title": "I’ll Be There",
+          "length_ms": 181678
+        }
+      ],
+      "selected_release": {
+        "id": "920f5119-d4e6-4d38-9c20-4c051fcb5911",
+        "title": "I’ll Be There",
+        "date": "2024-10-25",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/920f5119-d4e6-4d38-9c20-4c051fcb5911"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/d1474351-eeb0-4a97-ac52-f9cf987cc172/front-250",
+      "tracks_collected_at": "2026-12-10T00:50:20+00:00"
     },
     {
       "id": "8bf79314-71fc-4d8a-9d96-e936515c840c",
@@ -2501,10 +2541,26 @@
       "url": "https://musicbrainz.org/release-group/95c1384d-73c2-451e-8dc8-ad45842ac31e",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/95c1384d-73c2-451e-8dc8-ad45842ac31e/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "ad2b8ae8-41e1-485f-b2c4-79dfa04bb1b6",
+          "recording_id": "ca59803a-d11d-4acc-ada1-69cc83581e5b",
+          "disc": 1,
+          "number": "1",
+          "title": "wherever u r",
+          "length_ms": 153035
+        }
+      ],
+      "selected_release": {
+        "id": "83136fde-d780-44b7-89fd-4cc6811c78ff",
+        "title": "wherever u r",
+        "date": "2023-12-30",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/83136fde-d780-44b7-89fd-4cc6811c78ff"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/95c1384d-73c2-451e-8dc8-ad45842ac31e/front-250",
+      "tracks_collected_at": "2026-12-10T00:50:26+00:00"
     },
     {
       "id": "13cfc19f-f6c1-423b-9d45-abfc8be64e1c",
@@ -2992,10 +3048,26 @@
       "url": "https://musicbrainz.org/release-group/3c3b4aa0-2ce7-44ed-b73e-46b7f888aa02",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/3c3b4aa0-2ce7-44ed-b73e-46b7f888aa02/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "eed2a872-0caf-403e-8c56-416a97d3a6e1",
+          "recording_id": "92a2bfc3-a633-4d7f-b496-f81b0fe0071d",
+          "disc": 1,
+          "number": "1",
+          "title": "3D",
+          "length_ms": 201812
+        }
+      ],
+      "selected_release": {
+        "id": "17a46cac-8fa5-4c64-9741-e6223529b465",
+        "title": "3D",
+        "date": "2023-09-29",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/17a46cac-8fa5-4c64-9741-e6223529b465"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/3c3b4aa0-2ce7-44ed-b73e-46b7f888aa02/front-250",
+      "tracks_collected_at": "2026-12-10T00:50:30+00:00"
     },
     {
       "id": "4e1b75f1-abad-4fd3-b312-df1f05c83f9e",
@@ -3339,10 +3411,34 @@
       "url": "https://musicbrainz.org/release-group/c421b1c2-47cc-4b9e-8e69-09a6e434e01b",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/c421b1c2-47cc-4b9e-8e69-09a6e434e01b/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "e7378d7b-382f-43bf-aaed-2768a148ded0",
+          "recording_id": "50e52258-2515-4cd2-b416-eb8492654a57",
+          "disc": 1,
+          "number": "1",
+          "title": "Angel Pt. 1 (trailer version)",
+          "length_ms": 65000
+        },
+        {
+          "id": "fa0f0d19-c59c-4fe0-840e-5fc2fc0ad27e",
+          "recording_id": "071e9d03-794e-4ea4-9e27-2d39311b014e",
+          "disc": 1,
+          "number": "2",
+          "title": "Angel Pt. 1",
+          "length_ms": 175000
+        }
+      ],
+      "selected_release": {
+        "id": "4db35e13-41f8-41eb-acc9-477d9cd99ea0",
+        "title": "Angel Pt. 1 (trailer version)",
+        "date": "2023-05-18",
+        "country": "US",
+        "url": "https://musicbrainz.org/release/4db35e13-41f8-41eb-acc9-477d9cd99ea0"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/c421b1c2-47cc-4b9e-8e69-09a6e434e01b/front-250",
+      "tracks_collected_at": "2026-12-10T00:50:23+00:00"
     },
     {
       "id": "4b423cb1-6da1-476c-a335-6d5f0777af8a",
@@ -3977,10 +4073,26 @@
       "url": "https://musicbrainz.org/release-group/d385e40a-3332-47c5-9513-0945fd20e222",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/d385e40a-3332-47c5-9513-0945fd20e222/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "885b44c8-a36d-4c52-b5da-e9b8e745cbb7",
+          "recording_id": "211202a3-3d03-4f8b-8aee-732959cc4645",
+          "disc": 1,
+          "number": "1",
+          "title": "SEXY NUKIM",
+          "length_ms": 229000
+        }
+      ],
+      "selected_release": {
+        "id": "eaacfa79-bb65-4df8-856e-1f8eb556f333",
+        "title": "SEXY NUKIM",
+        "date": "2022-09-01",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/eaacfa79-bb65-4df8-856e-1f8eb556f333"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/d385e40a-3332-47c5-9513-0945fd20e222/front-250",
+      "tracks_collected_at": "2026-12-10T00:50:16+00:00"
     },
     {
       "id": "554d06c8-821c-4b4a-a482-3b855343f53a",
@@ -6376,10 +6488,74 @@
       "url": "https://musicbrainz.org/release-group/1bd22a9f-54d2-46bf-9d3a-3c7056299a90",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/1bd22a9f-54d2-46bf-9d3a-3c7056299a90/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "0d07d2bc-bb2e-49c5-b5b5-12aee6ddda86",
+          "recording_id": "902be3e7-5631-4871-ac6a-5a45b30bf1ce",
+          "disc": 1,
+          "number": "1",
+          "title": "Intro : Persona",
+          "length_ms": 171000
+        },
+        {
+          "id": "02b5140f-430b-45df-b995-f88b5bd46a97",
+          "recording_id": "c5cd09fd-ca6e-4e5b-9d6e-f268269937a3",
+          "disc": 1,
+          "number": "2",
+          "title": "작은 것들을 위한 시 (Boy with Luv)",
+          "length_ms": 229000
+        },
+        {
+          "id": "fa0bd3e2-5011-4575-be5d-95c73756df16",
+          "recording_id": "cfff19f3-ff64-4684-b9c9-2525597a040b",
+          "disc": 1,
+          "number": "3",
+          "title": "소우주 (Mikrokosmos)",
+          "length_ms": 224000
+        },
+        {
+          "id": "6d126263-cffd-49c6-88f6-93e9792a8cc8",
+          "recording_id": "0228077b-505d-4224-a882-d8d044bc8ed5",
+          "disc": 1,
+          "number": "4",
+          "title": "Make It Right",
+          "length_ms": 226000
+        },
+        {
+          "id": "3f857ee4-96ee-48fe-92ef-3b144330b4fe",
+          "recording_id": "d75920ec-fc4e-4bf1-929d-fafdf04ca8ac",
+          "disc": 1,
+          "number": "5",
+          "title": "HOME",
+          "length_ms": 234000
+        },
+        {
+          "id": "192c8d8d-a779-4b66-b1a6-ee24bb365a20",
+          "recording_id": "f747e360-c8d3-44dd-a61d-41c035cfcb86",
+          "disc": 1,
+          "number": "6",
+          "title": "Jamais vu",
+          "length_ms": 227000
+        },
+        {
+          "id": "93ee5693-013b-408b-ba04-a28e636fe6bf",
+          "recording_id": "909ace24-e4a6-4ea6-a5aa-0766282efcce",
+          "disc": 1,
+          "number": "7",
+          "title": "Dionysus",
+          "length_ms": 249000
+        }
+      ],
+      "selected_release": {
+        "id": "1138638b-eac9-4412-9bee-8db140501027",
+        "title": "MAP OF THE SOUL : PERSONA",
+        "date": "2019-04-12",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/1138638b-eac9-4412-9bee-8db140501027"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/1bd22a9f-54d2-46bf-9d3a-3c7056299a90/front-250",
+      "tracks_collected_at": "2026-12-10T00:50:13+00:00"
     },
     {
       "id": "fe1be4f8-b821-4826-ab0d-3672aaaf8d95",
