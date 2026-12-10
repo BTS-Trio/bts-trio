@@ -124,4 +124,127 @@
     }
   };
   $('refreshDraftReview').onclick = () => refreshPacket().catch(error => state(error.message, true));
+
+  const auditKinds = {
+    record_imported: '자료 등록', record_updated: '자료 갱신',
+    import_completed: '자료 가져오기 완료', missing_summary_detection: '보완 항목 확인',
+    claim_compared: '자료와 주장 비교', draft_created: '기사 초안 생성',
+    draft_corrected: '기사 문장 정정', approved_draft_exported: '승인 기사 내보내기',
+    approved_article_sources_imported: '검수 완료 근거 연결'
+  };
+  const auditDecisions = {approved:'승인', rejected:'반려', correction_requested:'수정 요청'};
+  const auditDate = new Intl.DateTimeFormat('ko-KR', {
+    timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit',
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
+  });
+  const auditString = value => typeof value === 'string' ? value : '';
+  function auditBody(value) {
+    try {
+      const body = typeof value === 'string' ? JSON.parse(value) : value;
+      return body && typeof body === 'object' && !Array.isArray(body) ? body : null;
+    } catch { return null; }
+  }
+  function auditTime(value) {
+    if (typeof value !== 'string' || !value.trim()) return '시간 미기록';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? '시간 확인 필요' : auditDate.format(date);
+  }
+  function auditCell(row, value) {
+    const cell = document.createElement('td');
+    cell.textContent = value;
+    row.append(cell);
+    return cell;
+  }
+  function renderAudit(events) {
+    const box = $('auditText');
+    box.replaceChildren();
+    if (!events.length) return;
+    const table = document.createElement('table');
+    table.className = 'audit-table';
+    const caption = document.createElement('caption');
+    caption.textContent = '최근 변경과 검토 기록 · 한국 시간';
+    table.append(caption);
+    const head = document.createElement('thead');
+    const header = document.createElement('tr');
+    for (const title of ['일시', '작업', '대상', '처리자', '내용']) {
+      const cell = document.createElement('th');
+      cell.scope = 'col'; cell.textContent = title; header.append(cell);
+    }
+    head.append(header); table.append(head);
+    const list = document.createElement('tbody');
+    const systemEvents = new Set(['record_imported','record_updated','import_completed',
+      'missing_summary_detection','approved_article_sources_imported']);
+    for (const value of events) {
+      const entry = value && typeof value === 'object' ? value : {};
+      const body = auditBody(entry.body);
+      const data = body || {};
+      const kind = auditString(entry.event);
+      const row = document.createElement('tr');
+      const time = auditCell(row, auditTime(entry.created_at || data.at));
+      time.className = 'audit-time';
+      let action = auditKinds[kind] || '기타 작업';
+      if (kind === 'human_review_submitted') {
+        const target = data.entity_type === 'draft' ? '초안' : data.entity_type === 'record' ? '원문' : '대상';
+        action = target + ' ' + (auditDecisions[data.decision] || '검토 기록');
+      }
+      const actionCell = auditCell(row, '');
+      const tag = document.createElement('span');
+      tag.className = 'audit-tag';
+      if (kind === 'human_review_submitted' && Object.hasOwn(auditDecisions, data.decision)) {
+        tag.classList.add('audit-' + data.decision);
+      }
+      tag.textContent = action; actionCell.append(tag);
+      const target = auditString(data.title) || auditString(data.entity_id)
+        || auditString(data.record_id) || auditString(data.id) || auditString(data.article_id);
+      auditCell(row, target || (kind === 'import_completed' ? '팀 자료' :
+        kind === 'missing_summary_detection' ? '저장 자료' : '—'));
+      const actor = auditString(data.reviewer) || auditString(data.editor);
+      auditCell(row, actor || (systemEvents.has(kind) && body ? '시스템' : '미기록'));
+      const note = auditString(data.note);
+      let summary = body ? '—' : '상세 기록을 읽을 수 없습니다.';
+      if (kind === 'import_completed' && body) {
+        const count = key => Number.isInteger(data[key]) && data[key] >= 0 ? data[key] : '미기록';
+        summary = '신규 ' + count('inserted') + '건 · 갱신 ' + count('updated') + '건 · 동일 ' + count('unchanged') + '건';
+      } else if (kind === 'missing_summary_detection' && Number.isInteger(data.count)) {
+        summary = '추가 확인할 항목 ' + data.count + '건';
+      } else if (kind === 'claim_compared') {
+        summary = ({match:'저장 자료와 일치', mismatch:'저장 자료와 불일치',
+          insufficient:'근거 부족 · 판단 보류'})[data.verdict] || '비교 기록';
+      } else if (Number.isInteger(data.revision)) {
+        summary = '자료 변경 ' + data.revision + '번째 버전';
+      } else if (Array.isArray(data.evidence_ids)) {
+        summary = '연결 근거 ' + data.evidence_ids.filter(id => typeof id === 'string').join(', ');
+      } else if (Array.isArray(data.source_ids)) {
+        summary = '연결 근거 ' + data.source_ids.filter(id => typeof id === 'string').join(', ');
+      }
+      const detail = auditCell(row, note ? '' : summary);
+      if (note) {
+        const disclosure = document.createElement('details');
+        const label = document.createElement('summary');
+        label.textContent = kind === 'draft_corrected' ? '정정 이유 보기' : '판단 이유 보기';
+        const text = document.createElement('p');
+        text.textContent = note;
+        disclosure.append(label, text); detail.append(disclosure);
+      }
+      list.append(row);
+    }
+    table.append(list); box.append(table);
+  }
+  $('audit').onclick = async () => {
+    const control = $('audit');
+    if (control.disabled) return;
+    control.disabled = true;
+    $('auditState').textContent = '작업 기록을 불러오는 중입니다…';
+    try {
+      const data = await api('audit');
+      if (!Array.isArray(data.events)) throw new Error('기록 응답 형식을 확인해 주세요.');
+      renderAudit(data.events);
+      $('auditState').textContent = data.events.length ?
+        '최근 작업 기록 ' + data.events.length + '건입니다. 시간은 한국 시간으로 표시합니다.' :
+        '아직 저장된 작업 기록이 없습니다.';
+    } catch (error) {
+      $('auditState').textContent = '작업 기록을 불러오지 못했습니다. ' + error.message;
+    } finally { control.disabled = false; }
+  };
+
 })();
