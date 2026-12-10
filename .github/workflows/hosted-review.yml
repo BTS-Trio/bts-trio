@@ -1,0 +1,42 @@
+name: Hosted review access and PostgreSQL persistence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'server/**'
+      - 'public/heum-research.html'
+      - 'public/research-*.js'
+      - 'public/research-published.html'
+      - 'db/postgresql/004_hosted_research.sql'
+      - '.github/workflows/hosted-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hosted-review:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: bts_review_test
+          POSTGRES_USER: review_test
+          POSTGRES_PASSWORD: disposable_ci_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 10s
+          --health-timeout 5s --health-retries 5
+    env:
+      BTS_TRIO_TEST_POSTGRES_URL: postgresql://review_test:disposable_ci_only@127.0.0.1:5432/bts_review_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10.10'
+      - run: python -m pip install -r requirements.txt 'fastapi==0.115.12' 'httpx>=0.27,<0.29'
+      - run: python -m unittest server.test_research server.test_hosted_research server.test_hosted_summary server.test_research_postgres_integration -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check public/research-review.js

@@ -11,6 +11,7 @@ from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel
 
 from . import database
+from .research_access import public_request
 from .evidence import Evidence, load_evidence, project_url
 from .ai_workbench import router as ai_router
 from .research_api import router as research_router
@@ -50,6 +51,12 @@ if os.environ.get("BTS_TRIO_REQUIRE_PREVIEW_PASSWORD") == "1" and not preview_pa
 if preview_password and not preview_password.isascii():
     raise RuntimeError("BTS_TRIO_PREVIEW_PASSWORD must use ASCII characters.")
 
+if os.environ.get('BTS_TRIO_ENABLE_HOSTED_RESEARCH') == '1':
+    if not preview_password or os.environ.get('BTS_TRIO_RESEARCH_BACKEND') != 'postgres' or not database.is_configured():
+        raise RuntimeError('Hosted research requires a team password and shared PostgreSQL configuration.')
+if os.environ.get('BTS_TRIO_PUBLIC_READ') == '1' and not preview_password:
+    raise RuntimeError('Public reading requires a team password for protected operations.')
+
 if preview_password:
     preview_auth = HTTPBasic(auto_error=False, realm="BTS TRIO Preview")
 
@@ -66,6 +73,10 @@ if preview_password:
             secrets.compare_digest(credentials.username, "team")
             & secrets.compare_digest(credentials.password, preview_password)
         ):
+            if public_request(request) and not request.headers.get('authorization'):
+                response = await call_next(request)
+                response.headers['Cache-Control'] = 'no-store'
+                return response
             return PlainTextResponse(
                 "BTS TRIO team preview. Sign in to continue.",
                 status_code=401,
