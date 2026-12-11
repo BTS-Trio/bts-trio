@@ -3,8 +3,8 @@
   "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-10T00:50:30+00:00",
-  "last_successful_fetch_at": "2026-12-10T00:49:59+00:00",
+  "last_attempt_at": "2026-12-11T02:33:25+00:00",
+  "last_successful_fetch_at": "2026-12-11T02:32:53+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
