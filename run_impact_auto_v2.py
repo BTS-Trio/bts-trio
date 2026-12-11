@@ -149,6 +149,9 @@ def main():
         print('EXECUTED:', executed, 'FAILED:', failed, 'MODE:', 'apply' if a.apply else 'preview')
         print('OUTPUT:', folder)
         return 1 if failed else 0
+    except ModuleNotFoundError as exc:
+        print('AUTO PREVIEW FAILED: ModuleNotFoundError', 'MODULE:', exc.name if exc.name and all(part.isidentifier() for part in exc.name.split('.')) else 'unknown')
+        return 1
     except Exception as exc:
         print('AUTO PREVIEW FAILED:', type(exc).__name__)
         return 1

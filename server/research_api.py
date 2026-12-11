@@ -10,6 +10,7 @@ import os
 import logging
 from .news import served_archive
 from .news_review import news_record
+from . import database
 
 
 def local_request(request: Request):
@@ -123,11 +124,16 @@ def draft(payload: DraftInput, request: Request):
     return respond(lambda: store_instance().make_draft(payload.evidence_ids))
 
 
+def saved_news_archive():
+    """Use the same DB overlay and JSON fallback as the public news feed."""
+    return database.overlay(served_archive(), "articles", "news", "published_at")
+
+
 @router.get("/api/research/news")
 def saved_news(request: Request):
     review_request(request, local_request)
     try:
-        archive = served_archive()
+        archive = saved_news_archive()
         rows = [news_record(row) for row in archive.get("articles", [])]
     except (ValueError, OSError, TypeError):
         raise HTTPException(503, detail="저장된 기사 목록을 읽지 못했습니다.") from None
@@ -139,7 +145,7 @@ def saved_news(request: Request):
 def news_draft(news_id: str, request: Request):
     review_request(request, local_request)
     try:
-        archive = served_archive()
+        archive = saved_news_archive()
         article = next((r for r in archive.get("articles", []) if r.get("id") == news_id), None)
         if article is None:
             raise HTTPException(404, detail="저장된 기사 번호를 찾지 못했습니다.")
@@ -203,3 +209,4 @@ def published():
 @router.get('/approved-research', include_in_schema=False)
 def published_page():
     return FileResponse(ROOT / 'public/research-published.html', headers={'Cache-Control': 'no-store'})
+
