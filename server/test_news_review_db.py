@@ -19,9 +19,9 @@ class SharedNewsReviewTests(unittest.TestCase):
                                      'BTS_TRIO_ENABLE_HOSTED_RESEARCH': '0',
                                      'BTS_TRIO_RESEARCH_BACKEND': 'sqlite'})
         env.start(); self.addCleanup(env.stop)
-        self.old = {'id': 'NEWS-old', 'title': '���� ���� �ڷ�', 'publisher': '�˻�� ��ü',
+        self.old = {'id': 'NEWS-old', 'title': '이전 배포 자료', 'publisher': '검사용 매체',
                     'published_at': '2026-12-10T00:00:00Z', 'url': 'https://example.org/old'}
-        self.new = {**self.old, 'id': 'NEWS-new', 'title': 'DB�� ���� ������ �ڷ�',
+        self.new = {**self.old, 'id': 'NEWS-new', 'title': 'DB에 새로 수집된 자료',
                     'published_at': '2026-12-11T01:00:00Z', 'url': 'https://example.org/new',
                     'summary': 'DO_NOT_IMPORT_ARTICLE_BODY', 'source_verified': True}
         archive = patch('server.research_api.served_archive', return_value={'articles': [self.old]})
