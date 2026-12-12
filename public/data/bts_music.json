@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "status": "ok",
+  "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-11T02:33:25+00:00",
-  "last_successful_fetch_at": "2026-12-11T02:33:25+00:00",
+  "last_attempt_at": "2026-12-12T02:24:41+00:00",
+  "last_successful_fetch_at": "2026-12-12T02:24:41+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
       "status": "ok",
       "listed": 94,
-      "details_failed": 0
+      "details_failed": 1
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
       "name": "RM",
@@ -65,14 +65,14 @@
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
       "name": "Jung Kook",
       "member": "정국",
-      "status": "ok",
-      "listed": 25,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     }
   },
   "total_count": 211,
-  "track_count": 429,
-  "detailed_album_count": 79,
+  "track_count": 435,
+  "detailed_album_count": 84,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -1268,10 +1268,26 @@
       "url": "https://musicbrainz.org/release-group/e1c201da-caa7-49df-82a9-bad7056b4041",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/e1c201da-caa7-49df-82a9-bad7056b4041/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "5153d8c1-f2d8-4acf-ab59-a32d98f70922",
+          "recording_id": "de8de269-10cc-454b-b5c7-994ce011b78b",
+          "disc": 1,
+          "number": "1",
+          "title": "Sweet Dreams",
+          "length_ms": 172952
+        }
+      ],
+      "selected_release": {
+        "id": "157ff6bd-d4a6-4707-a4d0-c21f1f3e5b8f",
+        "title": "Sweet Dreams",
+        "date": "2025-03-07",
+        "country": null,
+        "url": "https://musicbrainz.org/release/157ff6bd-d4a6-4707-a4d0-c21f1f3e5b8f"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/e1c201da-caa7-49df-82a9-bad7056b4041/front-250",
+      "tracks_collected_at": "2026-12-12T02:24:35+00:00"
     },
     {
       "id": "e686d3cf-395c-4469-8a0a-ac2db1dcae5e",
@@ -3270,10 +3286,34 @@
       "url": "https://musicbrainz.org/release-group/5533d926-0aa1-49ee-963a-f54c472c8d8c",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/5533d926-0aa1-49ee-963a-f54c472c8d8c/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "aee86821-40db-4fd8-b5cc-538ce861b583",
+          "recording_id": "650f3319-7331-48f3-b50f-828a354cfcc2",
+          "disc": 1,
+          "number": "1",
+          "title": "Rainy Days",
+          "length_ms": 179560
+        },
+        {
+          "id": "e8ec323e-5c75-49ea-8e70-8ba62e6830da",
+          "recording_id": "5d546ff3-79b4-4694-ba60-bb2da19997f3",
+          "disc": 1,
+          "number": "2",
+          "title": "Love Me Again",
+          "length_ms": 182293
+        }
+      ],
+      "selected_release": {
+        "id": "30025fac-0d99-45bc-a8d6-565dc2e82079",
+        "title": "Layover",
+        "date": "2023-08-11",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/30025fac-0d99-45bc-a8d6-565dc2e82079"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/5533d926-0aa1-49ee-963a-f54c472c8d8c/front-250",
+      "tracks_collected_at": "2026-12-12T02:24:41+00:00"
     },
     {
       "id": "76c2868d-9dc2-473f-9d8d-3fba0ddfd394",
@@ -3833,10 +3873,26 @@
       "url": "https://musicbrainz.org/release-group/45448d56-1387-44f0-8ffa-3dc13c3179d7",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/45448d56-1387-44f0-8ffa-3dc13c3179d7/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "ce23ce79-0749-4b32-a4d9-5abf4a8b4a8d",
+          "recording_id": "2070aff4-5a79-4772-b08e-254a0832eb64",
+          "disc": 1,
+          "number": "1",
+          "title": "Like Crazy",
+          "length_ms": 212000
+        }
+      ],
+      "selected_release": {
+        "id": "3676f696-c6d5-49f2-ab52-d8ba6691f508",
+        "title": "Like Crazy",
+        "date": "2023-03-23",
+        "country": "US",
+        "url": "https://musicbrainz.org/release/3676f696-c6d5-49f2-ab52-d8ba6691f508"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/45448d56-1387-44f0-8ffa-3dc13c3179d7/front-250",
+      "tracks_collected_at": "2026-12-12T02:24:38+00:00"
     },
     {
       "id": "e8a5490b-7b22-41f4-99d2-5d03270e0dd5",
@@ -4110,10 +4166,26 @@
       "url": "https://musicbrainz.org/release-group/79c1a4d5-d24f-429d-8d89-2d1005f4fa1c",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/79c1a4d5-d24f-429d-8d89-2d1005f4fa1c/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "37c4a9d8-14ea-4d99-8cce-87d9cd655116",
+          "recording_id": "5f707df9-9032-4b4b-afb4-1d7a3f86039e",
+          "disc": 1,
+          "number": "1",
+          "title": "슈퍼참치",
+          "length_ms": 68000
+        }
+      ],
+      "selected_release": {
+        "id": "722742ca-a2e6-441c-9a0a-68f00a0ce381",
+        "title": "슈퍼참치",
+        "date": "2022-10-21",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/722742ca-a2e6-441c-9a0a-68f00a0ce381"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/79c1a4d5-d24f-429d-8d89-2d1005f4fa1c/front-250",
+      "tracks_collected_at": "2026-12-12T02:24:31+00:00"
     },
     {
       "id": "a91ac39a-0d6c-4255-9833-3ca16229361d",
@@ -6385,10 +6457,26 @@
       "url": "https://musicbrainz.org/release-group/f224bfc0-98ec-4fca-9b72-0cf2c7a53e0d",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/f224bfc0-98ec-4fca-9b72-0cf2c7a53e0d/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "3f82cc7f-3144-4be6-8a58-bfbc1e80699e",
+          "recording_id": "e07f36ae-9249-454a-bceb-dffcfd39b9a6",
+          "disc": 1,
+          "number": "1",
+          "title": "Old Town Road (Seoul Town Road remix)",
+          "length_ms": 114133
+        }
+      ],
+      "selected_release": {
+        "id": "d6944249-df69-4314-8c58-28ca63202d73",
+        "title": "Old Town Road (Seoul Town Road remix)",
+        "date": "2019-07-24",
+        "country": "AF",
+        "url": "https://musicbrainz.org/release/d6944249-df69-4314-8c58-28ca63202d73"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/f224bfc0-98ec-4fca-9b72-0cf2c7a53e0d/front-250",
+      "tracks_collected_at": "2026-12-12T02:24:27+00:00"
     },
     {
       "id": "01f75e25-5401-4001-a90a-685d6e5a1516",
@@ -7573,7 +7661,7 @@
         "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
       ],
       "artist_name": "정국 feat. 박지민",
-      "member": "정국",
+      "member": "지민",
       "first_release_date": "2017-06-02",
       "url": "https://musicbrainz.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164",
       "source": "MusicBrainz",
@@ -7771,7 +7859,7 @@
         "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9"
       ],
       "artist_name": "RM & JK",
-      "member": "정국",
+      "member": "RM",
       "first_release_date": "2016-05-31",
       "url": "https://musicbrainz.org/release-group/8532ff83-e89e-4e24-993c-cccec9a447b1",
       "source": "MusicBrainz",
