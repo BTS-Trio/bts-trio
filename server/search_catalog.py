@@ -16,6 +16,8 @@ from .radar_evidence import load_radar_evidence
 from .activities import served_activities
 from .chart_observations import load_weekly_observations, weekly_observation_text
 
+registered_reports = json.loads((ROOT / 'server' / 'registered_reports.json').read_text(encoding='utf-8-sig'))
+
 
 class SearchRecord(BaseModel):
     model_config = ConfigDict(extra='allow')
@@ -161,6 +163,10 @@ def catalog(*, db_result=None):
         rows.extend(row for row in load_radar_evidence() if row['id'] not in known_ids)
     except (OSError, ValueError, KeyError, TypeError):
         warnings.append('레이더의 주차 근거 자료를 읽지 못했습니다. 일부 후보의 근거 상세는 미연결일 수 있습니다.')
+    for item in registered_reports:
+        rows.append({**item,
+                     'dataset': '등록 분석리포트' if item['kind'] == 'analysis_report' else '등록 보도자료',
+                     'review_status': 'source_checked', 'human_review': 'pending', 'data_source': 'json'})
     for row in rows:
         row.setdefault('data_source', 'json')
     prepared = []
