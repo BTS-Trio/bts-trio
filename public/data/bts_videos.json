@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T01:06:20+00:00",
-  "last_successful_fetch_at": "2026-12-13T01:06:20+00:00",
+  "last_attempt_at": "2026-12-14T00:46:25+00:00",
+  "last_successful_fetch_at": "2026-12-14T00:46:25+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -15,8 +15,21 @@
       "fetched_count": 0
     }
   },
-  "total_count": 16,
+  "total_count": 17,
   "videos": [
+    {
+      "id": "nlxvNts1RAo",
+      "title": "Rain or shine, we light it up!",
+      "published_at": "2026-12-13T11:00:06+00:00",
+      "source_updated_at": "2026-12-13T11:06:24+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=nlxvNts1RAo",
+      "thumbnail_url": "https://i.ytimg.com/vi/nlxvNts1RAo/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-14T00:46:25+00:00",
+      "review_status": "unreviewed"
+    },
     {
       "id": "D5g0EWyv4LY",
       "title": "POV: 30 seconds before stepping on stage🔥 Day 1 in Bangkok!",

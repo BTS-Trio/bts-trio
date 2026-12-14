@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Seoul",
+  "owner": "박찬흠(흠)",
+  "overall": "partial",
+  "submission_folder_id": "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV",
+  "editable_original_folder_id": "1bgle3WmCvSBeuft7-yFDjwm4ngvdZvOi",
+  "editable_originals": "failed_folder_404; directly authored DOCX fallback, not Google export",
+  "files": [
+    {
+      "kind": "meeting",
+      "id": "1Qi4bEYIgCPnukbmrhnJvK0Zerio8NSnz",
+      "name": "내 작업 회의록 로그일지_2026-12-14_박찬흠.docx",
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ],
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "download_url": "https://drive.google.com/uc?export=download&id=1Qi4bEYIgCPnukbmrhnJvK0Zerio8NSnz",
+      "bytes": 39383,
+      "sha256": "6faa3f572f8532e3a6755f4115e4fa84ad8a55597d3bcbccab470aa6c0a6c936",
+      "verified_redownload": true,
+      "word_crc": "passed",
+      "link_count": 7
+    },
+    {
+      "kind": "development",
+      "id": "1qlLV7SwLoriBu44u-TVvXrDiyUTJWJNv",
+      "name": "데일리 개발로그 일지_2026-12-14_박찬흠.docx",
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ],
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "download_url": "https://drive.google.com/uc?export=download&id=1qlLV7SwLoriBu44u-TVvXrDiyUTJWJNv",
+      "bytes": 40408,
+      "sha256": "d4d8ca69ae221e83f940a066eed1f681e216bea45e44821b1f0e6c538fbe934a",
+      "verified_redownload": true,
+      "word_crc": "passed",
+      "link_count": 5
+    },
+    {
+      "kind": "evidence",
+      "id": "1D14byVW0TM0N8JPhSFB3o1hlaGLWYOVA",
+      "name": "작업 증빙자료 목록_2026-12-14_박찬흠.docx",
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ],
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "download_url": "https://drive.google.com/uc?export=download&id=1D14byVW0TM0N8JPhSFB3o1hlaGLWYOVA",
+      "bytes": 39825,
+      "sha256": "55a1abe1fc45b9c0116a4d9195e2dd3dd521873a0686d38a756c6dde4e64f056",
+      "verified_redownload": true,
+      "word_crc": "passed",
+      "link_count": 10
+    }
+  ],
+  "result_report_id": "1hXE1gxd8JD8EWRBmrrxN7QOdtTOQcTVvtquUWUjQu1w",
+  "result_report_url": "https://docs.google.com/document/d/1hXE1gxd8JD8EWRBmrrxN7QOdtTOQcTVvtquUWUjQu1w/edit",
+  "handoff": {
+    "docx_id": "1lBHm_eKQIetE7CBdZyAPCH-teTtKv43i",
+    "zip_id": "1rqJpI7yVtR1FE0Aj3D4nivVBZVJ5lNhs",
+    "report_id": "1IHIVeps0lwuAccVMxihnaWgRshqk4twWQLZ9MxoLrDw"
+  },
+  "source_main": "aafe7667665b409742300884e91032dc9fcb75cf",
+  "source_heum": "e409ffab4c390400ce790f9c60e6722ec33f9333",
+  "branch": "feat/heum-agent-history",
+  "pc_save": "not_connected_to_authorized_Windows_PC",
+  "pc_target": "C:/Users/PC/Documents/ChatGPT/BTS_TRIO/submission-materials/20261214_Heum/daily-records",
+  "github_final_result": "See result_report_url for actual PR/check/merge results",
+  "review": {
+    "rendered_pages": [
+      2,
+      3,
+      2
+    ],
+    "visual_review": "all 7 pages read; no clipping",
+    "markdown_secret_pattern_scan": "passed",
+    "workbook_modified": false
+  }
+}
