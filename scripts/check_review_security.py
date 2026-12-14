@@ -27,7 +27,9 @@ def check(output):
         passed(name)
     with patch.dict(os.environ, {'BTS_TRIO_PREVIEW_PASSWORD':'synthetic-review-check-password',
           'BTS_TRIO_REQUIRE_PREVIEW_PASSWORD':'1','DATABASE_URL':'','SUPABASE_URL':'',
-          'BTS_TRIO_ENABLE_AI':'','BTS_TRIO_ENABLE_HOSTED_AI':'','OPENAI_API_KEY':''}):
+          'BTS_TRIO_ENABLE_AI':'','BTS_TRIO_ENABLE_HOSTED_AI':'','OPENAI_API_KEY':'',
+          'BTS_TRIO_PUBLIC_READ':'0','BTS_TRIO_ENABLE_HOSTED_RESEARCH':'0',
+          'BTS_TRIO_RESEARCH_BACKEND':'sqlite'}):
         from server import main, research_api as api
         from server.research_core import ResearchStore
         async def authentication():
@@ -61,6 +63,8 @@ def check(output):
         payloads={api.Question:api.Question(question='synthetic'),
             api.Claim:api.Claim(record_id='G-02',field='title',expected='Butter'),
             api.DraftInput:api.DraftInput(evidence_ids=['G-02']),
+            api.DraftEdit:api.DraftEdit(title='Synthetic correction',text='Synthetic fixture only',
+                editor='synthetic_fixture',note='Access check only',expected_hash='0'*64),
             api.ReviewInput:api.ReviewInput(entity_type='record',entity_id='G-02',decision='approved',
                 reviewer='synthetic_fixture',note='synthetic test, not real approval')}
         with patch.object(api,'ResearchStore',side_effect=AssertionError('Remote request accessed local storage')):

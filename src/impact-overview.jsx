@@ -1,0 +1,10 @@
+import React, {useEffect,useState} from 'react';
+import {evidenceLink} from './research.jsx';
+
+const names={un_geneva:'UN Geneva',un_news:'UN News',unicef:'UNICEF',hybe_rss:'HYBE RSS',lovemyself:'LOVE MYSELF',kosis_tourism:'KOSIS 관광',kosis_culture:'KOSIS 문화',ksif:'세종학당재단',tour:'한국관광 데이터랩',hybe_direct:'HYBE 직접 수집 정책 점검'};
+const labels={ok:'수집 성공',error:'수집 실패',partial:'일부 성공',empty:'결과 없음',no_data:'결과 없음',blocked:'정책 제한',unknown:'미확인'};
+export function ImpactOverview(){
+ const [data,setData]=useState(null),[state,setState]=useState('loading');
+ useEffect(()=>{let active=true,timer,controller;async function refresh(){controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);try{const r=await fetch('/api/impact/status',{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('unavailable');const d=await r.json();if(!Array.isArray(d.datasets)||!Array.isArray(d.articles))throw Error('invalid');if(active){setData(d);setState(d.state);}}catch{if(active)setState('error');}finally{clearTimeout(timeout);if(active)timer=setTimeout(refresh,60000);}}refresh();return()=>{active=false;clearTimeout(timer);controller?.abort();};},[]);
+ return <section className="archive-records" aria-label="글로벌 영향력 수집 현황"><h3>글로벌 영향력 수집 현황</h3><p className="muted" role="status">{state==='connected'?'공동 DB 조회 성공':state==='loading'?'조회 중':state==='not_configured'?'공동 DB 미연결':'조회 실패 · 마지막 성공 자료가 남아 있을 수 있습니다.'}</p>{data?.state==='connected'&&<><p className="muted">통계는 배경 자료이며 BTS의 인과적 영향이 입증된 수치가 아닙니다. 기사 후보는 사람 검토 전입니다.</p><ul>{data.datasets.map(d=><li key={d.dataset}><strong>{names[d.dataset]||d.dataset}</strong> · {d.policy_diagnostic?'정책 확인':`${d.count}건`} · {labels[d.status]||'미확인'} · {d.checked_at?new Date(d.checked_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'수집 이력 없음'}</li>)}</ul><details><summary>최근 저장 기사 후보 (최대 50건)</summary><ul>{data.articles.map(a=><li key={a.id}><a href={evidenceLink(a.id)}>{a.title}</a> · {a.source} · 검토 필요</li>)}</ul>{!data.articles.length&&<p>표시할 후보 없음</p>}</details></>}</section>;
+}

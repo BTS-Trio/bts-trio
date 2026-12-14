@@ -75,7 +75,7 @@ export function externalSourceURL(value) {
 }
 
 export function ProofRecord({ id }) {
-  const result = useApi('/api/search/evidence/' + encodeURIComponent(id));
+  const result = useApi((id.startsWith('IMPACT-STAGE-') ? '/api/impact/evidence/' : '/api/search/evidence/') + encodeURIComponent(id));
   if (result.status !== 'ready') return <div className="empty"><Status status={result.status} /></div>;
   const item = result.data;
   const sourceURL = externalSourceURL(item.url);

@@ -16,6 +16,8 @@ _cache = {}
 
 
 def access_reason(request):
+    if os.environ.get('BTS_TRIO_PUBLIC_READ') == '1' and not getattr(request.state, 'preview_authenticated', False):
+        return 'authentication_required' 
     if request.client and request.client.host in {'127.0.0.1', '::1', 'testclient'}:
         try:
             local_request(request)

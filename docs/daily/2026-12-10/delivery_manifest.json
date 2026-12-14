@@ -1,0 +1,65 @@
+{
+  "date_kst": "2026-12-10",
+  "status": "partial",
+  "submission_folder_id": "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV",
+  "editing_folder_id": "1bgle3WmCvSBeuft7-yFDjwm4ngvdZvOi",
+  "results_folder_id": "1IcApJTx8zd3VBBV9PD6JEc0DFbHDi6ie",
+  "report_id": "1AUYd__aJluFnRR2gGBDrai_liYuwNTOzpa7mQTbQ8pY",
+  "handoff": {
+    "report_id": "1IB58hT8VMMDlMXzGIM5nRZM0LzsIqIXPspqZ-wA6e-M",
+    "docx_id": "1VrRGLpdb7FhxrNZyWKFs-1J9XayNYHxQ",
+    "zip_id": "1v5kT9KD9oOrsnUObYL10C3FJ0dKlYVyZ"
+  },
+  "files": [
+    {
+      "kind": "meeting",
+      "filename": "내 작업 회의록 로그일지_2026-12-10_박찬흠.docx",
+      "word_id": "1__A6A7mD39GiOZpE5id6EodXvIwGt-D3",
+      "google_original_id": null,
+      "original_status": "failed: specified folder 404 via Drive connector and browser",
+      "word_creation": "directly authored fallback; not Google Docs export",
+      "download_url": "https://drive.google.com/uc?export=download&id=1__A6A7mD39GiOZpE5id6EodXvIwGt-D3",
+      "bytes": 39643,
+      "sha256": "4bfbe8bc5f59c36d1973eb5458324c079cb25d9787f5075b45870713d85a74e5",
+      "redownload_byte_match": true,
+      "word_structure": "passed"
+    },
+    {
+      "kind": "development",
+      "filename": "데일리 개발로그 일지_2026-12-10_박찬흠.docx",
+      "word_id": "1pQrX29UR3TRuZ_lNU5wAfCYDVsNSxzcB",
+      "google_original_id": null,
+      "original_status": "failed: specified folder 404 via Drive connector and browser",
+      "word_creation": "directly authored fallback; not Google Docs export",
+      "download_url": "https://drive.google.com/uc?export=download&id=1pQrX29UR3TRuZ_lNU5wAfCYDVsNSxzcB",
+      "bytes": 40535,
+      "sha256": "8652a4f24c23f4f281a46698176ee9206eb6470511cdbd8fc437182297adbe6b",
+      "redownload_byte_match": true,
+      "word_structure": "passed"
+    },
+    {
+      "kind": "evidence",
+      "filename": "작업 증빙자료 목록_2026-12-10_박찬흠.docx",
+      "word_id": "1K7vJYnIYv1ak8YK0JEud-Q5omrLAPdMM",
+      "google_original_id": null,
+      "original_status": "failed: specified folder 404 via Drive connector and browser",
+      "word_creation": "directly authored fallback; not Google Docs export",
+      "download_url": "https://drive.google.com/uc?export=download&id=1K7vJYnIYv1ak8YK0JEud-Q5omrLAPdMM",
+      "bytes": 39080,
+      "sha256": "8a7fa498c7a16402736c42f0fbfeb61e2b1d8af32eece36cff837a9ac54cbf21",
+      "redownload_byte_match": true,
+      "word_structure": "passed"
+    }
+  ],
+  "PC_status": "unavailable: permitted Windows endpoint not exposed; not saved",
+  "task_sheet": "read only; H10/12 and C4/9 completed",
+  "integration": {
+    "main_baseline": "699bd2304fadaeeda0d90afa76015b34a1c579c1",
+    "local_python": "3.12.16",
+    "test_group": "17 run: 1 failure, 5 errors",
+    "environment_error": "psycopg package missing",
+    "regression": "reference_year None instead of 2021; reproduced on latest main too",
+    "merge_status": "blocked by failed checks; do not merge or bypass"
+  },
+  "source_scope": "markdown records and manifest only; pre-existing remote branch has collected dataset updates; no Word binary/DB/credentials in git"
+}
