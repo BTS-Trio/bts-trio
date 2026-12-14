@@ -3,8 +3,8 @@
   "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-13T01:06:50+00:00",
-  "last_successful_fetch_at": "2026-12-13T01:06:20+00:00",
+  "last_attempt_at": "2026-12-14T00:47:02+00:00",
+  "last_successful_fetch_at": "2026-12-14T00:46:25+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -17,10 +17,40 @@
       "fetched_count": 0
     }
   },
-  "total_count": 16,
-  "new_count": 0,
+  "total_count": 17,
+  "new_count": 1,
   "changed_count": 0,
   "records": [
+    {
+      "id": "ACTIVITY-YOUTUBE-nlxvNts1RAo",
+      "title": "Rain or shine, we light it up!",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=nlxvNts1RAo",
+      "url": "https://www.youtube.com/watch?v=nlxvNts1RAo",
+      "video_id": "nlxvNts1RAo",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-13T11:00:06+00:00",
+      "date": "2026-12-13",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-13T11:06:24+00:00",
+      "collected_at": "2026-12-14T00:46:25+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "e12cffafaffdbfa40ec49f3c19ca9ccd6aade0dc13942d53fd791419a02039e7"
+    },
     {
       "id": "ACTIVITY-YOUTUBE-D5g0EWyv4LY",
       "title": "POV: 30 seconds before stepping on stage🔥 Day 1 in Bangkok!",
