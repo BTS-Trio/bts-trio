@@ -1,0 +1,119 @@
+name: Register Cloud Run deployment
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full source commit SHA verified in the Cloud Run console
+        required: true
+        type: string
+      revision:
+        description: Existing healthy Cloud Run revision (bts-trio-...)
+        required: true
+        type: string
+permissions:
+  contents: read
+  deployments: write
+concurrency:
+  group: register-cloud-run-deployment
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify public health and record the existing deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_RUN_ID: ${{ github.run_id }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          CLOUD_RUN_REVISION: ${{ inputs.revision }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.parse
+          import urllib.request
+
+          # This records a deployment already verified by the operator in GCP.
+          # The public health check does not independently attest its source SHA.
+          # No rollout, database write, GCP credentials, or checkout is performed.
+          sha = os.environ["SOURCE_SHA"].strip()
+          revision = os.environ["CLOUD_RUN_REVISION"].strip()
+          if not re.fullmatch(r"[0-9a-f]{40}", sha):
+              raise SystemExit("A full lowercase source commit SHA is required")
+          if not re.fullmatch(r"bts-trio-[0-9]+-[a-z0-9]+", revision):
+              raise SystemExit("An existing bts-trio revision name is required")
+          site = "https://bts-trio-640337869216.asia-northeast3.run.app/"
+          environment = "production - Cloud Run"
+          with urllib.request.urlopen(site + "api/health", timeout=45) as response:
+              if response.status != 200:
+                  raise SystemExit("Public health check did not return HTTP 200")
+              health = json.load(response)
+          if not isinstance(health, dict):
+              raise SystemExit("Unexpected public health response")
+
+          repository = os.environ["GH_REPOSITORY"]
+          if repository != "BTS-Trio/bts-trio":
+              raise SystemExit("This recorder is restricted to BTS-Trio/bts-trio")
+          api = "https://api.github.com/repos/" + repository
+          headers = {
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "BTS-TRIO-deployment-recorder",
+          }
+          def request(path, body=None):
+              req = urllib.request.Request(
+                  api + path,
+                  data=None if body is None else json.dumps(body).encode("utf-8"),
+                  headers=headers,
+                  method="GET" if body is None else "POST",
+              )
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.load(response)
+
+          commit = request("/commits/" + sha)
+          if commit["sha"] != sha:
+              raise SystemExit("Source commit could not be verified in GitHub")
+          query = urllib.parse.urlencode({"sha": sha, "environment": environment, "per_page": 100})
+          deployments = request("/deployments?" + query)
+          existing = next((item for item in deployments
+                           if item.get("payload", {}).get("cloud_run_revision") == revision), None)
+          deployment = existing or request("/deployments", {
+              "ref": sha,
+              "task": "record_existing_cloud_run",
+              "auto_merge": False,
+              "required_contexts": [],
+              "environment": environment,
+              "description": "Register an existing healthy Cloud Run revision; no rollout",
+              "production_environment": True,
+              "transient_environment": False,
+              "payload": {"cloud_run_revision": revision, "verification": "operator-confirmed GCP source; public HTTP health"},
+          })
+          status = request("/deployments/" + str(deployment["id"]) + "/statuses", {
+              "state": "success",
+              "environment": environment,
+              "environment_url": site,
+              "log_url": "https://github.com/" + repository + "/actions/runs/" + os.environ["GH_RUN_ID"],
+              "description": "Existing " + revision + "; public health HTTP 200",
+              "auto_inactive": False,
+          })
+          if status.get("environment_url") != site:
+              raise SystemExit("Deployment URL verification failed")
+          summary = [
+              "## Existing Cloud Run deployment registered",
+              "- Public URL: " + site,
+              "- Source SHA (verified in GCP before dispatch): " + sha,
+              "- Revision: " + revision,
+              "- Deployment ID: " + str(deployment["id"]),
+              "- No server rollout or database change was performed by this job.",
+              "- Historical Render deployment records were preserved.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write("\n".join(summary) + "\n")
+          print("Verified GitHub deployment URL:", site)
+          print("Deployment ID:", deployment["id"])
+          PY
