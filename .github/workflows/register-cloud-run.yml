@@ -47,7 +47,7 @@ jobs:
           if not re.fullmatch(r"bts-trio-[0-9]+-[a-z0-9]+", revision):
               raise SystemExit("An existing bts-trio revision name is required")
           site = "https://bts-trio-640337869216.asia-northeast3.run.app/"
-          environment = "production - Cloud Run"
+          environment = "BTS TRIO · 현재 사이트 (GCP)"
           with urllib.request.urlopen(site + "api/health", timeout=45) as response:
               if response.status != 200:
                   raise SystemExit("Public health check did not return HTTP 200")
@@ -78,7 +78,7 @@ jobs:
           commit = request("/commits/" + sha)
           if commit["sha"] != sha:
               raise SystemExit("Source commit could not be verified in GitHub")
-          query = urllib.parse.urlencode({"sha": sha, "environment": environment, "per_page": 100})
+          query = urllib.parse.urlencode({"sha": sha, "task": "record_existing_cloud_run", "per_page": 100})
           deployments = request("/deployments?" + query)
           existing = next((item for item in deployments
                            if item.get("payload", {}).get("cloud_run_revision") == revision), None)
