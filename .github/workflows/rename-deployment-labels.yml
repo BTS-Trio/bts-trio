@@ -1,0 +1,113 @@
+name: Rename deployment display labels
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  deployments: write
+concurrency:
+  group: register-cloud-run-deployment
+  cancel-in-progress: false
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Relabel existing deployment records without creating or deleting them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.parse
+          import urllib.request
+
+          repository = os.environ["GH_REPOSITORY"]
+          if repository != "BTS-Trio/bts-trio":
+              raise SystemExit("Unexpected repository")
+          api = "https://api.github.com/repos/" + repository
+          headers = {
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "BTS-TRIO-deployment-labels",
+          }
+          def request(path, body=None):
+              req = urllib.request.Request(
+                  api + path,
+                  data=None if body is None else json.dumps(body).encode("utf-8"),
+                  headers=headers,
+                  method="GET" if body is None else "POST",
+              )
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.load(response)
+
+          current = "BTS TRIO · 현재 사이트 (GCP)"
+          archive = "이전 배포 기록 · Render (사용 종료)"
+          site = "https://bts-trio-640337869216.asia-northeast3.run.app/"
+          records = request("/deployments?per_page=100")
+          if len(records) >= 100:
+              raise SystemExit("Review pagination before relabeling more records")
+          before = {item["id"]: (item["sha"], item["ref"]) for item in records}
+          planned = []
+          # Preflight every record before changing any display metadata.
+          for item in records:
+              path = "/deployments/" + str(item["id"])
+              statuses = request(path + "/statuses?per_page=1")
+              if not statuses:
+                  continue
+              latest = statuses[0]
+              old_name = latest.get("environment") or item["environment"]
+              if old_name == "production - Cloud Run":
+                  if item["id"] != 8533391845 or latest.get("environment_url") != site:
+                      raise SystemExit("Unexpected Cloud Run record; review before changing")
+                  new_name = current
+                  state = latest["state"]
+              elif old_name == "main - bts-trio-preview":
+                  url = latest.get("environment_url", "")
+                  if url and urllib.parse.urlparse(url).hostname != "bts-trio-preview.onrender.com":
+                      raise SystemExit("Unexpected historical Render URL")
+                  new_name = archive
+                  state = "inactive"
+              else:
+                  continue
+              planned.append((path, new_name, state, latest))
+
+          for path, name, state, latest in planned:
+              result = request(path + "/statuses", {
+                  "state": state,
+                  "environment": name,
+                  "environment_url": latest.get("environment_url", ""),
+                  "log_url": latest.get("log_url") or latest.get("target_url") or "",
+                  "description": "Display label updated; historical record preserved; no server action",
+                  "auto_inactive": False,
+              })
+              if result.get("environment") != name:
+                  raise SystemExit("Display name readback did not match")
+              time.sleep(1)
+
+          after_records = request("/deployments?per_page=100")
+          after = {item["id"]: (item["sha"], item["ref"]) for item in after_records}
+          if before != after:
+              raise SystemExit("Deployment IDs or source refs changed; inspect concurrent updates")
+          counts = {}
+          for item in after_records:
+              latest = request("/deployments/" + str(item["id"]) + "/statuses?per_page=1")
+              if latest:
+                  name = latest[0].get("environment") or item["environment"]
+                  counts[name] = counts.get(name, 0) + 1
+          if counts.get("production - Cloud Run") or counts.get("main - bts-trio-preview"):
+              raise SystemExit("Some old display labels remain")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write("## Deployment display labels updated\n")
+              for name, count in sorted(counts.items()):
+                  output.write("- " + name + ": " + str(count) + " records\n")
+              output.write("- Deployment IDs, source SHAs, refs, and URLs preserved.\n")
+              output.write("- Render records marked inactive in GitHub only.\n")
+              output.write("- No server deployment, DB write, environment deletion, or GCP change.\n")
+          print("Relabeled records:", len(planned))
+          print("Deployment records preserved:", len(before))
+          PY
