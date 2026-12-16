@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "status": "error",
-  "last_attempt_at": "2026-12-15T06:31:15+00:00",
-  "last_successful_fetch_at": "2026-12-14T00:46:25+00:00",
+  "status": "partial",
+  "last_attempt_at": "2026-12-16T04:16:51+00:00",
+  "last_successful_fetch_at": "2026-12-16T04:16:51+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "error",
-      "fetched_count": 0
+      "status": "ok",
+      "fetched_count": 15
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
@@ -15,19 +15,32 @@
       "fetched_count": 0
     }
   },
-  "total_count": 17,
+  "total_count": 18,
   "videos": [
+    {
+      "id": "MPM6cfKaYz4",
+      "title": "‘Body to Body’ (feat. ARMY) in Kuala Lumpur",
+      "published_at": "2026-12-14T11:00:21+00:00",
+      "source_updated_at": "2026-12-15T06:27:11+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=MPM6cfKaYz4",
+      "thumbnail_url": "https://i.ytimg.com/vi/MPM6cfKaYz4/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-16T04:16:50+00:00",
+      "review_status": "unreviewed"
+    },
     {
       "id": "nlxvNts1RAo",
       "title": "Rain or shine, we light it up!",
       "published_at": "2026-12-13T11:00:06+00:00",
-      "source_updated_at": "2026-12-13T11:06:24+00:00",
+      "source_updated_at": "2026-12-14T09:11:20+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=nlxvNts1RAo",
       "thumbnail_url": "https://i.ytimg.com/vi/nlxvNts1RAo/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-14T00:46:25+00:00",
+      "collected_at": "2026-12-16T04:16:50+00:00",
       "review_status": "unreviewed"
     },
     {
