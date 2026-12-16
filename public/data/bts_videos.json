@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "partial",
-  "last_attempt_at": "2026-12-16T04:16:51+00:00",
-  "last_successful_fetch_at": "2026-12-16T04:16:51+00:00",
+  "status": "ok",
+  "last_attempt_at": "2026-12-16T19:24:47+00:00",
+  "last_successful_fetch_at": "2026-12-16T19:24:47+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -11,12 +11,25 @@
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "error",
+      "status": "ok",
       "fetched_count": 0
     }
   },
-  "total_count": 18,
+  "total_count": 19,
   "videos": [
+    {
+      "id": "cn48ZpDjQUM",
+      "title": "[PREVIEW] BTS WORLD TOUR ‘ARIRANG’ IN NEW JERSEY SPOT",
+      "published_at": "2026-12-16T13:00:34+00:00",
+      "source_updated_at": "2026-12-16T13:00:35+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=cn48ZpDjQUM",
+      "thumbnail_url": "https://i.ytimg.com/vi/cn48ZpDjQUM/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-16T19:24:47+00:00",
+      "review_status": "unreviewed"
+    },
     {
       "id": "MPM6cfKaYz4",
       "title": "‘Body to Body’ (feat. ARMY) in Kuala Lumpur",
@@ -34,13 +47,13 @@
       "id": "nlxvNts1RAo",
       "title": "Rain or shine, we light it up!",
       "published_at": "2026-12-13T11:00:06+00:00",
-      "source_updated_at": "2026-12-14T09:11:20+00:00",
+      "source_updated_at": "2026-12-16T13:17:11+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=nlxvNts1RAo",
       "thumbnail_url": "https://i.ytimg.com/vi/nlxvNts1RAo/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-16T04:16:50+00:00",
+      "collected_at": "2026-12-16T19:24:47+00:00",
       "review_status": "unreviewed"
     },
     {

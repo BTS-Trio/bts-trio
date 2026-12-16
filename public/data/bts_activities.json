@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-16T04:17:29+00:00",
-  "last_successful_fetch_at": "2026-12-16T04:16:51+00:00",
+  "last_attempt_at": "2026-12-16T19:25:21+00:00",
+  "last_successful_fetch_at": "2026-12-16T19:24:47+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -13,14 +13,44 @@
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "error",
+      "status": "ok",
       "fetched_count": 0
     }
   },
-  "total_count": 18,
+  "total_count": 19,
   "new_count": 1,
   "changed_count": 1,
   "records": [
+    {
+      "id": "ACTIVITY-YOUTUBE-cn48ZpDjQUM",
+      "title": "[PREVIEW] BTS WORLD TOUR ‘ARIRANG’ IN NEW JERSEY SPOT",
+      "kind": "performance",
+      "category": "공연·투어 관련 영상",
+      "activity_section": "performance",
+      "activity_type": "공연·투어 관련 영상",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공연·투어 관련 영상입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=cn48ZpDjQUM",
+      "url": "https://www.youtube.com/watch?v=cn48ZpDjQUM",
+      "video_id": "cn48ZpDjQUM",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-16T13:00:34+00:00",
+      "date": "2026-12-16",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-16T13:00:35+00:00",
+      "collected_at": "2026-12-16T19:24:47+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "73c31e38ca195feca0526b6a872ce7ed5e668f13c7052aa5c7a5eba550cf7a84"
+    },
     {
       "id": "ACTIVITY-YOUTUBE-MPM6cfKaYz4",
       "title": "‘Body to Body’ (feat. ARMY) in Kuala Lumpur",
@@ -69,8 +99,8 @@
       "date": "2026-12-13",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-14T09:11:20+00:00",
-      "collected_at": "2026-12-16T04:16:50+00:00",
+      "source_updated_at": "2026-12-16T13:17:11+00:00",
+      "collected_at": "2026-12-16T19:24:47+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -79,7 +109,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "79e503c36bdc9eed83139f6d848dc49a8f9c0bd13c70479b3c6e89eb0280977d"
+      "content_hash": "40a0944d417c517072d11036ec33e7506bab372788dd8629cadb1cc0ee39d603"
     },
     {
       "id": "ACTIVITY-YOUTUBE-D5g0EWyv4LY",
