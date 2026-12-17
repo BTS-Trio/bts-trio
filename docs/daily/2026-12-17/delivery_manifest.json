@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-17",
+  "owner": "박찬흠(흠)",
+  "overall": "partial",
+  "submission_folder_id": "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV",
+  "editable_original_folder_id": "1bgle3WmCvSBeuft7-yFDjwm4ngvdZvOi",
+  "editable_originals": "failed_folder_404; directly authored Word fallback, not Google export",
+  "files": [
+    {
+      "kind": "meeting",
+      "id": "1ejYL_nkOy5ouOIP3Drlw7clA990pXD5d",
+      "name": "내 작업 회의록 로그일지_2026-12-17_박찬흠.docx",
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ],
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "download_url": "https://drive.google.com/uc?export=download&id=1ejYL_nkOy5ouOIP3Drlw7clA990pXD5d",
+      "bytes": 38725,
+      "sha256": "7bdfde4a7d74da868c31f58eaf06923d5bbf9aaf69579e59c4aa71549ff45ba9",
+      "verified_redownload": true
+    },
+    {
+      "kind": "development",
+      "id": "1H8c3LqthKZ22Cr3xoKc_WtVka51O2j-q",
+      "name": "데일리 개발로그 일지_2026-12-17_박찬흠.docx",
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ],
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "download_url": "https://drive.google.com/uc?export=download&id=1H8c3LqthKZ22Cr3xoKc_WtVka51O2j-q",
+      "bytes": 40700,
+      "sha256": "86887e041543d165d34d5f23fc9a4ed8722cf8b100757f1c7d35ec63be63adcb",
+      "verified_redownload": true
+    },
+    {
+      "kind": "evidence",
+      "id": "1wHeIeMIqVotAIjz4-iJJnbLuyS2z8PC_",
+      "name": "작업 증빙자료 목록_2026-12-17_박찬흠.docx",
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ],
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "download_url": "https://drive.google.com/uc?export=download&id=1wHeIeMIqVotAIjz4-iJJnbLuyS2z8PC_",
+      "bytes": 39556,
+      "sha256": "69aa33d83901f3b061de67c17a19b2dd05dff92ad1da9360c57830e4bab83028",
+      "verified_redownload": true
+    }
+  ],
+  "result_report_id": "1YbP_xBMyuQjsxU1j4jOJwR1qxxJKBQUoalKvLcbwdXM",
+  "handoff": {
+    "docx": "1i2weaU5OTSfEekaNMTBBD_kubC1K3vWp",
+    "zip": "1Rz0FtSVUiyQYK310h5_VCemTOpU3b0D7",
+    "report": "1OK4aaF_XOXOcaR4q4TOZTYSlHGTBqPwYxJtDRqjd-6c"
+  },
+  "source_main": "64f0b9b6ce06ec2efb7e9541ca8db7fecc2455fc",
+  "source_heum": "44e64635e70f79dfe22cefbfd6d69ce369d104a6",
+  "branch": "feat/heum-agent-history",
+  "PC": "unavailable: Linux, no permitted Windows connection",
+  "pc_target": "C:/Users/PC/Documents/ChatGPT/BTS_TRIO/submission-materials/20261217_Heum/daily-records",
+  "review": {
+    "pages": [
+      1,
+      3,
+      2
+    ],
+    "visual_review": "all six pages read",
+    "table_statuses": 21,
+    "workbook_modified": false,
+    "word_structure": "passed",
+    "pattern_scan": "passed"
+  },
+  "github_result": "Existing PR116 must be reused. See result report for actual push/check/merge results. Existing collected JSON requires review; action_required is not success."
+}
