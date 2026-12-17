@@ -3,8 +3,8 @@
   "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-17T05:40:18+00:00",
-  "last_successful_fetch_at": "2026-12-17T05:39:44+00:00",
+  "last_attempt_at": "2026-12-17T15:46:31+00:00",
+  "last_successful_fetch_at": "2026-12-17T15:45:57+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -19,7 +19,7 @@
   },
   "total_count": 19,
   "new_count": 0,
-  "changed_count": 0,
+  "changed_count": 1,
   "records": [
     {
       "id": "ACTIVITY-YOUTUBE-cn48ZpDjQUM",
@@ -69,8 +69,8 @@
       "date": "2026-12-14",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-15T06:27:11+00:00",
-      "collected_at": "2026-12-16T04:16:50+00:00",
+      "source_updated_at": "2026-12-17T11:46:50+00:00",
+      "collected_at": "2026-12-17T15:45:57+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -79,7 +79,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "6db4f8892c481219378d766d1f8169aafb5b257a5874cc3976ec26176071a452"
+      "content_hash": "c9283118fe7d1402f1818e8c1351655cf120047c4a6e7db95f03a5cd2ebaf063"
     },
     {
       "id": "ACTIVITY-YOUTUBE-nlxvNts1RAo",

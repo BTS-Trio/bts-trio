@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "status": "ok",
+  "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-17T05:40:18+00:00",
-  "last_successful_fetch_at": "2026-12-17T05:40:18+00:00",
+  "last_attempt_at": "2026-12-17T15:46:31+00:00",
+  "last_successful_fetch_at": "2026-12-17T15:46:31+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "ok",
-      "listed": 94,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
@@ -23,15 +23,15 @@
     "09720eec-3871-49d5-932d-eb7542768cd3": {
       "name": "Jin",
       "member": "진",
-      "status": "ok",
-      "listed": 15,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "b629da42-c668-49d2-be67-498605ee2a13": {
       "name": "SUGA",
       "member": "슈가",
-      "status": "ok",
-      "listed": 7,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
@@ -60,19 +60,19 @@
       "member": "뷔",
       "status": "ok",
       "listed": 17,
-      "details_failed": 0
+      "details_failed": 1
     },
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
       "name": "Jung Kook",
       "member": "정국",
       "status": "ok",
       "listed": 25,
-      "details_failed": 0
+      "details_failed": 1
     }
   },
   "total_count": 211,
-  "track_count": 528,
-  "detailed_album_count": 118,
+  "track_count": 531,
+  "detailed_album_count": 121,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -6884,10 +6884,26 @@
       "url": "https://musicbrainz.org/release-group/f9b61cfd-aa04-4042-ae25-02834726aa07",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/f9b61cfd-aa04-4042-ae25-02834726aa07/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "313fed82-749c-49c3-99dd-8d6df9c7a552",
+          "recording_id": "a21b7712-295f-4a8b-8b02-00812b21d62b",
+          "disc": 1,
+          "number": "1",
+          "title": "Chicken Noodle Soup",
+          "length_ms": 235497
+        }
+      ],
+      "selected_release": {
+        "id": "e2fc63af-3951-4994-8c74-d0c2db724fd4",
+        "title": "Chicken Noodle Soup",
+        "date": "2019-09-27",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/e2fc63af-3951-4994-8c74-d0c2db724fd4"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/f9b61cfd-aa04-4042-ae25-02834726aa07/front-250",
+      "tracks_collected_at": "2026-12-17T15:46:22+00:00"
     },
     {
       "id": "b44dc3b3-ede8-4a4a-8e88-6aec02de8e02",
@@ -8434,10 +8450,26 @@
       "url": "https://musicbrainz.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "8c49ad17-a109-46cd-8b19-79b6e6f8907c",
+          "recording_id": "691af915-3a9f-4e90-af43-c1b903777feb",
+          "disc": 1,
+          "number": "1",
+          "title": "We Don’t Talk Anymore",
+          "length_ms": 223000
+        }
+      ],
+      "selected_release": {
+        "id": "1fa0e159-fb46-4fc4-8797-8decd89e5cf4",
+        "title": "We Don’t Talk Anymore, Part 2",
+        "date": "2017-06-02",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/1fa0e159-fb46-4fc4-8797-8decd89e5cf4"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164/front-250",
+      "tracks_collected_at": "2026-12-17T15:46:25+00:00"
     },
     {
       "id": "187fb531-6ba3-43ef-95d3-9307f2da2e9b",
@@ -9078,10 +9110,26 @@
       "url": "https://musicbrainz.org/release-group/5a395842-5652-4bfd-adad-6a00a1063f07",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/5a395842-5652-4bfd-adad-6a00a1063f07/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "512e3e7a-3c07-4211-923f-62c7eb7ab50b",
+          "recording_id": "ce838508-254b-4bd6-825d-69c9ca9fed89",
+          "disc": 1,
+          "number": "1",
+          "title": "Fantastic",
+          "length_ms": 219000
+        }
+      ],
+      "selected_release": {
+        "id": "52010438-d916-481b-a9e3-33ad2fb3a88a",
+        "title": "Fantastic",
+        "date": "2015-08-04",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/52010438-d916-481b-a9e3-33ad2fb3a88a"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/5a395842-5652-4bfd-adad-6a00a1063f07/front-250",
+      "tracks_collected_at": "2026-12-17T15:46:18+00:00"
     },
     {
       "id": "84418d5d-dccd-4d48-9352-7e3375ee4411",

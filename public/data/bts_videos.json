@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T05:39:44+00:00",
-  "last_successful_fetch_at": "2026-12-17T05:39:44+00:00",
+  "last_attempt_at": "2026-12-17T15:45:57+00:00",
+  "last_successful_fetch_at": "2026-12-17T15:45:57+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -34,13 +34,13 @@
       "id": "MPM6cfKaYz4",
       "title": "‘Body to Body’ (feat. ARMY) in Kuala Lumpur",
       "published_at": "2026-12-14T11:00:21+00:00",
-      "source_updated_at": "2026-12-15T06:27:11+00:00",
+      "source_updated_at": "2026-12-17T11:46:50+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=MPM6cfKaYz4",
       "thumbnail_url": "https://i.ytimg.com/vi/MPM6cfKaYz4/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-16T04:16:50+00:00",
+      "collected_at": "2026-12-17T15:45:57+00:00",
       "review_status": "unreviewed"
     },
     {
