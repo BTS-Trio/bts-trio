@@ -3,8 +3,8 @@
   "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-17T15:46:31+00:00",
-  "last_successful_fetch_at": "2026-12-17T15:45:57+00:00",
+  "last_attempt_at": "2026-12-18T05:06:33+00:00",
+  "last_successful_fetch_at": "2026-12-18T05:06:10+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -19,7 +19,7 @@
   },
   "total_count": 19,
   "new_count": 0,
-  "changed_count": 1,
+  "changed_count": 2,
   "records": [
     {
       "id": "ACTIVITY-YOUTUBE-cn48ZpDjQUM",
@@ -39,8 +39,8 @@
       "date": "2026-12-16",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-16T13:00:35+00:00",
-      "collected_at": "2026-12-16T19:24:47+00:00",
+      "source_updated_at": "2026-12-18T02:53:46+00:00",
+      "collected_at": "2026-12-18T05:06:10+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -49,7 +49,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "73c31e38ca195feca0526b6a872ce7ed5e668f13c7052aa5c7a5eba550cf7a84"
+      "content_hash": "772a223c4ff2eefeb695170d677b1c4b2e7017b6fe5aa0a20bc0b2b6f240b572"
     },
     {
       "id": "ACTIVITY-YOUTUBE-MPM6cfKaYz4",
@@ -99,8 +99,8 @@
       "date": "2026-12-13",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-16T13:17:11+00:00",
-      "collected_at": "2026-12-16T19:24:47+00:00",
+      "source_updated_at": "2026-12-16T22:10:41+00:00",
+      "collected_at": "2026-12-18T05:06:10+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -109,7 +109,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "40a0944d417c517072d11036ec33e7506bab372788dd8629cadb1cc0ee39d603"
+      "content_hash": "115ee74d57cfe2001ff29d3f0ac169be1275d7cf06231fcc70e06fec08495028"
     },
     {
       "id": "ACTIVITY-YOUTUBE-D5g0EWyv4LY",

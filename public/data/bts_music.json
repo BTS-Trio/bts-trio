@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "ok",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-17T15:46:31+00:00",
-  "last_successful_fetch_at": "2026-12-17T15:46:31+00:00",
+  "last_attempt_at": "2026-12-18T05:06:33+00:00",
+  "last_successful_fetch_at": "2026-12-18T05:06:33+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 94,
       "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
@@ -23,15 +23,15 @@
     "09720eec-3871-49d5-932d-eb7542768cd3": {
       "name": "Jin",
       "member": "진",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 15,
       "details_failed": 0
     },
     "b629da42-c668-49d2-be67-498605ee2a13": {
       "name": "SUGA",
       "member": "슈가",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 7,
       "details_failed": 0
     },
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
@@ -60,19 +60,19 @@
       "member": "뷔",
       "status": "ok",
       "listed": 17,
-      "details_failed": 1
+      "details_failed": 0
     },
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
       "name": "Jung Kook",
       "member": "정국",
       "status": "ok",
       "listed": 25,
-      "details_failed": 1
+      "details_failed": 0
     }
   },
   "total_count": 211,
-  "track_count": 531,
-  "detailed_album_count": 121,
+  "track_count": 551,
+  "detailed_album_count": 125,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -4590,10 +4590,34 @@
       "url": "https://musicbrainz.org/release-group/72b087b3-d519-41e8-a4b8-a22db79eb8ea",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/72b087b3-d519-41e8-a4b8-a22db79eb8ea/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "10ce6128-d44b-48ed-a304-6a9605194429",
+          "recording_id": "c3806bcf-e087-455a-97f9-782aa7ae831b",
+          "disc": 1,
+          "number": "1",
+          "title": "Left and Right (Galantis remix)",
+          "length_ms": 165269
+        },
+        {
+          "id": "47fc56ee-ab9b-41ee-846c-fda460eddda4",
+          "recording_id": "e6d38e00-9aad-4053-a1bd-b6882b14a964",
+          "disc": 1,
+          "number": "2",
+          "title": "Left and Right",
+          "length_ms": 154486
+        }
+      ],
+      "selected_release": {
+        "id": "83e4bf94-7a18-4375-9f02-b9de3d05eacf",
+        "title": "Left and Right (Galantis remix)",
+        "date": "2022-09-09",
+        "country": null,
+        "url": "https://musicbrainz.org/release/83e4bf94-7a18-4375-9f02-b9de3d05eacf"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/72b087b3-d519-41e8-a4b8-a22db79eb8ea/front-250",
+      "tracks_collected_at": "2026-12-18T05:06:33+00:00"
     },
     {
       "id": "d385e40a-3332-47c5-9513-0945fd20e222",
@@ -8836,10 +8860,34 @@
       "url": "https://musicbrainz.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "bde0bd01-8d52-4023-9b6f-84a0230cbed7",
+          "recording_id": "181e0d63-ae73-4520-a31f-559fc50f19c8",
+          "disc": 1,
+          "number": "1",
+          "title": "It’s Definitely You",
+          "length_ms": 230693
+        },
+        {
+          "id": "fbf7f155-84de-497f-8ff5-4a27e0fda7fa",
+          "recording_id": "881f0d60-f73c-4c89-a95b-3cc906b70716",
+          "disc": 1,
+          "number": "2",
+          "title": "It’s Definitely You (instrumental)",
+          "length_ms": 230719
+        }
+      ],
+      "selected_release": {
+        "id": "d8821cf3-2a1d-4a7f-acd6-0a098d40704f",
+        "title": "HWARANG, Pt. 2 (Music from the Original TV Series)",
+        "date": "2016-12-20",
+        "country": "AF",
+        "url": "https://musicbrainz.org/release/d8821cf3-2a1d-4a7f-acd6-0a098d40704f"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f/front-250",
+      "tracks_collected_at": "2026-12-18T05:06:31+00:00"
     },
     {
       "id": "ddbf733c-1182-42a2-9bae-059afcbc3b93",
@@ -8855,10 +8903,138 @@
       "url": "https://musicbrainz.org/release-group/ddbf733c-1182-42a2-9bae-059afcbc3b93",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/ddbf733c-1182-42a2-9bae-059afcbc3b93/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "2238f306-2222-4cef-8476-e4ca72ee6e4b",
+          "recording_id": "ba776cf3-de55-4a15-9bd2-a6c8c4d09d48",
+          "disc": 1,
+          "number": "1",
+          "title": "Intro : Boy Meets Evil",
+          "length_ms": 122146
+        },
+        {
+          "id": "b7afa1eb-c57f-4a25-8cd0-96162d10924a",
+          "recording_id": "8b29ff80-342e-41f8-8780-d15830df67c4",
+          "disc": 1,
+          "number": "2",
+          "title": "피 땀 눈물",
+          "length_ms": 216186
+        },
+        {
+          "id": "2f92ad61-263f-4696-abde-e1a1f0d125df",
+          "recording_id": "864ff9a2-67b7-4a08-a25a-c1f918db8a0d",
+          "disc": 1,
+          "number": "3",
+          "title": "Begin",
+          "length_ms": 231013
+        },
+        {
+          "id": "af262078-0971-4ec3-b560-5bc3f203f7b3",
+          "recording_id": "97530e9e-c09c-481b-87b4-3408c5a75094",
+          "disc": 1,
+          "number": "4",
+          "title": "Lie",
+          "length_ms": 217040
+        },
+        {
+          "id": "6f7a71bf-7b18-4700-aaac-dfac29c96a7f",
+          "recording_id": "c2ac34ca-87d2-4295-bac5-2497859c416b",
+          "disc": 1,
+          "number": "5",
+          "title": "Stigma",
+          "length_ms": 215373
+        },
+        {
+          "id": "96dbe263-0f92-4651-b274-707350885a8a",
+          "recording_id": "21c8efda-510f-4a08-b769-78e580289095",
+          "disc": 1,
+          "number": "6",
+          "title": "First Love",
+          "length_ms": 188693
+        },
+        {
+          "id": "55c0c692-e192-486f-8331-1c1283e2c280",
+          "recording_id": "2b1f9266-2a5f-487c-b603-f172032d8b33",
+          "disc": 1,
+          "number": "7",
+          "title": "Reflection",
+          "length_ms": 235426
+        },
+        {
+          "id": "9c2bab9f-d637-4531-a4af-653b41a0a631",
+          "recording_id": "875ff241-cd9c-4a60-9e89-360681540732",
+          "disc": 1,
+          "number": "8",
+          "title": "MAMA",
+          "length_ms": 213880
+        },
+        {
+          "id": "d98370d7-14c1-47e9-8448-cecb9ec1f3c5",
+          "recording_id": "400af1b6-110d-487f-8281-baf876c9e1bc",
+          "disc": 1,
+          "number": "9",
+          "title": "Awake",
+          "length_ms": 226133
+        },
+        {
+          "id": "2be54595-4953-4f8a-a3a6-e012cf11cf6d",
+          "recording_id": "e06ed708-515a-4774-b8c1-f22ae4398c3c",
+          "disc": 1,
+          "number": "10",
+          "title": "Lost",
+          "length_ms": 243053
+        },
+        {
+          "id": "077b1c59-c29f-4001-8273-ec49cb7db91d",
+          "recording_id": "8c00ea90-326a-4b6c-a0e2-f657b6ef62e1",
+          "disc": 1,
+          "number": "11",
+          "title": "BTS Cypher 4",
+          "length_ms": 294266
+        },
+        {
+          "id": "44f3a48f-c1a4-46f3-8437-53cfbdcaa06b",
+          "recording_id": "cdadee16-02ff-41cc-95a3-1fe239755bea",
+          "disc": 1,
+          "number": "12",
+          "title": "Am I Wrong",
+          "length_ms": 213920
+        },
+        {
+          "id": "8e12bede-081c-48d2-bbe8-c901c87e8ba2",
+          "recording_id": "b807001d-5da7-4497-97e6-1d4945bd0273",
+          "disc": 1,
+          "number": "13",
+          "title": "21세기 소녀",
+          "length_ms": 195120
+        },
+        {
+          "id": "60147ec2-6f22-4ac3-af54-fcdee5094e00",
+          "recording_id": "519461f0-d021-4062-a53c-5f657d0d8ad7",
+          "disc": 1,
+          "number": "14",
+          "title": "둘! 셋! (그래도 좋은 날이 더 많기를)",
+          "length_ms": 273426
+        },
+        {
+          "id": "5b9b9b88-f828-4ad8-814e-4323dc02a467",
+          "recording_id": "403fc233-d51b-44c6-8bc5-20eee469bd96",
+          "disc": 1,
+          "number": "15",
+          "title": "Interlude : Wings",
+          "length_ms": 144386
+        }
+      ],
+      "selected_release": {
+        "id": "3570b277-bd99-40d2-afd1-61acb6fa685f",
+        "title": "WINGS",
+        "date": "2016-10-10",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/3570b277-bd99-40d2-afd1-61acb6fa685f"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/ddbf733c-1182-42a2-9bae-059afcbc3b93/front-250",
+      "tracks_collected_at": "2026-12-18T05:06:25+00:00"
     },
     {
       "id": "7b70f452-a540-4fc8-933e-3b1d6800e290",
@@ -9300,10 +9476,26 @@
       "url": "https://musicbrainz.org/release-group/779dd58d-00f4-44e6-bad8-d7f83d350874",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/779dd58d-00f4-44e6-bad8-d7f83d350874/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "4f4bc79b-4676-4a98-802f-4072bef966b4",
+          "recording_id": "03f38a28-5613-4a92-8681-0a5a2ab0315e",
+          "disc": 1,
+          "number": "1",
+          "title": "P.D.D",
+          "length_ms": 232000
+        }
+      ],
+      "selected_release": {
+        "id": "c928e13a-8e22-4ff1-8297-9fedbf562ca4",
+        "title": "P.D.D",
+        "date": "2015-03-05",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/c928e13a-8e22-4ff1-8297-9fedbf562ca4"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/779dd58d-00f4-44e6-bad8-d7f83d350874/front-250",
+      "tracks_collected_at": "2026-12-18T05:06:29+00:00"
     },
     {
       "id": "75ec671d-bd15-4bfa-baeb-f6054d2202db",
