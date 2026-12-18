@@ -3,8 +3,8 @@
   "status": "ok",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-18T05:06:33+00:00",
-  "last_successful_fetch_at": "2026-12-18T05:06:33+00:00",
+  "last_attempt_at": "2026-12-18T15:43:09+00:00",
+  "last_successful_fetch_at": "2026-12-18T15:43:09+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 551,
-  "detailed_album_count": 125,
+  "track_count": 565,
+  "detailed_album_count": 127,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -4670,10 +4670,26 @@
       "url": "https://musicbrainz.org/release-group/554d06c8-821c-4b4a-a482-3b855343f53a",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/554d06c8-821c-4b4a-a482-3b855343f53a/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "f24835c9-68a7-4c16-a8df-796786c7440b",
+          "recording_id": "733141ff-3ea1-4987-bb7e-e63329032cac",
+          "disc": 1,
+          "number": "1",
+          "title": "Left and Right (Sam Feldt remix)",
+          "length_ms": 162541
+        }
+      ],
+      "selected_release": {
+        "id": "16f6b3a2-94e2-4b06-9e93-c6e7fd96284a",
+        "title": "Left and Right (Sam Feldt remix)",
+        "date": "2022-08-12",
+        "country": "AF",
+        "url": "https://musicbrainz.org/release/16f6b3a2-94e2-4b06-9e93-c6e7fd96284a"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/554d06c8-821c-4b4a-a482-3b855343f53a/front-250",
+      "tracks_collected_at": "2026-12-18T15:43:09+00:00"
     },
     {
       "id": "c5e9cce0-1dfe-47e7-b1ba-abef321a3283",
@@ -9050,10 +9066,122 @@
       "url": "https://musicbrainz.org/release-group/7b70f452-a540-4fc8-933e-3b1d6800e290",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/7b70f452-a540-4fc8-933e-3b1d6800e290/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "534dd884-cd2d-4482-a120-11204b7751d5",
+          "recording_id": "aafcb45c-4be9-45dd-8203-4d6dc2c207b6",
+          "disc": 1,
+          "number": "1",
+          "title": "INTRODUCTION : YOUTH",
+          "length_ms": 138000
+        },
+        {
+          "id": "9fac0ac4-fc41-4bb7-98bb-1f1364b5b85d",
+          "recording_id": "a432c0a5-d363-4b6b-9327-28241764dea0",
+          "disc": 1,
+          "number": "2",
+          "title": "RUN (Japanese ver.)",
+          "length_ms": 237000
+        },
+        {
+          "id": "04d69bb3-ff81-4426-8e1d-63c1c8eb80dd",
+          "recording_id": "3b083a0e-f0c1-4c7d-9bdd-b2e4960b91ea",
+          "disc": 1,
+          "number": "3",
+          "title": "FIRE (Japanese ver.)",
+          "length_ms": 205000
+        },
+        {
+          "id": "dfff2214-20eb-49c2-ba10-81e9b7336662",
+          "recording_id": "b04ba823-dab5-4963-87b0-1e52133bd272",
+          "disc": 1,
+          "number": "4",
+          "title": "DOPE -超ヤベー!- (쩔어) (Japanese ver.)",
+          "length_ms": 241000
+        },
+        {
+          "id": "c9c06495-8ab4-4f1c-aa5d-616bb672a8d5",
+          "recording_id": "8d6d8f3f-d833-494d-b652-303f03a87325",
+          "disc": 1,
+          "number": "5",
+          "title": "Good Day",
+          "length_ms": 267000
+        },
+        {
+          "id": "22eb348e-f448-4f06-a3bc-6d360ce3488f",
+          "recording_id": "316b4ec3-4f0b-4423-b590-87fa20dc0083",
+          "disc": 1,
+          "number": "6",
+          "title": "Save ME (Japanese ver.)",
+          "length_ms": 199000
+        },
+        {
+          "id": "da4a40b7-4815-4fcd-bf3f-86429cd57aa5",
+          "recording_id": "37a83968-71fd-48b6-9843-2e2e5c992f9b",
+          "disc": 1,
+          "number": "7",
+          "title": "フンタン少年團 (흥탄소년단) (Japanese ver.)",
+          "length_ms": 245000
+        },
+        {
+          "id": "bba14acb-0140-4a6b-9598-bc1133f29db4",
+          "recording_id": "956b6d3a-0c26-45e6-bd15-6416ff9a45f3",
+          "disc": 1,
+          "number": "8",
+          "title": "ペップセ (뱁새) (Japanese ver.)",
+          "length_ms": 236000
+        },
+        {
+          "id": "05b6cbb9-195f-4222-913c-80f10482d0b1",
+          "recording_id": "9de0020f-9879-43f2-b9a0-7eb215be0dfb",
+          "disc": 1,
+          "number": "9",
+          "title": "Wishing on a star",
+          "length_ms": 271000
+        },
+        {
+          "id": "db70b4ab-56d4-40b0-9ca4-e8578b0d789a",
+          "recording_id": "acd0916a-dba8-4223-ab36-1eaab1573b42",
+          "disc": 1,
+          "number": "10",
+          "title": "Butterfly (Japanese ver.)",
+          "length_ms": 240000
+        },
+        {
+          "id": "4e64661c-f431-4349-ad2b-d54a2c1717fe",
+          "recording_id": "9eb07aa9-eee8-4dbc-b45d-4379dd0bfaf4",
+          "disc": 1,
+          "number": "11",
+          "title": "FOR YOU",
+          "length_ms": 284000
+        },
+        {
+          "id": "2f5fe0c9-2454-4b61-847c-6b19f3a37ac1",
+          "recording_id": "2e148c75-c91a-4b00-ab92-98549aa941dd",
+          "disc": 1,
+          "number": "12",
+          "title": "I NEED U (Japanese ver.)",
+          "length_ms": 212000
+        },
+        {
+          "id": "2dc97f9a-4150-4a8f-a632-8e956bf25729",
+          "recording_id": "38f09723-dffb-4d27-aa4c-49b2082b6e3c",
+          "disc": 1,
+          "number": "13",
+          "title": "EPILOGUE : Young Forever (Japanese ver.)",
+          "length_ms": 173000
+        }
+      ],
+      "selected_release": {
+        "id": "46e327cb-75dc-49ea-a85a-63d626df3aac",
+        "title": "YOUTH",
+        "date": "2016-11-09",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/46e327cb-75dc-49ea-a85a-63d626df3aac"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/7b70f452-a540-4fc8-933e-3b1d6800e290/front-250",
+      "tracks_collected_at": "2026-12-18T15:43:05+00:00"
     },
     {
       "id": "8532ff83-e89e-4e24-993c-cccec9a447b1",
