@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "ok",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-14T00:47:02+00:00",
-  "last_successful_fetch_at": "2026-12-14T00:47:02+00:00",
+  "last_attempt_at": "2026-12-18T05:06:33+00:00",
+  "last_successful_fetch_at": "2026-12-18T05:06:33+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 94,
       "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
@@ -25,7 +25,7 @@
       "member": "진",
       "status": "ok",
       "listed": 15,
-      "details_failed": 1
+      "details_failed": 0
     },
     "b629da42-c668-49d2-be67-498605ee2a13": {
       "name": "SUGA",
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 452,
-  "detailed_album_count": 90,
+  "track_count": 551,
+  "detailed_album_count": 125,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -3499,10 +3499,42 @@
       "url": "https://musicbrainz.org/release-group/0fcf2223-0d9c-45cc-8eb2-f91293f282ea",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/0fcf2223-0d9c-45cc-8eb2-f91293f282ea/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "31d930b8-bd96-42fc-b106-fb7944ebe468",
+          "recording_id": "4f89960a-1fc9-48d5-aafb-e164fff0348d",
+          "disc": 1,
+          "number": "1",
+          "title": "Seven (clean ver.)",
+          "length_ms": 185000
+        },
+        {
+          "id": "bb2b3e33-6e6e-4ecd-a55d-b910ac5e6b5a",
+          "recording_id": "fa417fc3-3a37-4fad-b61e-cf76f8b23954",
+          "disc": 1,
+          "number": "2",
+          "title": "Seven (explicit ver.)",
+          "length_ms": 185000
+        },
+        {
+          "id": "8e910aaf-66e5-4f76-8a6e-bbf39b94f8c8",
+          "recording_id": "c65f2fbd-0ccc-46f5-b113-14bc48bc3c75",
+          "disc": 1,
+          "number": "3",
+          "title": "Seven (instrumental)",
+          "length_ms": 185000
+        }
+      ],
+      "selected_release": {
+        "id": "12031581-9844-49d2-9a3e-7b318b0fb7b2",
+        "title": "Seven",
+        "date": "2023-07-14",
+        "country": "US",
+        "url": "https://musicbrainz.org/release/12031581-9844-49d2-9a3e-7b318b0fb7b2"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/0fcf2223-0d9c-45cc-8eb2-f91293f282ea/front-250",
+      "tracks_collected_at": "2026-12-15T06:31:55+00:00"
     },
     {
       "id": "76a941fc-10f4-4005-90bf-a7d4edb9e86d",
@@ -3520,10 +3552,34 @@
       "url": "https://musicbrainz.org/release-group/76a941fc-10f4-4005-90bf-a7d4edb9e86d",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/76a941fc-10f4-4005-90bf-a7d4edb9e86d/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "39333276-c54e-48d2-bbe0-84786bdd311b",
+          "recording_id": "60553b30-7b40-40a2-85f6-a163f31a9517",
+          "disc": 1,
+          "number": "1",
+          "title": "Seven (David Guetta Remix)",
+          "length_ms": 157000
+        },
+        {
+          "id": "fadbd944-f18f-4002-9a51-6876b61c87f9",
+          "recording_id": "790c1829-3dea-4cbe-a9a6-dce8677a688a",
+          "disc": 1,
+          "number": "2",
+          "title": "Seven (David Guetta Remix - Extended)",
+          "length_ms": 217000
+        }
+      ],
+      "selected_release": {
+        "id": "e512f77f-e657-4d66-be0a-0079b1ffa0c2",
+        "title": "Seven (feat. Latto) (David Guetta Remix)",
+        "date": "2023-07-14",
+        "country": null,
+        "url": "https://musicbrainz.org/release/e512f77f-e657-4d66-be0a-0079b1ffa0c2"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/76a941fc-10f4-4005-90bf-a7d4edb9e86d/front-250",
+      "tracks_collected_at": "2026-12-16T04:17:29+00:00"
     },
     {
       "id": "2d3f0681-e3f1-477b-933d-5f4016b8c675",
@@ -3539,10 +3595,26 @@
       "url": "https://musicbrainz.org/release-group/2d3f0681-e3f1-477b-933d-5f4016b8c675",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/2d3f0681-e3f1-477b-933d-5f4016b8c675/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "e6fc64ad-2d91-4ede-b93f-d4dc92a24174",
+          "recording_id": "21ca6993-c499-408b-babe-1ca6d370cfe3",
+          "disc": 1,
+          "number": "1",
+          "title": "Still With You",
+          "length_ms": 239906
+        }
+      ],
+      "selected_release": {
+        "id": "081aa17a-1552-4757-a639-e4e12995938d",
+        "title": "Still With You",
+        "date": "2023-07-03",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/081aa17a-1552-4757-a639-e4e12995938d"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/2d3f0681-e3f1-477b-933d-5f4016b8c675/front-250",
+      "tracks_collected_at": "2026-12-16T19:25:20+00:00"
     },
     {
       "id": "3ec9300c-dd5f-4bab-a228-4aca2487fbb5",
@@ -4071,10 +4143,26 @@
       "url": "https://musicbrainz.org/release-group/e306d9e9-3fe9-4631-a6fb-6e3b716e7b05",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/e306d9e9-3fe9-4631-a6fb-6e3b716e7b05/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "5a9a2b53-ffad-43ac-9df8-96239be7ba84",
+          "recording_id": "aa1cfd43-a491-4f85-acb2-115c0d938258",
+          "disc": 1,
+          "number": "1",
+          "title": "Promise",
+          "length_ms": 151000
+        }
+      ],
+      "selected_release": {
+        "id": "2b9a9f3a-6778-46f8-a7b0-d2084bdfc791",
+        "title": "Promise",
+        "date": "2023-03-06",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/2b9a9f3a-6778-46f8-a7b0-d2084bdfc791"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/e306d9e9-3fe9-4631-a6fb-6e3b716e7b05/front-250",
+      "tracks_collected_at": "2026-12-15T06:31:48+00:00"
     },
     {
       "id": "f5f62004-9e92-48b3-a463-7bdb3dd156a2",
@@ -4090,10 +4178,26 @@
       "url": "https://musicbrainz.org/release-group/f5f62004-9e92-48b3-a463-7bdb3dd156a2",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/f5f62004-9e92-48b3-a463-7bdb3dd156a2/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "08c69cd1-5446-4ba9-8bf7-a0b803da025d",
+          "recording_id": "4b6b8092-3d3a-45cf-a371-de683f688a37",
+          "disc": 1,
+          "number": "1",
+          "title": "Christmas Love",
+          "length_ms": 198000
+        }
+      ],
+      "selected_release": {
+        "id": "c079fcf9-4e3f-4652-81ea-26e35b6b45dc",
+        "title": "Christmas Love",
+        "date": "2023-03-06",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/c079fcf9-4e3f-4652-81ea-26e35b6b45dc"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/f5f62004-9e92-48b3-a463-7bdb3dd156a2/front-250",
+      "tracks_collected_at": "2026-12-16T04:17:21+00:00"
     },
     {
       "id": "6497cc8d-9274-4bbd-8e71-9684716daa3b",
@@ -4109,10 +4213,26 @@
       "url": "https://musicbrainz.org/release-group/6497cc8d-9274-4bbd-8e71-9684716daa3b",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/6497cc8d-9274-4bbd-8e71-9684716daa3b/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "eed6643d-b85b-4a49-812e-6b2eb0c84056",
+          "recording_id": "f2beee2e-55ce-41ef-a5b5-fd3aea1a8c1b",
+          "disc": 1,
+          "number": "1",
+          "title": "on the street",
+          "length_ms": 214000
+        }
+      ],
+      "selected_release": {
+        "id": "95b51ce0-3a6b-4c18-bcb7-402afdd64655",
+        "title": "on the street",
+        "date": "2023-03-03",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/95b51ce0-3a6b-4c18-bcb7-402afdd64655"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/6497cc8d-9274-4bbd-8e71-9684716daa3b/front-250",
+      "tracks_collected_at": "2026-12-15T06:31:44+00:00"
     },
     {
       "id": "8aac85a6-c8dc-4293-80dd-6f60e55ab17c",
@@ -4128,10 +4248,26 @@
       "url": "https://musicbrainz.org/release-group/8aac85a6-c8dc-4293-80dd-6f60e55ab17c",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/8aac85a6-c8dc-4293-80dd-6f60e55ab17c/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "9e91926e-c31b-4e58-a735-379137486051",
+          "recording_id": "9227af77-6ee6-43aa-a0ce-7266478a23a3",
+          "disc": 1,
+          "number": "1",
+          "title": "VIBE",
+          "length_ms": 175775
+        }
+      ],
+      "selected_release": {
+        "id": "6d118d15-6130-4547-b1ac-2b628bbb43ea",
+        "title": "VIBE",
+        "date": "2023-01-13",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/6d118d15-6130-4547-b1ac-2b628bbb43ea"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/8aac85a6-c8dc-4293-80dd-6f60e55ab17c/front-250",
+      "tracks_collected_at": "2026-12-16T19:25:15+00:00"
     },
     {
       "id": "e2c8844c-9efb-409b-838f-38c371639100",
@@ -4256,10 +4392,26 @@
       "url": "https://musicbrainz.org/release-group/d610b1f3-c693-4258-a7bc-fddd05ef828e",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/d610b1f3-c693-4258-a7bc-fddd05ef828e/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "8c709e3c-afa5-41cf-bc90-2ef0912a8b78",
+          "recording_id": "69ad687b-ada1-49bf-8840-6f87626a610e",
+          "disc": 1,
+          "number": "1",
+          "title": "Dreamers",
+          "length_ms": 201000
+        }
+      ],
+      "selected_release": {
+        "id": "292436ba-5ce6-4f16-904c-8b5f7201e270",
+        "title": "Dreamers",
+        "date": "2022-11-20",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/292436ba-5ce6-4f16-904c-8b5f7201e270"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/d610b1f3-c693-4258-a7bc-fddd05ef828e/front-250",
+      "tracks_collected_at": "2026-12-17T05:40:18+00:00"
     },
     {
       "id": "de5bf719-f7f7-40e0-af8e-a236288bf092",
@@ -4345,10 +4497,26 @@
       "url": "https://musicbrainz.org/release-group/a91ac39a-0d6c-4255-9833-3ca16229361d",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/a91ac39a-0d6c-4255-9833-3ca16229361d/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "53ad068a-1e32-470a-a87c-a1237719b482",
+          "recording_id": "04bd7c12-3e55-4a0b-bb4f-4448115bf2dc",
+          "disc": 1,
+          "number": "1",
+          "title": "이 밤",
+          "length_ms": 178000
+        }
+      ],
+      "selected_release": {
+        "id": "8381198b-91c0-4c4e-bb99-e4e64177ee7d",
+        "title": "이 밤",
+        "date": "2022-10-21",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/8381198b-91c0-4c4e-bb99-e4e64177ee7d"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/a91ac39a-0d6c-4255-9833-3ca16229361d/front-250",
+      "tracks_collected_at": "2026-12-15T06:31:42+00:00"
     },
     {
       "id": "f573c165-a615-41d6-a843-6ac34dcc4260",
@@ -4385,10 +4553,26 @@
       "url": "https://musicbrainz.org/release-group/a3695cc1-b3af-4d8c-89c4-693f7f6ea3ce",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/a3695cc1-b3af-4d8c-89c4-693f7f6ea3ce/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "3f7d39d0-1ad5-4632-9caa-763699e1eaae",
+          "recording_id": "866037f5-8919-4ac4-81de-421bcc0967fa",
+          "disc": 1,
+          "number": "1",
+          "title": "Rush Hour",
+          "length_ms": 177000
+        }
+      ],
+      "selected_release": {
+        "id": "297e241e-25d3-4de8-bb01-92db07c3d2d7",
+        "title": "Rush Hour",
+        "date": "2022-09-22",
+        "country": "AF",
+        "url": "https://musicbrainz.org/release/297e241e-25d3-4de8-bb01-92db07c3d2d7"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/a3695cc1-b3af-4d8c-89c4-693f7f6ea3ce/front-250",
+      "tracks_collected_at": "2026-12-16T04:17:17+00:00"
     },
     {
       "id": "72b087b3-d519-41e8-a4b8-a22db79eb8ea",
@@ -4406,10 +4590,34 @@
       "url": "https://musicbrainz.org/release-group/72b087b3-d519-41e8-a4b8-a22db79eb8ea",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/72b087b3-d519-41e8-a4b8-a22db79eb8ea/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "10ce6128-d44b-48ed-a304-6a9605194429",
+          "recording_id": "c3806bcf-e087-455a-97f9-782aa7ae831b",
+          "disc": 1,
+          "number": "1",
+          "title": "Left and Right (Galantis remix)",
+          "length_ms": 165269
+        },
+        {
+          "id": "47fc56ee-ab9b-41ee-846c-fda460eddda4",
+          "recording_id": "e6d38e00-9aad-4053-a1bd-b6882b14a964",
+          "disc": 1,
+          "number": "2",
+          "title": "Left and Right",
+          "length_ms": 154486
+        }
+      ],
+      "selected_release": {
+        "id": "83e4bf94-7a18-4375-9f02-b9de3d05eacf",
+        "title": "Left and Right (Galantis remix)",
+        "date": "2022-09-09",
+        "country": null,
+        "url": "https://musicbrainz.org/release/83e4bf94-7a18-4375-9f02-b9de3d05eacf"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/72b087b3-d519-41e8-a4b8-a22db79eb8ea/front-250",
+      "tracks_collected_at": "2026-12-18T05:06:33+00:00"
     },
     {
       "id": "d385e40a-3332-47c5-9513-0945fd20e222",
@@ -4684,10 +4892,26 @@
       "url": "https://musicbrainz.org/release-group/3e0bf97c-d8a7-4318-ac3b-2e90c4209b3e",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/3e0bf97c-d8a7-4318-ac3b-2e90c4209b3e/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "aaba2b97-b653-48e8-9ac6-979306feb540",
+          "recording_id": "50605eaa-4e63-4e6c-8bcf-40ad6812ff60",
+          "disc": 1,
+          "number": "1",
+          "title": "MORE",
+          "length_ms": 180022
+        }
+      ],
+      "selected_release": {
+        "id": "15c1fc74-b176-4947-b68e-8420b3d00866",
+        "title": "MORE",
+        "date": "2022-07-01",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/15c1fc74-b176-4947-b68e-8420b3d00866"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/3e0bf97c-d8a7-4318-ac3b-2e90c4209b3e/front-250",
+      "tracks_collected_at": "2026-12-16T19:25:11+00:00"
     },
     {
       "id": "ca24e3fd-c5f8-4c92-9f87-9c45645f0e39",
@@ -5071,10 +5295,34 @@
       "url": "https://musicbrainz.org/release-group/ef610ed8-1867-4b23-8789-53245ecfcca4",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/ef610ed8-1867-4b23-8789-53245ecfcca4/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "ff33021a-98d1-4427-918b-5acf46d48228",
+          "recording_id": "8a32faec-d636-4f3e-95ef-4c8409ea9635",
+          "disc": 1,
+          "number": "1",
+          "title": "With you",
+          "length_ms": 201000
+        },
+        {
+          "id": "c41b7f4b-3553-45dd-b6e4-133748c2213e",
+          "recording_id": "f7d2d5e8-9f67-4fb1-9ecc-4f74a7723f8c",
+          "disc": 1,
+          "number": "2",
+          "title": "With you (instrumental)",
+          "length_ms": 201000
+        }
+      ],
+      "selected_release": {
+        "id": "ebb54c7f-5ffd-49e4-8d0d-95632ee24b28",
+        "title": "Our Blues, Pt. 4 (Original Television Soundtrack)",
+        "date": "2022-04-24",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/ebb54c7f-5ffd-49e4-8d0d-95632ee24b28"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/ef610ed8-1867-4b23-8789-53245ecfcca4/front-250",
+      "tracks_collected_at": "2026-12-17T05:40:11+00:00"
     },
     {
       "id": "f23f3146-f896-4714-a2b4-12ff30936c97",
@@ -5198,10 +5446,34 @@
       "url": "https://musicbrainz.org/release-group/48559e45-0665-4363-89db-2711a7da0a0d",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/48559e45-0665-4363-89db-2711a7da0a0d/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "05ed6578-5d6a-499e-bf4d-d7ecb2b6966f",
+          "recording_id": "da2630c1-aaba-4d0d-9fdb-b7b02a3f431c",
+          "disc": 1,
+          "number": "1",
+          "title": "Yours",
+          "length_ms": 264000
+        },
+        {
+          "id": "dc3be8af-ee00-45e9-98d9-9e3e1c9705f6",
+          "recording_id": "20780f3d-3026-4bc3-b786-d94424ff4976",
+          "disc": 1,
+          "number": "2",
+          "title": "Yours (instrumental)",
+          "length_ms": 264000
+        }
+      ],
+      "selected_release": {
+        "id": "4fe13074-b360-491b-88af-2aa4d5d79665",
+        "title": "지리산 OST Part.4",
+        "date": "2021-11-07",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/4fe13074-b360-491b-88af-2aa4d5d79665"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/48559e45-0665-4363-89db-2711a7da0a0d/front-250",
+      "tracks_collected_at": "2026-12-16T04:17:13+00:00"
     },
     {
       "id": "c01ec77f-25b3-4213-a02b-a1ee93f0b79c",
@@ -5672,10 +5944,26 @@
       "url": "https://musicbrainz.org/release-group/14adfe5c-481b-4afa-ad5b-fbb979a8ef69",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/14adfe5c-481b-4afa-ad5b-fbb979a8ef69/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "b361df11-ed62-4d5a-8260-df33d186eb02",
+          "recording_id": "2f99dc35-cff5-4dd6-bbf7-a95be4705ac4",
+          "disc": 1,
+          "number": "1",
+          "title": "Blue Side",
+          "length_ms": 198600
+        }
+      ],
+      "selected_release": {
+        "id": "940009d3-2acf-454b-b5e1-0ae38422dde3",
+        "title": "Blue Side",
+        "date": "2021-03-02",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/940009d3-2acf-454b-b5e1-0ae38422dde3"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/14adfe5c-481b-4afa-ad5b-fbb979a8ef69/front-250",
+      "tracks_collected_at": "2026-12-17T05:40:10+00:00"
     },
     {
       "id": "52308a3b-c6b5-4884-a84c-e3aaddf5f630",
@@ -5691,10 +5979,26 @@
       "url": "https://musicbrainz.org/release-group/52308a3b-c6b5-4884-a84c-e3aaddf5f630",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/52308a3b-c6b5-4884-a84c-e3aaddf5f630/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "910d5e13-9ea7-4cbd-904a-85700bba9182",
+          "recording_id": "df9c4de3-e745-43fe-9297-4ffb77b14ec4",
+          "disc": 1,
+          "number": "1",
+          "title": "Snow Flower",
+          "length_ms": 229000
+        }
+      ],
+      "selected_release": {
+        "id": "018f333c-ceae-43f7-b54b-68c32d0fff32",
+        "title": "Snow Flower",
+        "date": "2020-12-25",
+        "country": "AU",
+        "url": "https://musicbrainz.org/release/018f333c-ceae-43f7-b54b-68c32d0fff32"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/52308a3b-c6b5-4884-a84c-e3aaddf5f630/front-250",
+      "tracks_collected_at": "2026-12-15T06:31:52+00:00"
     },
     {
       "id": "38690d62-7147-46fb-b5fe-8b429c081167",
@@ -5731,10 +6035,26 @@
       "url": "https://musicbrainz.org/release-group/a91487bb-c520-44d5-9276-6f4d351e2ace",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/a91487bb-c520-44d5-9276-6f4d351e2ace/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "b08a9ac3-3b55-4965-817a-dc29cabc0410",
+          "recording_id": "225697b2-bb17-418a-81b9-a51bb1ec1120",
+          "disc": 1,
+          "number": "1",
+          "title": "Abyss",
+          "length_ms": 155000
+        }
+      ],
+      "selected_release": {
+        "id": "26793396-68fe-4437-a8de-812d52aaf820",
+        "title": "Abyss",
+        "date": "2020-12-03",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/26793396-68fe-4437-a8de-812d52aaf820"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/a91487bb-c520-44d5-9276-6f4d351e2ace/front-250",
+      "tracks_collected_at": "2026-12-16T19:25:09+00:00"
     },
     {
       "id": "7917fe48-906d-464f-9909-0e4d18d59192",
@@ -6250,10 +6570,34 @@
       "url": "https://musicbrainz.org/release-group/b15a7536-8a5b-4ad3-98f8-9a70bcda374e",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/b15a7536-8a5b-4ad3-98f8-9a70bcda374e/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "294c62ca-193f-4cac-beb5-d8b529cd5f13",
+          "recording_id": "7095733b-dd51-4a77-b21b-486029858879",
+          "disc": 1,
+          "number": "1",
+          "title": "Sweet Night",
+          "length_ms": 214000
+        },
+        {
+          "id": "b42ec2c9-4a8e-4ef8-bab7-061339ff72a3",
+          "recording_id": "6dd1dde4-a8ac-47b4-8783-58231a134b49",
+          "disc": 1,
+          "number": "2",
+          "title": "Sweet Night (instrumental)",
+          "length_ms": 214000
+        }
+      ],
+      "selected_release": {
+        "id": "df8f227b-db0b-4017-9963-c10c1100081a",
+        "title": "ITAEWON CLASS (Original Television Soundtrack) Pt. 12",
+        "date": "2020-03-13",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/df8f227b-db0b-4017-9963-c10c1100081a"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/b15a7536-8a5b-4ad3-98f8-9a70bcda374e/front-250",
+      "tracks_collected_at": "2026-12-16T04:17:26+00:00"
     },
     {
       "id": "728f288b-eb1c-4ce1-98a1-d4124c897aaf",
@@ -6564,10 +6908,26 @@
       "url": "https://musicbrainz.org/release-group/f9b61cfd-aa04-4042-ae25-02834726aa07",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/f9b61cfd-aa04-4042-ae25-02834726aa07/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "313fed82-749c-49c3-99dd-8d6df9c7a552",
+          "recording_id": "a21b7712-295f-4a8b-8b02-00812b21d62b",
+          "disc": 1,
+          "number": "1",
+          "title": "Chicken Noodle Soup",
+          "length_ms": 235497
+        }
+      ],
+      "selected_release": {
+        "id": "e2fc63af-3951-4994-8c74-d0c2db724fd4",
+        "title": "Chicken Noodle Soup",
+        "date": "2019-09-27",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/e2fc63af-3951-4994-8c74-d0c2db724fd4"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/f9b61cfd-aa04-4042-ae25-02834726aa07/front-250",
+      "tracks_collected_at": "2026-12-17T15:46:22+00:00"
     },
     {
       "id": "b44dc3b3-ede8-4a4a-8e88-6aec02de8e02",
@@ -6583,10 +6943,26 @@
       "url": "https://musicbrainz.org/release-group/b44dc3b3-ede8-4a4a-8e88-6aec02de8e02",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/b44dc3b3-ede8-4a4a-8e88-6aec02de8e02/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "2ad0c7ec-9c7c-45a0-911e-59dce6a1b588",
+          "recording_id": "3a76cddc-32d1-4852-90ef-c583e8ad52d4",
+          "disc": 1,
+          "number": "1",
+          "title": "Winter Bear",
+          "length_ms": 174000
+        }
+      ],
+      "selected_release": {
+        "id": "26bb22fb-ac90-4055-98aa-9f3e90fcac1f",
+        "title": "Winter Bear",
+        "date": "2019-08-09",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/26bb22fb-ac90-4055-98aa-9f3e90fcac1f"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/b44dc3b3-ede8-4a4a-8e88-6aec02de8e02/front-250",
+      "tracks_collected_at": "2026-12-16T19:25:16+00:00"
     },
     {
       "id": "86820f57-0e34-454f-a73e-84e52dcc6ea6",
@@ -6998,10 +7374,26 @@
       "url": "https://musicbrainz.org/release-group/90de6a7f-51db-4174-b2cf-873929e08743",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/90de6a7f-51db-4174-b2cf-873929e08743/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "35143e2c-0763-448e-8ae7-a17cf3eea0a8",
+          "recording_id": "799dee64-eaa0-4ffa-b430-6cd3102f376b",
+          "disc": 1,
+          "number": "1",
+          "title": "Scenery",
+          "length_ms": 294000
+        }
+      ],
+      "selected_release": {
+        "id": "869266d3-2d55-4e18-9227-e84cc95ef7b7",
+        "title": "Scenery",
+        "date": "2019-01-30",
+        "country": null,
+        "url": "https://musicbrainz.org/release/869266d3-2d55-4e18-9227-e84cc95ef7b7"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/90de6a7f-51db-4174-b2cf-873929e08743/front-250",
+      "tracks_collected_at": "2026-12-17T05:40:14+00:00"
     },
     {
       "id": "ed89eb78-51b0-4b0d-b6e7-ecca61058468",
@@ -7552,10 +7944,26 @@
       "url": "https://musicbrainz.org/release-group/2bc48f2a-6563-4668-aafe-95cfa539244e",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/2bc48f2a-6563-4668-aafe-95cfa539244e/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "0711a48a-b4b8-4cde-a55e-09da683bbe5c",
+          "recording_id": "1046e88f-f5c0-49c3-aeae-3cf547a15afb",
+          "disc": 1,
+          "number": "1",
+          "title": "가을 우체국 앞에서",
+          "length_ms": 270000
+        }
+      ],
+      "selected_release": {
+        "id": "ebba3c0b-97cb-4cdc-b7b6-89fe95f54d05",
+        "title": "가을 우체국 앞에서",
+        "date": "2018-06-07",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/ebba3c0b-97cb-4cdc-b7b6-89fe95f54d05"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/2bc48f2a-6563-4668-aafe-95cfa539244e/front-250",
+      "tracks_collected_at": "2026-12-17T05:40:06+00:00"
     },
     {
       "id": "442f7de1-e47a-491e-a6a5-75e76c59e50d",
@@ -7592,10 +8000,106 @@
       "url": "https://musicbrainz.org/release-group/bdc4aa4d-bfba-4ef1-b3b6-ffc68055877e",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/bdc4aa4d-bfba-4ef1-b3b6-ffc68055877e/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "fdd38872-a9f3-4150-924f-a91de26fedb6",
+          "recording_id": "ee066c10-89e9-45f6-8a98-2e371a06b271",
+          "disc": 1,
+          "number": "1",
+          "title": "Intro : Singularity",
+          "length_ms": 197160
+        },
+        {
+          "id": "dc13a777-7667-49e1-8e65-2b71d0fb6c18",
+          "recording_id": "27e95178-49ac-47a1-8b4c-540c77982680",
+          "disc": 1,
+          "number": "2",
+          "title": "FAKE LOVE",
+          "length_ms": 243346
+        },
+        {
+          "id": "ea3ff008-0afc-422b-8456-d5a5cc512e48",
+          "recording_id": "c5f306ca-7595-4fd0-8a64-06417dab1e9b",
+          "disc": 1,
+          "number": "3",
+          "title": "전하지 못한 진심",
+          "length_ms": 242480
+        },
+        {
+          "id": "9b4cc440-8fc1-496b-aac5-ad6a0cc0cc45",
+          "recording_id": "fe39c870-390e-4a5c-a3ad-7359046c0856",
+          "disc": 1,
+          "number": "4",
+          "title": "134340",
+          "length_ms": 230320
+        },
+        {
+          "id": "e6ff99e1-5cc2-4021-941b-4ca928c5591b",
+          "recording_id": "a61bb165-a0db-4e1a-8413-96026ac4d066",
+          "disc": 1,
+          "number": "5",
+          "title": "낙원",
+          "length_ms": 210933
+        },
+        {
+          "id": "a56f4438-35da-42df-ad8f-0064754f78fa",
+          "recording_id": "9fb18a93-3753-4db7-b2b4-fe8a6ee693ce",
+          "disc": 1,
+          "number": "6",
+          "title": "Love Maze",
+          "length_ms": 221213
+        },
+        {
+          "id": "6a7fce1c-8dff-49d0-b9bb-c25cf77cfbfd",
+          "recording_id": "c56264e4-e1fe-4c35-9d0c-f69cf2e36cd2",
+          "disc": 1,
+          "number": "7",
+          "title": "Magic Shop",
+          "length_ms": 275693
+        },
+        {
+          "id": "b6d854c3-5328-4d02-8511-bc2a51437b85",
+          "recording_id": "f4e93f39-0bd1-4107-86a2-c1ac2bd36e85",
+          "disc": 1,
+          "number": "8",
+          "title": "Airplane pt.2",
+          "length_ms": 218320
+        },
+        {
+          "id": "d7e96cdd-6134-477f-9490-17ca18ee47a3",
+          "recording_id": "2a11a3da-5496-4c64-ad92-cf54a222d06e",
+          "disc": 1,
+          "number": "9",
+          "title": "Anpanman",
+          "length_ms": 232000
+        },
+        {
+          "id": "9bb9aed1-165a-4a9d-8dd2-97411cdad30f",
+          "recording_id": "46e8390b-180a-4911-a201-42bd1cda5432",
+          "disc": 1,
+          "number": "10",
+          "title": "So What",
+          "length_ms": 282186
+        },
+        {
+          "id": "5c9b8d91-efbe-476e-8c97-db44c2bbeda8",
+          "recording_id": "b0be226a-e4f6-47bd-b328-135d17472b09",
+          "disc": 1,
+          "number": "11",
+          "title": "Outro : Tear",
+          "length_ms": 284640
+        }
+      ],
+      "selected_release": {
+        "id": "752b7eaf-5201-43bf-8ab8-d765a5f5f654",
+        "title": "LOVE YOURSELF 轉 ‘Tear’",
+        "date": "2018-05-18",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/752b7eaf-5201-43bf-8ab8-d765a5f5f654"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/bdc4aa4d-bfba-4ef1-b3b6-ffc68055877e/front-250",
+      "tracks_collected_at": "2026-12-15T06:31:34+00:00"
     },
     {
       "id": "a3ed68fc-eb06-4c18-a61f-beb9f955337e",
@@ -7611,10 +8115,114 @@
       "url": "https://musicbrainz.org/release-group/a3ed68fc-eb06-4c18-a61f-beb9f955337e",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/a3ed68fc-eb06-4c18-a61f-beb9f955337e/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "64ceb263-889b-430a-b1df-63d06cceb5f4",
+          "recording_id": "8eaf3012-2416-4a64-8bc2-b5bed183f7de",
+          "disc": 1,
+          "number": "1",
+          "title": "INTRO : Ringwanderung",
+          "length_ms": 86000
+        },
+        {
+          "id": "32038a1f-131d-4af3-a9e4-4579922aade8",
+          "recording_id": "0a46ed78-20f1-4328-8c09-9e0cf5bb285f",
+          "disc": 1,
+          "number": "2",
+          "title": "Best of Me -Japanese ver.-",
+          "length_ms": 228000
+        },
+        {
+          "id": "ccaad9b9-f136-4752-8a35-874bca5dbd8a",
+          "recording_id": "ed497ee9-5884-4154-a51b-dbba190f458c",
+          "disc": 1,
+          "number": "3",
+          "title": "血、汗、涙 -Japanese ver.-",
+          "length_ms": 217000
+        },
+        {
+          "id": "a677c6d0-96f0-4820-906b-ddc4582a1381",
+          "recording_id": "3bd822a2-2559-41ed-8fdf-d6271d205ee4",
+          "disc": 1,
+          "number": "4",
+          "title": "DNA -Japanese ver.-",
+          "length_ms": 224000
+        },
+        {
+          "id": "32f13cab-4626-4808-8e37-3c2dfb14b60f",
+          "recording_id": "83941658-a095-4f2f-ab8c-21a7088d398a",
+          "disc": 1,
+          "number": "5",
+          "title": "Not Today -Japanese ver.-",
+          "length_ms": 234000
+        },
+        {
+          "id": "d573db5f-1210-47e9-b8a4-8312c8c107c4",
+          "recording_id": "9187327e-cb8a-4a3a-ad7f-955003b48129",
+          "disc": 1,
+          "number": "6",
+          "title": "MIC Drop -Japanese ver.-",
+          "length_ms": 238000
+        },
+        {
+          "id": "4d02c571-f4d2-4d4f-a711-6210570e95ba",
+          "recording_id": "212a7a6c-48fb-480a-befc-7db6a168d0ff",
+          "disc": 1,
+          "number": "7",
+          "title": "Don't Leave Me",
+          "length_ms": 227000
+        },
+        {
+          "id": "b3e5cbea-065f-4249-a76d-fcb816c6356f",
+          "recording_id": "500cc976-fbee-4072-8dfb-5968daa6c7b7",
+          "disc": 1,
+          "number": "8",
+          "title": "Go Go -Japanese ver.-",
+          "length_ms": 237000
+        },
+        {
+          "id": "f2d36e50-cf4f-4f97-ad75-03f9aaefad15",
+          "recording_id": "c020d547-2718-46ab-adfa-ae12ddd619b3",
+          "disc": 1,
+          "number": "9",
+          "title": "Crystal Snow",
+          "length_ms": 323000
+        },
+        {
+          "id": "533b177c-7353-445f-a786-f3c322002030",
+          "recording_id": "aec719f1-1e34-4f74-96bd-58e0a7508cb2",
+          "disc": 1,
+          "number": "10",
+          "title": "Spring Day -Japanese ver.-",
+          "length_ms": 277000
+        },
+        {
+          "id": "770980a8-fe95-4ca5-8c74-e4b74fdbe780",
+          "recording_id": "c530d446-6462-4430-b3a8-5850369a0d2c",
+          "disc": 1,
+          "number": "11",
+          "title": "Let Go",
+          "length_ms": 300000
+        },
+        {
+          "id": "357cec2e-e9ec-419a-b0d8-825fbed9b294",
+          "recording_id": "fab256be-fdbf-4d78-8599-fe1b129442b4",
+          "disc": 1,
+          "number": "12",
+          "title": "OUTRO : Crack",
+          "length_ms": 75000
+        }
+      ],
+      "selected_release": {
+        "id": "0c3cf0f9-2e53-43ca-bd62-5357fab09f2c",
+        "title": "FACE YOURSELF",
+        "date": "2018-04-04",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/0c3cf0f9-2e53-43ca-bd62-5357fab09f2c"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/a3ed68fc-eb06-4c18-a61f-beb9f955337e/front-250",
+      "tracks_collected_at": "2026-12-16T04:17:07+00:00"
     },
     {
       "id": "31a51e52-76d5-4f5e-baf1-a515fb7a73e7",
@@ -7717,10 +8325,26 @@
       "url": "https://musicbrainz.org/release-group/171130bb-f9be-41a8-9882-67551275e53f",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/171130bb-f9be-41a8-9882-67551275e53f/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "cce73809-d3d3-46b0-9289-f74cceb48ec8",
+          "recording_id": "98438793-e61b-4d46-9393-3467cd94f3db",
+          "disc": 1,
+          "number": "1",
+          "title": "Champion (remix)",
+          "length_ms": 210320
+        }
+      ],
+      "selected_release": {
+        "id": "a599e70c-2bfd-4279-8669-bc937ecbeed0",
+        "title": "Champion (remix)",
+        "date": "2017-12-15",
+        "country": "AU",
+        "url": "https://musicbrainz.org/release/a599e70c-2bfd-4279-8669-bc937ecbeed0"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/171130bb-f9be-41a8-9882-67551275e53f/front-250",
+      "tracks_collected_at": "2026-12-15T06:31:38+00:00"
     },
     {
       "id": "a4491a9f-8371-4dcb-832a-77b3be408788",
@@ -7850,10 +8474,26 @@
       "url": "https://musicbrainz.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "8c49ad17-a109-46cd-8b19-79b6e6f8907c",
+          "recording_id": "691af915-3a9f-4e90-af43-c1b903777feb",
+          "disc": 1,
+          "number": "1",
+          "title": "We Don’t Talk Anymore",
+          "length_ms": 223000
+        }
+      ],
+      "selected_release": {
+        "id": "1fa0e159-fb46-4fc4-8797-8decd89e5cf4",
+        "title": "We Don’t Talk Anymore, Part 2",
+        "date": "2017-06-02",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/1fa0e159-fb46-4fc4-8797-8decd89e5cf4"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164/front-250",
+      "tracks_collected_at": "2026-12-17T15:46:25+00:00"
     },
     {
       "id": "187fb531-6ba3-43ef-95d3-9307f2da2e9b",
@@ -7888,10 +8528,90 @@
       "url": "https://musicbrainz.org/release-group/ee28c781-09a9-419b-9db5-f3ddf8fe8adb",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/ee28c781-09a9-419b-9db5-f3ddf8fe8adb/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "f710c897-4410-4fb5-8667-cdf22cd52458",
+          "recording_id": "da573d11-ea97-4aae-a3e1-b8e205656866",
+          "disc": 1,
+          "number": "1",
+          "title": "Intro: Serendipity",
+          "length_ms": 140000
+        },
+        {
+          "id": "cd5205ea-cf0f-406c-8d91-bbc6c36ee779",
+          "recording_id": "4e7bfe28-623f-4123-b688-e55ef346b8fe",
+          "disc": 1,
+          "number": "2",
+          "title": "DNA",
+          "length_ms": 223000
+        },
+        {
+          "id": "3d6d64b4-5b26-4718-85eb-7fa65ac14b1e",
+          "recording_id": "498d6113-6aa7-4301-9920-a3b6535d3a7b",
+          "disc": 1,
+          "number": "3",
+          "title": "Best of Me",
+          "length_ms": 227000
+        },
+        {
+          "id": "8ccef025-54a9-4d34-b3e4-c9bcf835d490",
+          "recording_id": "e31fdab8-8dc3-4549-a522-bf592315fc4b",
+          "disc": 1,
+          "number": "4",
+          "title": "dimple",
+          "length_ms": 197000
+        },
+        {
+          "id": "10db6c7c-7e3a-4713-969c-107be55c62a9",
+          "recording_id": "096c01bf-921b-4ca5-897b-ce51cd118e8a",
+          "disc": 1,
+          "number": "5",
+          "title": "Pied Piper",
+          "length_ms": 246000
+        },
+        {
+          "id": "b06dcb61-f309-4f88-9e2f-e28dc2330bfc",
+          "recording_id": "0cbd5b67-4d3d-48d2-bbdd-bb5128354366",
+          "disc": 1,
+          "number": "6",
+          "title": "Skit: Billboard Music Awards Speech",
+          "length_ms": 107000
+        },
+        {
+          "id": "f3ead714-c5bf-4d4e-867d-2d2ac3452ba0",
+          "recording_id": "8e1b25b9-fb9b-41e0-bc1e-e0748004fae8",
+          "disc": 1,
+          "number": "7",
+          "title": "MIC Drop",
+          "length_ms": 238000
+        },
+        {
+          "id": "9ab08c86-5cc4-4114-a2e9-3204609b05d8",
+          "recording_id": "f4fc093a-8bb4-46a6-a020-64f66f57c5e9",
+          "disc": 1,
+          "number": "8",
+          "title": "Go Go",
+          "length_ms": 236000
+        },
+        {
+          "id": "437510a6-5673-4cdf-81b4-d7e77263ec09",
+          "recording_id": "d8439393-bc8e-4192-a799-7e1c0738b1b6",
+          "disc": 1,
+          "number": "9",
+          "title": "Outro: Her",
+          "length_ms": 229000
+        }
+      ],
+      "selected_release": {
+        "id": "e9abf180-ff60-41ef-8020-3a7e84e94444",
+        "title": "LOVE YOURSELF 承 ‘Her’",
+        "date": "2017-04-10",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/e9abf180-ff60-41ef-8020-3a7e84e94444"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/ee28c781-09a9-419b-9db5-f3ddf8fe8adb/front-250",
+      "tracks_collected_at": "2026-12-16T19:25:05+00:00"
     },
     {
       "id": "b2505f1d-8843-4dca-8fc2-0445887c7361",
@@ -7926,10 +8646,26 @@
       "url": "https://musicbrainz.org/release-group/239ed4eb-125d-43bc-9424-97c218a111b7",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/239ed4eb-125d-43bc-9424-97c218a111b7/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "04c3dcf9-4793-42d4-b1ba-9bd0b460cb49",
+          "recording_id": "1b46c2bf-be5e-4df5-88a6-7fb3b404b172",
+          "disc": 1,
+          "number": "1",
+          "title": "Change",
+          "length_ms": 277970
+        }
+      ],
+      "selected_release": {
+        "id": "5ddc6e9f-a30e-4d97-8144-9c3850634832",
+        "title": "Change",
+        "date": "2017-03-20",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/5ddc6e9f-a30e-4d97-8144-9c3850634832"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/239ed4eb-125d-43bc-9424-97c218a111b7/front-250",
+      "tracks_collected_at": "2026-12-16T04:17:09+00:00"
     },
     {
       "id": "b5218775-bed4-4675-961b-4fdf54735489",
@@ -7947,10 +8683,130 @@
       "url": "https://musicbrainz.org/release-group/b5218775-bed4-4675-961b-4fdf54735489",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/b5218775-bed4-4675-961b-4fdf54735489/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "a64d99a2-b5db-408b-9ca2-3b4eb29b9b92",
+          "recording_id": "2da0d7f3-787f-44ee-b81e-5a7d68ba88a4",
+          "disc": 1,
+          "number": "1",
+          "title": "NO MORE DREAM",
+          "length_ms": 222000
+        },
+        {
+          "id": "b7cd10ee-8b19-46f2-8963-8083f34a147b",
+          "recording_id": "d2523b07-5ba1-4155-8654-0f868d8566c2",
+          "disc": 1,
+          "number": "2",
+          "title": "We are bulletproof PT.2",
+          "length_ms": 223000
+        },
+        {
+          "id": "f4f948ad-4ebc-4e29-b828-12231ed370b1",
+          "recording_id": "4ca68043-cffc-455a-90ca-3ab2f6ae78e7",
+          "disc": 1,
+          "number": "3",
+          "title": "N.O",
+          "length_ms": 210000
+        },
+        {
+          "id": "743259be-3cbe-4092-933e-0dc67a9ed85c",
+          "recording_id": "93072fc7-a279-4f40-a0e2-664b9c26cb8d",
+          "disc": 1,
+          "number": "4",
+          "title": "BOY IN LUV",
+          "length_ms": 231000
+        },
+        {
+          "id": "a30999bb-e7df-4536-9d74-e19c7269282c",
+          "recording_id": "1808cd28-1b53-48a3-aa46-6164b10592f9",
+          "disc": 1,
+          "number": "5",
+          "title": "Just One Day",
+          "length_ms": 240000
+        },
+        {
+          "id": "0daae96a-1c70-4b7d-a3b1-4124be559265",
+          "recording_id": "283bbb04-a6f5-42ca-8dd3-3ef7405e73b8",
+          "disc": 1,
+          "number": "6",
+          "title": "Danger",
+          "length_ms": 245000
+        },
+        {
+          "id": "606185d3-d9ac-46e1-95d5-e74575e2a13d",
+          "recording_id": "ebdb7660-acc9-47c5-a452-a08c62648f16",
+          "disc": 1,
+          "number": "7",
+          "title": "War of Hormone",
+          "length_ms": 266000
+        },
+        {
+          "id": "16453fef-1966-4abe-b1e7-fc0287a71e8b",
+          "recording_id": "0c73565f-a0fb-4e76-99ca-e9ddab9c8395",
+          "disc": 1,
+          "number": "8",
+          "title": "I NEED U",
+          "length_ms": 211000
+        },
+        {
+          "id": "42319ac4-a84f-4633-91c3-6dd3ad5b5543",
+          "recording_id": "f5ee9145-b6cb-4b61-9dde-d779308b79ff",
+          "disc": 1,
+          "number": "9",
+          "title": "DOPE",
+          "length_ms": 240000
+        },
+        {
+          "id": "90896f98-cb94-4e07-ab24-59cf0143a043",
+          "recording_id": "22d90ef6-04dc-4ab6-9fd5-5ee8fa52e102",
+          "disc": 1,
+          "number": "10",
+          "title": "RUN",
+          "length_ms": 236000
+        },
+        {
+          "id": "0557459f-602f-41de-adb1-5593eeaa5808",
+          "recording_id": "284a2792-e69f-45cd-b0b3-39e250edb469",
+          "disc": 1,
+          "number": "11",
+          "title": "EPILOGUE : Young Forever",
+          "length_ms": 172000
+        },
+        {
+          "id": "8c26d92f-a437-45c3-82ba-00364149da05",
+          "recording_id": "a9273cc8-fb77-4293-8189-e9b22aa4721b",
+          "disc": 1,
+          "number": "12",
+          "title": "Burning Up (FIRE)",
+          "length_ms": 204000
+        },
+        {
+          "id": "493a3ec8-694d-4aef-b518-935c778343ec",
+          "recording_id": "9a33fc66-1d94-4e0e-94a9-6154d87d94cb",
+          "disc": 1,
+          "number": "13",
+          "title": "Save ME",
+          "length_ms": 197000
+        },
+        {
+          "id": "1e979f53-bb05-4744-96a3-b5217874b72f",
+          "recording_id": "8b29ff80-342e-41f8-8780-d15830df67c4",
+          "disc": 1,
+          "number": "14",
+          "title": "Blood Sweat & Tears",
+          "length_ms": 213000
+        }
+      ],
+      "selected_release": {
+        "id": "8af84b86-b42e-4e30-a9d5-732eaa73f2ca",
+        "title": "THE BEST OF 防彈少年團 -KOREA EDITION-",
+        "date": "2017-01-06",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/8af84b86-b42e-4e30-a9d5-732eaa73f2ca"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/b5218775-bed4-4675-961b-4fdf54735489/front-250",
+      "tracks_collected_at": "2026-12-17T05:40:01+00:00"
     },
     {
       "id": "44b2217d-fe1a-4462-808f-eb31d6b7f85c",
@@ -7966,10 +8822,26 @@
       "url": "https://musicbrainz.org/release-group/44b2217d-fe1a-4462-808f-eb31d6b7f85c",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/44b2217d-fe1a-4462-808f-eb31d6b7f85c/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "7d59c14b-c197-4492-8d54-2410a5f83bf0",
+          "recording_id": "953c3b84-c6e3-4bd0-89d6-de09c45fb068",
+          "disc": 1,
+          "number": "1",
+          "title": "Always",
+          "length_ms": null
+        }
+      ],
+      "selected_release": {
+        "id": "1f74fb2e-2527-498f-a642-a0285115f315",
+        "title": "Always",
+        "date": "2017-01-01",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/1f74fb2e-2527-498f-a642-a0285115f315"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/44b2217d-fe1a-4462-808f-eb31d6b7f85c/front-250",
+      "tracks_collected_at": "2026-12-16T19:25:06+00:00"
     },
     {
       "id": "9f4f27b0-74be-4054-a473-098d7141153f",
@@ -7988,10 +8860,34 @@
       "url": "https://musicbrainz.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "bde0bd01-8d52-4023-9b6f-84a0230cbed7",
+          "recording_id": "181e0d63-ae73-4520-a31f-559fc50f19c8",
+          "disc": 1,
+          "number": "1",
+          "title": "It’s Definitely You",
+          "length_ms": 230693
+        },
+        {
+          "id": "fbf7f155-84de-497f-8ff5-4a27e0fda7fa",
+          "recording_id": "881f0d60-f73c-4c89-a95b-3cc906b70716",
+          "disc": 1,
+          "number": "2",
+          "title": "It’s Definitely You (instrumental)",
+          "length_ms": 230719
+        }
+      ],
+      "selected_release": {
+        "id": "d8821cf3-2a1d-4a7f-acd6-0a098d40704f",
+        "title": "HWARANG, Pt. 2 (Music from the Original TV Series)",
+        "date": "2016-12-20",
+        "country": "AF",
+        "url": "https://musicbrainz.org/release/d8821cf3-2a1d-4a7f-acd6-0a098d40704f"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f/front-250",
+      "tracks_collected_at": "2026-12-18T05:06:31+00:00"
     },
     {
       "id": "ddbf733c-1182-42a2-9bae-059afcbc3b93",
@@ -8007,10 +8903,138 @@
       "url": "https://musicbrainz.org/release-group/ddbf733c-1182-42a2-9bae-059afcbc3b93",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/ddbf733c-1182-42a2-9bae-059afcbc3b93/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "2238f306-2222-4cef-8476-e4ca72ee6e4b",
+          "recording_id": "ba776cf3-de55-4a15-9bd2-a6c8c4d09d48",
+          "disc": 1,
+          "number": "1",
+          "title": "Intro : Boy Meets Evil",
+          "length_ms": 122146
+        },
+        {
+          "id": "b7afa1eb-c57f-4a25-8cd0-96162d10924a",
+          "recording_id": "8b29ff80-342e-41f8-8780-d15830df67c4",
+          "disc": 1,
+          "number": "2",
+          "title": "피 땀 눈물",
+          "length_ms": 216186
+        },
+        {
+          "id": "2f92ad61-263f-4696-abde-e1a1f0d125df",
+          "recording_id": "864ff9a2-67b7-4a08-a25a-c1f918db8a0d",
+          "disc": 1,
+          "number": "3",
+          "title": "Begin",
+          "length_ms": 231013
+        },
+        {
+          "id": "af262078-0971-4ec3-b560-5bc3f203f7b3",
+          "recording_id": "97530e9e-c09c-481b-87b4-3408c5a75094",
+          "disc": 1,
+          "number": "4",
+          "title": "Lie",
+          "length_ms": 217040
+        },
+        {
+          "id": "6f7a71bf-7b18-4700-aaac-dfac29c96a7f",
+          "recording_id": "c2ac34ca-87d2-4295-bac5-2497859c416b",
+          "disc": 1,
+          "number": "5",
+          "title": "Stigma",
+          "length_ms": 215373
+        },
+        {
+          "id": "96dbe263-0f92-4651-b274-707350885a8a",
+          "recording_id": "21c8efda-510f-4a08-b769-78e580289095",
+          "disc": 1,
+          "number": "6",
+          "title": "First Love",
+          "length_ms": 188693
+        },
+        {
+          "id": "55c0c692-e192-486f-8331-1c1283e2c280",
+          "recording_id": "2b1f9266-2a5f-487c-b603-f172032d8b33",
+          "disc": 1,
+          "number": "7",
+          "title": "Reflection",
+          "length_ms": 235426
+        },
+        {
+          "id": "9c2bab9f-d637-4531-a4af-653b41a0a631",
+          "recording_id": "875ff241-cd9c-4a60-9e89-360681540732",
+          "disc": 1,
+          "number": "8",
+          "title": "MAMA",
+          "length_ms": 213880
+        },
+        {
+          "id": "d98370d7-14c1-47e9-8448-cecb9ec1f3c5",
+          "recording_id": "400af1b6-110d-487f-8281-baf876c9e1bc",
+          "disc": 1,
+          "number": "9",
+          "title": "Awake",
+          "length_ms": 226133
+        },
+        {
+          "id": "2be54595-4953-4f8a-a3a6-e012cf11cf6d",
+          "recording_id": "e06ed708-515a-4774-b8c1-f22ae4398c3c",
+          "disc": 1,
+          "number": "10",
+          "title": "Lost",
+          "length_ms": 243053
+        },
+        {
+          "id": "077b1c59-c29f-4001-8273-ec49cb7db91d",
+          "recording_id": "8c00ea90-326a-4b6c-a0e2-f657b6ef62e1",
+          "disc": 1,
+          "number": "11",
+          "title": "BTS Cypher 4",
+          "length_ms": 294266
+        },
+        {
+          "id": "44f3a48f-c1a4-46f3-8437-53cfbdcaa06b",
+          "recording_id": "cdadee16-02ff-41cc-95a3-1fe239755bea",
+          "disc": 1,
+          "number": "12",
+          "title": "Am I Wrong",
+          "length_ms": 213920
+        },
+        {
+          "id": "8e12bede-081c-48d2-bbe8-c901c87e8ba2",
+          "recording_id": "b807001d-5da7-4497-97e6-1d4945bd0273",
+          "disc": 1,
+          "number": "13",
+          "title": "21세기 소녀",
+          "length_ms": 195120
+        },
+        {
+          "id": "60147ec2-6f22-4ac3-af54-fcdee5094e00",
+          "recording_id": "519461f0-d021-4062-a53c-5f657d0d8ad7",
+          "disc": 1,
+          "number": "14",
+          "title": "둘! 셋! (그래도 좋은 날이 더 많기를)",
+          "length_ms": 273426
+        },
+        {
+          "id": "5b9b9b88-f828-4ad8-814e-4323dc02a467",
+          "recording_id": "403fc233-d51b-44c6-8bc5-20eee469bd96",
+          "disc": 1,
+          "number": "15",
+          "title": "Interlude : Wings",
+          "length_ms": 144386
+        }
+      ],
+      "selected_release": {
+        "id": "3570b277-bd99-40d2-afd1-61acb6fa685f",
+        "title": "WINGS",
+        "date": "2016-10-10",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/3570b277-bd99-40d2-afd1-61acb6fa685f"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/ddbf733c-1182-42a2-9bae-059afcbc3b93/front-250",
+      "tracks_collected_at": "2026-12-18T05:06:25+00:00"
     },
     {
       "id": "7b70f452-a540-4fc8-933e-3b1d6800e290",
@@ -8048,10 +9072,26 @@
       "url": "https://musicbrainz.org/release-group/8532ff83-e89e-4e24-993c-cccec9a447b1",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/8532ff83-e89e-4e24-993c-cccec9a447b1/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "7af1d40d-7501-45e8-97a6-f618b2b148dd",
+          "recording_id": "31f3554e-9519-4770-b7cb-02ad86e9f61a",
+          "disc": 1,
+          "number": "1",
+          "title": "알아요",
+          "length_ms": 167000
+        }
+      ],
+      "selected_release": {
+        "id": "b2dec3f4-9b93-487a-a8e6-92fafb3703b8",
+        "title": "알아요",
+        "date": "2016-05-31",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/b2dec3f4-9b93-487a-a8e6-92fafb3703b8"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/8532ff83-e89e-4e24-993c-cccec9a447b1/front-250",
+      "tracks_collected_at": "2026-12-17T05:40:04+00:00"
     },
     {
       "id": "8c72972f-e54e-47b0-bcb0-275dbe3ec43a",
@@ -8246,10 +9286,26 @@
       "url": "https://musicbrainz.org/release-group/5a395842-5652-4bfd-adad-6a00a1063f07",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/5a395842-5652-4bfd-adad-6a00a1063f07/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "512e3e7a-3c07-4211-923f-62c7eb7ab50b",
+          "recording_id": "ce838508-254b-4bd6-825d-69c9ca9fed89",
+          "disc": 1,
+          "number": "1",
+          "title": "Fantastic",
+          "length_ms": 219000
+        }
+      ],
+      "selected_release": {
+        "id": "52010438-d916-481b-a9e3-33ad2fb3a88a",
+        "title": "Fantastic",
+        "date": "2015-08-04",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/52010438-d916-481b-a9e3-33ad2fb3a88a"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/5a395842-5652-4bfd-adad-6a00a1063f07/front-250",
+      "tracks_collected_at": "2026-12-17T15:46:18+00:00"
     },
     {
       "id": "84418d5d-dccd-4d48-9352-7e3375ee4411",
@@ -8420,10 +9476,26 @@
       "url": "https://musicbrainz.org/release-group/779dd58d-00f4-44e6-bad8-d7f83d350874",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/779dd58d-00f4-44e6-bad8-d7f83d350874/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "4f4bc79b-4676-4a98-802f-4072bef966b4",
+          "recording_id": "03f38a28-5613-4a92-8681-0a5a2ab0315e",
+          "disc": 1,
+          "number": "1",
+          "title": "P.D.D",
+          "length_ms": 232000
+        }
+      ],
+      "selected_release": {
+        "id": "c928e13a-8e22-4ff1-8297-9fedbf562ca4",
+        "title": "P.D.D",
+        "date": "2015-03-05",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/c928e13a-8e22-4ff1-8297-9fedbf562ca4"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/779dd58d-00f4-44e6-bad8-d7f83d350874/front-250",
+      "tracks_collected_at": "2026-12-18T05:06:29+00:00"
     },
     {
       "id": "75ec671d-bd15-4bfa-baeb-f6054d2202db",

@@ -3,8 +3,8 @@
   "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-14T00:47:02+00:00",
-  "last_successful_fetch_at": "2026-12-14T00:46:25+00:00",
+  "last_attempt_at": "2026-12-18T05:06:33+00:00",
+  "last_successful_fetch_at": "2026-12-18T05:06:10+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -17,10 +17,70 @@
       "fetched_count": 0
     }
   },
-  "total_count": 17,
-  "new_count": 1,
-  "changed_count": 0,
+  "total_count": 19,
+  "new_count": 0,
+  "changed_count": 2,
   "records": [
+    {
+      "id": "ACTIVITY-YOUTUBE-cn48ZpDjQUM",
+      "title": "[PREVIEW] BTS WORLD TOUR ‘ARIRANG’ IN NEW JERSEY SPOT",
+      "kind": "performance",
+      "category": "공연·투어 관련 영상",
+      "activity_section": "performance",
+      "activity_type": "공연·투어 관련 영상",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공연·투어 관련 영상입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=cn48ZpDjQUM",
+      "url": "https://www.youtube.com/watch?v=cn48ZpDjQUM",
+      "video_id": "cn48ZpDjQUM",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-16T13:00:34+00:00",
+      "date": "2026-12-16",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-18T02:53:46+00:00",
+      "collected_at": "2026-12-18T05:06:10+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "772a223c4ff2eefeb695170d677b1c4b2e7017b6fe5aa0a20bc0b2b6f240b572"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-MPM6cfKaYz4",
+      "title": "‘Body to Body’ (feat. ARMY) in Kuala Lumpur",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=MPM6cfKaYz4",
+      "url": "https://www.youtube.com/watch?v=MPM6cfKaYz4",
+      "video_id": "MPM6cfKaYz4",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-14T11:00:21+00:00",
+      "date": "2026-12-14",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-17T11:46:50+00:00",
+      "collected_at": "2026-12-17T15:45:57+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "c9283118fe7d1402f1818e8c1351655cf120047c4a6e7db95f03a5cd2ebaf063"
+    },
     {
       "id": "ACTIVITY-YOUTUBE-nlxvNts1RAo",
       "title": "Rain or shine, we light it up!",
@@ -39,8 +99,8 @@
       "date": "2026-12-13",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-13T11:06:24+00:00",
-      "collected_at": "2026-12-14T00:46:25+00:00",
+      "source_updated_at": "2026-12-16T22:10:41+00:00",
+      "collected_at": "2026-12-18T05:06:10+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -49,7 +109,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "e12cffafaffdbfa40ec49f3c19ca9ccd6aade0dc13942d53fd791419a02039e7"
+      "content_hash": "115ee74d57cfe2001ff29d3f0ac169be1275d7cf06231fcc70e06fec08495028"
     },
     {
       "id": "ACTIVITY-YOUTUBE-D5g0EWyv4LY",
