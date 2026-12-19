@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "ok",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-19T04:57:52+00:00",
-  "last_successful_fetch_at": "2026-12-19T04:57:52+00:00",
+  "last_attempt_at": "2026-12-19T14:57:11+00:00",
+  "last_successful_fetch_at": "2026-12-19T14:57:11+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
@@ -37,8 +37,8 @@
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
       "name": "Agust D",
       "member": "슈가",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 5,
       "details_failed": 0
     },
     "b3977da4-f899-4328-921b-ecc599a5618a": {
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 589,
-  "detailed_album_count": 129,
+  "track_count": 599,
+  "detailed_album_count": 131,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -4959,10 +4959,26 @@
       "url": "https://musicbrainz.org/release-group/ca24e3fd-c5f8-4c92-9f87-9c45645f0e39",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/ca24e3fd-c5f8-4c92-9f87-9c45645f0e39/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "d8e68ded-c407-48d5-9714-d198d55658e7",
+          "recording_id": "e6d38e00-9aad-4053-a1bd-b6882b14a964",
+          "disc": 1,
+          "number": "1",
+          "title": "Left and Right",
+          "length_ms": 154487
+        }
+      ],
+      "selected_release": {
+        "id": "a38d218e-b18d-49a8-8ae9-f121d757dedb",
+        "title": "Left and Right",
+        "date": "2022",
+        "country": "US",
+        "url": "https://musicbrainz.org/release/a38d218e-b18d-49a8-8ae9-f121d757dedb"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/ca24e3fd-c5f8-4c92-9f87-9c45645f0e39/front-250",
+      "tracks_collected_at": "2026-12-19T14:57:11+00:00"
     },
     {
       "id": "b5d3e2bf-927e-4d14-bad2-b0e363dbf9ce",
@@ -9502,10 +9518,90 @@
       "url": "https://musicbrainz.org/release-group/c1df4acf-cd59-4b44-be2c-0b2df5de7c96",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/c1df4acf-cd59-4b44-be2c-0b2df5de7c96/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "e2b5ea66-5dd2-4e78-8d73-9adf04f27004",
+          "recording_id": "05f0344a-a8ab-4fdc-b971-82e8523ddbf6",
+          "disc": 1,
+          "number": "1",
+          "title": "INTRO : Never Mind",
+          "length_ms": 136000
+        },
+        {
+          "id": "32a48865-2138-4988-a74c-1b55d5bedb32",
+          "recording_id": "22d90ef6-04dc-4ab6-9fd5-5ee8fa52e102",
+          "disc": 1,
+          "number": "2",
+          "title": "RUN",
+          "length_ms": 236000
+        },
+        {
+          "id": "e96c96c1-e31f-4ed4-9574-8545ddc2487f",
+          "recording_id": "57583826-56dc-4d3b-8644-805134861412",
+          "disc": 1,
+          "number": "3",
+          "title": "Butterfly",
+          "length_ms": 235000
+        },
+        {
+          "id": "d86c157a-7b19-4d17-91d1-4c43b0754472",
+          "recording_id": "b3bd5de1-ceeb-4901-913b-7292f0e1c535",
+          "disc": 1,
+          "number": "4",
+          "title": "Whalien 52",
+          "length_ms": 243000
+        },
+        {
+          "id": "84f4c61b-aa0d-4ac6-b070-b1e80f62e91a",
+          "recording_id": "df2cebf7-8797-4f4e-b585-4c4baebeb8de",
+          "disc": 1,
+          "number": "5",
+          "title": "Ma City",
+          "length_ms": 256000
+        },
+        {
+          "id": "95c003eb-b6f0-4079-8af6-5621288cdb8a",
+          "recording_id": "6ee0903e-5e16-45e4-9613-333413f84962",
+          "disc": 1,
+          "number": "6",
+          "title": "뱁새",
+          "length_ms": 232000
+        },
+        {
+          "id": "900d9b65-eee8-4af9-9522-e5ecf6632911",
+          "recording_id": "86340f8b-5fd2-42ba-b5d3-347a0b1198a9",
+          "disc": 1,
+          "number": "7",
+          "title": "SKIT : One night in a strange city",
+          "length_ms": 263000
+        },
+        {
+          "id": "ab0dfa79-baea-478b-b47d-261de9f98b31",
+          "recording_id": "f91566e7-eb2e-4e7e-a1ad-0e36f0383b83",
+          "disc": 1,
+          "number": "8",
+          "title": "고엽",
+          "length_ms": 267000
+        },
+        {
+          "id": "1bd1aca0-8d8d-4af0-a2dd-c4a00aac6e96",
+          "recording_id": "ed134fc4-1ec6-4b11-b595-4a83f167ce66",
+          "disc": 1,
+          "number": "9",
+          "title": "OUTRO : House Of Cards",
+          "length_ms": 172000
+        }
+      ],
+      "selected_release": {
+        "id": "378970be-78c4-4f57-8af5-66a5fdcbbae0",
+        "title": "화양연화 pt.2",
+        "date": "2015-11-30",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/378970be-78c4-4f57-8af5-66a5fdcbbae0"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/c1df4acf-cd59-4b44-be2c-0b2df5de7c96/front-250",
+      "tracks_collected_at": "2026-12-19T14:57:09+00:00"
     },
     {
       "id": "5e23f1d2-6055-4b29-9aa5-9578debf5960",
