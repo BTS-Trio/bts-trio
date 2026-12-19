@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "status": "ok",
+  "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-18T15:43:09+00:00",
-  "last_successful_fetch_at": "2026-12-18T15:43:09+00:00",
+  "last_attempt_at": "2026-12-19T04:57:52+00:00",
+  "last_successful_fetch_at": "2026-12-19T04:57:52+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
@@ -37,8 +37,8 @@
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
       "name": "Agust D",
       "member": "슈가",
-      "status": "ok",
-      "listed": 5,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "b3977da4-f899-4328-921b-ecc599a5618a": {
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 565,
-  "detailed_album_count": 127,
+  "track_count": 589,
+  "detailed_album_count": 129,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -4782,10 +4782,26 @@
       "url": "https://musicbrainz.org/release-group/afd3cd23-cdfe-439b-af84-092dbb74341a",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/afd3cd23-cdfe-439b-af84-092dbb74341a/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "fb257bb5-f1f3-4977-b787-a3d6c126059a",
+          "recording_id": "a79be7db-052f-4024-b0de-b4d1f7e279d7",
+          "disc": 1,
+          "number": "1",
+          "title": "Left and Right (sped up nightcore)",
+          "length_ms": 135977
+        }
+      ],
+      "selected_release": {
+        "id": "7b82d182-e92b-496b-9c54-a4f7ee422d68",
+        "title": "Left and Right (sped up nightcore)",
+        "date": "2022-07-18",
+        "country": null,
+        "url": "https://musicbrainz.org/release/7b82d182-e92b-496b-9c54-a4f7ee422d68"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/afd3cd23-cdfe-439b-af84-092dbb74341a/front-250",
+      "tracks_collected_at": "2026-12-19T04:57:52+00:00"
     },
     {
       "id": "07e21f91-e1aa-4a3a-a9f7-d3ac774ea2ec",
@@ -9237,10 +9253,202 @@
       "url": "https://musicbrainz.org/release-group/8c72972f-e54e-47b0-bcb0-275dbe3ec43a",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/8c72972f-e54e-47b0-bcb0-275dbe3ec43a/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "c19c68d1-9ccd-4ff1-a224-45a392a46cc2",
+          "recording_id": "8ec63e8b-f430-4e3c-b5ef-3b323a0cc297",
+          "disc": 1,
+          "number": "1",
+          "title": "INTRO : 화양연화",
+          "length_ms": 123000
+        },
+        {
+          "id": "89fc23c5-415b-4d75-aff8-0816fe26626d",
+          "recording_id": "0c73565f-a0fb-4e76-99ca-e9ddab9c8395",
+          "disc": 1,
+          "number": "2",
+          "title": "I NEED U",
+          "length_ms": 211000
+        },
+        {
+          "id": "4fbc603e-a7e4-44d6-885f-cf89cb495ecc",
+          "recording_id": "730a2f88-df86-4c8c-ada6-47c6abdb6824",
+          "disc": 1,
+          "number": "3",
+          "title": "잡아줘",
+          "length_ms": 275000
+        },
+        {
+          "id": "28668d7d-ea43-4681-812b-587a5593d376",
+          "recording_id": "f91566e7-eb2e-4e7e-a1ad-0e36f0383b83",
+          "disc": 1,
+          "number": "4",
+          "title": "고엽",
+          "length_ms": 267000
+        },
+        {
+          "id": "bbb65029-3920-4349-b95a-c50037db313e",
+          "recording_id": "a19a5c0e-5e3f-4b7b-8417-e4c42cdf0c2d",
+          "disc": 1,
+          "number": "5",
+          "title": "Butterfly prologue mix",
+          "length_ms": 295000
+        },
+        {
+          "id": "683206fa-7a48-4a1f-a356-759842e94624",
+          "recording_id": "22d90ef6-04dc-4ab6-9fd5-5ee8fa52e102",
+          "disc": 1,
+          "number": "6",
+          "title": "RUN",
+          "length_ms": 236000
+        },
+        {
+          "id": "e27505f2-1f7b-4ff7-8217-e58b8d9c4c43",
+          "recording_id": "df2cebf7-8797-4f4e-b585-4c4baebeb8de",
+          "disc": 1,
+          "number": "7",
+          "title": "Ma City",
+          "length_ms": 256000
+        },
+        {
+          "id": "7710df2a-f790-4d9b-bd4a-55c768a3847d",
+          "recording_id": "6ee0903e-5e16-45e4-9613-333413f84962",
+          "disc": 1,
+          "number": "8",
+          "title": "뱁새",
+          "length_ms": 232000
+        },
+        {
+          "id": "ae07c238-e7fd-4623-8b2e-cc55e828318e",
+          "recording_id": "f5ee9145-b6cb-4b61-9dde-d779308b79ff",
+          "disc": 1,
+          "number": "9",
+          "title": "쩔어",
+          "length_ms": 240000
+        },
+        {
+          "id": "1d81cfd6-4966-4ab1-b50d-82b5392cee57",
+          "recording_id": "a9273cc8-fb77-4293-8189-e9b22aa4721b",
+          "disc": 1,
+          "number": "10",
+          "title": "불타오르네 (FIRE)",
+          "length_ms": 204000
+        },
+        {
+          "id": "9ddf9462-9010-4f28-9151-321e44878830",
+          "recording_id": "9a33fc66-1d94-4e0e-94a9-6154d87d94cb",
+          "disc": 1,
+          "number": "11",
+          "title": "Save ME",
+          "length_ms": 197000
+        },
+        {
+          "id": "9131e26e-931d-4da3-ab18-1b612e568601",
+          "recording_id": "284a2792-e69f-45cd-b0b3-39e250edb469",
+          "disc": 1,
+          "number": "12",
+          "title": "EPILOGUE : Young Forever",
+          "length_ms": 172000
+        },
+        {
+          "id": "55c4310a-2b90-4e73-bbca-702a950b0016",
+          "recording_id": "b7231237-fa21-4428-8f0e-b03e20cdc68b",
+          "disc": 2,
+          "number": "1",
+          "title": "Converse High",
+          "length_ms": 210000
+        },
+        {
+          "id": "92abe829-eecd-4273-8483-c9bc5c4cb818",
+          "recording_id": "bea06fb4-93e2-4147-9a0e-f83408e03981",
+          "disc": 2,
+          "number": "2",
+          "title": "이사",
+          "length_ms": 293000
+        },
+        {
+          "id": "ca1c0463-72f5-4c37-b550-dd4101ff7c60",
+          "recording_id": "b3bd5de1-ceeb-4901-913b-7292f0e1c535",
+          "disc": 2,
+          "number": "3",
+          "title": "Whalien 52",
+          "length_ms": 243000
+        },
+        {
+          "id": "58208936-facb-4fa1-a994-802429528617",
+          "recording_id": "57583826-56dc-4d3b-8644-805134861412",
+          "disc": 2,
+          "number": "4",
+          "title": "Butterfly",
+          "length_ms": 235000
+        },
+        {
+          "id": "d1b48133-d452-4941-b7aa-8682bb601385",
+          "recording_id": "6d041af4-7d32-4735-828c-ed78b4282815",
+          "disc": 2,
+          "number": "5",
+          "title": "House of Cards (full length edition)",
+          "length_ms": 226000
+        },
+        {
+          "id": "422548c0-fa52-4121-9fc8-c44444a38e89",
+          "recording_id": "09912456-6d88-4d61-9b1d-4c9a901e5b01",
+          "disc": 2,
+          "number": "6",
+          "title": "Love is not over (full length edition)",
+          "length_ms": 222000
+        },
+        {
+          "id": "ce9be72b-6664-48bd-9c1e-5e328987f00f",
+          "recording_id": "0a6a4880-9fbd-489f-962e-b5551701a73d",
+          "disc": 2,
+          "number": "7",
+          "title": "I NEED U urban mix",
+          "length_ms": 233000
+        },
+        {
+          "id": "213f125a-7dcd-4451-b013-78af6819af1e",
+          "recording_id": "81c56b2a-9582-41b9-b387-18b8a44f155c",
+          "disc": 2,
+          "number": "8",
+          "title": "I NEED U remix",
+          "length_ms": 223000
+        },
+        {
+          "id": "78f97e3e-025c-49e8-af86-ea58000cd179",
+          "recording_id": "24f6243a-3a76-48d8-b6be-ed6f2fd5dca1",
+          "disc": 2,
+          "number": "9",
+          "title": "RUN ballad mix",
+          "length_ms": 257000
+        },
+        {
+          "id": "9a492c23-3f42-4bfe-b5ca-58441ee7db0b",
+          "recording_id": "d880b151-19bf-40be-937b-bf610f2db5df",
+          "disc": 2,
+          "number": "10",
+          "title": "RUN (alternative mix)",
+          "length_ms": 237000
+        },
+        {
+          "id": "ec5ba41a-37c0-4b46-a672-c9406b0aae58",
+          "recording_id": "5e6938eb-63ef-4fb9-bc03-1702c3568e70",
+          "disc": 2,
+          "number": "11",
+          "title": "Butterfly (alternative mix)",
+          "length_ms": 241000
+        }
+      ],
+      "selected_release": {
+        "id": "a0829a51-556f-4e08-9b37-4747e3ffc40e",
+        "title": "화양연화 Young Forever",
+        "date": "2016-05-02",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/a0829a51-556f-4e08-9b37-4747e3ffc40e"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/8c72972f-e54e-47b0-bcb0-275dbe3ec43a/front-250",
+      "tracks_collected_at": "2026-12-19T04:57:48+00:00"
     },
     {
       "id": "4fea59d3-678c-492a-84fe-518821c51f91",
