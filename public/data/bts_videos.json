@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "ok",
-  "last_attempt_at": "2026-12-19T04:57:29+00:00",
-  "last_successful_fetch_at": "2026-12-19T04:57:29+00:00",
+  "status": "partial",
+  "last_attempt_at": "2026-12-20T04:47:00+00:00",
+  "last_successful_fetch_at": "2026-12-20T04:47:00+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -11,7 +11,7 @@
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "ok",
+      "status": "error",
       "fetched_count": 0
     }
   },
@@ -190,13 +190,13 @@
       "id": "xzTFYPnoum8",
       "title": "BTS WORLD TOUR 'ARIRANG' LIVE VIEWING FROM KAOHSIUNG & JAKARTA - Official Trailer",
       "published_at": "2026-11-05T13:00:01+00:00",
-      "source_updated_at": "2026-11-22T18:09:44+00:00",
+      "source_updated_at": "2026-12-19T20:55:14+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=xzTFYPnoum8",
       "thumbnail_url": "https://i.ytimg.com/vi/xzTFYPnoum8/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-09T05:20:23+00:00",
+      "collected_at": "2026-12-20T04:46:59+00:00",
       "review_status": "unreviewed"
     },
     {
