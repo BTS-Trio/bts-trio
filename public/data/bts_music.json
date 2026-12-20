@@ -3,8 +3,8 @@
   "status": "ok",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-19T14:57:11+00:00",
-  "last_successful_fetch_at": "2026-12-19T14:57:11+00:00",
+  "last_attempt_at": "2026-12-20T04:47:19+00:00",
+  "last_successful_fetch_at": "2026-12-20T04:47:19+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 599,
-  "detailed_album_count": 131,
+  "track_count": 609,
+  "detailed_album_count": 133,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -4994,10 +4994,26 @@
       "url": "https://musicbrainz.org/release-group/b5d3e2bf-927e-4d14-bad2-b0e363dbf9ce",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/b5d3e2bf-927e-4d14-bad2-b0e363dbf9ce/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "7c0ab8b5-52ed-44a8-bf6b-63ddb6628242",
+          "recording_id": "beeecf33-7df8-45d7-92c7-99e46d27f20c",
+          "disc": 1,
+          "number": "1",
+          "title": "My You",
+          "length_ms": 165071
+        }
+      ],
+      "selected_release": {
+        "id": "f48c92d6-4a0d-4e44-9025-beac3ba3ae7e",
+        "title": "My You",
+        "date": "2022-06-13",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/f48c92d6-4a0d-4e44-9025-beac3ba3ae7e"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/b5d3e2bf-927e-4d14-bad2-b0e363dbf9ce/front-250",
+      "tracks_collected_at": "2026-12-20T04:47:19+00:00"
     },
     {
       "id": "42fa0b58-afe2-48b9-91f8-2b22c0561d69",
@@ -9772,10 +9788,90 @@
       "url": "https://musicbrainz.org/release-group/9da1f278-4c74-49df-bc1a-f0f68747cfaa",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/9da1f278-4c74-49df-bc1a-f0f68747cfaa/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "6b0bda5f-359f-4bb5-b2c3-b4382a4c271d",
+          "recording_id": "8ec63e8b-f430-4e3c-b5ef-3b323a0cc297",
+          "disc": 1,
+          "number": "1",
+          "title": "Intro : 화양연화",
+          "length_ms": 123000
+        },
+        {
+          "id": "728a7eee-8f8d-4e60-ae6c-f55dba592980",
+          "recording_id": "0c73565f-a0fb-4e76-99ca-e9ddab9c8395",
+          "disc": 1,
+          "number": "2",
+          "title": "I NEED U",
+          "length_ms": 211000
+        },
+        {
+          "id": "e8510378-a980-442b-b216-4069dbb84537",
+          "recording_id": "730a2f88-df86-4c8c-ada6-47c6abdb6824",
+          "disc": 1,
+          "number": "3",
+          "title": "잡아줘 (Hold Me Tight)",
+          "length_ms": 275000
+        },
+        {
+          "id": "e257e8f0-dbdb-4d99-ae76-fa6afe4e9d1b",
+          "recording_id": "0c300011-db96-4f23-a02d-1ef4c694042f",
+          "disc": 1,
+          "number": "4",
+          "title": "SKIT : Expectation!",
+          "length_ms": 148000
+        },
+        {
+          "id": "de82eaa4-d454-40d2-bc15-671e1e10d649",
+          "recording_id": "f5ee9145-b6cb-4b61-9dde-d779308b79ff",
+          "disc": 1,
+          "number": "5",
+          "title": "쩔어",
+          "length_ms": 240000
+        },
+        {
+          "id": "654ede04-e04e-4c13-b531-96e8475d7b19",
+          "recording_id": "3415f0a6-3cde-4475-9880-e537a983200d",
+          "disc": 1,
+          "number": "6",
+          "title": "흥탄소년단",
+          "length_ms": 244000
+        },
+        {
+          "id": "24120ee0-c3a3-4179-8341-0a86df9ebb08",
+          "recording_id": "b7231237-fa21-4428-8f0e-b03e20cdc68b",
+          "disc": 1,
+          "number": "7",
+          "title": "Converse High",
+          "length_ms": 210000
+        },
+        {
+          "id": "df8dffb3-07cc-443a-9d4f-68ab55567640",
+          "recording_id": "bea06fb4-93e2-4147-9a0e-f83408e03981",
+          "disc": 1,
+          "number": "8",
+          "title": "이사",
+          "length_ms": 293000
+        },
+        {
+          "id": "28dc6649-46b1-4a5e-af91-47ec88887ff1",
+          "recording_id": "ae756a89-c079-4fb4-9d59-f5205f9c8866",
+          "disc": 1,
+          "number": "9",
+          "title": "Outro : Love is Not Over",
+          "length_ms": 144000
+        }
+      ],
+      "selected_release": {
+        "id": "6a46f7be-787f-4747-8e1d-a10999020950",
+        "title": "화양연화 pt.1",
+        "date": "2015-04-29",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/6a46f7be-787f-4747-8e1d-a10999020950"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/9da1f278-4c74-49df-bc1a-f0f68747cfaa/front-250",
+      "tracks_collected_at": "2026-12-20T04:47:17+00:00"
     },
     {
       "id": "c3674b69-54d6-4a76-ac70-205748ec894a",
