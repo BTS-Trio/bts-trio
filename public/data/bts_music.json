@@ -1,72 +1,72 @@
 {
   "schema_version": 1,
-  "status": "ok",
+  "status": "error",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-20T04:47:19+00:00",
+  "last_attempt_at": "2026-12-20T15:12:37+00:00",
   "last_successful_fetch_at": "2026-12-20T04:47:19+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "ok",
-      "listed": 94,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
       "name": "RM",
       "member": "RM",
-      "status": "ok",
-      "listed": 19,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "09720eec-3871-49d5-932d-eb7542768cd3": {
       "name": "Jin",
       "member": "진",
-      "status": "ok",
-      "listed": 15,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "b629da42-c668-49d2-be67-498605ee2a13": {
       "name": "SUGA",
       "member": "슈가",
-      "status": "ok",
-      "listed": 7,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
       "name": "Agust D",
       "member": "슈가",
-      "status": "ok",
-      "listed": 5,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "b3977da4-f899-4328-921b-ecc599a5618a": {
       "name": "j-hope",
       "member": "제이홉",
-      "status": "ok",
-      "listed": 18,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec": {
       "name": "Jimin",
       "member": "지민",
-      "status": "ok",
-      "listed": 17,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "83096042-3785-481e-8843-dee69f1aad12": {
       "name": "V",
       "member": "뷔",
-      "status": "ok",
-      "listed": 17,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
       "name": "Jung Kook",
       "member": "정국",
-      "status": "ok",
-      "listed": 25,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     }
   },

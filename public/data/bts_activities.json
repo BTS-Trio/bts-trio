@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-20T04:47:20+00:00",
-  "last_successful_fetch_at": "2026-12-20T04:47:00+00:00",
+  "last_attempt_at": "2026-12-20T15:12:37+00:00",
+  "last_successful_fetch_at": "2026-12-20T15:12:16+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -13,13 +13,13 @@
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "error",
+      "status": "ok",
       "fetched_count": 0
     }
   },
   "total_count": 19,
   "new_count": 0,
-  "changed_count": 1,
+  "changed_count": 0,
   "records": [
     {
       "id": "ACTIVITY-YOUTUBE-cn48ZpDjQUM",
