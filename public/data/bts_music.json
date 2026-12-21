@@ -1,78 +1,78 @@
 {
   "schema_version": 1,
-  "status": "error",
+  "status": "ok",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-20T15:12:37+00:00",
-  "last_successful_fetch_at": "2026-12-20T04:47:19+00:00",
+  "last_attempt_at": "2026-12-21T05:20:49+00:00",
+  "last_successful_fetch_at": "2026-12-21T05:20:49+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 94,
       "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
       "name": "RM",
       "member": "RM",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 19,
       "details_failed": 0
     },
     "09720eec-3871-49d5-932d-eb7542768cd3": {
       "name": "Jin",
       "member": "진",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 15,
       "details_failed": 0
     },
     "b629da42-c668-49d2-be67-498605ee2a13": {
       "name": "SUGA",
       "member": "슈가",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 7,
       "details_failed": 0
     },
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
       "name": "Agust D",
       "member": "슈가",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 5,
       "details_failed": 0
     },
     "b3977da4-f899-4328-921b-ecc599a5618a": {
       "name": "j-hope",
       "member": "제이홉",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 18,
       "details_failed": 0
     },
     "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec": {
       "name": "Jimin",
       "member": "지민",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 17,
       "details_failed": 0
     },
     "83096042-3785-481e-8843-dee69f1aad12": {
       "name": "V",
       "member": "뷔",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 17,
       "details_failed": 0
     },
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
       "name": "Jung Kook",
       "member": "정국",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 25,
       "details_failed": 0
     }
   },
   "total_count": 211,
-  "track_count": 609,
-  "detailed_album_count": 133,
+  "track_count": 623,
+  "detailed_album_count": 135,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -5402,10 +5402,26 @@
       "url": "https://musicbrainz.org/release-group/f23f3146-f896-4714-a2b4-12ff30936c97",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/f23f3146-f896-4714-a2b4-12ff30936c97/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "a5ad1965-e4b1-48a7-84f1-bacdd341c8b0",
+          "recording_id": "61dc4fe7-f5e1-43b6-90d4-b568655aba87",
+          "disc": 1,
+          "number": "1",
+          "title": "Stay Alive",
+          "length_ms": 210928
+        }
+      ],
+      "selected_release": {
+        "id": "4ce99108-6a27-4861-8b88-d783eb93445e",
+        "title": "Stay Alive",
+        "date": "2022-02-11",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/4ce99108-6a27-4861-8b88-d783eb93445e"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/f23f3146-f896-4714-a2b4-12ff30936c97/front-250",
+      "tracks_collected_at": "2026-12-21T05:20:49+00:00"
     },
     {
       "id": "172edfc4-d7cb-4dd2-b106-56082b34d82d",
@@ -10039,10 +10055,122 @@
       "url": "https://musicbrainz.org/release-group/75ec671d-bd15-4bfa-baeb-f6054d2202db",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/75ec671d-bd15-4bfa-baeb-f6054d2202db/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "caece2f8-612d-4065-94dc-539b0b2d7003",
+          "recording_id": "ae99d094-d471-4a16-8703-9802efaba49c",
+          "disc": 1,
+          "number": "1",
+          "title": "INTRO",
+          "length_ms": 75000
+        },
+        {
+          "id": "6c74f9e5-e976-46c1-b522-0eb2ba44c97a",
+          "recording_id": "869d9d4a-391c-4cec-9ad7-bfa67975ad0a",
+          "disc": 1,
+          "number": "2",
+          "title": "THE STARS",
+          "length_ms": 255000
+        },
+        {
+          "id": "616dd527-f635-4cb0-85a5-4758babff878",
+          "recording_id": "45c65b7b-2d9d-409d-9433-5d8f618ca4df",
+          "disc": 1,
+          "number": "3",
+          "title": "JUMP (Japanese ver.)",
+          "length_ms": 237000
+        },
+        {
+          "id": "7004308a-60de-4637-b833-cbfdfe74926f",
+          "recording_id": "7a2e4ec4-6bad-44d4-a763-0fac591ff0b8",
+          "disc": 1,
+          "number": "4",
+          "title": "Danger (Japanese ver.)",
+          "length_ms": 247000
+        },
+        {
+          "id": "9951f869-4fe2-474e-a52e-0fdfa10429c7",
+          "recording_id": "d52ab305-d603-41eb-8845-c5df870ccff2",
+          "disc": 1,
+          "number": "5",
+          "title": "BOY IN LUV (Japanese ver.)",
+          "length_ms": 232000
+        },
+        {
+          "id": "3bd93e2b-c51e-462c-abc6-c4aec77a16f6",
+          "recording_id": "f10ec2e0-a00f-47c9-9bec-f792544ad948",
+          "disc": 1,
+          "number": "6",
+          "title": "JUST ONE DAY (Japanese ver. extended)",
+          "length_ms": 333000
+        },
+        {
+          "id": "c69bc5b8-064c-46e8-a7f1-9b241d70f1b1",
+          "recording_id": "c3c538fb-8e69-48bf-80c6-ef6a5570a57b",
+          "disc": 1,
+          "number": "7",
+          "title": "いいね!",
+          "length_ms": 232000
+        },
+        {
+          "id": "61d70e2b-056d-4111-aac4-2465862a51a0",
+          "recording_id": "8cee9011-7363-4249-918f-afe90e213b70",
+          "disc": 1,
+          "number": "8",
+          "title": "いいね! Pt.2 ~あの場所で~",
+          "length_ms": 235000
+        },
+        {
+          "id": "95ca9789-0369-4d0e-a119-0c71bfaad335",
+          "recording_id": "1fd406de-3ddc-47c5-8ee8-ae5ef822c87c",
+          "disc": 1,
+          "number": "9",
+          "title": "NO MORE DREAM (Japanese ver.)",
+          "length_ms": 222000
+        },
+        {
+          "id": "83984f07-e7f6-4077-997c-4896efb737a7",
+          "recording_id": "d61e15f7-93d3-40ea-b3c5-d806eed9f36f",
+          "disc": 1,
+          "number": "10",
+          "title": "進撃の防弾 (Japanese ver.)",
+          "length_ms": 247000
+        },
+        {
+          "id": "6d622d8d-e500-4cb1-b66d-3a5e40e2a049",
+          "recording_id": "cb4c812d-135c-433c-8780-5157f57e41fd",
+          "disc": 1,
+          "number": "11",
+          "title": "N.O (Japanese ver.)",
+          "length_ms": 211000
+        },
+        {
+          "id": "6a255162-6a2c-4722-8948-77233486936d",
+          "recording_id": "7f801b6c-2de6-4177-b5bc-ebf79014949d",
+          "disc": 1,
+          "number": "12",
+          "title": "WAKE UP",
+          "length_ms": 352000
+        },
+        {
+          "id": "a855ea0d-6ccb-45ab-8e76-46507a09930f",
+          "recording_id": "500157f1-12ac-46d9-8a1d-ee0cb477e16e",
+          "disc": 1,
+          "number": "13",
+          "title": "OUTRO",
+          "length_ms": 96000
+        }
+      ],
+      "selected_release": {
+        "id": "537b921d-f69b-40c1-b72e-b16ec9734242",
+        "title": "WAKE UP",
+        "date": "2015-02-26",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/537b921d-f69b-40c1-b72e-b16ec9734242"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/75ec671d-bd15-4bfa-baeb-f6054d2202db/front-250",
+      "tracks_collected_at": "2026-12-21T05:20:45+00:00"
     },
     {
       "id": "e4af63d1-12a9-4e81-b23d-5c8ac30bb8c4",
