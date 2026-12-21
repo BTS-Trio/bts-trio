@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-20T04:47:20+00:00",
-  "last_successful_fetch_at": "2026-12-20T04:47:00+00:00",
+  "last_attempt_at": "2026-12-21T05:20:49+00:00",
+  "last_successful_fetch_at": "2026-12-21T05:20:30+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -13,14 +13,44 @@
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "error",
+      "status": "ok",
       "fetched_count": 0
     }
   },
-  "total_count": 19,
-  "new_count": 0,
+  "total_count": 20,
+  "new_count": 1,
   "changed_count": 1,
   "records": [
+    {
+      "id": "ACTIVITY-YOUTUBE-0R3e1gYgOXE",
+      "title": "V’s VLOG in Latin America",
+      "kind": "content",
+      "category": "브이로그",
+      "activity_section": "content",
+      "activity_type": "브이로그",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 브이로그입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=0R3e1gYgOXE",
+      "url": "https://www.youtube.com/watch?v=0R3e1gYgOXE",
+      "video_id": "0R3e1gYgOXE",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-21T05:00:01+00:00",
+      "date": "2026-12-21",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-21T05:07:13+00:00",
+      "collected_at": "2026-12-21T05:20:30+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "eaf7e3ea050dda928c674372dd37aafe556f3c9b228a37ff2c19fddbaa30f5ff"
+    },
     {
       "id": "ACTIVITY-YOUTUBE-cn48ZpDjQUM",
       "title": "[PREVIEW] BTS WORLD TOUR ‘ARIRANG’ IN NEW JERSEY SPOT",
@@ -39,8 +69,8 @@
       "date": "2026-12-16",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-19T04:29:33+00:00",
-      "collected_at": "2026-12-19T04:57:29+00:00",
+      "source_updated_at": "2026-12-19T21:10:00+00:00",
+      "collected_at": "2026-12-21T05:20:30+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -49,7 +79,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "499572bb87a56c91b16d53623396649cfe0d16625ed8a43cb5600880058c1ae0"
+      "content_hash": "eeba12ab824cc525059b35322c0a971796de552c6f33f4ee91be9493425bce86"
     },
     {
       "id": "ACTIVITY-YOUTUBE-MPM6cfKaYz4",
