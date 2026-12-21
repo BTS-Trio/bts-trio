@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-21T05:20:30+00:00",
-  "last_successful_fetch_at": "2026-12-21T05:20:30+00:00",
+  "last_attempt_at": "2026-12-21T18:51:24+00:00",
+  "last_successful_fetch_at": "2026-12-21T18:51:24+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -15,19 +15,32 @@
       "fetched_count": 0
     }
   },
-  "total_count": 20,
+  "total_count": 21,
   "videos": [
+    {
+      "id": "mVFWOh-EB9A",
+      "title": "BTS in São Paulo 예고",
+      "published_at": "2026-12-21T11:00:02+00:00",
+      "source_updated_at": "2026-12-21T18:30:56+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=mVFWOh-EB9A",
+      "thumbnail_url": "https://i.ytimg.com/vi/mVFWOh-EB9A/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-21T18:51:23+00:00",
+      "review_status": "unreviewed"
+    },
     {
       "id": "0R3e1gYgOXE",
       "title": "V’s VLOG in Latin America",
       "published_at": "2026-12-21T05:00:01+00:00",
-      "source_updated_at": "2026-12-21T05:07:13+00:00",
+      "source_updated_at": "2026-12-21T18:31:11+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=0R3e1gYgOXE",
       "thumbnail_url": "https://i.ytimg.com/vi/0R3e1gYgOXE/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-21T05:20:30+00:00",
+      "collected_at": "2026-12-21T18:51:23+00:00",
       "review_status": "unreviewed"
     },
     {
