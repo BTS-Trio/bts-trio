@@ -9,8 +9,8 @@
     {
       "kind": "meeting",
       "name": "내 작업 회의록 로그일지_2026-12-21_박찬흠.docx",
-      "bytes": 38785,
-      "sha256": "3a4c8003aa819f3df1400f4695559d62c7d49fab51b69e7768ef7a9ea61a81a0",
+      "bytes": 39038,
+      "sha256": "d21d9c1698409e9d1fc41a76f50551960d4a75f170431034b1f3b4026e420356",
       "id": "11f6VyYbo7VTRUW9RQclWtqoeXMmo6WQE",
       "parent_ids": [
         "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
@@ -23,8 +23,8 @@
     {
       "kind": "development",
       "name": "데일리 개발로그 일지_2026-12-21_박찬흠.docx",
-      "bytes": 40657,
-      "sha256": "602eea07821e4387729c0b30a2c70baaf1343242bb89a6396aca9af7198ce777",
+      "bytes": 41136,
+      "sha256": "8abb752daacb28f37d042f9d2bfe985f09f7a4d4e744374e99995b60e5b252d3",
       "id": "1WoAcs5Q4a4NLqddAIIOlHp8Q3f-Ea-yX",
       "parent_ids": [
         "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
@@ -37,8 +37,8 @@
     {
       "kind": "evidence",
       "name": "작업 증빙자료 목록_2026-12-21_박찬흠.docx",
-      "bytes": 39602,
-      "sha256": "d0627d63f15c1ba6d82902ba4a48d6c22ed3f1ba66127f8de6a6bf094c42cef5",
+      "bytes": 39855,
+      "sha256": "f2bc59cef22da7b427d19b17ca9843c2bbbf0fbf02c8920c3848eadf25b6bbbd",
       "id": "1ZSXQGQPVXb8P--lmaISKRnUbyohevHv7",
       "parent_ids": [
         "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
@@ -70,7 +70,8 @@
     "table_statuses": 21,
     "workbook_modified": false,
     "word_structure": "passed",
-    "pattern_scan": "passed"
+    "pattern_scan": "passed",
+    "font": "Malgun Gothic explicit font properties; theme overrides removed"
   },
   "github_result": "PR118 is already merged. Reuse existing Heum branch for a new PR to main; see result report for actual final results."
 }
