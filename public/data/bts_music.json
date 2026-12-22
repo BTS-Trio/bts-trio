@@ -3,21 +3,21 @@
   "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-22T06:35:17+00:00",
-  "last_successful_fetch_at": "2026-12-22T06:35:17+00:00",
+  "last_attempt_at": "2026-12-22T16:39:27+00:00",
+  "last_successful_fetch_at": "2026-12-22T16:39:27+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
       "status": "ok",
       "listed": 94,
-      "details_failed": 1
+      "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
       "name": "RM",
       "member": "RM",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 19,
       "details_failed": 0
     },
     "09720eec-3871-49d5-932d-eb7542768cd3": {
@@ -44,8 +44,8 @@
     "b3977da4-f899-4328-921b-ecc599a5618a": {
       "name": "j-hope",
       "member": "제이홉",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 18,
       "details_failed": 0
     },
     "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec": {
@@ -58,8 +58,8 @@
     "83096042-3785-481e-8843-dee69f1aad12": {
       "name": "V",
       "member": "뷔",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 17,
       "details_failed": 0
     },
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 624,
-  "detailed_album_count": 136,
+  "track_count": 645,
+  "detailed_album_count": 137,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -8951,7 +8951,7 @@
         "83096042-3785-481e-8843-dee69f1aad12"
       ],
       "artist_name": "V & JIN",
-      "member": "진",
+      "member": "뷔",
       "first_release_date": "2016-12-20",
       "url": "https://musicbrainz.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f",
       "source": "MusicBrainz",
@@ -10282,10 +10282,186 @@
       "url": "https://musicbrainz.org/release-group/ca01d0c3-440f-4784-85b9-5de9d2e2199b",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/ca01d0c3-440f-4784-85b9-5de9d2e2199b/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "30ddaf7f-3f77-49ab-8403-4e6df1beb738",
+          "recording_id": "a7aec288-5aa5-472d-83fc-aa5315103b80",
+          "disc": 1,
+          "number": "1",
+          "title": "Intro : 2 COOL 4 SKOOL",
+          "length_ms": 63000
+        },
+        {
+          "id": "b3d0d266-ce7d-48d5-b6e7-5ca6fa2bdef6",
+          "recording_id": "d2523b07-5ba1-4155-8654-0f868d8566c2",
+          "disc": 1,
+          "number": "2",
+          "title": "We Are Bulletproof PT.2",
+          "length_ms": 223000
+        },
+        {
+          "id": "3c41c900-d551-482a-ab5f-853dcf64a6a5",
+          "recording_id": "bd37e90f-f520-4a45-9964-563a39158414",
+          "disc": 1,
+          "number": "3",
+          "title": "Skit : Circle Room Talk",
+          "length_ms": 131000
+        },
+        {
+          "id": "3127138b-a350-4b9c-82ab-86bf532bdb11",
+          "recording_id": "2da0d7f3-787f-44ee-b81e-5a7d68ba88a4",
+          "disc": 1,
+          "number": "4",
+          "title": "No More Dream",
+          "length_ms": 222000
+        },
+        {
+          "id": "8bc2aa6c-4389-465f-b571-75dc14a12d02",
+          "recording_id": "1332fb43-23fc-4cda-89e9-693a873ce2ff",
+          "disc": 1,
+          "number": "5",
+          "title": "Interlude",
+          "length_ms": 52000
+        },
+        {
+          "id": "0f36906c-ac2e-4682-9791-3da89864b9de",
+          "recording_id": "fac7272f-5a2e-4937-bd40-f156ff4ef61f",
+          "disc": 1,
+          "number": "6",
+          "title": "좋아요",
+          "length_ms": 231000
+        },
+        {
+          "id": "15cc6c71-56e3-4686-af95-e6212e1ad906",
+          "recording_id": "c06159c7-2eb5-41f9-845c-f135f88a9cf5",
+          "disc": 1,
+          "number": "7",
+          "title": "Outro : Circle Room Cypher",
+          "length_ms": 321000
+        },
+        {
+          "id": "cfe5bb46-b4b1-462f-b949-4c7325462e57",
+          "recording_id": "9b70b432-a3d2-4e17-b621-f46aa00a7b00",
+          "disc": 2,
+          "number": "1",
+          "title": "INTRO : O!RUL8,2?",
+          "length_ms": 71000
+        },
+        {
+          "id": "57ff2814-2b8c-436c-9996-37cb50704032",
+          "recording_id": "4ca68043-cffc-455a-90ca-3ab2f6ae78e7",
+          "disc": 2,
+          "number": "2",
+          "title": "N.O",
+          "length_ms": 210000
+        },
+        {
+          "id": "480c4855-852b-4dd9-ae42-36345838d795",
+          "recording_id": "f8dc4c42-d2ed-4765-88cd-4025bc22bfd0",
+          "disc": 2,
+          "number": "3",
+          "title": "We On",
+          "length_ms": 231000
+        },
+        {
+          "id": "ca836a9c-79fe-4cae-bf76-9e7885d997b8",
+          "recording_id": "dd1308da-c28f-4c46-ba98-48ff5acc10bd",
+          "disc": 2,
+          "number": "4",
+          "title": "Skit : R U Happy Now?",
+          "length_ms": 148000
+        },
+        {
+          "id": "f4cf2b53-2f62-4edb-94b6-f10cb2b7503e",
+          "recording_id": "dfe34467-e085-4e5e-ae38-865fa9164bd3",
+          "disc": 2,
+          "number": "5",
+          "title": "If I Ruled the World",
+          "length_ms": 247000
+        },
+        {
+          "id": "13d4ef9f-4aab-4ec1-9b0a-580236b13d5a",
+          "recording_id": "e0deb86b-0a06-4f78-a792-a1c5781050cd",
+          "disc": 2,
+          "number": "6",
+          "title": "Coffee",
+          "length_ms": 260000
+        },
+        {
+          "id": "e1237f91-0176-4c60-93b6-997ac38a73e6",
+          "recording_id": "f36a46ca-ac02-4caf-aae9-ce6f19d75f09",
+          "disc": 2,
+          "number": "7",
+          "title": "BTS Cypher PT.1",
+          "length_ms": 131000
+        },
+        {
+          "id": "3976b092-2907-48af-b625-ab7f18a5b3e6",
+          "recording_id": "1ed39b44-0f6c-498c-8f99-ece1e4fd75fe",
+          "disc": 2,
+          "number": "8",
+          "title": "진격의 방탄",
+          "length_ms": 247000
+        },
+        {
+          "id": "838c6c1c-0e09-47c5-8c9b-b50246b69536",
+          "recording_id": "f9890877-2775-4914-a6ca-98818099cf24",
+          "disc": 2,
+          "number": "9",
+          "title": "팔도강산",
+          "length_ms": 205000
+        },
+        {
+          "id": "cfb48579-05c2-4ab8-978c-bf6413c9e317",
+          "recording_id": "2b228d2e-b396-4dfc-add4-5cc9df6c3dbe",
+          "disc": 2,
+          "number": "10",
+          "title": "OUTRO : LUV IN SKOOL",
+          "length_ms": 86000
+        },
+        {
+          "id": "4c33af1a-f8c2-4e61-94dd-25102a2ca8d1",
+          "recording_id": "6765ab53-c55f-4ca7-8f14-7f612fe3b7dc",
+          "disc": 3,
+          "number": "1",
+          "title": "No More Dream",
+          "length_ms": null
+        },
+        {
+          "id": "e8354e42-b144-46f1-837f-138546ba058c",
+          "recording_id": "1cf1eebe-3c34-40c6-9fcb-550aa00c6205",
+          "disc": 3,
+          "number": "2",
+          "title": "We Are Bulletproof PT.2",
+          "length_ms": null
+        },
+        {
+          "id": "55abaa89-6078-4bf5-8a84-d9e62214a4dc",
+          "recording_id": "e0e39992-bb37-4a9b-846f-ed901de4d170",
+          "disc": 3,
+          "number": "3",
+          "title": "N.O",
+          "length_ms": null
+        },
+        {
+          "id": "a9e33419-4437-469b-b550-b372e8a0db05",
+          "recording_id": "58bfc326-9eee-4293-8c28-75c6f4e7caa4",
+          "disc": 3,
+          "number": "4",
+          "title": "Photo Gallery",
+          "length_ms": null
+        }
+      ],
+      "selected_release": {
+        "id": "bfd12686-7304-4c2b-8d7b-d4d002834049",
+        "title": "2 COOL 4 SKOOL / O!RUL8,2?",
+        "date": "2014-04-23",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/bfd12686-7304-4c2b-8d7b-d4d002834049"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/ca01d0c3-440f-4784-85b9-5de9d2e2199b/front-250",
+      "tracks_collected_at": "2026-12-22T16:39:27+00:00"
     },
     {
       "id": "28a34ea0-4198-4f0e-be85-34a130814db6",
