@@ -1,26 +1,56 @@
 {
   "schema_version": 1,
-  "status": "ok",
+  "status": "error",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-21T05:20:49+00:00",
-  "last_successful_fetch_at": "2026-12-21T05:20:30+00:00",
+  "last_attempt_at": "2026-12-22T06:35:17+00:00",
+  "last_successful_fetch_at": "2026-12-21T18:51:24+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "ok",
-      "fetched_count": 15
+      "status": "error",
+      "fetched_count": 0
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "ok",
+      "status": "error",
       "fetched_count": 0
     }
   },
-  "total_count": 20,
-  "new_count": 1,
-  "changed_count": 1,
+  "total_count": 21,
+  "new_count": 0,
+  "changed_count": 0,
   "records": [
+    {
+      "id": "ACTIVITY-YOUTUBE-mVFWOh-EB9A",
+      "title": "BTS in São Paulo 예고",
+      "kind": "content",
+      "category": "공식 예고 영상",
+      "activity_section": "content",
+      "activity_type": "공식 예고 영상",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 예고 영상입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=mVFWOh-EB9A",
+      "url": "https://www.youtube.com/watch?v=mVFWOh-EB9A",
+      "video_id": "mVFWOh-EB9A",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-21T11:00:02+00:00",
+      "date": "2026-12-21",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-21T18:30:56+00:00",
+      "collected_at": "2026-12-21T18:51:23+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "50a22874dbe15abce3045d26e545391216fc3501d4e1a82dcec6b8aaf784c5c6"
+    },
     {
       "id": "ACTIVITY-YOUTUBE-0R3e1gYgOXE",
       "title": "V’s VLOG in Latin America",
@@ -39,8 +69,8 @@
       "date": "2026-12-21",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-21T05:07:13+00:00",
-      "collected_at": "2026-12-21T05:20:30+00:00",
+      "source_updated_at": "2026-12-21T18:31:11+00:00",
+      "collected_at": "2026-12-21T18:51:23+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -49,7 +79,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "eaf7e3ea050dda928c674372dd37aafe556f3c9b228a37ff2c19fddbaa30f5ff"
+      "content_hash": "94aaf223e9d0f1d0b8200e53f1602e8a85f0b11e57df1f51de24c91f7b7b8140"
     },
     {
       "id": "ACTIVITY-YOUTUBE-cn48ZpDjQUM",

@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "status": "ok",
+  "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-21T05:20:49+00:00",
-  "last_successful_fetch_at": "2026-12-21T05:20:49+00:00",
+  "last_attempt_at": "2026-12-22T06:35:17+00:00",
+  "last_successful_fetch_at": "2026-12-22T06:35:17+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
       "status": "ok",
       "listed": 94,
-      "details_failed": 0
+      "details_failed": 1
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
       "name": "RM",
       "member": "RM",
-      "status": "ok",
-      "listed": 19,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "09720eec-3871-49d5-932d-eb7542768cd3": {
@@ -30,8 +30,8 @@
     "b629da42-c668-49d2-be67-498605ee2a13": {
       "name": "SUGA",
       "member": "슈가",
-      "status": "ok",
-      "listed": 7,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
@@ -44,8 +44,8 @@
     "b3977da4-f899-4328-921b-ecc599a5618a": {
       "name": "j-hope",
       "member": "제이홉",
-      "status": "ok",
-      "listed": 18,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec": {
@@ -58,8 +58,8 @@
     "83096042-3785-481e-8843-dee69f1aad12": {
       "name": "V",
       "member": "뷔",
-      "status": "ok",
-      "listed": 17,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 623,
-  "detailed_album_count": 135,
+  "track_count": 624,
+  "detailed_album_count": 136,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -6887,7 +6887,7 @@
         "b629da42-c668-49d2-be67-498605ee2a13"
       ],
       "artist_name": "Halsey, SUGA & BTS",
-      "member": "슈가",
+      "member": "BTS",
       "first_release_date": "2019-12-06",
       "url": "https://musicbrainz.org/release-group/ed5937d5-b3d3-4bf7-8b6e-66a014379fc1",
       "source": "MusicBrainz",
@@ -8707,10 +8707,26 @@
       "url": "https://musicbrainz.org/release-group/b2505f1d-8843-4dca-8fc2-0445887c7361",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/b2505f1d-8843-4dca-8fc2-0445887c7361/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "7a3dc7fc-1629-4875-a0f1-a2a65a4a4a46",
+          "recording_id": "11c6b733-d480-45a5-a079-e9623a899b11",
+          "disc": 1,
+          "number": "1",
+          "title": "complex feelings about my own existence",
+          "length_ms": 103270
+        }
+      ],
+      "selected_release": {
+        "id": "5a17aa08-85e5-44e5-be16-24c486b43614",
+        "title": "complex feelings about my own existence",
+        "date": "2017-04-07",
+        "country": "XW",
+        "url": "https://musicbrainz.org/release/5a17aa08-85e5-44e5-be16-24c486b43614"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/b2505f1d-8843-4dca-8fc2-0445887c7361/front-250",
+      "tracks_collected_at": "2026-12-21T18:54:03+00:00"
     },
     {
       "id": "239ed4eb-125d-43bc-9424-97c218a111b7",
@@ -8935,7 +8951,7 @@
         "83096042-3785-481e-8843-dee69f1aad12"
       ],
       "artist_name": "V & JIN",
-      "member": "뷔",
+      "member": "진",
       "first_release_date": "2016-12-20",
       "url": "https://musicbrainz.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f",
       "source": "MusicBrainz",
