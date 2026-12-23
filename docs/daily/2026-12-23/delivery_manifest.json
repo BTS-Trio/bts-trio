@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-23",
+  "owner": "박찬흠(흠)",
+  "overall": "partial",
+  "submission_folder_id": "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV",
+  "editable_original_folder_id": "1bgle3WmCvSBeuft7-yFDjwm4ngvdZvOi",
+  "editable_originals": "failed_folder_404; directly authored Word fallback, not Google export",
+  "files": [
+    {
+      "kind": "meeting",
+      "name": "내 작업 회의록 로그일지_2026-12-23_박찬흠.docx",
+      "bytes": 39109,
+      "sha256": "f6410131078fde400b6551d04332319f1359a64bcbb56279814f50568748ddf3",
+      "id": "19QBSm9XR85ayQTx3XZlCfrV6SR0rBCB8",
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ],
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "download_url": "https://drive.google.com/uc?export=download&id=19QBSm9XR85ayQTx3XZlCfrV6SR0rBCB8",
+      "verified_redownload": true
+    },
+    {
+      "kind": "development",
+      "name": "데일리 개발로그 일지_2026-12-23_박찬흠.docx",
+      "bytes": 41153,
+      "sha256": "051c99ec5920e57f82260e33f35f2a07baaa01ffcd22fd929ff167de504b81d1",
+      "id": "13aO_EKo-ZwzZ0TDhcwZlw3ad7tFScVXS",
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ],
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "download_url": "https://drive.google.com/uc?export=download&id=13aO_EKo-ZwzZ0TDhcwZlw3ad7tFScVXS",
+      "verified_redownload": true
+    },
+    {
+      "kind": "evidence",
+      "name": "작업 증빙자료 목록_2026-12-23_박찬흠.docx",
+      "bytes": 39861,
+      "sha256": "ebabb106b0444f386dddc72a7ba868d513d1fc126e0107ea995a6eb8c9e8cbf9",
+      "id": "1EHUx-orU0__QqK62glvlt0v0pTtucWDk",
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ],
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "download_url": "https://drive.google.com/uc?export=download&id=1EHUx-orU0__QqK62glvlt0v0pTtucWDk",
+      "verified_redownload": true
+    }
+  ],
+  "result_report_id": "1McoEajO--7lH0RK0zN2whrihC7VdZLF0PLwT5wiWqBg",
+  "handoff": {
+    "report": "16yf2Kz4s2hEFNi851IpIriGxnIu8Knns2B_wBMDOjGU",
+    "docx": "1Xu8HKeAzqmvVVMPdV_YFid_KRPolZblN",
+    "zip": "1N0SzhShDJ_AybtI3CAeVcItQcUzSNG8T"
+  },
+  "source_main": "f1d50db758e46bf6e01dd7bc3ff5112339a073fe",
+  "source_heum": "9927b5e8b3755a27da74e7e65424e35a5a86abc6",
+  "branch": "feat/heum-agent-history",
+  "PC": "unavailable: Linux, no permitted Windows connection",
+  "pc_target": "C:/Users/PC/Documents/ChatGPT/BTS_TRIO/submission-materials/20261223_Heum/daily-records",
+  "review": {
+    "pages": [
+      1,
+      3,
+      2
+    ],
+    "visual_review": "all six pages read",
+    "table_statuses": 21,
+    "workbook_modified": false,
+    "word_structure": "passed",
+    "pattern_scan": "passed",
+    "font": "Malgun Gothic explicit font properties; theme overrides removed"
+  },
+  "github_result": "PR120 is already merged. Reuse existing Heum branch for a new PR to main; see result report for actual final results."
+}
