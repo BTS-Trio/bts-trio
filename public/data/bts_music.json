@@ -3,21 +3,21 @@
   "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-23T05:50:37+00:00",
-  "last_successful_fetch_at": "2026-12-23T05:50:37+00:00",
+  "last_attempt_at": "2026-12-23T16:29:58+00:00",
+  "last_successful_fetch_at": "2026-12-23T16:29:58+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "error",
-      "listed": 0,
-      "details_failed": 0
+      "status": "ok",
+      "listed": 94,
+      "details_failed": 1
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
       "name": "RM",
       "member": "RM",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 19,
       "details_failed": 0
     },
     "09720eec-3871-49d5-932d-eb7542768cd3": {
@@ -30,8 +30,8 @@
     "b629da42-c668-49d2-be67-498605ee2a13": {
       "name": "SUGA",
       "member": "슈가",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 7,
       "details_failed": 0
     },
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
@@ -65,8 +65,8 @@
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
       "name": "Jung Kook",
       "member": "정국",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 25,
       "details_failed": 0
     }
   },
@@ -6887,7 +6887,7 @@
         "b629da42-c668-49d2-be67-498605ee2a13"
       ],
       "artist_name": "Halsey, SUGA & BTS",
-      "member": "BTS",
+      "member": "슈가",
       "first_release_date": "2019-12-06",
       "url": "https://musicbrainz.org/release-group/ed5937d5-b3d3-4bf7-8b6e-66a014379fc1",
       "source": "MusicBrainz",
@@ -8549,7 +8549,7 @@
         "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
       ],
       "artist_name": "정국 feat. 박지민",
-      "member": "지민",
+      "member": "정국",
       "first_release_date": "2017-06-02",
       "url": "https://musicbrainz.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164",
       "source": "MusicBrainz",
