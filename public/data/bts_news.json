@@ -2,9 +2,9 @@
   "schema_version": 2,
   "collection_provider": "google_news_rss_only",
   "status": "ok",
-  "last_attempt_at": "2026-12-23T16:29:41+00:00",
-  "last_successful_fetch_at": "2026-12-23T16:29:41+00:00",
-  "last_updated": "2026-12-23T16:29:41+00:00",
+  "last_attempt_at": "2026-12-24T05:54:38+00:00",
+  "last_successful_fetch_at": "2026-12-24T05:54:38+00:00",
+  "last_updated": "2026-12-24T05:54:38+00:00",
   "total_count": 250,
   "fetched_count": 40,
   "retention_limit": 250,
@@ -23,6 +23,215 @@
     }
   },
   "articles": [
+    {
+      "id": "NEWS-f7dd6e47acf2fa0e4d1b",
+      "title": "A holiday gift 🎄✨ #방탄소년단 #BTS",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE8xcjljLXlVUGVqMUpjRHFhc0tDaWJ2WlBYVDJaVUlZZ3pkWFNYbHlQdkdCa3diRGh4bENR?oc=5",
+      "publisher": "Howl.link",
+      "published_at": "2026-12-24T05:00:02+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-39852f3dd68a5250a2fb",
+      "title": "That's a wrap: Ateez triples its listeners, BTS and Big Bang race to No. 1 in Melon's year-end review",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNRC10a082NEtIQUg4U1FOQXdjVTJkdkFyZXdzWldYdnEyNlZMWU9iQzlqMmlIYlpIZFV2c0loS19kSzVtUWVpd2lqa0N0MHBqQ0s1SXFBQXQxNzFfTTZ6bjFrS19Kd21ONHA5YktYMldhMmRnaUNDcGZnenplRUdmdTUteTJXOG4yek8zT3hYTlFYb2htX2tjc0QxUDEwcDJycjBJMTVZTGF1akpBSWtCRzVkeW9Kc214dGJGUlAya09OQzdwdUMyQ0xVRHFOVVQ0Wl9NUkpwdldia0dCUHNQQVVOY1cxZXdo?oc=5",
+      "publisher": "Korea JoongAng Daily",
+      "published_at": "2026-12-24T04:03:37+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-c75f520b2742187a0a20",
+      "title": "6 stories that defined K-pop in 2026",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcWtVWnhnX1ZfeEVpNENvRFZMaTYxZW01bl9KNTB2dk5MWUFkUzYwemRhRkJleHlTYWVPZ0otMkJyNVROT19SSG5pd2U4ZHg1WWFuVXVGNWRBOV9JUm02VnhxTG93XzNENUk4ZFRGWHBFblBrVkNlNmNNeGhsTE9pcUE2UWxwLXpKX3dKTUJTTE1zZlMtVEZxd0RB0gGfAUFVX3lxTE9WVmxLY25GNXlKSHBldUxVQzZLc3NaWHp6XzJTYmo1TmY2MENRMEN5X1RCSkhNYS1ubnY1T1BFb2V2SWExbkdDeTZQdktWQmUzUjZhNEdrUDFkRldVdEg5ZDVhX1lmQlR0TmswcXRJQTZtZ3J6RkpadVVUMEV5aWFVNm0zb1ZOanF2MzJDdnNzNmVJaG95SFNOMC1ETnFNdw?oc=5",
+      "publisher": "The Korea Times",
+      "published_at": "2026-12-24T03:00:03+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-e4ed1cbd127fb7388dac",
+      "title": "GMA News. . IShowSpeed does ‘Swim’ dance challenge with BTS | GMA News SPEED, THE EIGHTH MEMBER?! 🤣💜 IShowSpeed joined all seven members of BTS for the “Swim” dance challenge in a new video. The streamer also opened the group's show in Singapore. COURTESY: IShowSpeed/Instagram MUSIC COURTESY: BIGHIT",
+      "summary": "GMA News. . IShowSpeed does ‘Swim’ dance challenge with BTS | GMA News SPEED, THE EIGHTH MEMBER?! 🤣💜 IShowSpeed joined all seven members of BTS for the “Swim” dance challenge in a new video. The streamer also opened the group's show in Singapore. COURTESY: IShowSpeed/Instagram MU",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPaGtsd3M1dHVmUzJYbThyd1NyaFpiOEhUR0d3MVMyLWk5WVE4VTg2X2JhcG5mXzVZQ1ZybTNJVDdHTlBxZ080Z1hPY2RabXg2Mkt2Z0g5Qjh3WmVNRUNuQkxlcGp6RlhWRWJfVEV5MGZnalBtVXRlaU1Ud0ZEcGEtZHhGaDNCd0REdjJmU2F5eG8zT1ozeFR2T3JUeHpRUU80bUxOemlqZ3l3RmFwQ294eGZ3?oc=5",
+      "publisher": "Facebook",
+      "published_at": "2026-12-24T02:30:13+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-2c984a6b5b349b8f20b0",
+      "title": "방탄소년단 뷔·하츠투하츠 카르멘, ‘산타로 와줬으면 하는 아이돌’ 1위",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE81Q0JNWVNocFg5OWUzeXQ1SkVLY05FMmNicllNQWRwSVg3LU9BbUFfLU4yaE1aVFVaakhjWXhkQVNncExXMkNV?oc=5",
+      "publisher": "브레이크뉴스",
+      "published_at": "2026-12-24T01:55:00+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-717338e5d25c9ca057ee",
+      "title": "멜론 1위까지 딱 1시간…올해 ‘좋아요’ 269만개 받은 팀은?",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5SdVhYcnM3blV1TVBMbXBuS1NsZHNYZDZmNkRvTWJxcUo3ekpsTm94MXNnbzhQTVdfR1lQUWJpMzM1cXlxdGhJaURhZ3JKVllEZXR1ag?oc=5",
+      "publisher": "이투데이",
+      "published_at": "2026-12-23T23:45:00+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-d817192e2aa13e316d17",
+      "title": "방탄소년단 뷔, 막강한 인기…글로벌 사이트 5천만뷰",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBCNkRVWkl2OGxCVkRfeHNnajJqbENuVGsyNV95Q19DRnVIbDc5T3BBUEpjZjVRbl85bmhzcWJhVWJZX1VBWEVzcGlJcGtjLTZ3VWhWMmJrYllHSndzMEF4M1ZIZGVUVy03STc0?oc=5",
+      "publisher": "뉴스엔",
+      "published_at": "2026-12-23T23:23:43+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-557980bfc9e173a30537",
+      "title": "방탄소년단 지민, '디올 왕자님' 납시오",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9MdTdCbWpFLWFwNXVoYVpHRy1GeEVCZXVYbW1GZk8yQlNIelluVFZLNU5QQnI5WW5vU1JXbEloZ1FuOWJjdXdJRUVpRFRDOXYtN1c2aFR1S1BJcjN0eC1MaGRIMUhDLUpMNmpTdnBXNlJSVk0?oc=5",
+      "publisher": "스타뉴스",
+      "published_at": "2026-12-23T23:01:14+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-4fe46b6c7d17af76fde1",
+      "title": "Olivia Rodrigo Reveals BTS Secrets About 'Dissolving Dress' On 'Unraveled Tour'",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNa2hOZW9Eek5tQlluaE9XUmtLZGxaWHRDV003MkV0SXdZSXBvX2swYTdRMUEzWHB0QjE0NWZUbVk2cGd5bDMxY041NlExRDBnb0FJZENiS3VhQVg3ZHczbjVVRFZzcWpwZ2dxdGRydmV6dmpKNzVaRXAtcnZIenhzbmVaczdFV0UxZmNvSTJqOEY1bGxEYmhjdzdqZUtqRWJOREJWU08taDAydXZxcnIyYy1KTDFIX1ZfTDNQUlhB?oc=5",
+      "publisher": "106.7 Lite FM",
+      "published_at": "2026-12-23T22:07:00+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-7cfa0e56c45856b2fe55",
+      "title": "BTS wraps Arirang World Tour with special guest IShowSpeed",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSlVSZ3dnR3JvUHNDVXVPVldtSVBzcGxVVkhBZXBrTDAxZ0VaMkZZQjZZT0Y4RTNITTBQcDVDTU5Ya21sd0lHVkwtSXpYRWNuT2JZUF82WW4ydHo4ZEY2XzMtMy1rWUl2OHdOY0dpVkJTRDFPWGF4akVPejdxYlEyYzJaaFRfODBLYmp0TENWd19zdw?oc=5",
+      "publisher": "The Music Universe",
+      "published_at": "2026-12-23T17:25:39+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-82fc90e24b71e24bd5d4",
+      "title": "iShowSpeed Reunites With BTS in Singapore and Impresses Them With His Precision ‘Hooligan’ Dance Moves: Watch",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZnhsU3MzdkNwN1FWcHhZYUNQTW8wRHZVTVVzeFhrUVhFME5TZG5oWVJHUkFQcTFWZE1Td1ZFZEotSkxMRU9aWjNfSjVXQzNPV3lGMHJ2TkFQVGU3cl9WREhLYWtHNXlfbjBuVGdLdlI2RzBRdll5b3VKU2puQUVyR2d6ZFBZT3Btb0hKQXJNdm41TUNnVDd6dUhtbTEtWnZ1Z2ppWQ?oc=5",
+      "publisher": "Billboard",
+      "published_at": "2026-12-23T16:46:39+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
     {
       "id": "NEWS-480536eb80f24f32cca7",
       "title": "BTS's Jungkook reportedly enjoys private shopping at a luxury store in Singapore | KStarTrend",
@@ -125,7 +334,7 @@
       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQWGludU9abGdLd21WOVhtVTNiVUVCNWpxRmU2MS14Z2RHS0FhNkdEX3FvVkJCMmZVSmdKWVhCamZIREFSRm50NW5KZ2QtR1c0dmUxdThFQkRMNklBWGJXUS1YN0hnSDhVeHJvczE2a29FZzFZS2tFY29uWXQ3dWN2Zko0bWJNVjRZODhUM1dGTmNKYUdiSl9sLS1SWnpBWDRZaG5vZw?oc=5",
       "publisher": "hellokpop",
       "published_at": "2026-12-23T07:30:28+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -138,13 +347,32 @@
       "search_language": "en"
     },
     {
-      "id": "NEWS-05038021812e30d227e7",
+      "id": "NEWS-8d13d308bf7812885f44",
       "title": "방탄소년단 지민, 싱가포르 4회 공연 마치고 또 춤을…두 손 주머니에 넣고 '렛츠 댄스' [핫피플]",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc1o0dUpnck5uQWhLS19XaHNCckRDRTR2d21aVjlxeU5YdEpUSzVDb1dDbi1va0Z6WWdrUkVMN2VZX1Zhb1o0eksyeVFweVF0NUg2YlA5ajNfeFlmX1dvWjM4bHJFblZELWRkdVdUZFN0bGhHbjFtMU9KSDU2RkRpMlFqR015dWRaRWI1RXBTVUxCUnPSAacBQVVfeXFMT2g4dkVfc18tNmpVUmNncTZ1RTVsSHNzN0Yxazh1R1ZZZTBWa2h0M2ZxQ1ZKTV90ZVNjbW1yQVVxU3k3dkNQYVBKNy1HeHo0U2poOWtrYVllVXdmbzZVeTJuQ0VDc0J6RmZpT3BYZUNZM2RxdVJuVENqZm80T3FzSGJKdS0tQTRNcm42NjBsajE4cmdrTGVvYVV5T2pNT200WVFjTXNkczg?oc=5",
-      "publisher": "Chosunbiz",
-      "published_at": "2026-12-23T07:12:00+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRThYaHdfdF9ROGwza2FrV19JWEFkVzdzRkNwY19xVVdWNTZwT2Ztakl2c2ppbkNEWXRHT1JodXhxOTV3VDdoLTF6NUpyOWo1N204ejRMQ1p3S2xsX1Q3bDdrX3YxaVEzc2lnZGZWOHVyYlhNdWtGcUNKSk56VHhYY0VoMm1SMm8wODNVZWRHUQ?oc=5",
+      "publisher": "조선일보",
+      "published_at": "2026-12-23T07:11:00+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-c07c0db4fc3eccd527d4",
+      "title": "2026 케이팝, BTS로 시작해 '씨간장' 이수만으로 끝났다 ㅣ음악평론가 김윤하 박희아ㅣ커튼콜 340",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81TkxLRl9vWWY0bmgtd1Z4NGJCcGlZQVZCcmdrYXhKcnAzdGR2LXRhdi1oUmZPVC1IQ0t4S1ZnT1ZicXd4WWcwNURuYXNERDBMek9tQ3pPNTBSbGxOLUo4cVlVcHFMMUh2UXfSAWZBVV95cUxPajdoLTFCY2VSOTV6TDNEMnc5NWM0Ym1hWmpEcVJ3a3ppYnc4bmdzOUMwSzFSTEI2QUhGN29FY1hWc2ZPRl9xQzJWcEVmaGs1SXFVTko3bnhrdjQzSFNRRS1UVmwwOXc?oc=5",
+      "publisher": "SBS 뉴스",
+      "published_at": "2026-12-23T07:01:35+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -163,7 +391,7 @@
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQYzgzWE1GTjMzTWk2dHRzZllfVjFfcG15Z0t4OXVMcHViUDRuRFl1cG9tTGVGc1NualVCc1VNV3pPY2JoNkhuSDV2YVdsRWliek9paW1zSUlNUFlhWXI0SGc0M2FGeUNHaEN1YVVabWFOdzFXS1AxVkRUZzhxR1FEbTBtZ2x1dU5TRHozQ3l4ZmFtbDZDUFdJa1B6ZzBudVRfRkRZTlhGQm03LVptd0xhWFN6UEdjMGQzUFNQUFdzeXLSAcYBQVVfeXFMTU9BTUctNGdNeE5JNHlNYXVzOGZhdDMwNlpheVowY3VTcTZVZGdjQ252ak56a2FNdF9YQnNCcC1mOWpmQ3dXUFB3MEU3aG1iQk43S1JRRHVsMTV0WGNFUjZId2FFZy1uS2lHMEJoR0pseHl6ZzFzSnlmazUwN3dNSV82RVpYczcteDhtYXROdUJIWXNyNHFTM1ozS2xnbTl1NHo1dks0Z2MzWE9sbUM4MkFoQTI5VElVRnVtcTZOV3pMVEFqaVFR?oc=5",
       "publisher": "The Korea Times",
       "published_at": "2026-12-23T06:24:04+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -176,13 +404,51 @@
       "search_language": "en"
     },
     {
+      "id": "NEWS-9ad76a6c781b094fcd94",
+      "title": "방탄소년단, '팬앤스타' 그룹랭킹 85주 연속 1위…연말에도 이어지는 기록",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBHTkFGTlhfVkpRNUdhcjF5Zjl6T3ZXRkdZaDNDNUxtWld0VkJWcVZ6RHppYUE0SXk0T1RvZ2owUUx4Q1F0WlhjMFNrSnFWZ1pscjR1SmYyUUszbmZqS1pacmRPSQ?oc=5",
+      "publisher": "더팩트",
+      "published_at": "2026-12-23T05:59:54+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-c2c8922474db42baa7b7",
+      "title": "“블랙핑크처럼 해달라” BTS 화면 먹통, 태국서 집단소송 거론 [가요판]",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE04TUE1X2NQN21Qa3JxYllZSllZSEhGZ3dva0pSeWJoQW9CNVo2Wm9IZklueWlKdjJmeVhCZU93TVdhcTNVRFNEYVlPdUFpN2taMzlNVTV3aTZKYkV0bVHSAWNBVV95cUxQYTdBektOSE1YRnZQeTR1Ty1lTXFTOTlKcFluWW9ab0dIN3dhajBGR2dwT2pkeXFPOVVvbXctWUZ4bU9VUE90TjBzLUxibGNITUJCQlI5OWtaaWw3YWJac21qVWs?oc=5",
+      "publisher": "스포츠경향",
+      "published_at": "2026-12-23T05:54:00+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
       "id": "NEWS-ec1847bcdb41bbc74689",
       "title": "셔터 내리고 쇼핑…BTS 정국, 싱가포르서 포착된 ‘영앤리치’ 일상",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9XS1FrUER2ZVRpeDdFM3VPZWtpV1pMTUNLek5vSkZ5dTk2ekVuR2RWWE1kenhXbGp2TVVaMmxtdGJWellkWFFwWE5zdGh3aXUtTEJTSXhGeEw?oc=5",
       "publisher": "매일경제",
       "published_at": "2026-12-23T05:43:05+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -239,7 +505,7 @@
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBwdFlTc015ZVZzZ0lwbUpsNEJrZjZJaVNFeWpEUHQ3RENCXzBTMFdqU2RDTjJKOUZkYlp0VFBRM2hyRDJSSmJhUXpRWUFZLWw4QnZXM2lmM2t5bjBOdFVNa1pSSDVKQkFza0ZLQXhtbUdrallLNkZ2aDlFaEV6QdIBZkFVX3lxTFBLYVU3SlZuZmsxOWRrVy10dHBxaC1TMDcxT1lrbF9vQkMwajB4Y3JFVTVZNExDZi11cklaV2l1N20ta0x2aXRtQUU1aWw2LW5vbVlZQkhDQmdiaEhRRnlpUzVGNE1RUQ?oc=5",
       "publisher": "동아일보",
       "published_at": "2026-12-23T05:26:08+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -258,7 +524,7 @@
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQOTQtS0dGRVNxdFFOUmlPZ09LWmV3MVhZOHVkQ0w0a0VyTDlwQWU2YTdnZGJXajFSTjhqX1djMlpxLVNXeTFzUHRkdTBoNGlTQ3BNeTkyc1d5LUdqVmNtaGJEZm9NV2E2RDAyTVdmTi0yczBKU0lXT3EwR0JrR2EtdUZBOGZKV180bFkwZW5ILTE?oc=5",
       "publisher": "Business Insider",
       "published_at": "2026-12-23T05:01:00+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -315,7 +581,7 @@
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1pa2RHeUl1VFJsZ0hzOWY3TDc2U1pxcHUzZjRUaFFiSU9TX2pUeXZubHZINll1VkRBczhpbUNfcDduMEUzYnllWV94MUdhSk1PMTRR?oc=5",
       "publisher": "네이트",
       "published_at": "2026-12-23T04:53:00+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -391,7 +657,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE10U2wyYlAxb2ZVMWlCcERTM25RTFRnSFVtamt4dktFWkRzbWg4T09tMUg1MGg4VFBFUWc1MHJJU1JRUEtTU2dOQTN2SS1HTUQzaWhadnUwdw?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-12-23T02:46:07+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -429,7 +695,7 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ER1RiTzZmSWlGeGdpNTR1QWlnUTZFVTNFemtTZTVZMkNSZTlnWmlLd0t0VXoyanJqV2huTU9MS2J0ckxYeW5PemhTbDdMTHkzNFRWdk5mWkdRWVE?oc=5",
       "publisher": "Aju Press",
       "published_at": "2026-12-23T02:12:24+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -444,11 +710,11 @@
     {
       "id": "NEWS-ec3e64a6a4a9159431c0",
       "title": "BTS 지민 1집 타이틀곡 '라이크 크레이지' 15억 스트리밍",
-      "summary": "",
+      "summary": "BTS 지민 1집 타이틀곡 '라이크 크레이지' 15억 스트리밍 연합뉴스방탄소년단 지민, ‘Like Crazy’ 스포티파이 15억 스트리밍…통산 두 번째 브릿지경제방탄소년단 지민 '라이크 크레이지'도 넘겼다…두 번째 스포티파이 15억 스밍 뉴시스",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE40dlYzbVd3VkU4c2ktZ19iSmlCUjlQYm5aX2JnUTEzVXJlNGR1Mm0wNkFLcUdxZzVtM1NEeXRwOHQ1cFYycEVmM1hLVjcyTHZ5anBmU3UybVNhUTDSAWBBVV95cUxPV0ljaXloZ2N0TnNZS0ZqbnFlbDg3X2Z4eVRjZDFqUnNOTTlWRXhFMmw2OEhxR0lEV0g5WGRhdDU2UUtBSkV0SF9fMXdIQ3BTeFNKTkVvVnpNVXRmc2tjTzQ?oc=5",
       "publisher": "연합뉴스",
       "published_at": "2026-12-23T02:00:48+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -461,13 +727,32 @@
       "search_language": "ko"
     },
     {
+      "id": "NEWS-24e1ecd6a9094b54b0cb",
+      "title": "BTS Had a Blockbuster Year. K-Pop Stocks Had a Bloodbath",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBSaUJ6cXBHekFROXU3ODVCdFh6S0RSUTFxenNTZWRPSmFZQTZrdUV3VmxLNDhXTXU0dnZDeHNHbExZQ0VNbHpGT3NvSWJzR1d4eEZ0Rmt1cw?oc=5",
+      "publisher": "The Ankler",
+      "published_at": "2026-12-23T01:55:18+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
       "id": "NEWS-ff1da64a2e5519eb5eaa",
       "title": "BTS extends Billboard 200 run to 39 weeks with 'ARIRANG'",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcXcyYk5BanA4c3gyRHI2aldSb3h0WGNmYUhldEhKWjVuR3NNb0RHdjF2TVIzUFBuVWNQSE51azVkN3pzRVdhT3lGUjRiNEh0U2hCdGNtbUlRclljWUZoMzk2NjVuWDRJWWxaalF3d0ozY0JVZ1BNbk84NnZjOF9FTWt4N08wYkVUdTNQNHowNmdOYTlRc0pXWWVKRFY4bDE2T2pNaGhHVXU1R29VM0ZScktR0gG3AUFVX3lxTFBNVHphRlZTRWgtcmNnbGlmMVoxWGpPOFBNSHNFaGM0ckRFb3dmczRRVFJweTNCbXcxdzIxMTFGMjNuZURvU2xnNFg5OE1JM2NsSHpFa2pJOC1fOTVtb1JDZ2RmeWI4T2dyblMyVk1jalBLd05fWUVuNHJBTnMtdmNxcU9SRUEyNmFRdjBZT3Z6bDhzMG02VFh4RXJUYnAxdkhIZ21kcF9hd01kZnliZEZNSVVmcGN1WQ?oc=5",
       "publisher": "The Korea Times",
       "published_at": "2026-12-23T01:39:04+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -518,13 +803,32 @@
       "search_language": "ko"
     },
     {
+      "id": "NEWS-3687051bff01546a5148",
+      "title": "BTS 뷔 ‘스카프 두르고 멋지게’[포토엔HD]",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1pRXRNZFhUd2xsNTh6T3lpNWVWeldRdUNzNjVySkJ5RnVEV2o4aVVXb3Eyd2RwRHY4alhTV3QtT1BHeng2alV5TnJkUXViRkRzUnpvamZaZ3MwSWNDeU1aampuSkZHVWNM?oc=5",
+      "publisher": "뉴스엔",
+      "published_at": "2026-12-23T00:45:40+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
       "id": "NEWS-5b3d8438f748fccd0dfa",
       "title": "방탄소년단 ‘아리랑’, 발매 9개월에도 건재…美 ‘빌보드 200’ 39주 연속 진입",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9nVU82TFZHUGptV3Y5Z3BkS0QzNUI1WUFRd1JtYk4zVXFUaEVCSGplcHdCLXMxTWNuT1NMZHpnSGdsSmhHRHRzNDVDd3hhdGhkazBDYlc0aVFMUQ?oc=5",
       "publisher": "브릿지경제",
       "published_at": "2026-12-23T00:39:00+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -543,7 +847,7 @@
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9UVy10Y09sOEFIQzJobzZxMmdiWmdwbHhJbHd6SFdDXzhNQjdtbnc0VnNUckVkcEwyV01ocjJHX3FQZ0hmdjBzbV9nVVFDcWM5bm82SWIxRVFlQm43d3k4T2RIRVlGUTg2enc?oc=5",
       "publisher": "천지일보",
       "published_at": "2026-12-23T00:32:24+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -594,13 +898,13 @@
       "search_language": "en"
     },
     {
-      "id": "NEWS-b8743b4e4e51bd53c3bc",
+      "id": "NEWS-e271b70e47ce6a417d2f",
       "title": "‘월클’ BTS 제이홉, 빌보드 9주 연속 1위 가수에 “안드레 삼촌”…RM·뷔까지 뭉쳤다",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBkd1lteDdHNFdFTVRZM2Z3WWRCd3N0b2dXaG8tRlRmWVNNVUhvTEJlaGFwMDZXUWhZY2F5QldURFBsdEZjU1NualRmOVBXckN1NHhGcllLbThUQ0JaOEtFMVB3?oc=5",
-      "publisher": "미주중앙일보",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5hSll6dXBGcGxVcV9Vd0lvN2NZT056LUNEZEVLNDdoQmpENHU2bDJrTTh1dUJPZXhRV3FONEhDRC1IWVN0cGViS1B4NGw3ZTdrYUtSUg?oc=5",
+      "publisher": "OSEN",
       "published_at": "2026-12-22T23:50:00+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -676,7 +980,7 @@
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNaTUtU0dpc2NBUXNCMlZ3ZUNmQXFLTjZROXJiaGNaemlyaUMxeUlLR1JSTWx1UDFEaXEzMzRWbkFJemJweks3d0w3V1RuU05IeFBOUWUtTnpIZnlrYzYtaDdxcF9VUVBwX3h3OUZ1OGVHc0VoazRiSExuZ1dwV1NKb1JJdXptYXllNEE?oc=5",
       "publisher": "Billboard",
       "published_at": "2026-12-22T22:21:11+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -714,7 +1018,7 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVldmLXRibHBJMGhPLWdlNzFWYS1fY1NpLXVIQUdVTlUtYU11dW41NTFaTjMwQXY1VVhBQzNTb3R1ZFBMVWtRWmUzdGtOaXAyZ2hnRjBLNFhSNDVIcTBOTWcyQUNXX09hMVlLQUZFU1FLMkZsM250VjFBeGlQMDh0YVJ1X0l5bVdyUDZUdFFqNTNXSXd5UzVn?oc=5",
       "publisher": "Complex",
       "published_at": "2026-12-22T16:58:25+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -727,13 +1031,13 @@
       "search_language": "en"
     },
     {
-      "id": "NEWS-46c694bbfea4d4ba2d15",
+      "id": "NEWS-645c34cce31050811a36",
       "title": "BTS 정국, 발매곡 19곡 모두 빌보드 차트인",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9CejVRZjFsTnFmTEtEbWo5dVhkelBZbnNmSkxPVjlqS3hQWTlZbG16QVNLd3UwTWduRUlIalNpSG9kS0VPNGtMX1hzSldWTHcwa2lFNENSZUZLNGNlbUo0Z0hENG1lazQ?oc=5",
-      "publisher": "연합뉴스TV",
-      "published_at": "2026-12-22T14:28:00+00:00",
-      "collected_at": "2026-12-22T16:39:10+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5QSGw3QmFFZG5LTFJ3SEVHaXF0d3lXVzZOYkxmTUJTYkpnQlMwSUVpOHdqWXZfZXdtSWdUV0k0YWlhamkxVXdqczdZcHhyLVNwdGpnR0c4d3RlSWvSAWBBVV95cUxNVTg2ZHROS2t6bGZ5TGFVR0Q4bE41VHZmamRZbzM4RjJzbUYzWElNM2hLWS1Ma2xsNlFPUHdlQVdleVN5WG0yVFBLbW01b2k1SUxKZXZVMVplWW9yTm1MY1c?oc=5",
+      "publisher": "연합뉴스",
+      "published_at": "2026-12-22T14:28:07+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -790,7 +1094,7 @@
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNckQ4cndEaGYyLXFDNnRIN0VxN1RaVkQ2MkRvNk9wZWFVaEc2Mjd4OHVfRHJ1T1VZRWxpa0hqSHI0eVgtcVI1anZ4RUpHV2JRc3VnNWR6eHBZTGVQYVRselkxbnpiWnJJYzd5RmlDWjdmS1Q0UWZOVEFLYWk5bmdpaA?oc=5",
       "publisher": "Hypebeast.KR",
       "published_at": "2026-12-22T09:22:33+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:37+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -1056,7 +1360,7 @@
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5lNE8xRmxGVXNNWHhMT0ZESTJPbS00NDRyTXZyVW9ZLXJiLXNxMXNQYWdPczJ6MEZQMi1WQmlKR09YbjRlSTJhZEhJc1hCTmFpcXhmSHRld0hpbzR0VVRNcHZ0T1VNQU9GY2tMc0JnRQ?oc=5",
       "publisher": "The Hollywood Reporter",
       "published_at": "2026-12-22T03:37:10+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -1721,7 +2025,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBTWjljaFNPekQ0OHh0U2hwRVowdDlUUDRadFdrZWJHWnhDLUpJek9na0FmbUtkeEZ0ZlIxVWcwTDdOc25MZzRyZDlFWmRTdkppLTg3by04cw?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-12-21T07:04:56+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -1740,7 +2044,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE52NFBNczNuLS11WC1UVFNWbXZFbjhWS292Y2ROVWJTYTNybkI3VFZpZUVYR3ZBRjNBQkVMeHBwQU9KZ0d5NlRkdm1OeTJaTnRPMGxUa0trUQ?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-12-21T07:04:23+00:00",
-      "collected_at": "2026-12-23T05:50:13+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -2443,7 +2747,7 @@
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWVU5UktjUGw2OWs2clVQNTJsaXBYenBfUHg3ZmZSWEEzLXJpR3J6ODU1QnZ3U1pabl82bTlNSS0yNXFrVUcxYTNJT3BjcTRYMUI1TWRySnhjZ0RCMFhjRlNNNnYzWkc3WTZTUVY1cmxKOW42X05xTGpEUkd2WjRuOWduOU9WVnh4VTAyNHdaX0E0dw?oc=5",
       "publisher": "TheWrap",
       "published_at": "2026-12-19T21:16:37+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -2557,7 +2861,7 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObFFLTDRSdDVCM2MtNnMyVnk1TEdPbTFDWTl1bk1qOXRNSDRiMFJzWnBENzZlRnV6N3ZUOUdZeHA4VXB3QllMMTFnRkxTUGJnNWVaNHR2WEdMZS1vUVB2c05iMm5mMExHT3hpSlpvb05MTDNpa2w5U0tKTzhjWmVnYnpPMHZLTDNEUU4yNHM4YVNQeTdnWG5EQ3JUSHVKZU5fNFNxV0xsaHlBZ9IBrwFBVV95cUxOT2Y4U1poQnhkQ0RSMDJSY2FGTDFRZTZqNWpDY3RISXRid0ZVQ0dlVklUZGxEeEM1TW9Pc3RGZ043WUt0R0VoYkNGc0ZLY0lDM3lERVZLVmpzZ1M4dFNOeGVsbEFlVXZtZnhFMFVLMVVwY2hxbU1ZMWRKbkpVOVpOcDBxWjAyTUZEUXdjQUc4Z1ktZkxGUmU2SzU1QkIxUWFQbmVaVF9uZ0lSTDZldFdn?oc=5",
       "publisher": "Fox News",
       "published_at": "2026-12-19T13:20:40+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
+      "collected_at": "2026-12-24T05:54:38+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -4468,310 +4772,6 @@
       "date_note": "provider_publication_time_not_independently_verified",
       "url_kind": "google_news_link",
       "search_language": "ko"
-    },
-    {
-      "id": "NEWS-aea8c3611de4573a44ce",
-      "title": "’BTS 정국 피처링’ 코드 쿤스트 신곡, 美빌보드 ’디지털 송 세일즈’ 1위",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ZMWdVbDN3SGEwLTlpNmRnbGE1RU9FcFI2RnFOYWMtNTNsV2xvZ0R6QkQ5VDZFNExlM1BGeEh2bWdvWXhsRmRWeHphMEpuTkxJdzQtbGFwU2VtcFZBRmtJTWJTb0tuUEE?oc=5",
-      "publisher": "연합뉴스TV",
-      "published_at": "2026-12-16T13:02:00+00:00",
-      "collected_at": "2026-12-17T15:45:56+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-96f28d33660b0b2ad68c",
-      "title": "충남교육청, 방탄소년단(BTS) 지민으로부터 장학금 1억 원 기탁받아",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1wb3dtbW51X1BhLTJBaHU3OXQ1QUZEQzU5WXdkbC1Ea1FCS3lkRS1fN1J6M3RFWm80Qk0yVnRfbS1jUDlYdGxmekhYY3VXai1PRUg5NXdidk9uRWxYQ0pfSVJyZ3FZQm9tOE1EX0VHc27SAXRBVV95cUxNQ3BMMEYtMU5ORHlnZ1M3Rl9MT3F2MTlNLXZHZDlPLXo2bTNjSUdyTU81RjVTZWo5UlUtOEdJdVhFNTlqWjJycjNEYnNwUU1qZmVMcU5aWXJfUjdHT09YTWFaU0N0bFFYOVRYQS1sTV9GSEVOaQ?oc=5",
-      "publisher": "뉴스워커",
-      "published_at": "2026-12-16T12:21:00+00:00",
-      "collected_at": "2026-12-16T19:24:47+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-fb0683af35953e6b4a78",
-      "title": "BTS 지민, 충남 학생 위해 장학금 1억원 기부",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5fcndhZk0weTZUWFduTGFpN3pWQ2t4M0Uxc0d4dk1RenBHNnBGZDRVMXJvUkh5UTlGbERVSG5oVkdNbVpQWUR5eHBIZXNtSWhBQVgtTlI1a2Zad9IBX0FVX3lxTFBkTE9PMzZrYzR3OUJ6MHY1U0VLMW1iOTQ1a1RiZWJtdHVUYzRySUtFTV9NUWpnTjU2Q3RuRkdSc0lJYkVmSGlzUmEwUEctRFNnMUdLbXQ1V2ExVlhvWkd3?oc=5",
-      "publisher": "경향신문",
-      "published_at": "2026-12-16T11:29:00+00:00",
-      "collected_at": "2026-12-18T15:42:47+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-5772671f7324b3240d7f",
-      "title": "방탄소년단 지민, 충남교육청에 장학금 1억원 기탁",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1CTU5ZNzVYYXdUMWlKZzRHTEZ5V016eHRvWmplOWUxbThyRm9XV3JfYUc4N2hhOXRIZ3QxbVNnaHpMbW5GSnVJZVowWUJGTEgyb290Uw?oc=5",
-      "publisher": "JTBC",
-      "published_at": "2026-12-16T11:01:42+00:00",
-      "collected_at": "2026-12-16T19:24:47+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-cb54a6376594d322be72",
-      "title": "BTS 멤버들 손끝에서 탄생하더니…10년 만에 '2조원' 대박 [덕질경제학]",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE94Y3lvekZTY0lwR0h3Y21fbHJ6QWdpLUV1REJFMXplT3Z5VU9vMkhaNGxDX3VLeUozTjZxOWlaVTNLWXcyNVl4R3BETGh4OFVIZkFjTERDUnZsUQ?oc=5",
-      "publisher": "한국경제",
-      "published_at": "2026-12-16T10:00:04+00:00",
-      "collected_at": "2026-12-19T04:57:28+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-48731da59e96e1b9c61b",
-      "title": "Beyond the stage looks: Luxury perfumes best suited for each BTS member",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPalpwS0NaZGNOZXBkSEpZb0NJdXFSRVJwVlhqeDYzWDFfX0FvcmZ4TzhqS29SU19mbWF3cnFwbmFpTlFEWVZDZmkwdzRlMHh5TkZXQjhOOEJ4OXpWME5WUTlQTGlha0phTnRBYTVlMU9BTGMybTlyYktERVlPeG1GLXFHOUwyVkxYSUYyVHBKdlZZY0k0d0pwQm1uRm9WRGR2Q21BQUxsT0M5MEViWnc?oc=5",
-      "publisher": "Prestige Online Singapore",
-      "published_at": "2026-12-16T09:47:45+00:00",
-      "collected_at": "2026-12-16T19:24:47+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-a4f296a77f7e99e37ba7",
-      "title": "BTS Racism, Cultural Appropriation, Colorism & Cultural Insensitivity | Kpop History & Black Culture",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE93bGFjdjJicXVWQzNtREk4Mk5wTXJkMFU4X0dCQnliM1pyanJSVDNLcmp6WFJMdnJLR1pR?oc=5",
-      "publisher": "Howl.Link",
-      "published_at": "2026-12-16T08:34:59+00:00",
-      "collected_at": "2026-12-18T05:06:10+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-9271e6c3037387228699",
-      "title": "방탄소년단 지민, 충남 학생들 위해 장학금 1억 기부",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MbEVWWFFlQzE1T1ZXZnp5bjBhTHpxbkJYbVNLNGh1alNnOFdRY1B4d19sWFVHYk5ORHRWQm9MRnZJTE9qQzZYcFVnYW9NM2RGc1o5VE5iQkV3NGc?oc=5",
-      "publisher": "일간스포츠",
-      "published_at": "2026-12-16T08:06:00+00:00",
-      "collected_at": "2026-12-16T19:24:47+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-d928767d82ac91b7c83b",
-      "title": "방탄소년단 지민, 충남교육청에도 장학금 1억 기탁..매년 이어온 선행",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUFlHOU14VUVkZHFvNnQxX1NXMThnd2NrajJ5RGFLaDF5Vy1wcmo5Y0l4eUZLZmF4bEhFdXJzQ09KaUxVN2NYSXliUGRDaVNzMmhIdHduaXE4MzVFcnpPUmRUVm5TelYwUFFLQmNWV20ySUpiMnFyRFhpWXBCblRXMHpNMHp0ZF9SMzhoLU56RFJ5X2vSAacBQVVfeXFMT3JJMDV5LWhlcTRxMlZMTUJqX3ZEQ1BvR2s1UVBXcWpKRnYwdVZWSnJGWTc0MzRpckdzZllraDJDWjIyYVUxRTZMblpxc3libzcxT2g2YjBMTkRzN3NVM0VfVkFvOEdnYmZPemVSYWJzTUVodjdLNmZScXFjM1JENHBiQU02WTV6aGNxQ0dMNmp3X0NkN3k3WWxpUGF2OWRZV2lKWGRmV28?oc=5",
-      "publisher": "Chosunbiz",
-      "published_at": "2026-12-16T08:02:00+00:00",
-      "collected_at": "2026-12-18T05:06:09+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-a0bada2833dc916640e6",
-      "title": "[포토] 방탄소년단(BTS) 지민, 충남 학생들에게 장학금 기탁",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9ZQjd4eld6TWJXTHVaQWw5a1NGN0l5Vm9uX2tLekFWTzJWWW82STdHR2Z6Y3JpX1ZYdXVmUWg2Y0pjcUM5dy1acWxwWG9vMWt2cndIVlBRSFROX1puaUhXQ3FIRV9PNU9ILWtlN1BYd2lHQQ?oc=5",
-      "publisher": "충남일보",
-      "published_at": "2026-12-16T07:33:38+00:00",
-      "collected_at": "2026-12-16T19:24:47+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-1e59247bab401f905ab2",
-      "title": "BTS가 만든 ‘BT21’ 10주년…누적 거래액 2조원",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPRlVTSDFfYlVDNmF2aTFBcHlpRzFJNjA3Qjc5TzdFcFF6cWx2RW5wLXhydTU4X3JlS0dGdDV1ZWJ0UnZ5WXMyR0o4RndVSGlnTVVCalVQLTh4NkJmQzJsME9YaWdlWWJyYzAtQXNlQ1VkUlJPWEoyZXhkQ1JsYWtpeA?oc=5",
-      "publisher": "이데일리",
-      "published_at": "2026-12-16T07:18:54+00:00",
-      "collected_at": "2026-12-18T05:06:09+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-daf35a16b6a721c98251",
-      "title": "마음도 '훈훈' BTS 지민…충남교육청에 장학금 1억 기탁",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9IVmFvc3ZyQ3lFX0V1Wjl1dWp1dHV6UTcwTTZ2ZFlUeW1JalN5Vy1sR0JQUmV1ZmNSWUVPbmdla3lGVXZuWWlBMDgwYkpwQ2c3REhyVlNjVjlxdXlYNzRFT9IBeEFVX3lxTFA4SDhxTi1mODRkcGtnWlBBNHBXMl8xeEVjaXpDdU5wdXdXVFRHN0VId3J3TlZrM2JUNHdobFp3RmFDVlB4TjBnRHByV0QyMEVCT3dHS1NOem91T2p1ZVE0U09FV0hNd2dRbjRpN3BlTHZrX240QmpZZw?oc=5",
-      "publisher": "뉴시스",
-      "published_at": "2026-12-16T07:10:13+00:00",
-      "collected_at": "2026-12-18T15:42:47+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-2409070f85659a44d55e",
-      "title": "플레이브·NCT 127, 방탄소년단 턱밑 추격…'가수 대상' 접전",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1tR0tBUkgxN2Z6UkFZTVpEQk9pZm51cWM3RkNNU0I5cnBEWVpKdHhaUnlfWUpNRFl3aF9YVjJnekd1Uk5OSEI3emJMV3E2VGhIQ2VZVDNLMVJ6Z2RpSkRPbQ?oc=5",
-      "publisher": "iMBC 연예",
-      "published_at": "2026-12-16T07:00:00+00:00",
-      "collected_at": "2026-12-17T05:39:43+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-547a9a926aa117d94041",
-      "title": "BTS 멤버 지민, 충남교육청에 장학금 1억원 기탁",
-      "summary": "BTS 멤버 지민, 충남교육청에 장학금 1억원 기탁 뉴스1BTS 지민, 충남 학생 위해 장학금 1억원 기부 경향신문BTS 지민, 충남 학생 위해 또 1억 기부…‘선행 아이콘’ 매일경제",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBDRGxrUkE2cU55YVBpSHlEdy1xb2VNUHptNllhdDg0WlhsNU5ReWdjeGx1QzZWYlBPQ1NtMjhMTU9lUEpwZTVQTE1XVUxvdTRORGJkODJORUlQU214ajF5Mw?oc=5",
-      "publisher": "뉴스1",
-      "published_at": "2026-12-16T06:54:06+00:00",
-      "collected_at": "2026-12-17T05:39:43+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-dfd8024a7d87684c576d",
-      "title": "BTS 지민, 충남 학생 위해 또 1억 기부…‘선행 아이콘’",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAwQTZvWU5YMXhOcnJFUExORUYxeFZMN1ppVk9tM05nb1IyU1pPU3lQSGpoT0ZHRWJDWUwzQ3dYelZUTWhIMGF1d1h5bFJ4TlBOQjJN?oc=5",
-      "publisher": "매일경제",
-      "published_at": "2026-12-16T06:54:04+00:00",
-      "collected_at": "2026-12-18T15:42:47+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-9f3a99dbadf96bdfdfaa",
-      "title": "BTS, ‘Squid Game’ lead global media coverage of Korean culture",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNckRmLXc0UDVrMV8zRkZqMFQ0aGE2VVh3M3BERHc3Q3VmbUVDbzUzSU9MWDhXbE92dllNYmR3OUgxZFJzMTc1a3h1QUJOaXZaUm1zU1gzQV9rZmlFdzRlaS1FRnI3MS1sRHlQZXhvZU1PZ1Qwb3VLNndmTktuSUF2S2Zn?oc=5",
-      "publisher": "Hankyoreh : English Edition",
-      "published_at": "2026-12-16T06:20:00+00:00",
-      "collected_at": "2026-12-16T19:24:47+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
     }
   ],
   "collection_scope": "artist_news_not_complete_per_song_collection",
