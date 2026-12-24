@@ -3,15 +3,15 @@
   "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-24T05:54:57+00:00",
-  "last_successful_fetch_at": "2026-12-24T05:54:57+00:00",
+  "last_attempt_at": "2026-12-24T16:23:15+00:00",
+  "last_successful_fetch_at": "2026-12-24T16:23:15+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "error",
-      "listed": 0,
-      "details_failed": 0
+      "status": "ok",
+      "listed": 94,
+      "details_failed": 1
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
       "name": "RM",
