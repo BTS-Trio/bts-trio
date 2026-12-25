@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-25T05:47:46+00:00",
-  "last_successful_fetch_at": "2026-12-25T05:47:31+00:00",
+  "last_attempt_at": "2026-12-25T16:28:50+00:00",
+  "last_successful_fetch_at": "2026-12-25T16:28:32+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "error",
-      "fetched_count": 0
+      "status": "ok",
+      "fetched_count": 15
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
@@ -17,10 +17,190 @@
       "fetched_count": 0
     }
   },
-  "total_count": 26,
-  "new_count": 0,
-  "changed_count": 0,
+  "total_count": 32,
+  "new_count": 6,
+  "changed_count": 3,
   "records": [
+    {
+      "id": "ACTIVITY-YOUTUBE-9KFG2XIU7ok",
+      "title": "끝날 때까지 끝난 게 아니야 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=9KFG2XIU7ok",
+      "url": "https://www.youtube.com/watch?v=9KFG2XIU7ok",
+      "video_id": "9KFG2XIU7ok",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-25T11:01:20+00:00",
+      "date": "2026-12-25",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-25T11:01:23+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "6001ced2cdd421d84336a1fe0644104724c9d43787cee040554e0d1d88d90680"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-6ZzwGu8CUxA",
+      "title": "이게 어려워? #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=6ZzwGu8CUxA",
+      "url": "https://www.youtube.com/watch?v=6ZzwGu8CUxA",
+      "video_id": "6ZzwGu8CUxA",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-25T11:01:17+00:00",
+      "date": "2026-12-25",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-25T11:01:20+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "c5d0c2c0f1e89cbd9e3ddaae77395b2490570ca33ec7ccea7f8afedc2360f3e4"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-qZUPGyL05cg",
+      "title": "누가 왕이 될 상인가? #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=qZUPGyL05cg",
+      "url": "https://www.youtube.com/watch?v=qZUPGyL05cg",
+      "video_id": "qZUPGyL05cg",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-25T11:01:09+00:00",
+      "date": "2026-12-25",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-25T11:01:16+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "234f44ecac6550f3067b562eafd1d0bf4e7b0d4e04647b2a764d89ab3afe2daa"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-ywLq1iH3Z5g",
+      "title": "카카한테 받는 축구 과외 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=ywLq1iH3Z5g",
+      "url": "https://www.youtube.com/watch?v=ywLq1iH3Z5g",
+      "video_id": "ywLq1iH3Z5g",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-25T11:01:05+00:00",
+      "date": "2026-12-25",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-25T11:01:07+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "f5e61311f75d8f188cd556f783c9c6c74019c2a98f97c275135f416e36d92e47"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-NnCEhYcXsUs",
+      "title": "선수 입장 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=NnCEhYcXsUs",
+      "url": "https://www.youtube.com/watch?v=NnCEhYcXsUs",
+      "video_id": "NnCEhYcXsUs",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-25T11:00:59+00:00",
+      "date": "2026-12-25",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-25T11:01:05+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "1603bf3c980c6d0275ec85d72cac663096af0b59f3123bc7d13fc36d1c57bddf"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-eAVGR5zzfyo",
+      "title": "우리가 카카 이길지도 몰라 l BTS in São Paulo EP.1",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=eAVGR5zzfyo",
+      "url": "https://www.youtube.com/watch?v=eAVGR5zzfyo",
+      "video_id": "eAVGR5zzfyo",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-25T11:00:00+00:00",
+      "date": "2026-12-25",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-25T13:42:15+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "79ced98166b7377824dc5bb17b9ed9099e133a5f2254c261d2052ced356426d4"
+    },
     {
       "id": "ACTIVITY-YOUTUBE-2RpPN8TrIkw",
       "title": "BTS WORLD TOUR 'ARIRANG' LIVE VIEWING FROM JAKARTA - Teaser",
@@ -39,8 +219,8 @@
       "date": "2026-12-24",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-24T12:59:59+00:00",
-      "collected_at": "2026-12-24T16:22:58+00:00",
+      "source_updated_at": "2026-12-25T10:46:43+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -49,7 +229,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "4a87ecc42d890d3ecf10c481cec26d6e8646097eea0e078455a162af2caed1e9"
+      "content_hash": "d4ee7d52a6b337bab25bc2d272d1329aa7ad89a8304464398a64987c5498a9b9"
     },
     {
       "id": "ACTIVITY-YOUTUBE-M5BisvPzVsE",
@@ -129,8 +309,8 @@
       "date": "2026-12-23",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-24T07:28:40+00:00",
-      "collected_at": "2026-12-24T16:22:58+00:00",
+      "source_updated_at": "2026-12-25T02:10:33+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -139,7 +319,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "334b14600be84337df17ee8d3b4d1fb552b62d9d19e3822a9d8f07a509a57260"
+      "content_hash": "e66aad9bdce3a56656a5c7ae16e7fa4196c6734d336d7dd59ff4441880abf26a"
     },
     {
       "id": "ACTIVITY-YOUTUBE-mJ5UV2rmv3w",
@@ -159,8 +339,8 @@
       "date": "2026-12-23",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-24T08:00:42+00:00",
-      "collected_at": "2026-12-24T16:22:58+00:00",
+      "source_updated_at": "2026-12-25T02:06:05+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -169,7 +349,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "7dd06f0a9e1244de87df3e26460fe0947dc9f26af4a89e60a0c59709c1a3bf8f"
+      "content_hash": "afeb19c45c095b962b6e37ef064452d7436717d326db7c90f774c1a0f72e1b63"
     },
     {
       "id": "ACTIVITY-YOUTUBE-mVFWOh-EB9A",
