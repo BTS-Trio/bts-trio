@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "ok",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-26T05:41:09+00:00",
-  "last_successful_fetch_at": "2026-12-26T05:41:09+00:00",
+  "last_attempt_at": "2026-12-26T15:39:25+00:00",
+  "last_successful_fetch_at": "2026-12-26T15:39:25+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 94,
       "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 665,
-  "detailed_album_count": 139,
+  "track_count": 666,
+  "detailed_album_count": 140,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -89,10 +89,26 @@
       "url": "https://musicbrainz.org/release-group/9d599c66-4789-445c-872f-6fed114ab053",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/9d599c66-4789-445c-872f-6fed114ab053/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "2f571c64-0686-4221-ab6d-9bc09fca320e",
+          "recording_id": "98faaa53-eb11-4a49-9b69-33262055efb7",
+          "disc": 1,
+          "number": "1",
+          "title": "NORMAL",
+          "length_ms": 181000
+        }
+      ],
+      "selected_release": {
+        "id": "1280eae7-1c88-45d6-ac69-2d1837dd833f",
+        "title": "NORMAL",
+        "date": "2026-07-17",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/1280eae7-1c88-45d6-ac69-2d1837dd833f"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/9d599c66-4789-445c-872f-6fed114ab053/front-250",
+      "tracks_collected_at": "2026-12-26T15:39:25+00:00"
     },
     {
       "id": "d33493a1-9ac1-4887-bdd2-cf8517be032e",
