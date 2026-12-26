@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "status": "ok",
-  "last_attempt_at": "2026-12-25T16:28:32+00:00",
-  "last_successful_fetch_at": "2026-12-25T16:28:32+00:00",
+  "status": "partial",
+  "last_attempt_at": "2026-12-26T05:40:55+00:00",
+  "last_successful_fetch_at": "2026-12-26T05:40:55+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "ok",
-      "fetched_count": 15
+      "status": "error",
+      "fetched_count": 0
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
