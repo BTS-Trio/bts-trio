@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "status": "partial",
-  "last_attempt_at": "2026-12-25T05:47:31+00:00",
-  "last_successful_fetch_at": "2026-12-25T05:47:31+00:00",
+  "last_attempt_at": "2026-12-26T05:40:55+00:00",
+  "last_successful_fetch_at": "2026-12-26T05:40:55+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -15,19 +15,97 @@
       "fetched_count": 0
     }
   },
-  "total_count": 26,
+  "total_count": 32,
   "videos": [
+    {
+      "id": "9KFG2XIU7ok",
+      "title": "끝날 때까지 끝난 게 아니야 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "published_at": "2026-12-25T11:01:20+00:00",
+      "source_updated_at": "2026-12-25T11:01:23+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=9KFG2XIU7ok",
+      "thumbnail_url": "https://i.ytimg.com/vi/9KFG2XIU7ok/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "6ZzwGu8CUxA",
+      "title": "이게 어려워? #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "published_at": "2026-12-25T11:01:17+00:00",
+      "source_updated_at": "2026-12-25T11:01:20+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=6ZzwGu8CUxA",
+      "thumbnail_url": "https://i.ytimg.com/vi/6ZzwGu8CUxA/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "qZUPGyL05cg",
+      "title": "누가 왕이 될 상인가? #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "published_at": "2026-12-25T11:01:09+00:00",
+      "source_updated_at": "2026-12-25T11:01:16+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=qZUPGyL05cg",
+      "thumbnail_url": "https://i.ytimg.com/vi/qZUPGyL05cg/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "ywLq1iH3Z5g",
+      "title": "카카한테 받는 축구 과외 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "published_at": "2026-12-25T11:01:05+00:00",
+      "source_updated_at": "2026-12-25T11:01:07+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=ywLq1iH3Z5g",
+      "thumbnail_url": "https://i.ytimg.com/vi/ywLq1iH3Z5g/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "NnCEhYcXsUs",
+      "title": "선수 입장 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "published_at": "2026-12-25T11:00:59+00:00",
+      "source_updated_at": "2026-12-25T11:01:05+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=NnCEhYcXsUs",
+      "thumbnail_url": "https://i.ytimg.com/vi/NnCEhYcXsUs/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "eAVGR5zzfyo",
+      "title": "우리가 카카 이길지도 몰라 l BTS in São Paulo EP.1",
+      "published_at": "2026-12-25T11:00:00+00:00",
+      "source_updated_at": "2026-12-25T13:42:15+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=eAVGR5zzfyo",
+      "thumbnail_url": "https://i.ytimg.com/vi/eAVGR5zzfyo/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-25T16:28:32+00:00",
+      "review_status": "unreviewed"
+    },
     {
       "id": "2RpPN8TrIkw",
       "title": "BTS WORLD TOUR 'ARIRANG' LIVE VIEWING FROM JAKARTA - Teaser",
       "published_at": "2026-12-24T12:59:59+00:00",
-      "source_updated_at": "2026-12-24T12:59:59+00:00",
+      "source_updated_at": "2026-12-25T10:46:43+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=2RpPN8TrIkw",
       "thumbnail_url": "https://i.ytimg.com/vi/2RpPN8TrIkw/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-24T16:22:58+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
       "review_status": "unreviewed"
     },
     {
@@ -60,26 +138,26 @@
       "id": "c3Eh-nJ-MZA",
       "title": "Watch this, watch this 👀 Full Speed ahead! #방탄소년단 #BTS️",
       "published_at": "2026-12-23T05:56:53+00:00",
-      "source_updated_at": "2026-12-24T07:28:40+00:00",
+      "source_updated_at": "2026-12-25T02:10:33+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=c3Eh-nJ-MZA",
       "thumbnail_url": "https://i.ytimg.com/vi/c3Eh-nJ-MZA/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-24T16:22:58+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
       "review_status": "unreviewed"
     },
     {
       "id": "mJ5UV2rmv3w",
       "title": "BTS, IShowSpeed, Singapore, Let’s Go! #방탄소년단 #BTS",
       "published_at": "2026-12-23T05:55:27+00:00",
-      "source_updated_at": "2026-12-24T08:00:42+00:00",
+      "source_updated_at": "2026-12-25T02:06:05+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=mJ5UV2rmv3w",
       "thumbnail_url": "https://i.ytimg.com/vi/mJ5UV2rmv3w/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-24T16:22:58+00:00",
+      "collected_at": "2026-12-25T16:28:32+00:00",
       "review_status": "unreviewed"
     },
     {

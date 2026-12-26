@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "status": "ok",
+  "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-25T05:47:46+00:00",
-  "last_successful_fetch_at": "2026-12-25T05:47:46+00:00",
+  "last_attempt_at": "2026-12-26T05:41:09+00:00",
+  "last_successful_fetch_at": "2026-12-26T05:41:09+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "ok",
-      "listed": 94,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 655,
-  "detailed_album_count": 138,
+  "track_count": 665,
+  "detailed_album_count": 139,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -10584,10 +10584,98 @@
       "url": "https://musicbrainz.org/release-group/7a3f8a64-30f8-4914-b6eb-11f760c5cc17",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/7a3f8a64-30f8-4914-b6eb-11f760c5cc17/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "3a45bcdb-8f09-46c2-9c25-497bd30b3b74",
+          "recording_id": "9b70b432-a3d2-4e17-b621-f46aa00a7b00",
+          "disc": 1,
+          "number": "1",
+          "title": "INTRO : O!RUL8,2?",
+          "length_ms": 71000
+        },
+        {
+          "id": "f21dc37c-6413-4701-8dae-1e2169369715",
+          "recording_id": "4ca68043-cffc-455a-90ca-3ab2f6ae78e7",
+          "disc": 1,
+          "number": "2",
+          "title": "N.O",
+          "length_ms": 210000
+        },
+        {
+          "id": "b0809157-03a8-45e7-9b2f-081e7948f309",
+          "recording_id": "f8dc4c42-d2ed-4765-88cd-4025bc22bfd0",
+          "disc": 1,
+          "number": "3",
+          "title": "We On",
+          "length_ms": 231000
+        },
+        {
+          "id": "eef79218-ed8e-442a-865f-e25885dfa9cb",
+          "recording_id": "dd1308da-c28f-4c46-ba98-48ff5acc10bd",
+          "disc": 1,
+          "number": "4",
+          "title": "Skit : R U Happy Now?",
+          "length_ms": 148000
+        },
+        {
+          "id": "2a4180f0-a85f-4508-bf41-ac5b9aeb7c9d",
+          "recording_id": "dfe34467-e085-4e5e-ae38-865fa9164bd3",
+          "disc": 1,
+          "number": "5",
+          "title": "If I Ruled the World",
+          "length_ms": 247000
+        },
+        {
+          "id": "56d68408-fd90-4f7c-92e7-4d663ad45f8b",
+          "recording_id": "e0deb86b-0a06-4f78-a792-a1c5781050cd",
+          "disc": 1,
+          "number": "6",
+          "title": "Coffee",
+          "length_ms": 260000
+        },
+        {
+          "id": "f785cae2-e38f-46db-a088-0502b059080b",
+          "recording_id": "f36a46ca-ac02-4caf-aae9-ce6f19d75f09",
+          "disc": 1,
+          "number": "7",
+          "title": "BTS Cypher Part 1",
+          "length_ms": 131000
+        },
+        {
+          "id": "386edc77-cf8c-404c-b6ee-da64c021f16e",
+          "recording_id": "1ed39b44-0f6c-498c-8f99-ece1e4fd75fe",
+          "disc": 1,
+          "number": "8",
+          "title": "진격의 방탄",
+          "length_ms": 247000
+        },
+        {
+          "id": "48f0aaa0-65ee-4a19-a409-f39d474b2eee",
+          "recording_id": "f9890877-2775-4914-a6ca-98818099cf24",
+          "disc": 1,
+          "number": "9",
+          "title": "팔도강산",
+          "length_ms": 205000
+        },
+        {
+          "id": "1dd55992-ec55-45c3-8685-dcfccb232945",
+          "recording_id": "2b228d2e-b396-4dfc-add4-5cc9df6c3dbe",
+          "disc": 1,
+          "number": "10",
+          "title": "OUTRO : LUV IN SKOOL",
+          "length_ms": 86000
+        }
+      ],
+      "selected_release": {
+        "id": "4222367d-689e-4c49-b729-6abd933226f5",
+        "title": "O!RUL8,2?",
+        "date": "2013-09-11",
+        "country": "KR",
+        "url": "https://musicbrainz.org/release/4222367d-689e-4c49-b729-6abd933226f5"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/7a3f8a64-30f8-4914-b6eb-11f760c5cc17/front-250",
+      "tracks_collected_at": "2026-12-25T16:28:50+00:00"
     },
     {
       "id": "c7800324-d78e-445b-a042-0556b6f008da",
