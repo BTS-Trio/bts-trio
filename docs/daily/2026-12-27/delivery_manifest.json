@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-27",
+  "report": "1DYBP1BpJqQsKDpfH5SWmeqo7TkLjx_No55b6S74txPE",
+  "files": {
+    "meeting": {
+      "name": "내 작업 회의록 로그일지_2026-12-27_박찬흠.docx",
+      "bytes": 38653,
+      "sha256": "efb8df0741a954ae8b2cee0f9f88b627a3a27af7a642ba1b4fb132a80fe8e999",
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "authoring": "direct_word_fallback_not_google_export",
+      "id": "1-rOkTspUXvuHadQP0BNkEbEhY3XHDeal",
+      "url": "https://docs.google.com/document/d/1-rOkTspUXvuHadQP0BNkEbEhY3XHDeal/edit?usp=drivesdk&ouid=113746350863528755790&rtpof=true&sd=true",
+      "download_url": "https://drive.google.com/uc?export=download&id=1-rOkTspUXvuHadQP0BNkEbEhY3XHDeal",
+      "verified_redownload": true,
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ]
+    },
+    "development": {
+      "name": "데일리 개발로그 일지_2026-12-27_박찬흠.docx",
+      "bytes": 41638,
+      "sha256": "21fbb5b4499ee0d43d5e2ed02a823288bd2f2f3f0b967203dfe5bc7cf33ec62c",
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "authoring": "direct_word_fallback_not_google_export",
+      "id": "1QS96tv-fpr1qB9yfefZ9bFLek2UwrYpD",
+      "url": "https://docs.google.com/document/d/1QS96tv-fpr1qB9yfefZ9bFLek2UwrYpD/edit?usp=drivesdk&ouid=113746350863528755790&rtpof=true&sd=true",
+      "download_url": "https://drive.google.com/uc?export=download&id=1QS96tv-fpr1qB9yfefZ9bFLek2UwrYpD",
+      "verified_redownload": true,
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ]
+    },
+    "evidence": {
+      "name": "작업 증빙자료 목록_2026-12-27_박찬흠.docx",
+      "bytes": 39422,
+      "sha256": "d095ec98f330fde096832f1799d91bf966a9fff483d6c403da724d8fddd3f502",
+      "original_id": null,
+      "original_status": "failed_folder_404",
+      "authoring": "direct_word_fallback_not_google_export",
+      "id": "1RbrY4a1mmVpsBSR4RmjeZG2lPSgtLq8t",
+      "url": "https://docs.google.com/document/d/1RbrY4a1mmVpsBSR4RmjeZG2lPSgtLq8t/edit?usp=drivesdk&ouid=113746350863528755790&rtpof=true&sd=true",
+      "download_url": "https://drive.google.com/uc?export=download&id=1RbrY4a1mmVpsBSR4RmjeZG2lPSgtLq8t",
+      "verified_redownload": true,
+      "parent_ids": [
+        "1gQDiTpb3p3anpPqzfkeILpn3YI0-_zNV"
+      ]
+    }
+  },
+  "originals": "folder_404",
+  "PC": "not_connected",
+  "handoff": {
+    "date": "2026-12-27",
+    "report": "1irVO2xmBGk9Idic7JBCVnSXQGpVUZtFt4qu-BAAWnhs",
+    "docx": "1XFd6bPSi0muZPFFAcMwc_vFVTKHx5ABh",
+    "zip": "1mWoOA_gGLpQ158jVLktsDzXL2ZmRn5Uu",
+    "main": "ef10a13f7c195f3f4d798d979019f58dcb01a267",
+    "heum": "23962776dd5bb75053b740b85b9dcc801d5edb44",
+    "pc": "not_connected"
+  },
+  "task_count": 21,
+  "source_main": "ef10a13f7c195f3f4d798d979019f58dcb01a267",
+  "source_heum": "23962776dd5bb75053b740b85b9dcc801d5edb44",
+  "branch": "feat/heum-agent-history",
+  "overall": "partial",
+  "review": {
+    "pages": [
+      1,
+      4,
+      2
+    ],
+    "visual_review": "all 7 pages inspected; PDF rasterization checked table glyphs",
+    "font": "Malgun Gothic explicit, no theme override",
+    "word_structure": "passed",
+    "secret_pattern_scan": "passed",
+    "tasks": 21,
+    "workbook_modified": false
+  },
+  "original_folder_id": "1bgle3WmCvSBeuft7-yFDjwm4ngvdZvOi",
+  "pc_target": "C:/Users/PC/Documents/ChatGPT/BTS_TRIO/submission-materials/20261227_Heum/daily-records"
+}
