@@ -3,8 +3,8 @@
   "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-26T15:39:25+00:00",
-  "last_successful_fetch_at": "2026-12-26T15:39:08+00:00",
+  "last_attempt_at": "2026-12-27T05:32:36+00:00",
+  "last_successful_fetch_at": "2026-12-27T05:31:08+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
@@ -19,7 +19,7 @@
   },
   "total_count": 32,
   "new_count": 0,
-  "changed_count": 5,
+  "changed_count": 8,
   "records": [
     {
       "id": "ACTIVITY-YOUTUBE-9KFG2XIU7ok",
@@ -39,8 +39,8 @@
       "date": "2026-12-25",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-25T11:01:23+00:00",
-      "collected_at": "2026-12-25T16:28:32+00:00",
+      "source_updated_at": "2026-12-27T02:44:14+00:00",
+      "collected_at": "2026-12-27T05:31:07+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -49,7 +49,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "6001ced2cdd421d84336a1fe0644104724c9d43787cee040554e0d1d88d90680"
+      "content_hash": "41c5241999df41d4f753db6cc435ac4a8dc0ad106f5f850f1c935c068c175e09"
     },
     {
       "id": "ACTIVITY-YOUTUBE-6ZzwGu8CUxA",
@@ -69,8 +69,8 @@
       "date": "2026-12-25",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-25T11:01:20+00:00",
-      "collected_at": "2026-12-25T16:28:32+00:00",
+      "source_updated_at": "2026-12-27T02:24:50+00:00",
+      "collected_at": "2026-12-27T05:31:07+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -79,7 +79,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "c5d0c2c0f1e89cbd9e3ddaae77395b2490570ca33ec7ccea7f8afedc2360f3e4"
+      "content_hash": "1aef75d7be5ddca0fdbeb65da41e9288e017c3a80aa15075c855967785f23b9b"
     },
     {
       "id": "ACTIVITY-YOUTUBE-qZUPGyL05cg",
@@ -99,8 +99,8 @@
       "date": "2026-12-25",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-25T11:01:16+00:00",
-      "collected_at": "2026-12-25T16:28:32+00:00",
+      "source_updated_at": "2026-12-27T02:19:11+00:00",
+      "collected_at": "2026-12-27T05:31:07+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -109,7 +109,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "234f44ecac6550f3067b562eafd1d0bf4e7b0d4e04647b2a764d89ab3afe2daa"
+      "content_hash": "002b1dd790853061262bf9547170170db2cceafd5606097d55a22a212c34ce67"
     },
     {
       "id": "ACTIVITY-YOUTUBE-ywLq1iH3Z5g",
@@ -129,8 +129,8 @@
       "date": "2026-12-25",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-25T11:01:07+00:00",
-      "collected_at": "2026-12-25T16:28:32+00:00",
+      "source_updated_at": "2026-12-27T02:11:32+00:00",
+      "collected_at": "2026-12-27T05:31:07+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -139,7 +139,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "f5e61311f75d8f188cd556f783c9c6c74019c2a98f97c275135f416e36d92e47"
+      "content_hash": "121d8b16b7e9ae682257ddd23eb9643e9087673932e0340c1ed115685be99216"
     },
     {
       "id": "ACTIVITY-YOUTUBE-NnCEhYcXsUs",
@@ -159,8 +159,8 @@
       "date": "2026-12-25",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-25T11:01:05+00:00",
-      "collected_at": "2026-12-25T16:28:32+00:00",
+      "source_updated_at": "2026-12-27T02:17:30+00:00",
+      "collected_at": "2026-12-27T05:31:07+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -169,7 +169,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "1603bf3c980c6d0275ec85d72cac663096af0b59f3123bc7d13fc36d1c57bddf"
+      "content_hash": "7383112edea5f15efd2c8674e63fd9ddfc97217f6efc98bb366e59bf79ded1f0"
     },
     {
       "id": "ACTIVITY-YOUTUBE-eAVGR5zzfyo",
@@ -189,8 +189,8 @@
       "date": "2026-12-25",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-26T13:45:33+00:00",
-      "collected_at": "2026-12-26T15:39:08+00:00",
+      "source_updated_at": "2026-12-27T05:24:25+00:00",
+      "collected_at": "2026-12-27T05:31:07+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -199,7 +199,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "07a20a67cf7d3c02b2864df684bbfde25afce0b33a19d3dabaed229d9f72096a"
+      "content_hash": "4cd50525bbcf56e84562fb22ee7e20e95cce2e794824804f13f826231322af30"
     },
     {
       "id": "ACTIVITY-YOUTUBE-2RpPN8TrIkw",
@@ -309,8 +309,8 @@
       "date": "2026-12-23",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-25T02:10:33+00:00",
-      "collected_at": "2026-12-25T16:28:32+00:00",
+      "source_updated_at": "2026-12-25T20:52:32+00:00",
+      "collected_at": "2026-12-27T05:31:07+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -319,7 +319,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "e66aad9bdce3a56656a5c7ae16e7fa4196c6734d336d7dd59ff4441880abf26a"
+      "content_hash": "5fa5d2170b180aff46354d094d5d5c3da08af644769c2b66d0dac9db6facb48c"
     },
     {
       "id": "ACTIVITY-YOUTUBE-mJ5UV2rmv3w",
@@ -339,8 +339,8 @@
       "date": "2026-12-23",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-25T02:06:05+00:00",
-      "collected_at": "2026-12-25T16:28:32+00:00",
+      "source_updated_at": "2026-12-25T20:54:06+00:00",
+      "collected_at": "2026-12-27T05:31:07+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -349,7 +349,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "afeb19c45c095b962b6e37ef064452d7436717d326db7c90f774c1a0f72e1b63"
+      "content_hash": "6eaaf7f580c9d034c72130e0691e9d6ea2940dc3c3e4847c13d6ccf0a98912c8"
     },
     {
       "id": "ACTIVITY-YOUTUBE-mVFWOh-EB9A",
