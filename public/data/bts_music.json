@@ -1,37 +1,37 @@
 {
   "schema_version": 1,
-  "status": "error",
+  "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-27T16:02:30+00:00",
-  "last_successful_fetch_at": "2026-12-27T05:32:36+00:00",
+  "last_attempt_at": "2026-12-28T06:03:38+00:00",
+  "last_successful_fetch_at": "2026-12-28T06:03:38+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 94,
       "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
       "name": "RM",
       "member": "RM",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 19,
       "details_failed": 0
     },
     "09720eec-3871-49d5-932d-eb7542768cd3": {
       "name": "Jin",
       "member": "진",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 15,
       "details_failed": 0
     },
     "b629da42-c668-49d2-be67-498605ee2a13": {
       "name": "SUGA",
       "member": "슈가",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 7,
       "details_failed": 0
     },
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
@@ -44,35 +44,35 @@
     "b3977da4-f899-4328-921b-ecc599a5618a": {
       "name": "j-hope",
       "member": "제이홉",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 18,
       "details_failed": 0
     },
     "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec": {
       "name": "Jimin",
       "member": "지민",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 17,
       "details_failed": 0
     },
     "83096042-3785-481e-8843-dee69f1aad12": {
       "name": "V",
       "member": "뷔",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 17,
       "details_failed": 0
     },
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
       "name": "Jung Kook",
       "member": "정국",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 25,
       "details_failed": 0
     }
   },
   "total_count": 211,
-  "track_count": 667,
-  "detailed_album_count": 141,
+  "track_count": 668,
+  "detailed_album_count": 142,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -159,10 +159,26 @@
       "url": "https://musicbrainz.org/release-group/faa3b577-949b-4338-8a8b-11ffcbca32c2",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/faa3b577-949b-4338-8a8b-11ffcbca32c2/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "4803bbc4-3d6e-482c-ae09-08bcd4b2b424",
+          "recording_id": "53b9351d-c7af-4755-9f16-5549bb91d125",
+          "disc": 1,
+          "number": "1",
+          "title": "Come Over",
+          "length_ms": 178604
+        }
+      ],
+      "selected_release": {
+        "id": "714de121-b35a-4e89-a2b2-033595b3fef7",
+        "title": "Come Over",
+        "date": "2026-06-12",
+        "country": null,
+        "url": "https://musicbrainz.org/release/714de121-b35a-4e89-a2b2-033595b3fef7"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/faa3b577-949b-4338-8a8b-11ffcbca32c2/front-250",
+      "tracks_collected_at": "2026-12-28T06:03:38+00:00"
     },
     {
       "id": "e1c076a9-4bda-4dac-9c09-7342af0be7ab",
