@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "status": "error",
-  "last_attempt_at": "2026-12-28T06:03:21+00:00",
-  "last_successful_fetch_at": "2026-12-27T16:02:11+00:00",
+  "status": "ok",
+  "last_attempt_at": "2026-12-28T19:57:54+00:00",
+  "last_successful_fetch_at": "2026-12-28T19:57:54+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "error",
-      "fetched_count": 0
+      "status": "ok",
+      "fetched_count": 15
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "error",
+      "status": "ok",
       "fetched_count": 0
     }
   },
@@ -34,65 +34,65 @@
       "id": "6ZzwGu8CUxA",
       "title": "이게 어려워? #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
       "published_at": "2026-12-25T11:01:17+00:00",
-      "source_updated_at": "2026-12-27T02:24:50+00:00",
+      "source_updated_at": "2026-12-28T16:54:31+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=6ZzwGu8CUxA",
       "thumbnail_url": "https://i.ytimg.com/vi/6ZzwGu8CUxA/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-27T05:31:07+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "review_status": "unreviewed"
     },
     {
       "id": "qZUPGyL05cg",
       "title": "누가 왕이 될 상인가? #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
       "published_at": "2026-12-25T11:01:09+00:00",
-      "source_updated_at": "2026-12-27T02:19:11+00:00",
+      "source_updated_at": "2026-12-28T17:03:30+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=qZUPGyL05cg",
       "thumbnail_url": "https://i.ytimg.com/vi/qZUPGyL05cg/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-27T05:31:07+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "review_status": "unreviewed"
     },
     {
       "id": "ywLq1iH3Z5g",
       "title": "카카한테 받는 축구 과외 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
       "published_at": "2026-12-25T11:01:05+00:00",
-      "source_updated_at": "2026-12-27T02:11:32+00:00",
+      "source_updated_at": "2026-12-28T16:03:50+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=ywLq1iH3Z5g",
       "thumbnail_url": "https://i.ytimg.com/vi/ywLq1iH3Z5g/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-27T05:31:07+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "review_status": "unreviewed"
     },
     {
       "id": "NnCEhYcXsUs",
       "title": "선수 입장 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
       "published_at": "2026-12-25T11:00:59+00:00",
-      "source_updated_at": "2026-12-27T02:17:30+00:00",
+      "source_updated_at": "2026-12-28T07:32:52+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=NnCEhYcXsUs",
       "thumbnail_url": "https://i.ytimg.com/vi/NnCEhYcXsUs/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-27T05:31:07+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "review_status": "unreviewed"
     },
     {
       "id": "eAVGR5zzfyo",
       "title": "우리가 카카 이길지도 몰라 l BTS in São Paulo EP.1",
       "published_at": "2026-12-25T11:00:00+00:00",
-      "source_updated_at": "2026-12-27T13:19:43+00:00",
+      "source_updated_at": "2026-12-28T19:56:01+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=eAVGR5zzfyo",
       "thumbnail_url": "https://i.ytimg.com/vi/eAVGR5zzfyo/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-27T16:02:11+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "review_status": "unreviewed"
     },
     {
@@ -125,13 +125,13 @@
       "id": "FflzJfuOGas",
       "title": "A holiday gift 🎄✨ #방탄소년단 #BTS",
       "published_at": "2026-12-24T05:00:02+00:00",
-      "source_updated_at": "2026-12-26T03:16:02+00:00",
+      "source_updated_at": "2026-12-26T21:21:41+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=FflzJfuOGas",
       "thumbnail_url": "https://i.ytimg.com/vi/FflzJfuOGas/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-26T15:39:08+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "review_status": "unreviewed"
     },
     {

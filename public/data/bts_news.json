@@ -2,9 +2,9 @@
   "schema_version": 2,
   "collection_provider": "google_news_rss_only",
   "status": "ok",
-  "last_attempt_at": "2026-12-28T06:03:19+00:00",
-  "last_successful_fetch_at": "2026-12-28T06:03:19+00:00",
-  "last_updated": "2026-12-28T06:03:19+00:00",
+  "last_attempt_at": "2026-12-28T19:57:54+00:00",
+  "last_successful_fetch_at": "2026-12-28T19:57:54+00:00",
+  "last_updated": "2026-12-28T19:57:54+00:00",
   "total_count": 250,
   "fetched_count": 40,
   "retention_limit": 250,
@@ -24,13 +24,393 @@
   },
   "articles": [
     {
+      "id": "NEWS-9999fe45d068b10912ee",
+      "title": "BTS·V8·코르티스·키키의 공통점은? 외신이 주목한 K팝의 '음악 실험'",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1UUHZwczQ5enZfakMyZENSNTE0aV9JbVdXUHJWcjhhSGNiZEd4UmlHYWRBZVJpOE5fRDRKOEpIYUtoa2VCMUxOaUh0TEZTUlFIQzFqaWRJeDY1bFE3bGFJcFFWSTczcEdXT0NUMTVn0gFzQVVfeXFMT1g4XzRxQ2NCbHRLRE5vZ0NFTFBNa1o0LUljenlESXRFWTNqYXp4S0VmSjQ0SjBWaHJ0NThoUTcyOUV2WGJ6eTFoNURKbl9yNXJtVTVVVklLQUpDdTRlay1waEtMRGMzRTVjSjRFVzEtMDRqcw?oc=5",
+      "publisher": "한국일보",
+      "published_at": "2026-12-28T19:30:00+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-e239f42231a7760325d4",
+      "title": "CODE KUNST & BTS’s Jungkook Take 2nd Win For “Love is Blind” On “SHOW K-POP”",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMW85ZDBqd0U2N21vS1p6TDB0SWVxVXN6NVc1ZlFCTUFxUlFLWDdzTmZHcHlsRF92dXhhV2lfZm5oc241al8tRU1MTnhhMzdRNU5pODdIUjhQYXdqN1VlM3BHNUVTR2V6cmFnMzJmb3Fna3V1TWhmc0Z5VWU0dm9RLWwzY2tZOUFWc19QeHlXRVNYNmJzYWtPcXlHdEkxbFEySVVUWHNEVmlyN3ZJRE52WQ?oc=5",
+      "publisher": "Soompi",
+      "published_at": "2026-12-28T14:37:52+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-6ffebd9d3bb8cc11cc40",
+      "title": "BTS 진이 띄운 '이 술' 뭐길래…美서 금메달 따더니 '깜짝'",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5kUTh5di1faWlfV1BKaDVRS1piT25EV2ZiS0NMZC13TTZKVlR0cThfLVQwREVVNnlRVWVmZEw4SXNnS29xTHhzSC14MHl2YUNWS0xlNURMTE5BZw?oc=5",
+      "publisher": "한국경제",
+      "published_at": "2026-12-28T14:06:23+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-f78e2b8c9939f829fcca",
+      "title": "방탄소년단, 자카르타 2회차 6만5천 열광…29일 2026년 마지막 공연",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5BazE0aTlyZTZtdFdzdUJhVUhkUXFrY2JJS2lTNmtQay14Q1BIdEFpUUpjdHl5TFFvRlhidzRyRFNwR05nZzFVNENGV3VrM0E?oc=5",
+      "publisher": "이뉴스코리아",
+      "published_at": "2026-12-28T13:25:00+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-6fff2a5026f8a983d1b8",
+      "title": "BTS’s V reveals his one-year high school crush is now married, leaving members laughing | KStarTrend",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5xMGxyc3dWak9ZU0FOTG5HQkY1SmplYTNkaVMxXzQ0alFCRG1BVC1ONkVEMzNIamJHUHZZ?oc=5",
+      "publisher": "Howl.Link",
+      "published_at": "2026-12-28T11:54:06+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-47a229a7f092c2dd2c2d",
+      "title": "2026 Was the Year K-Pop Came Back, but the Story Didn’t End There",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNaktaMWViZzZKazJMUW9rQzdGM1dia1o2WklXbVEwN3FFNTdrUENZRzdkTkVuNFVMZ3hEcWdZWlJoNThOX2J0N0dBNXpzSnVnU0VHcjVUdWJYd1JpZHd0Q2pIV2ZCNnJXTmJMY1dfcjV1SllMekItZnBBVGRabHBLMjlsU2NiMFpXNEo2bTREamx2d3fSAZgBQVVfeXFMTTJ4SU53YUdOM2M3RFZaZWMwdmF5ODhSYkxqSG92T2ViMDRmODNpNkpUOXhYZTJvS2hpRmc2ei04ZUMxTVpFWUI4NnRlWUEyaHAxc3F0NVItWGlWYTVNSVk0TVZxbWFUUHN0a0g5STBiemRSbWpZUmRhQlk4WExWQnA0LV95MlJQWnRQM2dEYlhhcWdSeHB6WXc?oc=5",
+      "publisher": "Rolling Stone India",
+      "published_at": "2026-12-28T11:11:20+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-757dde426d50d62aec2a",
+      "title": "BTS agency BIGHIT MUSIC issues stern warning against stalking amid Arirang world tour",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOOVFsLUJ3VGRSbGRGd0lWaHVib0lBcHJNcjBzS3FRRlVkbGlUNVNYbWNIZlhsWl9vQ1JKX1U2NDlfWjgxZ2VCMzN6akg4bjNOakZBQnlTUXowb1ZVMGRSYUt0OWhmRHp3UFg0ZHUzeTAyN2g0ODU2V3NoMkRkSU9yYzJwQXFhaVNjQWw1aU1KNENoV2ZhekpWR25zTTg2X2RPU0FNR3RDMWZKV2ZBV1g0cl9NR0lCNWtkb0FfYzItckpaWUJ5NTluaTF5RV8tTmhwVmQyOEFtLVDSAeYBQVVfeXFMTlZoNFhxLXJMRW16bFN5WkJLcUxCVVZWeFVpSWZsY3M3TkJoSEdJR0RlU1lwXzRSYXZ1OGFKX3BVaHZLUzdaREJpWEswOUZhOG5DS2JBVGJaY1g4eU1xSXh6dHVvdzdIWldOckNZT3gzRFRCek4wXzVfQmdUMmxDcWxoVFZLNm81UUNmVmpxSm1iTjVtc2J2cEZ6TXZraEFkZFRERUdQQUtfR0dGVnRHTkRxV3pIYXBTR3ZsMUtIUTBjVWZRWlpNdDR2bGJaaFYwbzVrVUh5TUlvOTJCWGExU3YzVEEtU3c?oc=5",
+      "publisher": "IndulgExpress",
+      "published_at": "2026-12-28T10:33:21+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-6eb56f711657c3c13f30",
+      "title": "방탄소년단, 악플러 벌금형→월드투어 스토킹도 대응",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5pMVNVLUQxMENPeURiTXpPYzY0NGdUSnVrVF9nRnYzREF4MzZfcDEtbHpyZ3ZDRUVGODhKYzZZZUJYM1FpMVliYUJHWXFzci02OWdjNTY5UnBSakhqZ2FmZ3NBUTFORHIwbUFHdnl6U01qZw?oc=5",
+      "publisher": "톱스타뉴스",
+      "published_at": "2026-12-28T10:16:10+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-e161fd2fa39aa992ae24",
+      "title": "방탄소년단, 해외 투어 중 스토킹 피해..빅히트 \"합의·선처 없다\" [공식]",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9BUFVjSUIwa3ZPd1liUXpKLU9CLUdLeHlscDVLSGtCNFFsWWVNMGhpSEpUSWdkZndObFhwZ0JRYmtkTlowNW9iOTU4YTJHTGlVN3p0REZXWEZoenlzaXh2MExLNUJpWl9mWHdVTTN6ejIybG8?oc=5",
+      "publisher": "스타뉴스",
+      "published_at": "2026-12-28T10:13:31+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-15ecf0d88fc6ac423bab",
+      "title": "BTS Agency BigHit Music Warns Of Legal Action Against Fans Stalking Band Members During World Tour",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPdTFfUHVEcS0tN2hDemRHUmVnRFFKX1RkLWo4NFYtUUZPeUVxSno5Nmo4WWxrZDNQT0ZQNXNFT29ySGxxa2tlQUlQVC0tSFNocFVBNE0tWG9TVHRiQnZkc28zaXVKLWptaUg3RkNrbmdrM2FPdDYwdkR0VGxYdTFIS0hocU54RzJ4dVZ5SXJXd09lSGc4X3M3cFhWOVdGUWJfZVh0S19mS0t4S3E0b0h5U0xqNE8tVTBITUpTU05iRGZqUFFvWFl4TmpXWS1nUU9GaUVOVUtpanhuei10UFM2V3l3a0RNcl9K0gH2AUFVX3lxTE1Vc18yTm5IczFMT0YtbWFpekNZVEdZU251QVR0S19ibUJ4cUhYV05hejJjV0hueEpiOXB1S1l0VWtKNFozdUlGVGwtNFJHWktEUVdKSHdTUk9JRUFiTTlnb3VqQmt5TlhQekw3TkJTaFcxT2VNMTFFN3FmbG4xRGpXbGZZMjlrRzFjbzR6eDFHdmFvRFA5eW44aVRjS3NfRTFQR0tfVWozcW5POExObnJYUDZYZVFUclllcjE0eWNGMkNqSEJPTGZSbFFYVnctWFk0ZE5iaE1pbERyNDI0eS14bFliR0pVb0d3RVpfaDA0WFJVUUotUQ?oc=5",
+      "publisher": "Outlook India",
+      "published_at": "2026-12-28T10:13:11+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-7d332386ed06666f1508",
+      "title": "BTS agency draws the line on fan behaviour, warns stalkers of legal consequences over privacy violations",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOUXJyQU9SVWhwVHE4RktzZ1FwZ19va3oycERiY1FOblBDOTM5ZDBoUWxOOHVaNW9QNEoxZzR6Y2Q3TVNlRGdYbVZxSTBEdnV3dTQ5TWY0XzkyUHJHR3JyQ0pYVHpDbzJEVWNjeUYwbnVoYktNU3dNcGFub0lQdXIzMnhTZEowdXZOZWYzNHFLbTQxd2VZSVJ1V3Bsb09UWENRdU5wOFVjMzFyM01QOHpTSENqYnlrWVlzaE9KcVJkNlYzSE8xUjVkTDQzdVYwWEVHM3NwRW9URU95ZHUyRnViamFKS1p4aHQxS1NN0gHwAUFVX3lxTE9pazhFR2RFVVdubG1KZUgtdWw0M2J6Nl9ZSVp5eFIyV1F0Tk1ZVWxOWmNrLUROQU9LdDUwTHZYUkNHTmpxOHhRd0c0UlIxMEpZUjVGNklEVkJPZUtvRktPSld6NWJDNkI0b2JvQXNiVHNvSGVpSnY5QmRmTExIZ3RkLVBMeTUzc09yR3NFOUhXY1N1ZXVQdDhObHQ1TlIwalhsTGNTVUpaRkxjM0F2ZG16Z1ZtR3ZSZHRzbURjU1R2TU5ENVFYa3lDUGdSbldOTW03Yl9iaENhZ1J4emZkbHNXQ0dVeFpLaldoeHhfR2ZoNg?oc=5",
+      "publisher": "WION",
+      "published_at": "2026-12-28T09:53:00+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-97da69560d3521032858",
+      "title": "“잘 살고 있겠지”…BTS도 제친 ‘올해 부산 최대 화제’는 ‘이것’",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBydUFDVWItQkVVcGswdmVyTDZqd0t0ZXpNQzhUdHBuRDItQXJCRUt3bk5ZSWNBRm9SM2I4Tl94Y3A4RjI2cl9JUHVER2RUUktWQmllZ0JsYTdiQQ?oc=5",
+      "publisher": "농민신문",
+      "published_at": "2026-12-28T09:25:00+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-3b355dba0b08a9ed7db0",
+      "title": "방탄소년단, 악플러 강경 대응…\"익명 뒤에 숨어도 형사처벌\" [투데이픽]",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5RMlZmNDZId3libm5RMUh1dVZPN0xvazBSUmNKVWJFYWVoWWU5dHFlb3FJdDFiZWh3TlZzSlEyR1dOM0Y3YUpjbklta2pXYlNlbjdsc0hjWmhhN0poTGVQVQ?oc=5",
+      "publisher": "iMBC 연예",
+      "published_at": "2026-12-28T08:37:00+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-1fbae37635363ab22ee2",
+      "title": "부산 10대 이슈 1위 '북항 상어 부캉이'…BTS 공연 2위",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9tY1h4RDdDMWhtWjh1V0gwNnhRTU0zeVFsYWoxaTlMT0lnTVlYalhDRkJFQm1MMjk0eElBYllFRnU0dFR2NnFqSmJwcEZmUXFMeEVpZVYwN1A0UkkxZ09mRdIBeEFVX3lxTE9YempRcWptU19HU2lXbWVrLTUxRDhwUGVmaTQzQ3kyaHZBZnRScHYwRExaNENYOXV3a3FJUG5ZckdIR0VwaHFFLXNHZXRfRkZLa1Q5VmM0bC1kNWEta25YUTY0Z0xKRGNPTFFkZWhKQ0VFeUQtQ3lENA?oc=5",
+      "publisher": "뉴시스",
+      "published_at": "2026-12-28T07:38:31+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-b67ab90f626674e3d439",
+      "title": "BTS agency Bighit Music threatens legal action against fans stalking members and invading their privacy during Arirang world tour | Hindustan Times",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQMDd3WXFpWWpidXJXdTNKRGpHM0w5UEtsTmJBdFJtZGNWREttN0xXTWk2a3lrM0xtb1RNWEk2SVBfUnBrRjBvTzVFN2JWMGZRSldPNS1BRDk2OUIyNktqYm1IaDV0OTdsb3AxUkJTUnQ4UlpiSGdSMDRlSW4yV0lXQnZ0MkZhRTQxbWprektfVEp1ZklBdHNjM015UGgtMmluSkhQcFhnLUY0N003eWV2cklDUFU0ZHJ6MnhRYkFMdDk0ZkhaVUFmellXX19FLVRZLXNyRlo1cUpZQUlZc2tiTHEzU1dfMmRKaWlHY2ZGYmNPWnFHTVV5MFN4a04ta3pMeFJ0SUI0QzRlWWVTQzR0WURWbWpvQWV5YTNNNm9hM1lXUnZCb0RvX9IBrgJBVV95cUxQSXFocGRrcmU0bWtxUzVNWlNLT3lFc1h2TlgyZmFsWFQ3aGhScXpZZHJ3MEJ5Q3VEUElUTVRyamhHdURPVkRQeVVPTE81c05KMlpQYVVwdmw5MnlucHBQTkZhcERyWG1nUkZnMHpJT0xJcGNHajFBT05qTDMyMjNjWElwY2FGTFZQbTZ3VWRLQ1YzR05wRUU4eEN2RWV1d19ERDNqM2RlU0JtS2ZLcXRtclJjc2wtaW1QUWh2UUxHdGJfekFteWNQV2s5bEs4d21DNjBGc2hNSWFQWFRaTlVNeEhoTjFTSnlnM3BnQXR0Yl9fd1d2OHdTRlpBd2FhR0ZRVG9DYW85eFpKRUpzLWloWDBPcXY0NXlobGd1TGNUdl9sMnhtSXNpajU1WUFwdw?oc=5",
+      "publisher": "Hindustan Times",
+      "published_at": "2026-12-28T07:29:24+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-6f47b6312bbf7b9d05a3",
+      "title": "'월드와이드 핸섬' 방탄소년단 진, 크리스마스를 함께 보내⁠⁠⁠고 싶은 스타 1위로 선정됐네요!",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFAyRm5KZzdXczBxeVY0djdUN2dFVHlHQWxjb1NGVXBVYWpPTFhEdml0ZVcxWHczb1UzX2VN?oc=5",
+      "publisher": "Howl.Link",
+      "published_at": "2026-12-28T06:24:00+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-8ec83fabbc29f9eec27e",
+      "title": "방탄소년단, 6420만 팔로워 크리에이터 만났다…싱가포르 포착",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Va2gtQXhCeG9DUjd0cGEweGNXeDAyQUpYS2NSNUcxSzV1aEFGbDRMWHVjZWtNYWpUeFB6WHRWMVljOG9kWGdEUk9oNXVXbzVjcW9reS1fTzRUVXhsN2NTTE9TX0pUYWlaQjYw?oc=5",
+      "publisher": "뉴스엔",
+      "published_at": "2026-12-28T06:23:17+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
       "id": "NEWS-f4aec7a1f63c816b6369",
       "title": "BTS Agency Takes Legal Action Against Malicious Posts and Stalking",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQmxMTXllbTd6TlQ0UDNlQjdXZXFmVGZEbGRfR3lyTnc5bUNkRnpobVd5cU1VaGpnc0swNnBZZjlPNWkxdjJTUkE0Ql9CclBrZ0M5SFBvVjRReW40SGVRaTdidDZRMHNvbEFrWUh0dTRCQXQ0WVJGTG5RTWNvQmx4R1A5TzRVN2VhcUFfclZB?oc=5",
       "publisher": "조선일보",
-      "published_at": "2026-12-28T05:57:23+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "published_at": "2026-12-28T06:20:46+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-cb2cfbaa4d7d231afec3",
+      "title": "BTS legal action — BigHit Music Takes Strong Measures Against Malicious Posts",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5BQjdKNEl0cmFIZzllVDZWTVBiNkw2bXhOWVBPeWtTUDM2N2pvZldCaEZZSnBBam5oQ2liVTFnZXhpeWZGTzVTY19mTldMN3F6ck03OEVKOVkzZFg2MzFESUxpVDNJLVBYaE9j?oc=5",
+      "publisher": "The Korea Daily",
+      "published_at": "2026-12-28T06:10:28+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-7aebeb3bd6b42176db95",
+      "title": "Madonna, Shakira, BTS and Justin Bieber Made World Cup Music History: What the 2026 Halftime Show Changed",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQSzg5eHA2dlB0T1JDM0NPQ1N6NkxHc0k0Tng5M3lfY0ZQSGtCSGdNSjVWSDFyOVk0bWZvUTJETHpVVTJXSEF5MGV3emdGLTZBbTRlc05hMGpwWk5kT3Z3ejZqZGllOTdac01GVjRRS0JvelVWWkZhbWRpZVRyZUpfN3R4NEVMRDY4dHcwVVlibGs1c0pPR1lmTEN5a284amFEN3JOcjNJOE9DVExnazcwOHpEM201ZDBVYXlzbVBhMDczY2dHMXVPTWh2dDdQeUlzRUlpYUF3Z1U5dWxfTmlZbDdRR0o?oc=5",
+      "publisher": "Music Times",
+      "published_at": "2026-12-28T06:04:10+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
+      "id": "NEWS-9a1375089ddcb26cc7a9",
+      "title": "Revisit BTS' July 2026 World Cup final performance, discover why Dynamite mattered and find FIFA's official replay.",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOS3RWczFxV2FHcmFfZXdVUnQ0dEJfbHE3ZmN0RnJ5ci1ISjlkNk5aaGdvOUFHX3JONXRUMmFOTHdjemNQUE9haGNKOTdPdVRySGlUalotZ1VjR1RaTFZGeEJ3NUJLaHdqR1I3Q2FZSkduQmt0WktldWl0bnBDWGYxbEpBVzNRTVQ2em40TFNfM2tha1MybnBpT29mQU0wM2JIemU2YzRualk4MHZxdW5WbjZVMWVTZXJLUGZsX05uWDFZdE5lRzJ4eXhBMmUtUQ?oc=5",
+      "publisher": "Music Times",
+      "published_at": "2026-12-28T06:03:45+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -68,7 +448,7 @@
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNV2hrTElwbk1OQnRUdjVTd1hSTUdMd0g0blZ3TG5FaFBlMWF1b2hTa25yZ0FoUkhTa3NtRE1EMVJQZHBBc2NGVXhPbWxGNVhlbXRWTmlrRG9PUTlpSVRWWm9Gc1FkdU9fUmlkTDYxNnFSNmI0dEQzd3hTVEtPbXRRRDlOZjFHdHA40gGcAUFVX3lxTE5aRU5xSzlBa3liTDBWcUlrb1RXUUdjb1RpMU9zU1E3dGRiNFh2RTlnVWVrTTM4Z1hBRFNhd3M4cVhtYUpEbUQySHc0eEh0ZGpLWExGS3cxWWktQl9VZWxoclJGSGZUOEt1MHVBZHlfSmVrcVFxTzJWbERjTGlydm9ZQXB0UjlLQ01tNkdRc2RCdmlKOTJUSkNDRzdsMg?oc=5",
       "publisher": "Chosunbiz",
       "published_at": "2026-12-28T05:49:00+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -81,13 +461,13 @@
       "search_language": "en"
     },
     {
-      "id": "NEWS-1168581c315c58576117",
-      "title": "방탄소년단, 악플러 끝까지 추적…\"익명 뒤에 숨어도 처벌된다\"",
+      "id": "NEWS-4103a1558e00dd706d8e",
+      "title": "방탄소년단, 악성 게시물·스토킹·사칭 싹 다 '법적 조치' 취한다[공식]",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5KUXUzUU8wTkJvd3BNNEFvS0h0eldYdGdqTzFsOTdvZ0c4eFlwSEtkR0JSaXNjN2VwdXFWLVh6NVY4N0JVX1o5cVFR?oc=5",
-      "publisher": "디스패치",
-      "published_at": "2026-12-28T05:46:00+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPX0FZdkd2aFVNQmVxUU9YYnZ3dTZOZi1ueUFNNFNONkk1MEpsZW5wRGlRWUUwNXNMZGd6RkphU1BlT3AzYjM3ZUM1ZzhzSFdkMEFsVVQ1VGxNeGI1RFRYMndXQXVjalI2X1paWi13RTFmSDdXaVZGRmFpNkwtNVlfU09YRXB0V1lCTngzbEphdw?oc=5",
+      "publisher": "조선일보",
+      "published_at": "2026-12-28T05:48:00+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -100,13 +480,32 @@
       "search_language": "ko"
     },
     {
-      "id": "NEWS-f7f2e41c14818650e7e1",
+      "id": "NEWS-1168581c315c58576117",
+      "title": "방탄소년단, 악플러 상시 대응…\"해외 SNS도 못 피한다\"",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5KUXUzUU8wTkJvd3BNNEFvS0h0eldYdGdqTzFsOTdvZ0c4eFlwSEtkR0JSaXNjN2VwdXFWLVh6NVY4N0JVX1o5cVFR?oc=5",
+      "publisher": "디스패치",
+      "published_at": "2026-12-28T05:46:00+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
+      "id": "NEWS-3396dace361b5cf14ebb",
       "title": "‘BTS 논란’이 쏘아 올린 “숙박비 2배 배상”",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE55UzNGR20yM2FaQmRvVV9naDEtVHlCY0ZmTkotRU1Nem9WdFRMLTB2X1hPTlVSZjFpZVJmLXpBM3kxR0x4d2JDdFh2ajhiZzBQemh6WThFSmJ5Z1lKckE4aVZEaw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBRRU1HSnFmNy12TENVLXc2ek9uX2gwYkRxS3JHOXdINTFWdzR3S0U2T3M4czZxRlpPa0JjczB4Wko4VC03YUVqc0NoVHV4d1paVDl2OU1ocGlCU0U?oc=5",
       "publisher": "에너지경제신문",
       "published_at": "2026-12-28T05:34:41+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -157,6 +556,25 @@
       "search_language": "ko"
     },
     {
+      "id": "NEWS-5ed0062966693ca5feec",
+      "title": "BTS 2026 Year in Review: Biggest Moments & Achievements",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNFNEaW1ZMk5FMThRSkphaG5uOTAyRGNkT3JabWFZM0F4R21aOUtSXzVQWUpYcDktTzVKdkNoVnpVeWw3eWlPQUhQR0xnb2J4VFFWeEQ4cnp5dG5Vci03dzdZcnpISHFNdG1kd2hlN3NXTmRrNWlmVkJDazBsUEVKNHJpTFRYaENTWjN1SmtlOWlaZWYxelFIQ3RLajhtZw?oc=5",
+      "publisher": "Dojeon Media",
+      "published_at": "2026-12-28T05:05:43+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
       "id": "NEWS-5036ac1d96e5a2b3da75",
       "title": "방탄소년단 악플러 벌금형 확정…빅히트 뮤직 “합의·선처 없이 법적 대응”",
       "summary": "",
@@ -182,7 +600,7 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5uakRRV2lvSEREQjZyMEFjQjBlLUp4RFdjak5JMTFNVVhxakZXQldRckV1MGg2Um1wZGpVT1g5V24xb1JHZDlfRnJEVjE1OTdOSktOUnZVRnlIUWc?oc=5",
       "publisher": "경기일보",
       "published_at": "2026-12-28T05:04:06+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -195,23 +613,23 @@
       "search_language": "ko"
     },
     {
-      "id": "NEWS-5ed0062966693ca5feec",
-      "title": "BTS 2026 Year in Review: Biggest Moments & Achievements",
+      "id": "NEWS-5c382d85144669a71d67",
+      "title": "BTS 정국, 어디서 뭘 해도 화제…싱가포르 '들썩' [투데이픽]",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNFNEaW1ZMk5FMThRSkphaG5uOTAyRGNkT3JabWFZM0F4R21aOUtSXzVQWUpYcDktTzVKdkNoVnpVeWw3eWlPQUhQR0xnb2J4VFFWeEQ4cnp5dG5Vci03dzdZcnpISHFNdG1kd2hlN3NXTmRrNWlmVkJDazBsUEVKNHJpTFRYaENTWjN1SmtlOWlaZWYxelFIQ3RLajhtZw?oc=5",
-      "publisher": "Dojeon Media",
-      "published_at": "2026-12-28T05:00:39+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
-      "source_type": "GLOBAL_RSS",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9oQ1JzMHVJaDdLUFlrSEdJQlItV0piR3c0RnBXVGlfUTdRUFhiMWlQbWdydWtzTTViR2RlaU9lTjFIZm9zTXFuZFJKVnlaN3E2d29jUUNvR2ZvRkFFc1ZIYw?oc=5",
+      "publisher": "iMBC 연예",
+      "published_at": "2026-12-28T05:04:00+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
       "sources": [
-        "GLOBAL_RSS"
+        "GOOGLE_KR_RSS"
       ],
       "category": "보도·기사",
       "review_status": "unreviewed",
       "source_verified": false,
       "date_note": "provider_publication_time_not_independently_verified",
       "url_kind": "google_news_link",
-      "search_language": "en"
+      "search_language": "ko"
     },
     {
       "id": "NEWS-0d59101d39d3bffcf21d",
@@ -239,7 +657,7 @@
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MRXF1T2pOYWlSamFDeV9vd2pGbW9nWGExdDBFTGtDejhIMXN6MWpNS0FoRTdrWU9DdVJ1Rm5QT1U0bWZmNTVFbWtwUTZaTk5BaEpUZUlmSE9maW03dU5KQ05CcXl0RDJUcUlpcWt1M1lHUmY3?oc=5",
       "publisher": "부산일보",
       "published_at": "2026-12-28T04:03:21+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -328,13 +746,32 @@
       "search_language": "ko"
     },
     {
+      "id": "NEWS-503826432f67dba01687",
+      "title": "Korea targets hotel price gouging after BTS concert backlash",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYN29oUGM2QjFEZktmVWhoQXNSci1tUHZ5ZW5tSGYyNXRJRGg2M2U1SVF0UGVYUy14VWVobFRiT2ptb2xMX1hSSWttQjU5WWFUNU5zamNMd3owT1k?oc=5",
+      "publisher": "Aju Press",
+      "published_at": "2026-12-28T02:01:11+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GLOBAL_RSS",
+      "sources": [
+        "GLOBAL_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "en"
+    },
+    {
       "id": "NEWS-a8473e885def6c460c91",
       "title": "Jungkook is 1st BTS member to hit 1b streams on Melon",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBYdkh1WnlyaVVhOHlaMUFDLU9NZTRNOEVnUGZ0MkMxSG9MRGQ4SkZJUDc3NzdtSXlsYVlKLWNiSkM5TEdBa2pnWWZvZjhEczlRNVM4X2xOOA?oc=5",
       "publisher": "The Korea Herald",
       "published_at": "2026-12-28T02:00:48+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -366,6 +803,25 @@
       "search_language": "en"
     },
     {
+      "id": "NEWS-9dfd2fb27387f0f258f9",
+      "title": "BTS 뷔, 1년 짝사랑女 근황에 한숨 “결혼했어”…멤버들은 단체 박수",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSFFUSkJIdXdnYjlXVDZsQlhiclNoeXlXcS1LLXJ1R2pITEd5b0hnRExTNTVkNUFxeUEySkRfVWk2MmdaTURoZEo5ejBhZkQzcmFfZmN3WHJhM1g0ZTlZX0tCR1NfTWlvOFZGQUZLQ2FNNjFBcVhlQjkyV1E4ci1FWDVIQVQ?oc=5",
+      "publisher": "스포츠조선",
+      "published_at": "2026-12-28T01:34:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_type": "GOOGLE_KR_RSS",
+      "sources": [
+        "GOOGLE_KR_RSS"
+      ],
+      "category": "보도·기사",
+      "review_status": "unreviewed",
+      "source_verified": false,
+      "date_note": "provider_publication_time_not_independently_verified",
+      "url_kind": "google_news_link",
+      "search_language": "ko"
+    },
+    {
       "id": "NEWS-d8d35bfce150db986f60",
       "title": "방탄소년단 진, 싱가포르 팬덤 뒤흔든 청량 라이브",
       "summary": "",
@@ -391,7 +847,7 @@
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBUbWpZbmFMTzdUOGFUVkl0MWFjZDlKMnpzbmtDaHlKT0JmTmtxZ05qc3R1WFZpTGFPbmlNdTlhTllqTXB4cXZSNHRCZWRpbDZ3TEdjOEw4WVhVTm43UkREZ2dDTzRzSkwyVjlsZzU5aExTRDBh?oc=5",
       "publisher": "스타뉴스",
       "published_at": "2026-12-27T23:30:43+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -429,7 +885,7 @@
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBhVDh4eHhVVDNMTkVRaTFBVlRtTEw2ZWhYSG1Rc2pLOWktTXJxXzNJSHBydTQ4SE1LU1pNQjNubmxRM2VuYllJdjVtSVFGVkpRZTAxVGJDOGRHazVOSXNjOTlR?oc=5",
       "publisher": "스포츠월드",
       "published_at": "2026-12-27T21:00:00+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GOOGLE_KR_RSS",
       "sources": [
         "GOOGLE_KR_RSS"
@@ -448,7 +904,7 @@
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeHhkTDdsQ3hwM3hYOFVXX0dGTTdhb181azR1RmxrbU1IXzBTUVBhYkdUYUxkZXNFWFZzUmhnbThJM204a3ItTS1zYnJVUnFkclBiMU04UXBEa2txRDlRM3JZRjlJNkM2YkQwMlNwOGkyNEM1TS1pZlFva092VVFLOW8ybVV5U1paV0ppaTZMSlhOLVVZZ1dFY3dn?oc=5",
       "publisher": "The Ritz Herald",
       "published_at": "2026-12-27T19:36:33+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -638,7 +1094,7 @@
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc3NHaHAzWDc4TzktdFM0MDZ2RW9qVk5NRTZpa3JabjQ2VnJNTnVXSi0teGtub0dVQ3pxQm11OXFuRVdPRkRuM21tWHNHRGptQWdSazJyV2daWXVEQmJQTnJ6YTZFUy1lUFVMLXYtTVc0WGNROGJjekpkS1E5NXRvX2cxZnRVMzA2ZEFnY005dkFWMnFkd09CYUV5MG1rak9GcTlwU2hjQmhGc3dhZ3JFRw?oc=5",
       "publisher": "The Business Standard",
       "published_at": "2026-12-27T03:00:00+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -657,7 +1113,7 @@
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBSaUJ6cXBHekFROXU3ODVCdFh6S0RSUTFxenNTZWRPSmFZQTZrdUV3VmxLNDhXTXU0dnZDeHNHbExZQ0VNbHpGT3NvSWJzR1d4eEZ0Rmt1cw?oc=5",
       "publisher": "The Ankler",
       "published_at": "2026-12-27T01:10:57+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -1645,7 +2101,7 @@
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOal9uN2YwcUhkS1B5emEzZFBRWk5HRzZBX2UwRkNBZ29fUFFHLWEtbjFsUGFlbXJPUDluRVhNLURDYmFRbVJUQTdhY2ZiTG1tMXZYZE9GZHlJb0J5LUs1bzdtU2xBcnNpaGdBdjBfQXVwM3hpVWc2T3BZRnIxQ1hRTlNqZW1wekJGZWluM0hoYnpVM1JlS2dBNHR6bmpPSTFvZHA5S2RaYXNVY19z?oc=5",
       "publisher": "The Business Journals",
       "published_at": "2026-12-24T14:26:00+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -1759,7 +2215,7 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfRDZ4UVZmMXZTcnl6OUl1MDJUY2h0akJxVkVtYmR1MlhkN3ZJT3NSTlcyby1KeHFaRnlCRVhENGtqNEYtRS04OU1KUVFHQ3NCQ2xTQW0tcm9TeHc?oc=5",
       "publisher": "Aju Press",
       "published_at": "2026-12-24T07:40:47+00:00",
-      "collected_at": "2026-12-28T06:03:18+00:00",
+      "collected_at": "2026-12-28T19:57:54+00:00",
       "source_type": "GLOBAL_RSS",
       "sources": [
         "GLOBAL_RSS"
@@ -4316,462 +4772,6 @@
       "date_note": "provider_publication_time_not_independently_verified",
       "url_kind": "google_news_link",
       "search_language": "en"
-    },
-    {
-      "id": "NEWS-37246ff4c55b88977fb5",
-      "title": "BTS Expresses Condolences Over Death of Chinese Man in NYC Subway Killing",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOeW5yMjMtRUFua25yQ2dYN0gzVkUxUnF2LXR1ZWRscUdVWVRKaWhqWlNvejI3V3U4VkVDSHVDT2RMRHpremJmeXFYbzF2TXRBWUVESWllWktNQV96WmhlTEFTYTFxbzNhTVl6aDZoZmZpVGZsbUpJdWdPMWZSVkVHWkMxSmtGMUNxQ1A2Y2hweVd0M3hMZmZqRGgxTFBDaXZwclVKU1l5OHhGUQ?oc=5",
-      "publisher": "Tempo.co English",
-      "published_at": "2026-12-20T13:40:04+00:00",
-      "collected_at": "2026-12-20T15:12:15+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-6dff8cf0be64576f6678",
-      "title": "방탄소년단 뷔, 과감한 상의 탈의…정국·제이홉과 나들이까지 반전 매력",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Xa1BhVDhwQnZYYWVDZWl4NUp2VjdPN3F0cUFqVm5pbFhRZTV6NGJWVWRHUzNnbncxSVRDMHpQSTRaclBNdVpPWnozRHB0MnptOVp5ZVBEeW9xR2c?oc=5",
-      "publisher": "일간스포츠",
-      "published_at": "2026-12-20T13:22:00+00:00",
-      "collected_at": "2026-12-21T05:20:29+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-33667189bd4c17364c3c",
-      "title": "이게 웬 '뷔' 떡이야? BTS 뷔, 정국x제이홉과 청계천 한복판 등장",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQV0V1amp1dWsyTjVaRE44OXFCLVZ0NXh3ZE9LeW1WSWItNkZrT0JtYXhPcm9mYWpvNUN3TUJGdWNqc01FR2FyQVljUTVlQjA0MGttVnFvMEFpUEU3bzlvVGN0Qm1wOENlWVNncDhTUVBsNmxhSDM4NWhqZG9acndmZFVOQllGYVB2Tk5ZcVlDdw?oc=5",
-      "publisher": "조선일보",
-      "published_at": "2026-12-20T13:07:00+00:00",
-      "collected_at": "2026-12-21T05:20:29+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-b7f151316bc48ed30deb",
-      "title": "BTS IN SINGAPORE 💜 The excitement continues as ARMYs gather for BTS’ ARIRANG shows in Singapore, with performances scheduled on Dec. 17, 19, 20, and 22. | via Nika Roque/GMA News Online Visit gmanetwork.com/news for updates.",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORGZ2bG56SEM1R3JaZjNaLWVNcHc4aVhWZ3pDbWZsT25zbWctdTBBU2VMRUFFVzRXbnJkZDM5a0o2eURUSjBHd1BqS21kWDg3U2RqX05uUDI5MWh6bkJ3QlhxLUtQNEI1NlpfNm1DcDZUd3Q2TUttd2NIYmlTa2V6bTRXRFRldUIyblVrV1A0d2tONEtyNnA3enlzeTJSVVhMUW1XTFlKLUlrT1UxOGtXOU1ZUUpiaVlWNkdROVBTNk1FcGszaU1iNGZzYkhDbzdYUXc?oc=5",
-      "publisher": "Facebook",
-      "published_at": "2026-12-20T12:46:11+00:00",
-      "collected_at": "2026-12-20T15:12:15+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-4250fe64fbb90b7d37ac",
-      "title": "WATCH THIS, WATCH THIS BEAT GOIN’ HOOLIGAN 🎶💜 K-pop boy group BTS opens their Singapore “Arirang” concert with their song “Hooligan.” | via Nika Roque/GMA News Online Visit gmanetwork.com/news for updates.",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOWXFfVnI2TUJBek8wckRkX3lrVHNpeV9iRWpOSk1zN3lYTllRcTlKeVBmVWMwTzZKRTczSEZOcFhnblRuWktrMjY3RFc2ZVVocHJYOHc3Z2FzTHdad2tBQzI0NTB3dWxKaWlNc19Fc1R4RVZ3VkVlSDA5OTJ5MEktaTVCT0d4NmhwZFh4VV9yZTJPWE8tczZ0TTFMdnFCSExJMTB0bFlnV3A5Mm4xUUplTnB6bnpQUUI0YUJNcGNoUWtSd3BJRl91RXhVZWxwZFBPWmxN?oc=5",
-      "publisher": "Facebook",
-      "published_at": "2026-12-20T12:33:21+00:00",
-      "collected_at": "2026-12-21T18:51:23+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-aa8febe199d1794a1374",
-      "title": "J-HOPE’S ICONIC VERSE! K-pop boy group BTS performs their hit song “Run BTS,” with J-Hope slaying his iconic verse. | via Nika Roque/GMA News Online Visit gmanetwork.com/news for more updates.",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPUVJQYkFtX1RzRWtmV0ZVS2dpUjVZaFFORTBkZDdzdGs5T1V5QkhiYjZ5Y0IxMXhoMHRyMUxUU1JoNzNSZmNfZU5WTHdmb0F3LUEtLW1UMlZtZXFaZTNCdDhpZWZEYVRiRC13MGh0UUtkZmRpRG9STlBCYzIza1RaTGhIakZ1OWJ6MVhFOVFSLThaQ1ZSU0tjZmlkdmR0c1FwekNvM3h4RWoyeUJIaFRJTmR6YlRzcUNqZVVQLXFKNU90ME9hMVVrU3pHZFF1Nm8wQTdV?oc=5",
-      "publisher": "Facebook",
-      "published_at": "2026-12-20T12:31:38+00:00",
-      "collected_at": "2026-12-23T05:50:13+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-a9b87187bb966408f85e",
-      "title": "‘아시아계 차별’ 겪었던 BTS…재키 량 추모하며 연대",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1pZ1RHT1k5U1N2M2hxWjl0aHY1TVNZZ0MtT0E0ZzhHTGJTNzlIcGlUQm1FU3FjWG9LRDZRWWNCMmIxeWJJal9CbWRKRG15T2VkaXZjcw?oc=5",
-      "publisher": "JTBC",
-      "published_at": "2026-12-20T10:14:00+00:00",
-      "collected_at": "2026-12-20T15:12:14+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-c1cc2e5fc8bbf327744e",
-      "title": "방탄소년단 뷔, 레코드숍에서 음반 고르며 휴식",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBpVWU4QnpsTmRra3lNZFRlaUZHMl84VmdvSU9vNlB2cmRKMTBySGJnX2U3N0V0aXRPejlBSFlTVzhYRG44dy1mVDJmajlmQ1haT20tOTRzdFdzcjZNeEZqUlJFbnkwRjZSUGlQSzRzU3JNQQ?oc=5",
-      "publisher": "톱스타뉴스",
-      "published_at": "2026-12-20T09:55:08+00:00",
-      "collected_at": "2026-12-20T15:12:14+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-d3503244f09b3cc37ca7",
-      "title": "BTS '국빈' 대접한 싱가포르… 22만 아미 집결",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9wOXZ1NGx5NU9OLW0wYWp4T29SYWQwVHk2T3JEOHI1dHRoTVdKbE83Z2JTWl9tYy1TUFhxdEhmLTRzbVQwMk12V2lyRkkxamdoUTZVTFphWWFUeFRoSGRUUE9Xb29aV29jQkJ6Wktn0gFzQVVfeXFMTmpac3N4amNZUFlfTmdPVVNWUWFmdmd6VkxTekF6dmNrdEtuNW5JZlIwZXRoa1oxMGwybG9GNFFxUzdZd0lkTDBHakM0RE9uUzZScnptQVBvSG8zNTlDZ2tkWGExSEV4RFEtdUpnY0lBejA2NA?oc=5",
-      "publisher": "한국일보",
-      "published_at": "2026-12-20T07:15:00+00:00",
-      "collected_at": "2026-12-20T15:12:14+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-2618075ed3df7bf7c9af",
-      "title": "'2026 iMGC' 방탄소년단 진·정국, 이대로 해찬에 밀리나",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE83V2Q3SEI5cFU2aFNpdi1jdy1od0Y1YmVaejQ2dHlmQjNDVzNWZ2VhZUo5TVVCcV9ibF9nVUFEa1pRU281NTNFSW5tZ2o3QWltTl9OWnBSb1lSX0xocTk2NQ?oc=5",
-      "publisher": "iMBC 연예",
-      "published_at": "2026-12-20T06:30:00+00:00",
-      "collected_at": "2026-12-20T15:12:14+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-318c9a7be800c51b2e25",
-      "title": "코드 쿤스트, BTS 정국 녹음에 감탄…3년간 공들인 정규 6집",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5JclJHR1RBVzV3RlJOZHZNekFpSHliSThBWUNNeTVnWlBPTlpaRER5bXk1U2lqbUxqeVQ5ZFYtbi1ha0c4Nm5Xc2t0Rk1ucDNTb2xISXhiQUhYTjQwNFdRTEJyZENRYnVsY2lLVGRyRQ?oc=5",
-      "publisher": "전남일보|진일보",
-      "published_at": "2026-12-20T06:22:43+00:00",
-      "collected_at": "2026-12-20T15:12:14+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-fd5e11473437d3b1337e",
-      "title": "[가요 연말 결산①] 광화문 들썩이게 한 BTS·20년 세월에도 바래지 않은 빅뱅",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9nOVpxOE80MFlxTnJlVGpvLVg5d2xKNnVDOVpfdkdPbFZGQVVVOGZRNm4xc1QybTFXTnlLdWdVZXlHWnp3RGNoVkNVVlRWSEh5c2s0WUtGalhTYzNONHlRUWRaT1lUWFpKQ1pHNWNB0gFzQVVfeXFMUDktZWd4R3I1SFlMQ1dud2JUQUFBQ2J2TzFqQnBOcTUyTlpldUF1RWFPdWlqbWFwV2tNWFY1UGRzTF91d21KaXU5M1p2N3RMamgxUjM1ZWpWQTZyc1FSdTVlYjRyMDYxbWdpcG43aFFNd3FFcw?oc=5",
-      "publisher": "한국일보",
-      "published_at": "2026-12-20T01:27:00+00:00",
-      "collected_at": "2026-12-21T05:20:29+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-d4fecf961137d513a7fd",
-      "title": "BTS’ Jung Kook Reveals the Music Video Outfit That Best Reflects His Personal Style",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOYlQ0SWxJcGtlNWtMZ3Nwa1R1a3FnVmtVVXJkTTRrY1dZM0FDbEUyOGhnVG1uZDRKSU9kNV9ScnF2RmhDczBxT0dTOEZRcXBGcEpQM1JoaE9MMEMwblJ5S0NNNlMxN0NpLUVINm5GRlhvbDVyQzVDdWw4Uldqbm1jRF9UYXNESG9VajB6V2MxeXVLTDZIeEFkZFhtX3QwQjlRTThtTDlBVy00Y081eTJGSUxpYlpPTm11UTdaQ3FzM1hfZ2tKZmc?oc=5",
-      "publisher": "Vermilion County First",
-      "published_at": "2026-12-20T01:24:36+00:00",
-      "collected_at": "2026-12-22T06:34:49+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-ffeb7fa9f2f93af00571",
-      "title": "방탄소년단(BTS) 정규 5집 ‘아리랑’, 영국 NME ‘2026년 최고의 앨범’ 선정",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBmWEdteEZ3azRIaGJGZjMxVWpTclV4TVA4Tm1ROE9Lb3dBNDBGSnA4b2tNUkE1WG14SEZueTFTbG9tWGphaHZIRzRvMFh3d2podk1Yam5BM0Rib1V4V2fSAWNBVV95cUxQYjE1d09PR095RjFTbF9UVGR5NmFaOGxBaHVWYXNzWGI2bWhqcXZJQmE4RF9CSVFWeG9rNmI0T2UtbDJmY2RkQkRMNWtOSnpHNFl2dWRhQUdXRjUtaTE4QVI1aDg?oc=5",
-      "publisher": "스포츠경향",
-      "published_at": "2026-12-20T01:01:00+00:00",
-      "collected_at": "2026-12-22T06:34:48+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-6995851fb1e50561dd74",
-      "title": "방탄소년단·실리카겔, 英 NME가 꼽은 올해 최고의 앨범",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5hbnVZd1AyNE5obEFaWGdLWlMyRkVxZVNEcFpZU21Dc2RvaThmc3VLNjVvR1hadzZOZXFZNURkcFlFT2sxS2s1M0x2cWttZDU4ZDlpWF9FQUM1LVpwTGgtN1FLMWlla1hRazJfNlV3?oc=5",
-      "publisher": "아시아투데이",
-      "published_at": "2026-12-19T23:29:31+00:00",
-      "collected_at": "2026-12-21T05:20:29+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-f83bcc115e72bfb8ade2",
-      "title": "BTS RM의 노래를 듣던 세계가 윤형근의 그림 앞에 섰다 [박송아의 RE:생각]",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB4dUp3Z1dtTVRwODJQem95a05xeDhvQVRoZU9JUDlaMFRzajhpZC1FbklpOEMtQWRNeWNaclR5VnV2LVFEdUwtZkU2TDEyXzM5QVlBclJFOFVUNUNia1dKVXdwUkE3ZHpobVAzeGpMczZiSnfSAXhBVV95cUxNeUNuYURBSjlvaExuRlVJUVhXMFQtNlNyZVgtN3BLUnlCQTZWRml5T2pQSG9rNHlEb3B3bnF0TmhFRlZoNGtpMnN1NXlVRVllaFM3M1dHc05ON0FzeDhHUW52OGVsUEk1d0hVMjFnQVhJNjRiaHlMdG8?oc=5",
-      "publisher": "머니투데이",
-      "published_at": "2026-12-19T23:00:00+00:00",
-      "collected_at": "2026-12-21T05:20:29+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-70d51eda7aba1202848f",
-      "title": "BTS Members Share Message of Condolence for Jacky Liang",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWVU5UktjUGw2OWs2clVQNTJsaXBYenBfUHg3ZmZSWEEzLXJpR3J6ODU1QnZ3U1pabl82bTlNSS0yNXFrVUcxYTNJT3BjcTRYMUI1TWRySnhjZ0RCMFhjRlNNNnYzWkc3WTZTUVY1cmxKOW42X05xTGpEUkd2WjRuOWduOU9WVnh4VTAyNHdaX0E0dw?oc=5",
-      "publisher": "TheWrap",
-      "published_at": "2026-12-19T21:16:37+00:00",
-      "collected_at": "2026-12-24T16:22:58+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-f1b1d472f55fb48ef1bb",
-      "title": "K-Pop Superstars BTS Mourn Slain Chef Jacky Liang After Hundreds Turn Out For His Brooklyn Funeral",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQbU9HYzBHbzhObEJjRVpDeG9ZMEoxcThzLXlCV3BPSlJWS3l1Qm1wUUMzZkxjOTR1b2p1TGtGTVlGUXBzVHpDOEFiNHE4d0hsbFh4TDdPRkR0V0FwekZRem96Tnd4UzdBX1FiUmVRb2pXOEsyaTR0d09LUmhfcVllUkNrZlZVMUNndllsVkpvaUlNbk5rZld4RmJwV3JieDZPbHQ1NjFDdVROSS1WR2h0dGR3V3VFM0sxV3o1S3N6RF8?oc=5",
-      "publisher": "Mediaite",
-      "published_at": "2026-12-19T17:58:00+00:00",
-      "collected_at": "2026-12-23T16:29:41+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-647400bc2ccddd7c2dca",
-      "title": "The 25 Most Popular K-pop Artists (According to Spotify)",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5zWjhxV3o2ODNfMTlXVENhazJVeVJMaC14R0doYk53NEh4SzZhZUI0OS1RV3dfSENTbXB0R200RmVhcjFyZnNPbDN2b2JQdEM1V1hvWVVUZ29CRFJsQ3FDR01GU0lNT1E?oc=5",
-      "publisher": "The Metalverse",
-      "published_at": "2026-12-19T17:34:06+00:00",
-      "collected_at": "2026-12-20T04:46:58+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-782fa5cfbfb4eac184bc",
-      "title": "BTS's Seven Members Join Public Mourning for Jacky Liang After Subway Attack",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUkJIWEFtSUpjdURNYTI4RTVmS2xTcXFBaUw4Tm0xZDlhb21PaGVJeEVRYXdneUZZQkhON2ExckdTWU1NZUNsVHUxa1dpRjZtRkxVb2xHV09CVGh0RVNDOWNLZnAxeFJLUUY3MklsSFVIVWF3M01pZjVhbzRRdHpRa1FOdkNmS3gxaHlTcTJtY1BCeFNNY0UzNW5qbEV6RVJfTUs3bkdwdXNPY3I2Q280MWpBU3poTEs0UEFhRVRvUQ?oc=5",
-      "publisher": "Latin Times",
-      "published_at": "2026-12-19T16:01:04+00:00",
-      "collected_at": "2026-12-21T05:20:30+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-f09992da891bed870481",
-      "title": "방탄소년단, 50주차 브랜드가치 12위·써클차트 1위…26곡 진입",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBJZ25jMHhSUzhTdlEzVmk0Nk4xVUlGcW5RZHdpRTFvdUJvczVCMFM5czdBSmxoY0llUWk4azJxU190VFNsTU10Tm1QYmlVWWNZSGFRd19ZSGV0emJkM3VtLUVtX1MxQjNjWW01R3ZjejFiQQ?oc=5",
-      "publisher": "톱스타뉴스",
-      "published_at": "2026-12-19T15:09:30+00:00",
-      "collected_at": "2026-12-20T04:46:57+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-c2034309f011c6f51d05",
-      "title": "BTS 지민, 12월 보이그룹 개인 브랜드평판 1위!",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1TUXlMMG4tNkVZaDZPai1sYXB3LS1mVVJ0T2xBNWExSC1IckQ5TFY2UG5JVGNaTXBWQmZ4aTZDeDY4cm5fUEc4aEtpeHhvZ1A5QzVwRWx6N3JTcWhp?oc=5",
-      "publisher": "아시아뉴스통신",
-      "published_at": "2026-12-19T15:00:00+00:00",
-      "collected_at": "2026-12-20T04:46:57+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
-    },
-    {
-      "id": "NEWS-4bc7c4e17fb80ed1c2ab",
-      "title": "K-pop superstars BTS mourn slain NYC chef as outrage over subway beating goes global",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObFFLTDRSdDVCM2MtNnMyVnk1TEdPbTFDWTl1bk1qOXRNSDRiMFJzWnBENzZlRnV6N3ZUOUdZeHA4VXB3QllMMTFnRkxTUGJnNWVaNHR2WEdMZS1vUVB2c05iMm5mMExHT3hpSlpvb05MTDNpa2w5U0tKTzhjWmVnYnpPMHZLTDNEUU4yNHM4YVNQeTdnWG5EQ3JUSHVKZU5fNFNxV0xsaHlBZ9IBrwFBVV95cUxOT2Y4U1poQnhkQ0RSMDJSY2FGTDFRZTZqNWpDY3RISXRid0ZVQ0dlVklUZGxEeEM1TW9Pc3RGZ043WUt0R0VoYkNGc0ZLY0lDM3lERVZLVmpzZ1M4dFNOeGVsbEFlVXZtZnhFMFVLMVVwY2hxbU1ZMWRKbkpVOVpOcDBxWjAyTUZEUXdjQUc4Z1ktZkxGUmU2SzU1QkIxUWFQbmVaVF9uZ0lSTDZldFdn?oc=5",
-      "publisher": "Fox News",
-      "published_at": "2026-12-19T13:20:40+00:00",
-      "collected_at": "2026-12-24T05:54:38+00:00",
-      "source_type": "GLOBAL_RSS",
-      "sources": [
-        "GLOBAL_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "en"
-    },
-    {
-      "id": "NEWS-e419cc578935b09e2348",
-      "title": "BTS '아리랑', NME 선정 올해의 앨범 34위",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9sanc3WDFQbEFDU2taVlVfc3A4NWV6dlc4MVZwZC1RT09iMUJBNURnY1hJWkNaS2FaOE02TmFILVA2ak1EcGNiZ0dMdDNlWHZ6b0Jycy1sT2xXT3FqaEhPM0FRNnhlSjVEblh6WHBn0gFsQVVfeXFMTWVfeDZIZklpbXl1bktCYXV4eWxDUjJaTVpuQlpYUzg1dkctdlJfWkhHdy01eWZZWWd5RlJUODA4UDllOUY5WTdLUzAtSVhOdUdNbC1NMTdIRE9JamdGalQ5bUZaaXY5QmQwVk9H?oc=5",
-      "publisher": "SBS연예뉴스",
-      "published_at": "2026-12-19T12:26:14+00:00",
-      "collected_at": "2026-12-20T15:12:14+00:00",
-      "source_type": "GOOGLE_KR_RSS",
-      "sources": [
-        "GOOGLE_KR_RSS"
-      ],
-      "category": "보도·기사",
-      "review_status": "unreviewed",
-      "source_verified": false,
-      "date_note": "provider_publication_time_not_independently_verified",
-      "url_kind": "google_news_link",
-      "search_language": "ko"
     }
   ],
   "collection_scope": "artist_news_not_complete_per_song_collection",
