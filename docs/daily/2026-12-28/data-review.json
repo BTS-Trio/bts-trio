@@ -1,0 +1,46 @@
+{
+  "bts_news.json": {
+    "json_parse": true,
+    "count": 250,
+    "declared_count": 250,
+    "unique_ids": true,
+    "status": "ok",
+    "secret_pattern_scan": "passed",
+    "summary_max_chars": 282,
+    "human_review": [
+      "unreviewed"
+    ]
+  },
+  "bts_videos.json": {
+    "json_parse": true,
+    "count": 32,
+    "declared_count": 32,
+    "unique_ids": true,
+    "status": "error",
+    "secret_pattern_scan": "passed"
+  },
+  "bts_music.json": {
+    "json_parse": true,
+    "count": 211,
+    "declared_count": 211,
+    "unique_ids": true,
+    "status": "partial",
+    "secret_pattern_scan": "passed"
+  },
+  "bts_activities.json": {
+    "json_parse": true,
+    "count": 32,
+    "declared_count": 32,
+    "unique_ids": true,
+    "status": "error",
+    "secret_pattern_scan": "passed"
+  },
+  "bts_knowledge.json": {
+    "json_parse": true,
+    "count": 493,
+    "declared_count": 493,
+    "unique_ids": true,
+    "status": "not_applicable",
+    "secret_pattern_scan": "passed"
+  }
+}
