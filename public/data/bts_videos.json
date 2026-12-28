@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "status": "ok",
-  "last_attempt_at": "2026-12-27T05:31:08+00:00",
-  "last_successful_fetch_at": "2026-12-27T05:31:08+00:00",
+  "status": "error",
+  "last_attempt_at": "2026-12-28T06:03:21+00:00",
+  "last_successful_fetch_at": "2026-12-27T16:02:11+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "ok",
-      "fetched_count": 15
+      "status": "error",
+      "fetched_count": 0
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "ok",
+      "status": "error",
       "fetched_count": 0
     }
   },
@@ -86,13 +86,13 @@
       "id": "eAVGR5zzfyo",
       "title": "우리가 카카 이길지도 몰라 l BTS in São Paulo EP.1",
       "published_at": "2026-12-25T11:00:00+00:00",
-      "source_updated_at": "2026-12-27T05:24:25+00:00",
+      "source_updated_at": "2026-12-27T13:19:43+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=eAVGR5zzfyo",
       "thumbnail_url": "https://i.ytimg.com/vi/eAVGR5zzfyo/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-27T05:31:07+00:00",
+      "collected_at": "2026-12-27T16:02:11+00:00",
       "review_status": "unreviewed"
     },
     {
