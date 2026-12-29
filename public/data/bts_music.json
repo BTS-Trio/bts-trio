@@ -3,14 +3,14 @@
   "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-28T19:58:10+00:00",
-  "last_successful_fetch_at": "2026-12-28T19:58:10+00:00",
+  "last_attempt_at": "2026-12-29T06:57:05+00:00",
+  "last_successful_fetch_at": "2026-12-29T06:57:05+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 94,
       "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
@@ -51,15 +51,15 @@
     "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec": {
       "name": "Jimin",
       "member": "지민",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 17,
       "details_failed": 0
     },
     "83096042-3785-481e-8843-dee69f1aad12": {
       "name": "V",
       "member": "뷔",
-      "status": "ok",
-      "listed": 17,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 668,
-  "detailed_album_count": 142,
+  "track_count": 671,
+  "detailed_album_count": 143,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -196,10 +196,42 @@
       "url": "https://musicbrainz.org/release-group/e1c076a9-4bda-4dac-9c09-7342af0be7ab",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/e1c076a9-4bda-4dac-9c09-7342af0be7ab/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "d5e97988-bb03-45ae-85ee-d9574c52aa87",
+          "recording_id": "6f33dc05-cdc0-4a2f-8039-e8fed082eec6",
+          "disc": 1,
+          "number": "1",
+          "title": "SWIM",
+          "length_ms": 159007
+        },
+        {
+          "id": "cb24da2d-8440-4715-af84-d40f4997a90e",
+          "recording_id": "7f71e0f8-cc3e-496a-a06d-d424cb8de436",
+          "disc": 1,
+          "number": "2",
+          "title": "SWIM (Spring Waves remix)",
+          "length_ms": 164347
+        },
+        {
+          "id": "7a3ec0ed-276b-4bf5-aff2-3499cf93836e",
+          "recording_id": "9e4f0aff-0c12-4a94-bc32-2c67dafeaff4",
+          "disc": 1,
+          "number": "3",
+          "title": "SWIM (instrumental)",
+          "length_ms": 157880
+        }
+      ],
+      "selected_release": {
+        "id": "8384edee-2b03-46e4-bca1-d32badadc265",
+        "title": "SWIM (Spring Waves remix)",
+        "date": "2026-04-17",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/8384edee-2b03-46e4-bca1-d32badadc265"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/e1c076a9-4bda-4dac-9c09-7342af0be7ab/front-250",
+      "tracks_collected_at": "2026-12-29T06:57:05+00:00"
     },
     {
       "id": "5e0d1921-8361-4b7b-8d91-2a6a37e56129",
@@ -8999,7 +9031,7 @@
         "83096042-3785-481e-8843-dee69f1aad12"
       ],
       "artist_name": "V & JIN",
-      "member": "뷔",
+      "member": "진",
       "first_release_date": "2016-12-20",
       "url": "https://musicbrainz.org/release-group/9f4f27b0-74be-4054-a473-098d7141153f",
       "source": "MusicBrainz",
