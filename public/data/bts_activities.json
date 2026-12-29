@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "status": "error",
+  "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-29T06:57:05+00:00",
-  "last_successful_fetch_at": "2026-12-28T19:57:54+00:00",
+  "last_attempt_at": "2026-12-29T17:08:46+00:00",
+  "last_successful_fetch_at": "2026-12-29T17:08:26+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "error",
-      "fetched_count": 0
+      "status": "ok",
+      "fetched_count": 15
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "error",
+      "status": "ok",
       "fetched_count": 0
     }
   },
   "total_count": 32,
   "new_count": 0,
-  "changed_count": 0,
+  "changed_count": 3,
   "records": [
     {
       "id": "ACTIVITY-YOUTUBE-9KFG2XIU7ok",
@@ -189,8 +189,8 @@
       "date": "2026-12-25",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-28T19:56:01+00:00",
-      "collected_at": "2026-12-28T19:57:54+00:00",
+      "source_updated_at": "2026-12-29T13:24:33+00:00",
+      "collected_at": "2026-12-29T17:08:26+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -199,7 +199,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "6452cad8e8de777dec54b884c9a40536d50c6eecdf969058632e24871fe860be"
+      "content_hash": "f327a2f667f6494e947ed374101fbc5dfbfd30f64a29ed18f0ef7e34ab938c1a"
     },
     {
       "id": "ACTIVITY-YOUTUBE-2RpPN8TrIkw",
@@ -219,8 +219,8 @@
       "date": "2026-12-24",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-26T07:49:07+00:00",
-      "collected_at": "2026-12-26T15:39:08+00:00",
+      "source_updated_at": "2026-12-27T21:44:36+00:00",
+      "collected_at": "2026-12-29T17:08:26+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -229,7 +229,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "c46f65146acfc3a1d9c1248f9dbb469de7ef3602a5ccab256789b12942688602"
+      "content_hash": "ccd1d755726da26f7a9dc6a859ba00d965c7e99661b50363b9f5cad632533d5a"
     },
     {
       "id": "ACTIVITY-YOUTUBE-M5BisvPzVsE",
@@ -249,8 +249,8 @@
       "date": "2026-12-24",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-26T03:13:35+00:00",
-      "collected_at": "2026-12-26T15:39:08+00:00",
+      "source_updated_at": "2026-12-27T21:45:39+00:00",
+      "collected_at": "2026-12-29T17:08:26+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -259,7 +259,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "0274624f6afdcaa2c8a1ce0c2d559b0ad242fc9f117e9dd083d30bc4ce69ecc4"
+      "content_hash": "13b2d5d8f4369452f6f2ec13ab6889ec5ad0e7a9c3dffe8ac6ae19cff5da85f2"
     },
     {
       "id": "ACTIVITY-YOUTUBE-FflzJfuOGas",

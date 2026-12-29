@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "status": "error",
-  "last_attempt_at": "2026-12-29T06:56:46+00:00",
-  "last_successful_fetch_at": "2026-12-28T19:57:54+00:00",
+  "status": "ok",
+  "last_attempt_at": "2026-12-29T17:08:26+00:00",
+  "last_successful_fetch_at": "2026-12-29T17:08:26+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "error",
-      "fetched_count": 0
+      "status": "ok",
+      "fetched_count": 15
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "error",
+      "status": "ok",
       "fetched_count": 0
     }
   },
@@ -86,39 +86,39 @@
       "id": "eAVGR5zzfyo",
       "title": "우리가 카카 이길지도 몰라 l BTS in São Paulo EP.1",
       "published_at": "2026-12-25T11:00:00+00:00",
-      "source_updated_at": "2026-12-28T19:56:01+00:00",
+      "source_updated_at": "2026-12-29T13:24:33+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=eAVGR5zzfyo",
       "thumbnail_url": "https://i.ytimg.com/vi/eAVGR5zzfyo/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-28T19:57:54+00:00",
+      "collected_at": "2026-12-29T17:08:26+00:00",
       "review_status": "unreviewed"
     },
     {
       "id": "2RpPN8TrIkw",
       "title": "BTS WORLD TOUR 'ARIRANG' LIVE VIEWING FROM JAKARTA - Teaser",
       "published_at": "2026-12-24T12:59:59+00:00",
-      "source_updated_at": "2026-12-26T07:49:07+00:00",
+      "source_updated_at": "2026-12-27T21:44:36+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=2RpPN8TrIkw",
       "thumbnail_url": "https://i.ytimg.com/vi/2RpPN8TrIkw/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-26T15:39:08+00:00",
+      "collected_at": "2026-12-29T17:08:26+00:00",
       "review_status": "unreviewed"
     },
     {
       "id": "M5BisvPzVsE",
       "title": "And one more 🎄🧈 #방탄소년단 #BTS",
       "published_at": "2026-12-24T09:30:32+00:00",
-      "source_updated_at": "2026-12-26T03:13:35+00:00",
+      "source_updated_at": "2026-12-27T21:45:39+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=M5BisvPzVsE",
       "thumbnail_url": "https://i.ytimg.com/vi/M5BisvPzVsE/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-26T15:39:08+00:00",
+      "collected_at": "2026-12-29T17:08:26+00:00",
       "review_status": "unreviewed"
     },
     {
