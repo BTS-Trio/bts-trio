@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "status": "partial",
+  "status": "ok",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-28T06:03:38+00:00",
-  "last_successful_fetch_at": "2026-12-28T06:03:38+00:00",
+  "last_attempt_at": "2026-12-30T06:02:14+00:00",
+  "last_successful_fetch_at": "2026-12-30T06:02:14+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
@@ -37,8 +37,8 @@
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
       "name": "Agust D",
       "member": "슈가",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 5,
       "details_failed": 0
     },
     "b3977da4-f899-4328-921b-ecc599a5618a": {
@@ -71,8 +71,8 @@
     }
   },
   "total_count": 211,
-  "track_count": 668,
-  "detailed_album_count": 142,
+  "track_count": 674,
+  "detailed_album_count": 144,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -196,10 +196,42 @@
       "url": "https://musicbrainz.org/release-group/e1c076a9-4bda-4dac-9c09-7342af0be7ab",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/e1c076a9-4bda-4dac-9c09-7342af0be7ab/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "d5e97988-bb03-45ae-85ee-d9574c52aa87",
+          "recording_id": "6f33dc05-cdc0-4a2f-8039-e8fed082eec6",
+          "disc": 1,
+          "number": "1",
+          "title": "SWIM",
+          "length_ms": 159007
+        },
+        {
+          "id": "cb24da2d-8440-4715-af84-d40f4997a90e",
+          "recording_id": "7f71e0f8-cc3e-496a-a06d-d424cb8de436",
+          "disc": 1,
+          "number": "2",
+          "title": "SWIM (Spring Waves remix)",
+          "length_ms": 164347
+        },
+        {
+          "id": "7a3ec0ed-276b-4bf5-aff2-3499cf93836e",
+          "recording_id": "9e4f0aff-0c12-4a94-bc32-2c67dafeaff4",
+          "disc": 1,
+          "number": "3",
+          "title": "SWIM (instrumental)",
+          "length_ms": 157880
+        }
+      ],
+      "selected_release": {
+        "id": "8384edee-2b03-46e4-bca1-d32badadc265",
+        "title": "SWIM (Spring Waves remix)",
+        "date": "2026-04-17",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/8384edee-2b03-46e4-bca1-d32badadc265"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/e1c076a9-4bda-4dac-9c09-7342af0be7ab/front-250",
+      "tracks_collected_at": "2026-12-29T06:57:05+00:00"
     },
     {
       "id": "5e0d1921-8361-4b7b-8d91-2a6a37e56129",
@@ -217,10 +249,42 @@
       "url": "https://musicbrainz.org/release-group/5e0d1921-8361-4b7b-8d91-2a6a37e56129",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/5e0d1921-8361-4b7b-8d91-2a6a37e56129/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "29c8b206-b059-4ff6-bbb9-58cf98dd34de",
+          "recording_id": "6f33dc05-cdc0-4a2f-8039-e8fed082eec6",
+          "disc": 1,
+          "number": "1",
+          "title": "SWIM",
+          "length_ms": 159008
+        },
+        {
+          "id": "f330f874-1d88-44c4-a9c0-266855993c89",
+          "recording_id": "d95900b6-07da-4610-a31e-e1e36fc219dc",
+          "disc": 1,
+          "number": "2",
+          "title": "SWIM (Underwater remix)",
+          "length_ms": 164415
+        },
+        {
+          "id": "4398f370-3b40-47ef-9378-ed4de826317f",
+          "recording_id": "9e4f0aff-0c12-4a94-bc32-2c67dafeaff4",
+          "disc": 1,
+          "number": "3",
+          "title": "SWIM (instrumental)",
+          "length_ms": 157880
+        }
+      ],
+      "selected_release": {
+        "id": "24f2c026-e157-49df-bfa2-250afdb75874",
+        "title": "SWIM (Underwater remix)",
+        "date": "2026-04-10",
+        "country": "JP",
+        "url": "https://musicbrainz.org/release/24f2c026-e157-49df-bfa2-250afdb75874"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/5e0d1921-8361-4b7b-8d91-2a6a37e56129/front-250",
+      "tracks_collected_at": "2026-12-30T06:02:14+00:00"
     },
     {
       "id": "4dab9c72-0c49-4dfa-b213-d6d12c7bb1a0",
