@@ -3,15 +3,15 @@
   "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-31T06:02:55+00:00",
-  "last_successful_fetch_at": "2026-12-31T06:02:55+00:00",
+  "last_attempt_at": "2026-12-31T17:07:09+00:00",
+  "last_successful_fetch_at": "2026-12-31T17:07:09+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "ok",
-      "listed": 94,
-      "details_failed": 1
+      "status": "error",
+      "listed": 0,
+      "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
       "name": "RM",
@@ -58,8 +58,8 @@
     "83096042-3785-481e-8843-dee69f1aad12": {
       "name": "V",
       "member": "뷔",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 17,
       "details_failed": 0
     },
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {

@@ -1,26 +1,116 @@
 {
   "schema_version": 1,
-  "status": "error",
+  "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2026-12-31T06:02:55+00:00",
-  "last_successful_fetch_at": "2026-12-30T16:57:00+00:00",
+  "last_attempt_at": "2026-12-31T17:07:09+00:00",
+  "last_successful_fetch_at": "2026-12-31T17:06:51+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "error",
-      "fetched_count": 0
+      "status": "ok",
+      "fetched_count": 15
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "error",
+      "status": "ok",
       "fetched_count": 0
     }
   },
-  "total_count": 32,
-  "new_count": 0,
-  "changed_count": 0,
+  "total_count": 35,
+  "new_count": 3,
+  "changed_count": 2,
   "records": [
+    {
+      "id": "ACTIVITY-YOUTUBE-4VRF7MLHWFs",
+      "title": "2027 New Year Greetings from BTS",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=4VRF7MLHWFs",
+      "url": "https://www.youtube.com/watch?v=4VRF7MLHWFs",
+      "video_id": "4VRF7MLHWFs",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-31T15:00:00+00:00",
+      "date": "2026-12-31",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-31T15:00:01+00:00",
+      "collected_at": "2026-12-31T17:06:51+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "a7aba53d1f5f32d79052d2eb32f1444c6939efbafc51be95a18b014230e4a6eb"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-VyZUXwtFZ7w",
+      "title": "A Grand Finale to 2026 | THE CITY ARIRANG SINGAPORE",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=VyZUXwtFZ7w",
+      "url": "https://www.youtube.com/watch?v=VyZUXwtFZ7w",
+      "video_id": "VyZUXwtFZ7w",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-31T14:00:00+00:00",
+      "date": "2026-12-31",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-31T14:00:01+00:00",
+      "collected_at": "2026-12-31T17:06:51+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "b5f0f28243590a899e39f9a71cf4fea28a69c74fa29b91b65ddf9e5574a4b746"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-2AbUVEl1D6U",
+      "title": "ARIRANG 2026 Wrap-Up #방탄소년단 #BTS #ARIRANG2026",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=2AbUVEl1D6U",
+      "url": "https://www.youtube.com/watch?v=2AbUVEl1D6U",
+      "video_id": "2AbUVEl1D6U",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2026-12-31T11:00:21+00:00",
+      "date": "2026-12-31",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2026-12-31T11:00:23+00:00",
+      "collected_at": "2026-12-31T17:06:51+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "cbdcd309492bf55af30eee70908f0d0fa3ecf4cc5d40cd8764cb329ec54d600b"
+    },
     {
       "id": "ACTIVITY-YOUTUBE-9KFG2XIU7ok",
       "title": "끝날 때까지 끝난 게 아니야 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
@@ -39,8 +129,8 @@
       "date": "2026-12-25",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-28T21:35:35+00:00",
-      "collected_at": "2026-12-30T06:01:55+00:00",
+      "source_updated_at": "2026-12-30T21:10:33+00:00",
+      "collected_at": "2026-12-31T17:06:51+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -49,7 +139,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "2bb84b0df4333ea510f27dfa4c1c617093d7f863694b3cd9ef9e5f832adbd39f"
+      "content_hash": "38392cb736fcc0277b90df9c12c4260eeaeefdcbf71470e47c8ac552b3235022"
     },
     {
       "id": "ACTIVITY-YOUTUBE-6ZzwGu8CUxA",
@@ -189,8 +279,8 @@
       "date": "2026-12-25",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-30T13:32:45+00:00",
-      "collected_at": "2026-12-30T16:57:00+00:00",
+      "source_updated_at": "2026-12-31T03:52:17+00:00",
+      "collected_at": "2026-12-31T17:06:51+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -199,7 +289,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "44b2b817cd496aac28e81def8ac6ef7636c0b71f5bc17ffded9d8e0ddade43a3"
+      "content_hash": "f55e95830eb145d17a07ed1fffa0dcb5c08da5d0bcaeb801353990c0858540a0"
     },
     {
       "id": "ACTIVITY-YOUTUBE-2RpPN8TrIkw",

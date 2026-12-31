@@ -1,33 +1,72 @@
 {
   "schema_version": 1,
-  "status": "error",
-  "last_attempt_at": "2026-12-31T06:02:33+00:00",
-  "last_successful_fetch_at": "2026-12-30T16:57:00+00:00",
+  "status": "ok",
+  "last_attempt_at": "2026-12-31T17:06:51+00:00",
+  "last_successful_fetch_at": "2026-12-31T17:06:51+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "error",
-      "fetched_count": 0
+      "status": "ok",
+      "fetched_count": 15
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "error",
+      "status": "ok",
       "fetched_count": 0
     }
   },
-  "total_count": 32,
+  "total_count": 35,
   "videos": [
+    {
+      "id": "4VRF7MLHWFs",
+      "title": "2027 New Year Greetings from BTS",
+      "published_at": "2026-12-31T15:00:00+00:00",
+      "source_updated_at": "2026-12-31T15:00:01+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=4VRF7MLHWFs",
+      "thumbnail_url": "https://i.ytimg.com/vi/4VRF7MLHWFs/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-31T17:06:51+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "VyZUXwtFZ7w",
+      "title": "A Grand Finale to 2026 | THE CITY ARIRANG SINGAPORE",
+      "published_at": "2026-12-31T14:00:00+00:00",
+      "source_updated_at": "2026-12-31T14:00:01+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=VyZUXwtFZ7w",
+      "thumbnail_url": "https://i.ytimg.com/vi/VyZUXwtFZ7w/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-31T17:06:51+00:00",
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "2AbUVEl1D6U",
+      "title": "ARIRANG 2026 Wrap-Up #방탄소년단 #BTS #ARIRANG2026",
+      "published_at": "2026-12-31T11:00:21+00:00",
+      "source_updated_at": "2026-12-31T11:00:23+00:00",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "channel_name": "BANGTANTV",
+      "url": "https://www.youtube.com/watch?v=2AbUVEl1D6U",
+      "thumbnail_url": "https://i.ytimg.com/vi/2AbUVEl1D6U/hqdefault.jpg",
+      "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
+      "collected_at": "2026-12-31T17:06:51+00:00",
+      "review_status": "unreviewed"
+    },
     {
       "id": "9KFG2XIU7ok",
       "title": "끝날 때까지 끝난 게 아니야 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
       "published_at": "2026-12-25T11:01:20+00:00",
-      "source_updated_at": "2026-12-28T21:35:35+00:00",
+      "source_updated_at": "2026-12-30T21:10:33+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=9KFG2XIU7ok",
       "thumbnail_url": "https://i.ytimg.com/vi/9KFG2XIU7ok/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-30T06:01:55+00:00",
+      "collected_at": "2026-12-31T17:06:51+00:00",
       "review_status": "unreviewed"
     },
     {
@@ -86,13 +125,13 @@
       "id": "eAVGR5zzfyo",
       "title": "우리가 카카 이길지도 몰라 l BTS in São Paulo EP.1",
       "published_at": "2026-12-25T11:00:00+00:00",
-      "source_updated_at": "2026-12-30T13:32:45+00:00",
+      "source_updated_at": "2026-12-31T03:52:17+00:00",
       "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
       "channel_name": "BANGTANTV",
       "url": "https://www.youtube.com/watch?v=eAVGR5zzfyo",
       "thumbnail_url": "https://i.ytimg.com/vi/eAVGR5zzfyo/hqdefault.jpg",
       "source_feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLkAepWjdylmXSltofFvsYQ",
-      "collected_at": "2026-12-30T16:57:00+00:00",
+      "collected_at": "2026-12-31T17:06:51+00:00",
       "review_status": "unreviewed"
     },
     {
