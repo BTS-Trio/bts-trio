@@ -3,21 +3,21 @@
   "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2027-01-01T06:37:47+00:00",
-  "last_successful_fetch_at": "2027-01-01T06:37:47+00:00",
+  "last_attempt_at": "2027-01-01T17:17:39+00:00",
+  "last_successful_fetch_at": "2027-01-01T17:17:39+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
       "member": "BTS",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 94,
       "details_failed": 0
     },
     "58f1e354-ecbc-4fd3-aa25-97eb1d9bd8b9": {
       "name": "RM",
       "member": "RM",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 19,
       "details_failed": 0
     },
     "09720eec-3871-49d5-932d-eb7542768cd3": {
@@ -37,8 +37,8 @@
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
       "name": "Agust D",
       "member": "슈가",
-      "status": "ok",
-      "listed": 5,
+      "status": "error",
+      "listed": 0,
       "details_failed": 0
     },
     "b3977da4-f899-4328-921b-ecc599a5618a": {
@@ -65,14 +65,14 @@
     "23c8056b-ee13-4cfc-a772-2f5292e35bb5": {
       "name": "Jung Kook",
       "member": "정국",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 25,
       "details_failed": 0
     }
   },
   "total_count": 211,
-  "track_count": 674,
-  "detailed_album_count": 144,
+  "track_count": 675,
+  "detailed_album_count": 145,
   "coverage": "BTS_and_members_including_Agust_D_not_full_catalogue",
   "albums": [
     {
@@ -302,10 +302,26 @@
       "url": "https://musicbrainz.org/release-group/4dab9c72-0c49-4dfa-b213-d6d12c7bb1a0",
       "source": "MusicBrainz",
       "review_status": "pending",
-      "track_status": "pending",
-      "tracks": [],
-      "selected_release": null,
-      "cover_url": "https://coverartarchive.org/release-group/4dab9c72-0c49-4dfa-b213-d6d12c7bb1a0/front-250"
+      "track_status": "ready",
+      "tracks": [
+        {
+          "id": "e4c4d1c4-2995-464e-bbbf-f9286c3e63da",
+          "recording_id": "8d9d3828-f4f9-462a-8a4a-8fa492e961ff",
+          "disc": 1,
+          "number": "1",
+          "title": "SWIM with Jimin (slow jam R&B remix)",
+          "length_ms": 147977
+        }
+      ],
+      "selected_release": {
+        "id": "231c5259-c8b0-4738-96c2-b286ae7b5d24",
+        "title": "SWIM with Jimin (slow jam R&B remix)",
+        "date": "2026-03-28",
+        "country": null,
+        "url": "https://musicbrainz.org/release/231c5259-c8b0-4738-96c2-b286ae7b5d24"
+      },
+      "cover_url": "https://coverartarchive.org/release-group/4dab9c72-0c49-4dfa-b213-d6d12c7bb1a0/front-250",
+      "tracks_collected_at": "2027-01-01T17:17:39+00:00"
     },
     {
       "id": "57b1ce33-4153-46da-bcdb-c07ed6d79496",
@@ -8661,7 +8677,7 @@
         "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
       ],
       "artist_name": "정국 feat. 박지민",
-      "member": "지민",
+      "member": "정국",
       "first_release_date": "2017-06-02",
       "url": "https://musicbrainz.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164",
       "source": "MusicBrainz",

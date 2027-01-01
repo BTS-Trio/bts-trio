@@ -1,26 +1,206 @@
 {
   "schema_version": 1,
-  "status": "error",
+  "status": "ok",
   "collection_provider": "official_youtube_feed",
   "coverage": "official_feed_videos_not_complete_event_schedule",
-  "last_attempt_at": "2027-01-01T06:37:48+00:00",
-  "last_successful_fetch_at": "2026-12-31T17:06:51+00:00",
+  "last_attempt_at": "2027-01-01T17:17:39+00:00",
+  "last_successful_fetch_at": "2027-01-01T17:17:16+00:00",
   "sources": {
     "UCLkAepWjdylmXSltofFvsYQ": {
       "name": "BANGTANTV",
-      "status": "error",
-      "fetched_count": 0
+      "status": "ok",
+      "fetched_count": 15
     },
     "UC3IZKseVpdzPSBaWxBxundA": {
       "name": "HYBE LABELS",
-      "status": "error",
+      "status": "ok",
       "fetched_count": 0
     }
   },
-  "total_count": 35,
-  "new_count": 0,
-  "changed_count": 0,
+  "total_count": 41,
+  "new_count": 6,
+  "changed_count": 4,
   "records": [
+    {
+      "id": "ACTIVITY-YOUTUBE-k7OPmJnW4Es",
+      "title": "아미 아사이 컵 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=k7OPmJnW4Es",
+      "url": "https://www.youtube.com/watch?v=k7OPmJnW4Es",
+      "video_id": "k7OPmJnW4Es",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2027-01-01T11:01:49+00:00",
+      "date": "2027-01-01",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2027-01-01T11:10:41+00:00",
+      "collected_at": "2027-01-01T17:17:16+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "41e9e45cd7c6cc41d24b29d1b44e93a27ae229501ba40514f6242f63dae9fb3b"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-xEM_8vRaVSM",
+      "title": "제발 나만 아니면 돼 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=xEM_8vRaVSM",
+      "url": "https://www.youtube.com/watch?v=xEM_8vRaVSM",
+      "video_id": "xEM_8vRaVSM",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2027-01-01T11:01:42+00:00",
+      "date": "2027-01-01",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2027-01-01T11:01:46+00:00",
+      "collected_at": "2027-01-01T17:17:16+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "c66002dcb53f9db7b778cb145db6cffa01d023ff8b5a50b7a643898a928638ae"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-WlIs3WPMx4I",
+      "title": "웰컴 투 뷔슐랭 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=WlIs3WPMx4I",
+      "url": "https://www.youtube.com/watch?v=WlIs3WPMx4I",
+      "video_id": "WlIs3WPMx4I",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2027-01-01T11:01:21+00:00",
+      "date": "2027-01-01",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2027-01-01T11:01:27+00:00",
+      "collected_at": "2027-01-01T17:17:16+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "0ec20b858019dad4478c6df342347dc49961239f9a27e51037bac428d885b283"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-Ja9MK8-L5zE",
+      "title": "몸으로 말해요 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=Ja9MK8-L5zE",
+      "url": "https://www.youtube.com/watch?v=Ja9MK8-L5zE",
+      "video_id": "Ja9MK8-L5zE",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2027-01-01T11:01:10+00:00",
+      "date": "2027-01-01",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2027-01-01T11:01:16+00:00",
+      "collected_at": "2027-01-01T17:17:16+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "7850aca349e60ead891c470c30314a5147cc92dee1d3c01a7636a6a5c630627d"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-P6HmVKHpuHY",
+      "title": "아사이 빼고 다 주세요 #BTS #방탄소년단 #RunBTS #달려라방탄 #달방",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=P6HmVKHpuHY",
+      "url": "https://www.youtube.com/watch?v=P6HmVKHpuHY",
+      "video_id": "P6HmVKHpuHY",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2027-01-01T11:01:03+00:00",
+      "date": "2027-01-01",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2027-01-01T11:01:08+00:00",
+      "collected_at": "2027-01-01T17:17:16+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "4d8774c7ab4d2bf4d1cf9d0e79e113531145535f11535d3731935e8b2f14b42f"
+    },
+    {
+      "id": "ACTIVITY-YOUTUBE-KDpJsWQ0DKE",
+      "title": "혼돈의 아사이 컵 만들기 l BTS in São Paulo EP.2",
+      "kind": "content",
+      "category": "공식 영상·콘텐츠",
+      "activity_section": "content",
+      "activity_type": "공식 영상·콘텐츠",
+      "record_type": "공식 영상 기반 활동 자료",
+      "record": "BANGTANTV에 공개된 공식 영상·콘텐츠입니다. 영상 업로드일 기준이며 실제 행사 일정·영상 내용은 별도 확인이 필요합니다.",
+      "source": "BANGTANTV",
+      "source_url": "https://www.youtube.com/watch?v=KDpJsWQ0DKE",
+      "url": "https://www.youtube.com/watch?v=KDpJsWQ0DKE",
+      "video_id": "KDpJsWQ0DKE",
+      "channel_id": "UCLkAepWjdylmXSltofFvsYQ",
+      "published_at": "2027-01-01T11:00:00+00:00",
+      "date": "2027-01-01",
+      "event_date": null,
+      "date_basis": "video_publication_not_event_date",
+      "source_updated_at": "2027-01-01T13:49:47+00:00",
+      "collected_at": "2027-01-01T17:17:16+00:00",
+      "collection_provider": "official_youtube_feed",
+      "classification_version": 1,
+      "review_status": "pending",
+      "human_review": "pending",
+      "verified_on": null,
+      "topic_ids": [
+        "content"
+      ],
+      "content_hash": "2f312535d19430f2f0ed41ac7f9d27c0c517143ea8807e25835c35833702a653"
+    },
     {
       "id": "ACTIVITY-YOUTUBE-4VRF7MLHWFs",
       "title": "2027 New Year Greetings from BTS",
@@ -39,8 +219,8 @@
       "date": "2026-12-31",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-31T15:00:01+00:00",
-      "collected_at": "2026-12-31T17:06:51+00:00",
+      "source_updated_at": "2027-01-01T08:52:19+00:00",
+      "collected_at": "2027-01-01T17:17:16+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -49,7 +229,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "a7aba53d1f5f32d79052d2eb32f1444c6939efbafc51be95a18b014230e4a6eb"
+      "content_hash": "f4e21ea9cef91ebae7123715b4ce5cd50c3e4f694cd9c7493734c54dfe6a7389"
     },
     {
       "id": "ACTIVITY-YOUTUBE-VyZUXwtFZ7w",
@@ -69,8 +249,8 @@
       "date": "2026-12-31",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-31T14:00:01+00:00",
-      "collected_at": "2026-12-31T17:06:51+00:00",
+      "source_updated_at": "2027-01-01T08:27:11+00:00",
+      "collected_at": "2027-01-01T17:17:16+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -79,7 +259,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "b5f0f28243590a899e39f9a71cf4fea28a69c74fa29b91b65ddf9e5574a4b746"
+      "content_hash": "52508ba71f87c1071b9f744fa926766950633a13bf98685f5611a85985651794"
     },
     {
       "id": "ACTIVITY-YOUTUBE-2AbUVEl1D6U",
@@ -99,8 +279,8 @@
       "date": "2026-12-31",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-31T11:00:23+00:00",
-      "collected_at": "2026-12-31T17:06:51+00:00",
+      "source_updated_at": "2027-01-01T08:49:42+00:00",
+      "collected_at": "2027-01-01T17:17:16+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -109,7 +289,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "cbdcd309492bf55af30eee70908f0d0fa3ecf4cc5d40cd8764cb329ec54d600b"
+      "content_hash": "3d3e1bd616ff3db13395b1bcd9dfabae97c84cf27f5bd490bde3144bb62ee288"
     },
     {
       "id": "ACTIVITY-YOUTUBE-9KFG2XIU7ok",
@@ -279,8 +459,8 @@
       "date": "2026-12-25",
       "event_date": null,
       "date_basis": "video_publication_not_event_date",
-      "source_updated_at": "2026-12-31T03:52:17+00:00",
-      "collected_at": "2026-12-31T17:06:51+00:00",
+      "source_updated_at": "2027-01-01T00:00:23+00:00",
+      "collected_at": "2027-01-01T17:17:16+00:00",
       "collection_provider": "official_youtube_feed",
       "classification_version": 1,
       "review_status": "pending",
@@ -289,7 +469,7 @@
       "topic_ids": [
         "content"
       ],
-      "content_hash": "f55e95830eb145d17a07ed1fffa0dcb5c08da5d0bcaeb801353990c0858540a0"
+      "content_hash": "22c303f955c0a38d27f1251a8ae574a7c5a6b9970c1d1e6914a52487bf24e02e"
     },
     {
       "id": "ACTIVITY-YOUTUBE-2RpPN8TrIkw",
