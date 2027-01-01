@@ -3,8 +3,8 @@
   "status": "partial",
   "source": "MusicBrainz",
   "source_kind": "community_metadata_not_official_approval",
-  "last_attempt_at": "2026-12-31T17:07:09+00:00",
-  "last_successful_fetch_at": "2026-12-31T17:07:09+00:00",
+  "last_attempt_at": "2027-01-01T06:37:47+00:00",
+  "last_successful_fetch_at": "2027-01-01T06:37:47+00:00",
   "sources": {
     "0d79fe8e-ba27-4859-bb8c-2f255f346853": {
       "name": "BTS",
@@ -23,36 +23,36 @@
     "09720eec-3871-49d5-932d-eb7542768cd3": {
       "name": "Jin",
       "member": "진",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 15,
       "details_failed": 0
     },
     "b629da42-c668-49d2-be67-498605ee2a13": {
       "name": "SUGA",
       "member": "슈가",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 7,
       "details_failed": 0
     },
     "f09d2950-e3c6-47b2-b21c-2bad2cd3f616": {
       "name": "Agust D",
       "member": "슈가",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 5,
       "details_failed": 0
     },
     "b3977da4-f899-4328-921b-ecc599a5618a": {
       "name": "j-hope",
       "member": "제이홉",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 18,
       "details_failed": 0
     },
     "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec": {
       "name": "Jimin",
       "member": "지민",
-      "status": "error",
-      "listed": 0,
+      "status": "ok",
+      "listed": 17,
       "details_failed": 0
     },
     "83096042-3785-481e-8843-dee69f1aad12": {
@@ -6999,7 +6999,7 @@
         "b629da42-c668-49d2-be67-498605ee2a13"
       ],
       "artist_name": "Halsey, SUGA & BTS",
-      "member": "BTS",
+      "member": "슈가",
       "first_release_date": "2019-12-06",
       "url": "https://musicbrainz.org/release-group/ed5937d5-b3d3-4bf7-8b6e-66a014379fc1",
       "source": "MusicBrainz",
@@ -8661,7 +8661,7 @@
         "d2582c77-6b0f-4b2f-802f-8f3cad1a5fec"
       ],
       "artist_name": "정국 feat. 박지민",
-      "member": "정국",
+      "member": "지민",
       "first_release_date": "2017-06-02",
       "url": "https://musicbrainz.org/release-group/6a67eeb5-f786-4cc8-a8e4-29ef6605d164",
       "source": "MusicBrainz",

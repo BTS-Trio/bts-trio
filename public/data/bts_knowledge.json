@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "method": "TF-IDF cosine word vectors; no semantic embeddings",
-  "built_at": "2026-12-31T17:07:10+00:00",
-  "fingerprint": "6808cacae708cbab93a794df4a4af2f1bc5a1327188b0b5024fed31a80c0fd1d",
+  "built_at": "2027-01-01T06:37:48+00:00",
+  "fingerprint": "2f0aae2e9e9cb6fdc1de54c8c198be431ef9bcb043aad93c045ab71dcbe8eb16",
   "document_count": 496,
   "source_counts": {
     "music": 211,
@@ -3220,7 +3220,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "take": 0.50421186,
@@ -3272,7 +3272,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "lights": 0.46938936,
@@ -3349,7 +3349,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "permission": 0.27738742,
@@ -3437,7 +3437,7 @@
       "track_titles": [],
       "artist": "RM",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "bicycle": 0.58482393,
@@ -3496,7 +3496,7 @@
       ],
       "artist": "Jimin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "muse": 0.38415987,
@@ -3570,7 +3570,7 @@
       ],
       "artist": "j‐hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "jack": 0.25955901,
@@ -3644,7 +3644,7 @@
       "track_titles": [],
       "artist": "BTS & Zara Larsson",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "a": 0.2439009,
@@ -3700,7 +3700,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "black": 0.47241597,
@@ -3752,7 +3752,7 @@
       "track_titles": [],
       "artist": "BTS feat. Megan Thee Stallion",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "butter": 0.34785995,
@@ -3809,7 +3809,7 @@
       ],
       "artist": "RM",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "come": 0.44109573,
@@ -3861,7 +3861,7 @@
       ],
       "artist": "RM, SUGA, j‐hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "땡": 0.5962824,
@@ -3914,7 +3914,7 @@
       ],
       "artist": "Jung Kook feat. Latto",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "seven": 0.52580216,
@@ -3968,7 +3968,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "boy": 0.41720965,
@@ -4021,7 +4021,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "i": 0.36049096,
@@ -4076,7 +4076,7 @@
       ],
       "artist": "Jimin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "closer": 0.47781182,
@@ -4129,7 +4129,7 @@
       ],
       "artist": "V with Park Hyo Shin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "winter": 0.38689784,
@@ -4187,7 +4187,7 @@
       ],
       "artist": "j-hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "blue": 0.51788596,
@@ -4235,7 +4235,7 @@
       "track_titles": [],
       "artist": "V",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "it": 0.31646694,
@@ -4291,7 +4291,7 @@
       ],
       "artist": "Fall Out Boy feat. RM of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "champion": 0.49570075,
@@ -4348,7 +4348,7 @@
       ],
       "artist": "V",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "our": 0.29846941,
@@ -4405,7 +4405,7 @@
       "track_titles": [],
       "artist": "防弾少年団",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "자료실": 0.13597194,
@@ -4457,7 +4457,7 @@
       ],
       "artist": "j-hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "killin": 0.54310283,
@@ -4508,7 +4508,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "danger": 0.55169848,
@@ -4567,7 +4567,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "map": 0.2866918,
@@ -4666,7 +4666,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "love": 0.21471825,
@@ -4782,7 +4782,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "arirang": 0.19589219,
@@ -4858,7 +4858,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "butter": 0.34931622,
@@ -4914,7 +4914,7 @@
       ],
       "artist": "RM & Wale",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "change": 0.57090181,
@@ -4964,7 +4964,7 @@
       ],
       "artist": "Agust D",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "so": 0.42486319,
@@ -5025,7 +5025,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "skool": 0.28457713,
@@ -5106,7 +5106,7 @@
       "track_titles": [],
       "artist": "Steve Aoki feat. BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "waste": 0.31179228,
@@ -5172,7 +5172,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "track": 0.37649074,
@@ -5243,7 +5243,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "가을": 0.36180685,
@@ -5298,7 +5298,7 @@
       ],
       "artist": "Jung Kook",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "still": 0.5420492,
@@ -5350,7 +5350,7 @@
       ],
       "artist": "RM",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "lost": 0.66621841,
@@ -5399,7 +5399,7 @@
       ],
       "artist": "Jung Kook & Justin Timberlake",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "3d": 0.37777117,
@@ -5458,7 +5458,7 @@
       ],
       "artist": "j‐hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "hope": 0.38362175,
@@ -5525,7 +5525,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "butter": 0.44399897,
@@ -5584,7 +5584,7 @@
       ],
       "artist": "Jung Kook feat. Latto",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "seven": 0.50963226,
@@ -5642,7 +5642,7 @@
       ],
       "artist": "LE SSERAFIM & j‐hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "spaghetti": 0.43157385,
@@ -5693,7 +5693,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "butter": 0.42878828,
@@ -5746,7 +5746,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "dynamite": 0.44399897,
@@ -5813,7 +5813,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "map": 0.23438555,
@@ -5894,7 +5894,7 @@
       ],
       "artist": "Jung Kook feat. Jack Harlow",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "3d": 0.47637778,
@@ -5947,7 +5947,7 @@
       ],
       "artist": "Jung Kook & USHER",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "standing": 0.37525647,
@@ -6000,7 +6000,7 @@
       "track_titles": [],
       "artist": "Coldplay x BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "my": 0.33109863,
@@ -6064,7 +6064,7 @@
       ],
       "artist": "Jimin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "face": 0.35996759,
@@ -6126,7 +6126,7 @@
       ],
       "artist": "j‐hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "more": 0.56709478,
@@ -6180,7 +6180,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "happy": 0.27522766,
@@ -6252,7 +6252,7 @@
       ],
       "artist": "JVKE feat. Jimin of BTS, Charlie Puth and Muni Long",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "angel": 0.36859097,
@@ -6322,7 +6322,7 @@
       ],
       "artist": "RM",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "right": 0.26410245,
@@ -6396,7 +6396,7 @@
       ],
       "artist": "LE SSERAFIM & j‐hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "spaghetti": 0.38463809,
@@ -6448,7 +6448,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "yet": 0.37479322,
@@ -6505,7 +6505,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "fake": 0.34859428,
@@ -6560,7 +6560,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "stay": 0.45465988,
@@ -6612,7 +6612,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "come": 0.39054446,
@@ -6667,7 +6667,7 @@
       ],
       "artist": "RM",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "always": 0.70700026,
@@ -6714,7 +6714,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "film": 0.53162858,
@@ -6768,7 +6768,7 @@
       ],
       "artist": "Jimin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "like": 0.5268869,
@@ -6821,7 +6821,7 @@
       ],
       "artist": "V",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "fri": 0.57133666,
@@ -6878,7 +6878,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "jirisan": 0.39201874,
@@ -6932,7 +6932,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "the": 0.28807986,
@@ -6995,7 +6995,7 @@
       ],
       "artist": "Agust D",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "d-day": 0.44816048,
@@ -7057,7 +7057,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swim": 0.2839282,
@@ -7117,7 +7117,7 @@
       ],
       "artist": "V",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "slow": 0.52632354,
@@ -7165,7 +7165,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "run": 0.53081787,
@@ -7218,7 +7218,7 @@
       ],
       "artist": "V & Peakboy",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "snow": 0.47012923,
@@ -7267,7 +7267,7 @@
       "track_titles": [],
       "artist": "BTS & Charli XCX",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "dream": 0.2813521,
@@ -7325,7 +7325,7 @@
       "track_titles": [],
       "artist": "BTS feat. Lauv",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "make": 0.34671152,
@@ -7385,7 +7385,7 @@
       ],
       "artist": "V",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "layover": 0.50280318,
@@ -7439,7 +7439,7 @@
       ],
       "artist": "Charlie Puth feat. Jung Kook of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "left": 0.3400013,
@@ -7497,7 +7497,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swim": 0.28864063,
@@ -7565,7 +7565,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "happy": 0.2170853,
@@ -7641,7 +7641,7 @@
       ],
       "artist": "Rap Monster",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "fantastic": 0.59973722,
@@ -7689,7 +7689,7 @@
       "track_titles": [],
       "artist": "Jawsh 685 x Jason Derulo x BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "savage": 0.29941983,
@@ -7749,7 +7749,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "keep": 0.50941279,
@@ -7803,7 +7803,7 @@
       ],
       "artist": "The Kid Laroi, Jung Kook & Central Cee",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "too": 0.38693113,
@@ -7861,7 +7861,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swim": 0.51018471,
@@ -7921,7 +7921,7 @@
       ],
       "artist": "Agust D",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "agust": 0.41295325,
@@ -7989,7 +7989,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "permission": 0.51440911,
@@ -8042,7 +8042,7 @@
       "track_titles": [],
       "artist": "Coldplay x BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "my": 0.37644095,
@@ -8096,7 +8096,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "mic": 0.35974137,
@@ -8159,7 +8159,7 @@
       ],
       "artist": "Jin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "echo": 0.36172848,
@@ -8226,7 +8226,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "falling": 0.61526469,
@@ -8277,7 +8277,7 @@
       ],
       "artist": "j‐hope with J. Cole",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "on": 0.28966135,
@@ -8331,7 +8331,7 @@
       ],
       "artist": "MAX feat. SUGA of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "blueberry": 0.50466077,
@@ -8383,7 +8383,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swim": 0.35840758,
@@ -8446,7 +8446,7 @@
       ],
       "artist": "RM",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "mono": 0.44369666,
@@ -8501,7 +8501,7 @@
       "track_titles": [],
       "artist": "BTS feat. Desiigner",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "mic": 0.33832953,
@@ -8560,7 +8560,7 @@
       ],
       "artist": "정국 feat. 박지민",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "we": 0.29100129,
@@ -8619,7 +8619,7 @@
       ],
       "artist": "Halsey feat. SUGA of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "lilith": 0.40657743,
@@ -8693,7 +8693,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "map": 0.22092471,
@@ -8791,7 +8791,7 @@
       ],
       "artist": "Charlie Puth feat. Jung Kook of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "left": 0.40822944,
@@ -8851,7 +8851,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "when": 0.34300244,
@@ -8911,7 +8911,7 @@
       ],
       "artist": "IU feat. SUGA",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "eight": 0.49665053,
@@ -8970,7 +8970,7 @@
       ],
       "artist": "Jung Kook",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "standing": 0.43319691,
@@ -9050,7 +9050,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "wake": 0.3806875,
@@ -9123,7 +9123,7 @@
       ],
       "artist": "V & Bing Crosby",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "white": 0.53704077,
@@ -9177,7 +9177,7 @@
       ],
       "artist": "Jung Kook & Latto",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "seven": 0.36721378,
@@ -9239,7 +9239,7 @@
       ],
       "artist": "Jung Kook feat. Latto",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "seven": 0.47103568,
@@ -9301,7 +9301,7 @@
       ],
       "artist": "Rap Monster X Warren G",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "p": 0.40687568,
@@ -9362,7 +9362,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "be": 0.2977418,
@@ -9428,7 +9428,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "super": 0.42808335,
@@ -9491,7 +9491,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "o": 0.30461253,
@@ -9584,7 +9584,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "youth": 0.32903903,
@@ -9661,7 +9661,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swim": 0.3214699,
@@ -9718,7 +9718,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swimside": 0.47567803,
@@ -9772,7 +9772,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "for": 0.42913954,
@@ -9826,7 +9826,7 @@
       ],
       "artist": "RM & JK",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "알아요": 0.47404194,
@@ -9884,7 +9884,7 @@
       ],
       "artist": "Jimin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "who": 0.62714651,
@@ -9940,7 +9940,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "euphoria": 0.45229524,
@@ -9995,7 +9995,7 @@
       ],
       "artist": "V with Park Hyo Shin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "winter": 0.39977312,
@@ -10050,7 +10050,7 @@
       ],
       "artist": "TAEYANG feat. Jimin of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "vibe": 0.53049884,
@@ -10101,7 +10101,7 @@
       "track_titles": [],
       "artist": "Steve Aoki feat. BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "waste": 0.37658451,
@@ -10160,7 +10160,7 @@
       ],
       "artist": "Megan Thee Stallion feat. RM of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "neva": 0.44283485,
@@ -10238,7 +10238,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "화양연화": 0.21363436,
@@ -10334,7 +10334,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swim": 0.49230175,
@@ -10387,7 +10387,7 @@
       ],
       "artist": "V",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "scenery": 0.7157617,
@@ -10445,7 +10445,7 @@
       ],
       "artist": "Agust D",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "d-2": 0.25651605,
@@ -10532,7 +10532,7 @@
       ],
       "artist": "UMI ft. V of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "wherever": 0.45854088,
@@ -10585,7 +10585,7 @@
       "track_titles": [],
       "artist": "Coldplay & BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "my": 0.32100884,
@@ -10648,7 +10648,7 @@
       ],
       "artist": "j‐hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "hope": 0.30201914,
@@ -10724,7 +10724,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "echo": 0.27101377,
@@ -10796,7 +10796,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "normal": 0.71828214,
@@ -10853,7 +10853,7 @@
       ],
       "artist": "방탄소년단",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "화양연화": 0.30213624,
@@ -10935,7 +10935,7 @@
       ],
       "artist": "V & JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "hwarang": 0.33395917,
@@ -10998,7 +10998,7 @@
       ],
       "artist": "Crush feat. j‐hope of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "rush": 0.47856289,
@@ -11063,7 +11063,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "face": 0.26144443,
@@ -11134,7 +11134,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "with": 0.31521654,
@@ -11188,7 +11188,7 @@
       ],
       "artist": "j-hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "mona": 0.57672485,
@@ -11238,7 +11238,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "abyss": 0.70369437,
@@ -11287,7 +11287,7 @@
       ],
       "artist": "진",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "이": 0.51296319,
@@ -11335,7 +11335,7 @@
       "track_titles": [],
       "artist": "Coldplay & BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "my": 0.34386136,
@@ -11390,7 +11390,7 @@
       "track_titles": [],
       "artist": "BTS & Juice WRLD",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "all": 0.31596835,
@@ -11449,7 +11449,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "ioniq": 0.47174994,
@@ -11506,7 +11506,7 @@
       ],
       "artist": "Charlie Puth feat. Jung Kook of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "left": 0.33963829,
@@ -11600,7 +11600,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "proof": 0.20443608,
@@ -11731,7 +11731,7 @@
       ],
       "artist": "Agust D feat. 아이유",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "사람": 0.4017589,
@@ -11785,7 +11785,7 @@
       "track_titles": [],
       "artist": "Coldplay & BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "my": 0.3853637,
@@ -11842,7 +11842,7 @@
       ],
       "artist": "V",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "itaewon": 0.35539019,
@@ -11900,7 +11900,7 @@
       ],
       "artist": "in love with a ghost feat. jungkook",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "complex": 0.35064503,
@@ -11965,7 +11965,7 @@
       ],
       "artist": "V",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "layover": 0.37772524,
@@ -12027,7 +12027,7 @@
       ],
       "artist": "V with Park Hyo Shin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "winter": 0.36606871,
@@ -12082,7 +12082,7 @@
       "track_titles": [],
       "artist": "Steve Aoki feat. BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "waste": 0.31057808,
@@ -12147,7 +12147,7 @@
       ],
       "artist": "Jung Kook feat. Latto",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "seven": 0.47196782,
@@ -12205,7 +12205,7 @@
       ],
       "artist": "V",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "winter": 0.51137868,
@@ -12268,7 +12268,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "the": 0.15084934,
@@ -12354,7 +12354,7 @@
       ],
       "artist": "Jung Kook",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "my": 0.50492537,
@@ -12427,7 +12427,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "bts": 0.08006808,
@@ -12520,7 +12520,7 @@
       ],
       "artist": "LE SSERAFIM & j‐hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "spaghetti": 0.38463809,
@@ -12574,7 +12574,7 @@
       ],
       "artist": "Jung Kook",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "never": 0.50295145,
@@ -12636,7 +12636,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "love": 0.29262284,
@@ -12705,7 +12705,7 @@
       "track_titles": [],
       "artist": "Coldplay & BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "my": 0.35021384,
@@ -12762,7 +12762,7 @@
       ],
       "artist": "Jung Kook",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "standing": 0.46749075,
@@ -12823,7 +12823,7 @@
       ],
       "artist": "방탄소년단",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "화양연화": 0.26575653,
@@ -12906,7 +12906,7 @@
       ],
       "artist": "Jimin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "like": 0.48412956,
@@ -12975,7 +12975,7 @@
       ],
       "artist": "RM",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "rm": 0.34255834,
@@ -13040,7 +13040,7 @@
       ],
       "artist": "Kodak Black and NLE Choppa feat. Jimin of BTS, JVKE & Muni Long",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "angel": 0.35766461,
@@ -13104,7 +13104,7 @@
       ],
       "artist": "SUGA",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "over": 0.45844452,
@@ -13153,7 +13153,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "2": 0.26784239,
@@ -13209,7 +13209,7 @@
       ],
       "artist": "Tablo X RM",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "stop": 0.44043318,
@@ -13260,7 +13260,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swim": 0.32204508,
@@ -13338,7 +13338,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "2": 0.19656119,
@@ -13435,7 +13435,7 @@
       ],
       "artist": "Charlie Puth feat. Jung Kook of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "left": 0.42458569,
@@ -13490,7 +13490,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "fake": 0.39323642,
@@ -13545,7 +13545,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "dynamite": 0.53081787,
@@ -13598,7 +13598,7 @@
       ],
       "artist": "JIN",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "i": 0.34767064,
@@ -13648,7 +13648,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swim": 0.35454628,
@@ -13705,7 +13705,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "normal": 0.55271533,
@@ -13756,7 +13756,7 @@
       ],
       "artist": "Balming Tiger & RM",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "sexy": 0.48210634,
@@ -13806,7 +13806,7 @@
       "track_titles": [],
       "artist": "benny blanco, BTS & Snoop Dogg",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "bad": 0.3443803,
@@ -13862,7 +13862,7 @@
       "track_titles": [],
       "artist": "Steve Aoki feat. BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "waste": 0.26802419,
@@ -13926,7 +13926,7 @@
       ],
       "artist": "Jung Kook of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "dreamers": 0.64076241,
@@ -13978,7 +13978,7 @@
       ],
       "artist": "Jimin feat. Loco",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "smeraldo": 0.41392203,
@@ -14038,7 +14038,7 @@
       ],
       "artist": "Jung Kook feat. Jack Harlow",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "3d": 0.50361743,
@@ -14103,7 +14103,7 @@
       "track_titles": [],
       "artist": "BTS feat. Lauv",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "make": 0.33677217,
@@ -14176,7 +14176,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "wings": 0.3174644,
@@ -14261,7 +14261,7 @@
       ],
       "artist": "Jin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "the": 0.32191351,
@@ -14309,7 +14309,7 @@
       "track_titles": [],
       "artist": "Steve Aoki feat. BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "waste": 0.33596594,
@@ -14372,7 +14372,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swim": 0.45581823,
@@ -14425,7 +14425,7 @@
       ],
       "artist": "j‐hope feat. Miguel",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "sweet": 0.48610836,
@@ -14486,7 +14486,7 @@
       ],
       "artist": "RM",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "indigo": 0.35119234,
@@ -14554,7 +14554,7 @@
       ],
       "artist": "Jimin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "promise": 0.71082538,
@@ -14601,7 +14601,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "땡": 0.603188,
@@ -14652,7 +14652,7 @@
       "track_titles": [],
       "artist": "防弾少年団 x THANH BUI",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "danger": 0.34499835,
@@ -14714,7 +14714,7 @@
       ],
       "artist": "LE SSERAFIM & j‐hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "spaghetti": 0.43691725,
@@ -14791,7 +14791,7 @@
       ],
       "artist": "Jung Kook",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "golden": 0.27345594,
@@ -14865,7 +14865,7 @@
       "track_titles": [],
       "artist": "benny blanco, BTS & Snoop Dogg",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "bad": 0.32795824,
@@ -14924,7 +14924,7 @@
       ],
       "artist": "Don Toliver & Speedy feat. j‐hope of BTS & Pharrell Williams",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "lv": 0.39650301,
@@ -14982,7 +14982,7 @@
       ],
       "artist": "JVKE, NLE Choppa, Muni Long & Jimin of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "angel": 0.34693221,
@@ -15040,7 +15040,7 @@
       ],
       "artist": "Jimin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "set": 0.45536177,
@@ -15091,7 +15091,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "swim": 0.31210074,
@@ -15149,7 +15149,7 @@
       ],
       "artist": "Halsey, SUGA & BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "suga": 0.527517,
@@ -15201,7 +15201,7 @@
       ],
       "artist": "이소라 feat. SUGA of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "신청곡": 0.3943694,
@@ -15256,7 +15256,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "no": 0.41316497,
@@ -15319,7 +15319,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "love": 0.21997928,
@@ -15389,7 +15389,7 @@
       ],
       "artist": "박지민 & HA WUNG WOON",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "our": 0.25967731,
@@ -15450,7 +15450,7 @@
       "track_titles": [],
       "artist": "BTS feat. Lauv",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "make": 0.38539615,
@@ -15507,7 +15507,7 @@
       ],
       "artist": "Lil Nas X feat. RM of BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "old": 0.32018378,
@@ -15566,7 +15566,7 @@
       ],
       "artist": "전정국",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "stay": 0.39340154,
@@ -15628,7 +15628,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "bts": 0.09164987,
@@ -15703,7 +15703,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "yet": 0.41697524,
@@ -15760,7 +15760,7 @@
       ],
       "artist": "Jimin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "christmas": 0.56678131,
@@ -15810,7 +15810,7 @@
       ],
       "artist": "V with Park Hyo Shin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "winter": 0.42157931,
@@ -15864,7 +15864,7 @@
       ],
       "artist": "LE SSERAFIM & j‐hope",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "spaghetti": 0.38463809,
@@ -15918,7 +15918,7 @@
       ],
       "artist": "j‐hope feat. Becky G",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "chicken": 0.43185612,
@@ -15972,7 +15972,7 @@
       ],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "come": 0.53738746,
@@ -16022,7 +16022,7 @@
       ],
       "artist": "Jimin",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "be": 0.39106056,
@@ -16072,7 +16072,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "euphoria": 0.36220719,
@@ -16129,7 +16129,7 @@
       ],
       "artist": "HONNE, RM & BEKA",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "crying": 0.48000147,
@@ -16180,7 +16180,7 @@
       "track_titles": [],
       "artist": "BTS",
       "kind": "music",
-      "collected_at": "2026-12-31T17:07:09+00:00",
+      "collected_at": "2027-01-01T06:37:47+00:00",
       "review_status": "pending",
       "vector": {
         "butter": 0.53081787,

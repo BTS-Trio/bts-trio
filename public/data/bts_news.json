@@ -1,25 +1,23 @@
 {
   "schema_version": 2,
   "collection_provider": "google_news_rss_only",
-  "status": "ok",
-  "last_attempt_at": "2026-12-31T17:06:51+00:00",
+  "status": "error",
+  "last_attempt_at": "2027-01-01T06:37:29+00:00",
   "last_successful_fetch_at": "2026-12-31T17:06:51+00:00",
   "last_updated": "2026-12-31T17:06:51+00:00",
   "total_count": 250,
-  "fetched_count": 40,
+  "fetched_count": 0,
   "retention_limit": 250,
   "sources": {
     "GOOGLE_KR_RSS": {
-      "status": "ok",
-      "count": 20,
-      "query": "방탄소년단",
-      "search_language": "ko"
+      "status": "error",
+      "count": 0,
+      "error": "collection_failed"
     },
     "GLOBAL_RSS": {
-      "status": "ok",
-      "count": 20,
-      "query": "BTS (Bangtan OR music OR K-pop)",
-      "search_language": "en"
+      "status": "error",
+      "count": 0,
+      "error": "collection_failed"
     }
   },
   "articles": [
